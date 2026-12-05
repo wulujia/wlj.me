@@ -1216,3 +1216,16 @@ year = "2026"
 description = "对比墨水屏阅读器与最新款 iPad Pro（M4 / M5 纳米纹理玻璃版）长时间读电子书时的眼部负担，按干眼症、近视、老花与频闪敏感拆分临床与实测证据，区分墨水屏的物理优势与营销夸大。"
 original_url = ""
 research_url = "/research/eink-vs-ipad-pro-eye-health/"
+
+[[materials]]
+slug = "bitcoin-crash-exchanges-2026-12"
+title = "比特币暴跌时，交易所是赚还是亏"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["Investment", "Business"]
+date = "2026-12-05T08:41:40+08:00"
+year = "2026"
+description = "2026 年 12 月 4 日比特币一度跌到 41,666 美元。本页用 Coinbase 2022 年财报、2025 年 10 月强平事件和 FTX 倒闭，分析暴跌对交易所短期和长期收入的影响，并逐条核对一段社交媒体帖子。"
+original_url = ""
+research_url = "/research/bitcoin-crash-exchanges-2026-12/"

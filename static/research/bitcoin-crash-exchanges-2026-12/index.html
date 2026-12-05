@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比特币暴跌时，交易所是赚还是亏</title>
+<meta name="description" content="2026 年 12 月 4 日比特币一度跌到 41,666 美元。本页用 Coinbase 2022 年财报、2025 年 10 月强平事件和 FTX 倒闭，分析暴跌对交易所短期和长期收入的影响，并逐条核对一段社交媒体帖子。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/bitcoin-crash-exchanges-2026-12/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+      <li><a href="#post">原帖和这周的行情</a></li>
+      <li><a href="#two-sides">暴跌对交易所的两面</a>
+        <ul>
+          <li><a href="#short">短期：成交量和爆仓手续费上升</a></li>
+          <li><a href="#fees">长期：手续费跟着币价和成交量缩水</a></li>
+          <li><a href="#leverage">杠杆穿仓：保险基金和自动减仓</a></li>
+          <li><a href="#balance">自有资产缩水和挤兑</a></li>
+          <li><a href="#cost">成本降得比收入慢</a></li>
+        </ul>
+      </li>
+      <li><a href="#how-die">交易所出事的路径</a></li>
+      <li><a href="#claims">逐条看原帖</a>
+        <ul>
+          <li><a href="#c-price">“比特币 4 万 1”</a></li>
+          <li><a href="#c-miner">“挖矿，全行业破产”</a></li>
+          <li><a href="#c-exchange">“交易所，价值趋近于 0”</a></li>
+          <li><a href="#c-stable">“只剩稳定币和支付价值”</a></li>
+          <li><a href="#c-event">“x甜事件是拐点”</a></li>
+        </ul>
+      </li>
+      <li><a href="#sources">方法与来源</a></li>
+    </ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+  <header>
+        <h1>比特币暴跌时，交易所是赚还是亏</h1>
+    <p class="lede">社交媒体上有一段话说：比特币跌到 4 万 1，挖矿全行业破产，交易所价值趋近于 0。常见的直觉相反：暴跌时交易多了，交易所应该赚更多，要等币价归零才会倒。这页拆开这两种说法，看哪部分成立。</p>
+    <p class="meta"><span>公开资料整理 · 2026-12-05</span><span>范围：中心化交易所、比特币矿工</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>暴跌当天，交易所的成交量和手续费确实上升。2026 年 12 月 4 日这一轮，Binance 一家 24 小时内的爆仓额就有 14.4 亿美元。</p>
+    <p>跌势一长，交易所收入会大幅下滑。2022 年熊市里，Coinbase 的净收入从 74 亿美元降到 31 亿美元，全年亏损 26 亿美元。</p>
+    <p>交易所倒闭不需要币价归零。倒闭的原因通常是几件事叠在一起：收入下滑、杠杆穿仓、用户资产被挪用，再加上用户集中提款。FTX 在 2022 年 11 月倒闭时，比特币离归零还很远。</p>
+    <p>原帖把真实的趋势推到了极端。“全行业破产”和“价值趋近于 0”都说过了头。</p>
+  </div>
+
+  <h2 id="post">原帖和这周的行情</h2>
+  <blockquote>比特币4万1<br>挖矿，全行业破产<br>交易所，价值趋近于0<br>币圈仅剩=稳定币+支付价值<br>x甜事件，是向下加速的拐点<cite>来源：社交媒体帖子，作者不详</cite></blockquote>
+  <p>“4 万 1”有出处。2026 年 12 月 4 日美东时间 18:09，比特币在 Bitstamp 上最低成交价为 41,666 美元<sup><a href="#src-1">1</a></sup>。同一天其他报道给出的低点在 4.9 万到 5.1 万美元之间<sup><a href="#src-2">2</a>, <a href="#src-3">3</a></sup>。不同平台、不同时段的插针深度不一样，41,666 美元是单一平台的瞬时低点。</p>
+  <p>这轮下跌从 12 月 3 日开始。12 月 2 日，美国 NSA、CISA 等机构披露，AI 公司报告了影响部分密码系统的新发现，并敦促加快迁移到抗量子密码。官方同时说明，目前没有“立即、广泛的威胁”<sup><a href="#src-2">2</a></sup>。12 月 3 日，比特币单日跌了将近 14%，是 FTX 倒闭以来最大的单日跌幅<sup><a href="#src-2">2</a></sup>。</p>
+
+  <div class="tbl">
+    <table>
+      <caption>比特币价格的几个时间点</caption>
+      <thead><tr><th scope="col">时间</th><th scope="col" class="num">价格（美元）</th><th scope="col">说明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2025-10</th><td class="num">126,000 以上</td><td>历史最高价<sup><a href="#src-2">2</a></sup></td></tr>
+        <tr><th scope="row">2026-09-28</th><td class="num">84,413</td><td>Hashrate Index 周报现价<sup><a href="#src-5">5</a></sup></td></tr>
+        <tr><th scope="row">2026-12-04</th><td class="num">49,795</td><td>CoinMarketCap 报价，Yahoo 发稿时<sup><a href="#src-2">2</a></sup></td></tr>
+        <tr><th scope="row">2026-12-04</th><td class="num">41,666</td><td>Bitstamp 瞬时低点<sup><a href="#src-1">1</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>从最高价算，41,666 美元相当于跌了约 67%；按 49,795 美元算，跌了约 60%。</p>
+
+  <h2 id="two-sides">暴跌对交易所的两面</h2>
+  <p>交易所最主要的收入是交易手续费，按成交金额收一个百分比。这个百分比乘的是美元金额，跟币价和成交量都挂钩：</p>
+  <p class="mono">手续费收入 ≈ 成交币数 × 币价 × 费率</p>
+  <p>暴跌会同时推动这三项里的两项朝相反方向走：短期成交币数上升，币价下降。哪一项占上风，取决于时间长短。</p>
+
+  <h3 id="short">短期：成交量和爆仓手续费上升</h3>
+  <p>这部分直觉成立。恐慌时用户抢着卖，合约账户保证金不够时被系统强制平仓，强平本身也是成交，交易所照样收手续费。</p>
+  <p>12 月 4 日的 24 小时里，全市场强平额 36.2 亿美元，涉及 497,530 个交易者，其中约 31.5 亿美元是多头<sup><a href="#src-1">1</a></sup>。分平台看：</p>
+  <div class="tbl">
+    <table>
+      <caption>2026 年 12 月 4 日 24 小时强平额（Coinglass 数据）</caption>
+      <thead><tr><th scope="col">平台</th><th scope="col" class="num">强平额（亿美元）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Binance</th><td class="num">14.4</td></tr>
+        <tr><th scope="row">Hyperliquid</th><td class="num">9.48</td></tr>
+        <tr><th scope="row">Bybit</th><td class="num">5.00</td></tr>
+      </tbody>
+      <tfoot><tr><td>全市场</td><td class="num">36.2</td></tr></tfoot>
+    </table>
+  </div>
+  <p>Yahoo 报道的同日 24 小时现货和合约成交额为 787.7 亿美元<sup><a href="#src-2">2</a></sup>。按这个成交额推算，这几天交易所的手续费收入高于平日。</p>
+
+  <h3 id="fees">长期：手续费跟着币价和成交量缩水</h3>
+  <p>恐慌过去后，新用户不再进场，老用户也减少交易。币价下跌又让同样一笔交易的美元金额变小。按 0.1% 的费率算，一笔 1 BTC 的交易在 126,000 美元时收 126 美元手续费，在 41,666 美元时只收约 42 美元。这个例子是示意，各家费率不同。</p>
+  <p>2022 年的熊市是一个完整的样本。Coinbase 是上市公司，财报公开：</p>
+  <div class="tbl">
+    <table>
+      <caption>Coinbase 2021 年和 2022 年对比</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col" class="num">2021</th><th scope="col" class="num">2022</th><th scope="col">变化</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">净收入</th><td class="num">74 亿美元</td><td class="num">31 亿美元</td><td>降了约 58%</td></tr>
+        <tr><th scope="row">全年净利润</th><td class="num">盈利</td><td class="num">亏损 26 亿美元</td><td>由盈转亏</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>同一年，Coinbase 的交易量降了 50%，交易收入降了 66%。交易收入比交易量跌得多，每单位交易量带来的手续费也变少了。数据来自 Coinbase 2022 年第四季度股东信的转述<sup><a href="#src-6">6</a>, <a href="#src-7">7</a></sup>。</p>
+
+  <h3 id="leverage">杠杆穿仓：保险基金和自动减仓</h3>
+  <p>合约交易里，用户用少量保证金开大仓位。价格跌得太快时，系统来不及在保证金耗尽前平仓，账户就会变成负数，这叫穿仓。穿仓的亏损要有人承担：</p>
+  <ol>
+    <li>交易所先用自己的保险基金垫付。</li>
+    <li>保险基金不够时，交易所启动自动减仓（ADL），强行平掉对手方盈利的仓位来补窟窿。</li>
+    <li>再不够，交易所自己承担亏损。</li>
+  </ol>
+  <p>2025 年 10 月 10 日到 11 日，加密市场 24 小时内强平超过 190 亿美元，涉及约 160 万个交易者，是有记录以来最大的一次。Binance、Bybit 和 Hyperliquid 都对数万个账户触发了自动减仓<sup><a href="#src-8">8</a>, <a href="#src-9">9</a></sup>。成交量最大的那一天，交易所也在消耗保险基金。</p>
+
+  <h3 id="balance">自有资产缩水和挤兑</h3>
+  <p>很多交易所把一部分资产放在加密货币里，常见的是自己发行的平台币。币价下跌时，收入下降和资产缩水同时发生。</p>
+  <p>更危险的是挪用。有的平台把用户资产拿去放贷、做市或投资，账面上欠用户的币和手上实际有的币对不上。行情好时没人提款，缺口看不出来。暴跌引发恐慌，用户集中提款，缺口就暴露了。FTX 在 2022 年 11 月就是这样倒的：用户几天内提走大量资产，FTX 拿不出来，随即申请破产<sup><a href="#src-10">10</a></sup>。</p>
+
+  <h3 id="cost">成本降得比收入慢</h3>
+  <p>员工、合规、牌照、市场推广都是固定成本，收入掉一半，成本不会跟着掉一半。Coinbase 在 2022 年 6 月裁员约 18%<sup><a href="#src-11">11</a></sup>。</p>
+
+  <h2 id="how-die">交易所出事的路径</h2>
+  <p>一家交易所在暴跌中出事，通常经过下面几步：</p>
+  <ol class="timeline">
+    <li><time>第 1 步</time><div>币价急跌，合约大面积强平，部分仓位穿仓。</div></li>
+    <li><time>第 2 步</time><div>保险基金被消耗，触发自动减仓，或交易所自己吃下亏损。</div></li>
+    <li><time>第 3 步</time><div>平台币和自有资产同步下跌，资产负债表变小。</div></li>
+    <li><time>第 4 步</time><div>市场怀疑平台有缺口，用户集中提款。</div></li>
+    <li><time>第 5 步</time><div>储备不是 1:1 的平台付不出钱，暂停提款，然后破产。</div></li>
+  </ol>
+  <p>这条路径里，没有一步需要比特币归零。资产 1:1 托管、没有挪用、杠杆风控严格的大交易所，在熊市里会缩水、裁员，但能撑过去。Coinbase 在 2022 年亏了 26 亿美元，没有倒。</p>
+
+  <h2 id="claims">逐条看原帖</h2>
+  <div class="tbl">
+    <table>
+      <caption>原帖五句话的判断</caption>
+      <thead><tr><th scope="col">原帖说法</th><th scope="col">判断</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">比特币 4 万 1</th><td><span class="pill good">有出处</span></td><td>单一平台瞬时低点，多数报价在 4.9 万到 5 万美元</td></tr>
+        <tr><th scope="row">挖矿，全行业破产</th><td><span class="pill warn">夸大</span></td><td>高成本、高负债的矿工会出局，难度会下调</td></tr>
+        <tr><th scope="row">交易所，价值趋近于 0</th><td><span class="pill warn">夸大</span></td><td>收入会大降，弱平台会倒，强平台能活</td></tr>
+        <tr><th scope="row">只剩稳定币和支付价值</th><td><span class="pill warn">部分成立</span></td><td>稳定币的用途不依赖币价，但不是唯一剩下的</td></tr>
+        <tr><th scope="row">x甜事件是拐点</th><td><span class="pill bad">待确认</span></td><td>没查到对应事件</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="c-price">“比特币 4 万 1”</h3>
+  <p>见第一节。41,666 美元是 Bitstamp 上的瞬时低点<sup><a href="#src-1">1</a></sup>，同日多数报价在 5 万美元上下。拿最低点说事，会让跌幅看起来更大。</p>
+
+  <h3 id="c-miner">“挖矿，全行业破产”</h3>
+  <p>矿工的收入是区块奖励加交易费，按美元算。2024 年 4 月减半后，每个区块奖励 3.125 BTC。币价腰斩，矿工的美元收入也接近腰斩，电价高、矿机旧、借了钱扩张的矿工会先亏到关机。</p>
+  <p>比特币协议大约每两周根据全网算力调整一次挖矿难度。一批矿机关机后，难度下调，留下来的矿工每单位算力能挖到更多币。行业指标“算力价格”（hashprice）就是币价、难度、区块奖励和交易费四项共同决定的<sup><a href="#src-5">5</a></sup>。电价低、负债少的矿工通常能熬过去。行业会出现兼并和一部分破产。这次下跌后矿工的具体亏损情况，本页没有查到 12 月的数据。</p>
+
+  <h3 id="c-exchange">“交易所，价值趋近于 0”</h3>
+  <p>见第二、三节。收入会大降，估值会大降，挪用了用户资产的平台会在挤兑中倒掉。合规、1:1 托管的大平台在 2022 年熊市里活了下来，没有理由认定这一次全部归零。</p>
+
+  <h3 id="c-stable">“只剩稳定币和支付价值”</h3>
+  <p>稳定币和美元挂钩，用于跨境转账、交易结算，这些用途不依赖比特币的价格，所以在熊市里相对稳。说币圈“仅剩”这些，就忽略了比特币本身：12 月 4 日它的 24 小时成交额仍有 787.7 亿美元<sup><a href="#src-2">2</a></sup>。另有观察者提到这轮下跌中稳定币供应也在收缩<sup><a href="#src-4">4</a></sup>，这一点只有一个来源。</p>
+
+  <h3 id="c-event">“x甜事件是拐点”</h3>
+  <div class="todo"><b>待确认</b>中英文搜索都没有找到名字里带“甜”的币圈事件。这轮下跌公开报道里的直接原因是 12 月 2 日的抗量子密码警告和随后的杠杆清算。“x甜”可能是某个平台、项目或人的代称，需要原帖作者或上下文才能确认。</div>
+  <p>如果“x甜”指的是某家大交易所或大机构出事，它会加速下跌。一家平台暂停提款，会让用户怀疑其他平台，引发连锁挤兑。</p>
+
+  <h2 id="sources">方法与来源</h2>
+  <p>2026 年 12 月 5 日用网页搜索查了本轮行情、2022 年 Coinbase 财报、2025 年 10 月强平事件和 FTX 倒闭的报道，并读了来源 1 到 4 的原文。Coinbase 的数字来自媒体对股东信的转述，没有直接读股东信。没有查到“x甜事件”的出处，也没有查到 12 月矿工亏损和交易所单家收入的数据。文中 0.1% 费率的计算是示意，不代表某一家交易所。</p>
+  <ol class="sources">
+    <li id="src-1">Bitcoin.com News，《Bitcoin Price Sinks to $41,666 as $3.62B in Liquidations Shake Markets》，2026-12-04，<a href="https://news.bitcoin.com/market-updates/bitcoin-price-sinks-to-41666-as-3-62b-in-liquidations-shake-markets/" target="_blank" rel="noopener">news.bitcoin.com</a></li>
+    <li id="src-2">TheStreet / Yahoo Finance，《Bitcoin crashes below $50K for first time in 34 months》，2026-12-04，<a href="https://finance.yahoo.com/markets/crypto/articles/bitcoin-crashes-below-50k-first-213205600.html" target="_blank" rel="noopener">finance.yahoo.com</a></li>
+    <li id="src-3">Crypto Briefing / cryptonews.net，《Bitcoin slides below $45,000 as Ethereum breaks under $1,400》，2026-12，<a href="https://cryptonews.net/news/bitcoin/33853334/" target="_blank" rel="noopener">cryptonews.net</a></li>
+    <li id="src-4">OKX Orbit 用户帖子，《截至 2026 年 12 月 4 日，币圈处在极端恐慌下的去杠杆中段》，2026-12-04，<a href="https://www.okx.com/en-us/orbit/insight/94493919497824" target="_blank" rel="noopener">okx.com</a></li>
+    <li id="src-5">Hashrate Index，《Hashrate Index Roundup (September 28, 2026)》，2026-09-28，<a href="https://hashrateindex.com/blog/hashrate-index-roundup-september-28-2026/" target="_blank" rel="noopener">hashrateindex.com</a></li>
+    <li id="src-6">Fortune，《Coinbase beats revenue estimates but still posts $2.6 billion loss for 2022 amid crypto winter》，2023-02-21，<a href="https://fortune.com/crypto/2023/02/21/coinbase-beats-revenue-estimates-but-still-posts-2-6-billion-loss-for-2022-amid-crypto-winter/" target="_blank" rel="noopener">fortune.com</a></li>
+    <li id="src-7">CryptoSlate，《Coinbase saw 66% decline in transaction revenue in 2022 but remained “resilient”》，2023-02，<a href="https://cryptoslate.com/coinbase-saw-66-decline-in-transaction-revenue-in-2022-but-remained-resilient/" target="_blank" rel="noopener">cryptoslate.com</a></li>
+    <li id="src-8">CoinGecko，《October 10 Crypto Crash Explained》，<a href="https://www.coingecko.com/learn/october-10-crypto-crash-explained" target="_blank" rel="noopener">coingecko.com</a></li>
+    <li id="src-9">FTI Consulting，《The Crypto Crash of October 2025: When Leverage Met Liquidity》，<a href="https://www.fticonsulting.com/insights/articles/crypto-crash-october-2025-leverage-met-liquidity" target="_blank" rel="noopener">fticonsulting.com</a></li>
+    <li id="src-10">Wikipedia，《Bankruptcy of FTX》，<a href="https://en.wikipedia.org/wiki/Bankruptcy_of_FTX" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li id="src-11">Coinbase 官方博客，Brian Armstrong 致员工信，2022-06-14，<a href="https://www.coinbase.com/blog/a-message-from-coinbase-ceo-and-cofounder-brian-armstrong-to-employees" target="_blank" rel="noopener">coinbase.com/blog</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05
+
+- 新增资料页《比特币暴跌时，交易所是赚还是亏》，`static/research/bitcoin-crash-exchanges-2026-12/index.html`。2026 年 12 月 4 日比特币一度跌到 41,666 美元。本页用 Coinbase 2022 年财报、2025 年 10 月强平事件和 FTX 倒闭，分析暴跌对交易所短期和长期收入的影响，并逐条核对一段社交媒体帖子。
+
 ## 2026-11-28
 
 - 新增资料页《墨水屏阅读器与 iPad Pro 纳米纹理版护眼对比》，`static/research/eink-vs-ipad-pro-eye-health/index.html`。对比墨水屏阅读器与最新款 iPad Pro（M4 / M5 纳米纹理玻璃版）长时间读电子书时的眼部负担，按干眼症、近视、老花与频闪敏感拆分临床与实测证据，区分墨水屏的物理优势与营销夸大。
