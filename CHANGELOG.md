@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- 更新资料页《比特币暴跌时，交易所是赚还是亏》，`static/research/bitcoin-crash-exchanges-2026-12/index.html`。
 - 新增资料页《比特币暴跌时，交易所是赚还是亏》，`static/research/bitcoin-crash-exchanges-2026-12/index.html`。2026 年 12 月 4 日比特币一度跌到 41,666 美元。本页用 Coinbase 2022 年财报、2025 年 10 月强平事件和 FTX 倒闭，分析暴跌对交易所短期和长期收入的影响，并逐条核对一段社交媒体帖子。
 
 ## 2026-11-28
