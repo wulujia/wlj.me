@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公司为什么存在，AI 之后还要不要公司</title>
+<meta name="description" content="公司当初解决什么问题，今天解决什么问题，AI 时代这些问题还在不在，小公司的护城河在哪里。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/company-in-ai-era-2026-12/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+      <li><a href="#s1">一、公司出现时解决的问题</a>
+        <ul>
+          <li><a href="#s1-1">1.1 四个问题</a></li>
+          <li><a href="#s1-2">1.2 时间线</a></li>
+        </ul>
+      </li>
+      <li><a href="#s2">二、今天的公司解决的问题</a></li>
+      <li><a href="#s3">三、AI 时代：哪些问题变小，哪些还在</a>
+        <ul>
+          <li><a href="#s3-1">3.1 变小的问题</a></li>
+          <li><a href="#s3-2">3.2 还在或变大的问题</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">四、公司会变成什么样</a>
+        <ul>
+          <li><a href="#s4-1">4.1 很多很小的公司</a></li>
+          <li><a href="#s4-2">4.2 少数很大的平台</a></li>
+          <li><a href="#s4-3">4.3 中间层变薄</a></li>
+          <li><a href="#s4-4">4.4 小公司的护城河</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">五、方法与来源</a></li>
+    </ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <h1>公司为什么存在，AI 之后还要不要公司</h1>
+    <p class="lede">这页回答三个问题：公司当初为了解决什么问题出现；今天的公司在解决什么问题；AI 时代这些问题还在不在，公司还有没有必要存在。</p>
+    <p class="meta">分析笔记 · 2026-12-13 · 第三、四节是判断，不是数据</p>
+  </header>
+
+  <section class="summary" aria-label="摘要">
+    <p>公司出现，是为了降低交易成本、集中资本、限定风险，并让合同和资产能比创始人活得更久。</p>
+    <p>AI 会大幅降低协调成本，所以公司的人数会大幅减少。</p>
+    <p>责任、所有权、信任和资本这四个问题，AI 解决不了。只要还有人要承担风险，公司就还会存在。</p>
+  </section>
+
+  <h2 id="s1">一、公司出现时解决的问题</h2>
+  <h3 id="s1-1">1.1 四个问题</h3>
+  <h4>交易成本</h4>
+  <p>每一笔市场交易都有成本：找对象、谈价格、写合同、验收。科斯在 1937 年指出，当这些成本高过内部管理的成本，雇人、下命令就比每次去市场上买更便宜<sup><a href="#src-1">1</a></sup>。公司的边界，就停在这两种成本相等的地方。</p>
+  <h4>集中资本</h4>
+  <p>远洋航行、铁路、工厂，要的钱超过一个人能拿出的钱。股份公司让很多人按份出钱，按份分利。1602 年成立的荷兰东印度公司向公众发行股份，是早期的例子<sup><a href="#src-2">2</a></sup>。</p>
+  <h4>有限责任</h4>
+  <p>投资人最多亏掉自己投进去的钱，不用拿全部家产赔。英国 1855 年的《有限责任法》把这条规则推广到普通公司<sup><a href="#src-3">3</a></sup>。没有这条规则，很少有人愿意投高风险的事。</p>
+  <h4>法人延续</h4>
+  <p>公司是法律上的“人”。它能签合同、拥有资产、被起诉，创始人离开或去世，公司还在。</p>
+  <p>合起来看，公司是一个装所有权和责任的法律容器。在市场协调太贵的时候，它也是协调一群人的工具。</p>
+
+  <h3 id="s1-2">1.2 时间线</h3>
+  <ol class="timeline">
+    <li><time>1602</time><div><strong>荷兰东印度公司成立</strong>，向公众发行可转让的股份<sup><a href="#src-2">2</a></sup>。</div></li>
+    <li><time>1855</time><div><strong>英国《有限责任法》</strong>，普通股东的责任限于出资额<sup><a href="#src-3">3</a></sup>。</div></li>
+    <li><time>1937</time><div><strong>科斯《企业的性质》</strong>，用交易成本解释公司为什么存在<sup><a href="#src-1">1</a></sup>。</div></li>
+    <li><time>1975</time><div><strong>威廉姆森《市场与层级》</strong>，解释专用资产为什么留在公司内部<sup><a href="#src-4">4</a></sup>。</div></li>
+    <li><time>1976</time><div><strong>詹森和梅克林的代理成本理论</strong>，解释所有者和经营者利益不一致的成本<sup><a href="#src-5">5</a></sup>。</div></li>
+  </ol>
+
+  <h2 id="s2">二、今天的公司解决的问题</h2>
+  <p>上面四个问题今天都还在。现代公司另外还做下面这些事。</p>
+  <div class="tbl">
+    <table>
+      <caption>现代公司解决的问题</caption>
+      <thead><tr><th scope="col">问题</th><th scope="col">公司做什么</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">协调知识工作者</th><td>定目标、分工作、保存共同的背景信息</td></tr>
+        <tr><th scope="row">代理成本</th><td>用工资、股权和制度，让员工的利益和所有者一致<sup><a href="#src-5">5</a></sup></td></tr>
+        <tr><th scope="row">信任</th><td>给客户一个可以信任的品牌，也给客户一个可以起诉的对象</td></tr>
+        <tr><th scope="row">分发</th><td>拥有渠道、用户和注意力</td></tr>
+        <tr><th scope="row">合规</th><td>持有牌照、交税、对接监管</td></tr>
+        <tr><th scope="row">专用资产</th><td>把数据、代码和经验留在内部，外人拿不走<sup><a href="#src-4">4</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>现代公司的大部分成本花在协调上：会议、管理层、流程、交接。AI 最先冲击的就是这一部分。</p>
+
+  <h2 id="s3">三、AI 时代：哪些问题变小，哪些还在</h2>
+  <p>这一节和下一节是判断，没有数据支撑，按推理写。</p>
+
+  <h3 id="s3-1">3.1 变小的问题</h3>
+  <ul>
+    <li>搜索和签约的成本：智能体能以很低的成本找对象、谈条件、验收结果。按科斯的逻辑，公司的边界向内收，更多工作回到市场上做。</li>
+    <li>协调人的成本：智能体做事，需要的人就少；人少了，需要的经理也少。过去要几百人做的事，几个人加一批智能体能做。</li>
+    <li>监督成本：智能体做过什么有完整记录，检查它比检查一个人容易。</li>
+  </ul>
+  <p>小团队做大生意，AI 之前已经出现过。2012 年 Facebook 用约 10 亿美元收购 Instagram 时，Instagram 有 13 名员工<sup><a href="#src-6">6</a></sup>。AI 会让这种情况更常见。</p>
+
+  <h3 id="s3-2">3.2 还在或变大的问题</h3>
+  <div class="tbl">
+    <table>
+      <caption>AI 解决不了的问题</caption>
+      <thead><tr><th scope="col">问题</th><th scope="col">AI 之后</th><th scope="col">原因</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">责任</th><td>还在</td><td>AI 不能被起诉，不能坐牢，也没有资产可赔。风险要由人或法人承担</td></tr>
+        <tr><th scope="row">所有权</th><td>还在</td><td>智能体的产出、数据和算力要有人拥有。公司是持有和分配所有权最简单的方式</td></tr>
+        <tr><th scope="row">信任和品牌</th><td>变大</td><td>内容和软件都变便宜以后，判断该信谁更难，品牌更值钱</td></tr>
+        <tr><th scope="row">资本</th><td>还在</td><td>算力、数据和分发都要钱，集中资本仍然必要</td></tr>
+        <tr><th scope="row">分发和注意力</th><td>变大</td><td>生产变便宜，注意力的总量不变。稀缺的东西从“能做出来”变成“能找到用户”</td></tr>
+        <tr><th scope="row">判断</th><td>还在</td><td>要有人决定做什么、不做什么，并对结果负责</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这里面最硬的一条是责任。公司作为法律容器的作用，AI 替代不了。</p>
+
+  <h2 id="s4">四、公司会变成什么样</h2>
+  <p>判断：公司的人数会大幅减少，公司本身不会消失。AI 改变的是公司的大小，存在的理由还是那几条。</p>
+
+  <h3 id="s4-1">4.1 很多很小的公司</h3>
+  <p>一家公司只有几个所有者，加上很多智能体。公司主要用来装责任、所有权和品牌。一人公司会变成常见形态。</p>
+
+  <h3 id="s4-2">4.2 少数很大的平台</h3>
+  <p>这些平台拥有算力、模型和分发渠道。在这一层，规模效应仍然很强，公司会更大。</p>
+
+  <h3 id="s4-3">4.3 中间层变薄</h3>
+  <p>靠协调大量人力而变大的公司风险最大，比如外包公司、传统代理公司，以及有很多层中层管理的公司。</p>
+  <p>问题因此换了一个问法。过去问“公司为什么存在”，以后要问“公司为什么还需要员工”。对大多数公司，答案会是：员工比以前少，但不会是零，因为总要有人承担风险。</p>
+
+  <h3 id="s4-4">4.4 小公司的护城河</h3>
+  <p>谁都能做出产品的时候，产品本身挡不住竞争。所以大多数小公司没有护城河。</p>
+  <p>这对小公司影响不大。小公司对护城河的需要比大公司小。一家餐馆或一间律师事务所的护城河很弱，照样能养活老板三十年。它的成本低，小市场就够用，而大公司看不上这么小的市场。</p>
+  <p>小公司要有真正的护城河，只能靠智能体复制不了的东西。</p>
+  <div class="tbl">
+    <table>
+      <caption>小公司可以有的护城河</caption>
+      <thead><tr><th scope="col">护城河</th><th scope="col">智能体为什么复制不了</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">和用户的直接关系</th><td>受众、社群、邮件列表要花几年积累。对手能复制产品，带不走用户</td></tr>
+        <tr><th scope="row">对一个人的信任</th><td>用户愿意买判断力经过验证的人的东西。新出的仿品没有记录</td></tr>
+        <tr><th scope="row">使用中积累的数据</th><td>每个客户都留下历史、偏好和特殊情况。仿品从零开始</td></tr>
+        <tr><th scope="row">迁移成本</th><td>工具里装着客户的工作流程和数据，客户搬走要花时间、担风险</td></tr>
+        <tr><th scope="row">很窄的细分市场</th><td>对一个行业、一个城市或一项法规的深入了解。大公司嫌市场小，多数人做不了这么专</td></tr>
+        <tr><th scope="row">牌照和责任</th><td>受监管的工作要有牌照，要有人具名承担风险，这些都拿得慢</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>上面每一条都来自和真实用户相处的时间。生产变便宜了，时间没有变便宜。对手一周能仿出你的产品，三年的关系、数据和记录仿不出来。</p>
+  <p>所以小公司该问：我在持续积累什么，是新对手没有的？如果答案是“没有”，生意照样能做，像一门手艺：老板收入不错，公司本身不会一年比一年值钱。</p>
+
+  <h2 id="s5">五、方法与来源</h2>
+  <p>第一、二节依据经典经济学文献和公司法历史，年份和事实可在下列来源核对。第三、四节是按这些理论做的推理，没有引用调查数据，也没有预测具体时间。Instagram 的员工数和收购价来自公开报道。</p>
+  <ol class="sources">
+    <li id="src-1">Ronald Coase，《The Nature of the Firm》，Economica 第 4 卷第 16 期，1937，<a href="https://doi.org/10.1111/j.1468-0335.1937.tb00002.x" target="_blank" rel="noopener">doi.org/10.1111/j.1468-0335.1937.tb00002.x</a></li>
+    <li id="src-2">Wikipedia，《Dutch East India Company》，<a href="https://en.wikipedia.org/wiki/Dutch_East_India_Company" target="_blank" rel="noopener">en.wikipedia.org/wiki/Dutch_East_India_Company</a></li>
+    <li id="src-3">Wikipedia，《Limited Liability Act 1855》，<a href="https://en.wikipedia.org/wiki/Limited_Liability_Act_1855" target="_blank" rel="noopener">en.wikipedia.org/wiki/Limited_Liability_Act_1855</a></li>
+    <li id="src-4">Oliver Williamson，《Markets and Hierarchies》，Free Press，1975，<a href="https://en.wikipedia.org/wiki/Oliver_E._Williamson" target="_blank" rel="noopener">en.wikipedia.org/wiki/Oliver_E._Williamson</a></li>
+    <li id="src-5">Michael Jensen、William Meckling，《Theory of the Firm》，Journal of Financial Economics 第 3 卷第 4 期，1976，<a href="https://doi.org/10.1016/0304-405X(76)90026-X" target="_blank" rel="noopener">doi.org/10.1016/0304-405X(76)90026-X</a></li>
+    <li id="src-6">Wikipedia，《Instagram》，2012 年 4 月收购部分，<a href="https://en.wikipedia.org/wiki/Instagram" target="_blank" rel="noopener">en.wikipedia.org/wiki/Instagram</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

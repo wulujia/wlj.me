@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13
+
+- 新增资料页《公司为什么存在，AI 之后还要不要公司》，`static/research/company-in-ai-era-2026-12/index.html`。公司当初解决什么问题，今天解决什么问题，AI 时代这些问题还在不在，小公司的护城河在哪里。
+
 ## 2026-12-05
 
 - 更新资料页《比特币暴跌时，交易所是赚还是亏》，`static/research/bitcoin-crash-exchanges-2026-12/index.html`。

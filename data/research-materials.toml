@@ -1229,3 +1229,16 @@ year = "2026"
 description = "2026 年 12 月 4 日比特币一度跌到 41,666 美元。本页用 Coinbase 2022 年财报、2025 年 10 月强平事件和 FTX 倒闭，分析暴跌对交易所短期和长期收入的影响，并逐条核对一段社交媒体帖子。"
 original_url = ""
 research_url = "/research/bitcoin-crash-exchanges-2026-12/"
+
+[[materials]]
+slug = "company-in-ai-era-2026-12"
+title = "公司为什么存在，AI 之后还要不要公司"
+subtitle = ""
+author = "Luca"
+category = "misc"
+tags = ["AI", "Business", "Startup"]
+date = "2026-12-13T16:16:18+08:00"
+year = "2026"
+description = "公司当初解决什么问题，今天解决什么问题，AI 时代这些问题还在不在，小公司的护城河在哪里。"
+original_url = ""
+research_url = "/research/company-in-ai-era-2026-12/"
