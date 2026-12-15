@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+- 新增资料页《腾讯“负债破万亿”帖子核对：2026 年三季报》，`static/research/tencent-q3-2026-debt-check/index.html`。核对一条社交媒体帖子里关于腾讯 2026 年三季度负债和资本开支的说法。
 - 新增资料页《NemesIIS（CVE-2026-142748）：漏洞原理、利用情况与修复》，`static/research/nemesiis-cve-2026-142748/index.html`。CVE-2026-142748 是什么漏洞，有没有公开 PoC 和在野利用，怎么修。数据截至 2026-12-09。
 - 新增资料页《Duolingo AI 战略效果调研（2023—2026）》，`static/research/duolingo-ai-strategy-2023-2026/index.html`。基于 2023 至 2026 年第三季度财报、高管访谈、产品实验与社区反馈，分析 Duolingo 的 AI 战略成效、Max 停售与 2026 年增长转向。
 
