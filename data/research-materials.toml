@@ -1255,3 +1255,16 @@ year = "2026"
 description = "基于 2023 至 2026 年第三季度财报、高管访谈、产品实验与社区反馈，分析 Duolingo 的 AI 战略成效、Max 停售与 2026 年增长转向。"
 original_url = ""
 research_url = "/research/duolingo-ai-strategy-2023-2026/"
+
+[[materials]]
+slug = "nemesiis-cve-2026-142748"
+title = "NemesIIS（CVE-2026-142748）：漏洞原理、利用情况与修复"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["Security", "Tech"]
+date = "2026-12-15T11:04:16+08:00"
+year = "2026"
+description = "CVE-2026-142748 是什么漏洞，有没有公开 PoC 和在野利用，怎么修。数据截至 2026-12-09。"
+original_url = ""
+research_url = "/research/nemesiis-cve-2026-142748/"
