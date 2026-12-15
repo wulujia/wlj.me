@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15
+
+- 新增资料页《Duolingo AI 战略效果调研（2023—2026）》，`static/research/duolingo-ai-strategy-2023-2026/index.html`。基于 2023 至 2026 年第三季度财报、高管访谈、产品实验与社区反馈，分析 Duolingo 的 AI 战略成效、Max 停售与 2026 年增长转向。
+
 ## 2026-12-13
 
 - 新增资料页《公司为什么存在，AI 之后还要不要公司》，`static/research/company-in-ai-era-2026-12/index.html`。公司当初解决什么问题，今天解决什么问题，AI 时代这些问题还在不在，小公司的护城河在哪里。

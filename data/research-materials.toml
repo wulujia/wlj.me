@@ -1242,3 +1242,16 @@ year = "2026"
 description = "公司当初解决什么问题，今天解决什么问题，AI 时代这些问题还在不在，小公司的护城河在哪里。"
 original_url = ""
 research_url = "/research/company-in-ai-era-2026-12/"
+
+[[materials]]
+slug = "duolingo-ai-strategy-2023-2026"
+title = "Duolingo AI 战略效果调研（2023—2026）"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["AI", "Business", "Product", "Education"]
+date = "2026-12-15T09:39:17+08:00"
+year = "2026"
+description = "基于 2023 至 2026 年第三季度财报、高管访谈、产品实验与社区反馈，分析 Duolingo 的 AI 战略成效、Max 停售与 2026 年增长转向。"
+original_url = ""
+research_url = "/research/duolingo-ai-strategy-2023-2026/"

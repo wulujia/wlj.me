@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duolingo AI 战略效果调研（2023—2026）</title>
+<meta name="description" content="基于 2023 至 2026 年第三季度财报、高管访谈、产品实验与社区反馈，分析 Duolingo 的 AI 战略成效、Max 停售与 2026 年增长转向。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/duolingo-ai-strategy-2023-2026/">
+<style>
+td.num, th.num { white-space: nowrap; }
+.pill { white-space: nowrap; }
+.timeline li { grid-template-columns: 8ch 1fr; }
+sup { margin-left: 1px; }
+sup + sup::before { content: ","; margin: 0 2px 0 1px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+
+<nav class="outline" aria-label="目录">
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#s1">一、背景与战略目标</a>
+        <ul>
+          <li><a href="#s1-1">1.1 从移动优先到 AI 优先的演进脉络</a></li>
+          <li><a href="#s1-2">1.2 三重原始目标与 2026 年目标重排</a></li>
+        </ul>
+      </li>
+      <li><a href="#s2">二、核心 AI 实验与产品结果</a>
+        <ul>
+          <li><a href="#s2-1">2.1 内容生成系统：148 门新课与故事可用率瓶颈</a></li>
+          <li><a href="#s2-2">2.2 实时口语：成本骤降 97% 与 Max 退场</a></li>
+          <li><a href="#s2-3">2.3 跨学科扩张：国际象棋的 AI 原型实验</a></li>
+          <li><a href="#s2-4">2.4 组织与考核实验：五条约束与绩效回调</a></li>
+          <li><a href="#s2-5">2.5 免费端摩擦实验：Energy 替代 Hearts 与松绑</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">三、财务与资本市场检验</a>
+        <ul>
+          <li><a href="#s3-1">3.1 2023 至 2026 年财务与用户全周期数据</a></li>
+          <li><a href="#s3-2">3.2 毛利率韧性与 Bookings 减速的剪刀差</a></li>
+          <li><a href="#s3-3">3.3 股价过山车与华尔街分歧</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">四、用户反馈、社区舆论与公关危机</a>
+        <ul>
+          <li><a href="#s4-1">4.1 2025 年 5 月公关崩盘与退订潮</a></li>
+          <li><a href="#s4-2">4.2 课程质量争议：亚裔语种与 AI 报错</a></li>
+          <li><a href="#s4-3">4.3 Video Call 与 Energy 机制的两极口碑</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">五、高管复盘与外部深度评论</a>
+        <ul>
+          <li><a href="#s5-1">5.1 Luis von Ahn 的三次公开口径调整</a></li>
+          <li><a href="#s5-2">5.2 外部研究与行业分析的主要分歧</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">六、综合结论与后续观察点</a></li>
+      <li><a href="#s7">七、方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+
+<main id="main" data-pagefind-body>
+  <div class="reading-toolbar">
+    <a href="/research/">返回研究</a>
+  </div>
+  <header>
+    <p class="eyebrow">深度调研 · 2026 年 12 月 15 日</p>
+    <h1>Duolingo AI 战略效果调研（2023—2026）</h1>
+    <p class="lede">系统检验 Duolingo 过去四年的 AI 战略落地：从 2023 年推出 Duolingo Max，到 2025 年“AI-first”备忘录引发公关危机，再到 2026 年推理成本下降 97%、停售 Max 并转向免费端增长的完整周期。</p>
+    <p class="meta"><span>数据截至 2026-12-15</span><span>覆盖 FY2023—Q3 2026 财报与公开访谈</span><span>对象：Duolingo（NASDAQ: DUOL）</span></p>
+  </header>
+
+  <section class="summary" aria-label="先说结论">
+    <p class="label">先说结论</p>
+    <p>Duolingo 的 AI 战略在供给侧跑通了账：148 门新语言课程在不到一年内上线（前 100 门耗时约 12 年），单季课程单元产出从约 1,800 个增至 20,000 个以上，用 Cursor 快速搭出原型的国际象棋课程在 2026 年底做到 1,100 万日活，Video Call 单次推理成本从约 0.30 美元压至 0.01 美元以下<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup><sup><a href="#src-8">8</a></sup>。</p>
+    <p>高价 AI 单独变现和强制组织考核均未跑通：独立高价档位 Duolingo Max 最高只占付费订阅用户的 9%，2026 年 11 月停止新售并将 Video Call 下放给 Super<sup><a href="#src-1">1</a></sup><sup><a href="#src-6">6</a></sup>；2025 年 4 月的“AI-first”备忘录引发老用户退订与社媒危机，公司于 2026 年 4 月取消绩效考核中的 AI 使用指标<sup><a href="#src-11">11</a></sup><sup><a href="#src-13">13</a></sup>。</p>
+    <p>2026 年 2 月管理层主动放慢变现以冲刺 2028 年 1 亿日活，全年 Bookings（合同收款）增速从 2025 年的 33% 降至约 12%，股价从 2025 年 5 月高点 540.68 美元回落至 2026 年 12 月中旬约 166 美元<sup><a href="#src-4">4</a></sup><sup><a href="#src-19">19</a></sup>。到 2026 年第三季度，日活同比增速连季反弹至 29%（6,490 万），GAAP 毛利率保持 72.9%，但付费用户同比增速放缓至 14%，东亚语种质量口碑与长期转化兑现仍待 2027 年验证<sup><a href="#src-1">1</a></sup><sup><a href="#src-17">17</a></sup>。</p>
+  </section>
+
+  <h2 id="s1">一、背景与战略目标</h2>
+
+  <h3 id="s1-1">1.1 从移动优先到 AI 优先的演进脉络</h3>
+  <p>Duolingo 是一家采用免费增值模式的语言与多学科学习应用，核心收入来自去广告、无限体力与进阶练习的订阅服务（Super Duolingo 及历史上的 Duolingo Max），辅以广告和 Duolingo English Test（DET）考试费。到 2025 财年，公司年营收首次突破 10 亿美元，达到 10.376 亿美元<sup><a href="#src-4">4</a></sup>。在生成式 AI 普及之前，Duolingo 的核心壁垒由两部分构成：一套高频 A/B 测试驱动的游戏化留存引擎（内部称“The Green Machine”），以及 2020 年起部署的自研个性化难度预测模型 Birdbrain<sup><a href="#src-2">2</a></sup><sup><a href="#src-9">9</a></sup>。</p>
+  <p>2023 年大语言模型成熟后，市场对 Duolingo 出现两种针锋相对的判断：一边认为 ChatGPT 语音模式和实时翻译硬件会取代语言学习应用，另一边认为 Duolingo 可以借生成式 AI 补齐过去最缺失的口语对话环节并成倍压缩课程制作成本。联合创始人兼 CEO Luis von Ahn 将这场转型比作公司 2012 年的“mobile-first（移动优先）”押注，从 2023 年试水高价 AI 订阅起步，在 2025 年把 AI 推升为全公司最高优先级，又在 2026 年根据成本变化、社区反弹与内部摩擦连续做了三次结构修正<sup><a href="#src-11">11</a></sup><sup><a href="#src-13">13</a></sup>。</p>
+
+  <ol class="timeline">
+    <li><time>2023-03</time><div><strong>推出 Duolingo Max</strong>：接入 OpenAI GPT-4，推出 Explain My Answer 与 Roleplay，定价约 29.99 美元/月，开启高价独立 AI 订阅实验<sup><a href="#src-7">7</a></sup>。</div></li>
+    <li><time>2024-01</time><div><strong>缩减约 10% 外包人员</strong>：Bloomberg 等媒体披露 Duolingo 停续约约一成外包翻译与内容写作者，官方承认部分原因在于 AI 接手了初稿生成<sup><a href="#src-15">15</a></sup>。</div></li>
+    <li><time>2024-09</time><div><strong>Duocon 2024 发布 Video Call with Lily</strong>：面向 Max 推出实时 AI 视频口语对话；同月两名产品与设计骨干用 Cursor 启动国际象棋课程原型<sup><a href="#src-7">7</a></sup><sup><a href="#src-10">10</a></sup>。</div></li>
+    <li><time>2025-04</time><div><strong>“AI-first”备忘录与 148 门新课</strong>：4 月 28 日发布全员信并公开至 LinkedIn，宣布五条 AI 刚性约束；同期上线 148 门 AI 辅助生成的新语言课程<sup><a href="#src-8">8</a></sup><sup><a href="#src-11">11</a></sup>。</div></li>
+    <li><time>2025-05</time><div><strong>股价见顶与公关危机并发</strong>：5 月 14 日收盘触及 540.68 美元历史高点；同月社媒退订潮爆发，官方清空 TikTok 与 Instagram 内容，CEO 发长文降温<sup><a href="#src-12">12</a></sup><sup><a href="#src-16">16</a></sup><sup><a href="#src-19">19</a></sup>。</div></li>
+    <li><time>2026-02</time><div><strong>2025 年报与战略换挡</strong>：全年营收达 10.376 亿美元并宣布 4 亿美元回购；同时定下 2028 年 1 亿 DAU 目标，主动放松免费限制、下调 2026 变现预期，盘后股价跌超 22%<sup><a href="#src-4">4</a></sup><sup><a href="#src-20">20</a></sup>。</div></li>
+    <li><time>2026-04</time><div><strong>取消绩效中的 AI 指标</strong>：Luis von Ahn 在公开访谈中确认停止将 AI 使用情况纳入员工绩效考核，承认内部出现“为用 AI 而用 AI”的抵触<sup><a href="#src-13">13</a></sup>。</div></li>
+    <li><time>2026-08</time><div><strong>Q2 推理成本破 1 美分</strong>：通过开放权重模型迁移，Video Call 单次成本从 0.30 美元降至 0.01 美元以下；同季营收首次高于 Bookings，股价短暂大跌后反弹<sup><a href="#src-2">2</a></sup><sup><a href="#src-20">20</a></sup>。</div></li>
+    <li><time>2026-11</time><div><strong>Q3 财报停售 Duolingo Max</strong>：停止售卖独立 Max，将 Video Call 并入 Super，DAU 增速反弹至 29%（6,490 万），财报后股价单日大涨逾 25%<sup><a href="#src-1">1</a></sup><sup><a href="#src-20">20</a></sup>。</div></li>
+  </ol>
+
+  <h3 id="s1-2">1.2 三重原始目标与 2026 年目标重排</h3>
+  <p>对照 2024 至 2025 年股东信与 2025 年 4 月 28 日的内部备忘录，Duolingo 第一阶段的 AI 战略拆为三个可衡量目标。第一，在供给端用生成式 AI 替代手工编写，以极低边际成本扩充非英语母语课程与数学、音乐、国际象棋等新学科，解决过去十二年只做出约 100 门课的产能天花板<sup><a href="#src-8">8</a></sup>。第二，在变现端借助 GPT-4 驱动的实时口语对话（Video Call with Lily），通过比 Super 贵出约两倍以上的 Duolingo Max 档位抬升客单价（ARPU）<sup><a href="#src-6">6</a></sup>。第三，在组织端压缩外包与新增编制，把 AI 嵌入招聘、绩效和全部职能工作流，提升人均产出<sup><a href="#src-11">11</a></sup>。</p>
+  <p>到 2026 年 2 月发布 Q4 2025 财报时，管理层明确调整了目标排序。由于 2025 年过度收紧免费端限制（包括上线 Energy 电量机制和频繁推送 Max 升级弹窗），加上公关风波压制北美口碑，公司把“2028 年日活翻倍至 1 亿”列为头号指标，主动放弃超过 5,000 万美元的短期 Bookings，把 2026 年定义为产品与用户规模投入年<sup><a href="#src-4">4</a></sup><sup><a href="#src-21">21</a></sup>。AI 的角色随之改变：从拉高客单价的昂贵奢侈品，转为依托低成本推理向主流订阅和免费用户普及的教学底座<sup><a href="#src-1">1</a></sup>。</p>
+
+  <h2 id="s2">二、核心 AI 实验与产品结果</h2>
+  <p>Duolingo 把 AI 铺到了内容生产、实时口语、跨学科研发、组织考核和免费端体验五个环节。各条线的实证结果差异很大，成功集中在工程可约束、成本可压降的环节，受挫集中在创意质量、高价溢价和行政考核环节。</p>
+
+  <h3 id="s2-1">2.1 内容生成系统：148 门新课与故事可用率瓶颈</h3>
+  <p>内容生产是 Duolingo 落地最彻底的 AI 实验。过去公司依靠内部语言学家和全球外包译者逐门编写课程，前 100 门课花了约 12 年时间<sup><a href="#src-8">8</a></sup>。2024 至 2025 年，团队搭起名为“Shared Content（共享内容）”的生成系统：人类教学设计师先定义符合欧洲语言共同参考框架（CEFR）的语法结构、词表与课程骨架，再由大语言模型按不同母语界面批量生成练习变体，最后由 Birdbrain 难度模型和人工抽检做发布门控<sup><a href="#src-8">8</a></sup><sup><a href="#src-9">9</a></sup><sup><a href="#src-22">22</a></sup>。</p>
+  <p>这套系统在产出速度上效果显著。2025 年 4 月底，Duolingo 一次性推出 148 门新语言课程，覆盖超过 20 种界面语言（重点补齐非英语母语学习者的 A1—A2 初级课程），全平台课程总数在不到一年内翻倍<sup><a href="#src-8">8</a></sup>。外部财务分析追踪显示，公司单季课程单元产出从历史均值约 1,800 个跃升至 20,000 个以上<sup><a href="#src-21">21</a></sup>。2025 年 Duocon 大会推出的 Duolingo Score（0 至 160 分、对应 CEFR 等级并可直接同步至 LinkedIn 个人档案）也依赖这套标准化课程底座<sup><a href="#src-10">10</a></sup>。</p>
+  <p>速度提升伴随着清晰的质量天花板。2026 年 4 月，Luis von Ahn 在 Marina Mogilko 的《Silicon Valley Girl》播客访谈中首次披露了内部创意内容的真实过关率：AI 撰写的学习故事里，每 100 篇只有约 30 篇达到上线标准，其余约七成需要大量人工重写或直接淘汰<sup><a href="#src-13">13</a></sup>。对于结构化的基础句型变体，这套生成系统能稳定放大产能；一旦进入叙事趣味、语境自然度或非拉丁语系细节，纯自动化产出仍无法绕开人工把关。</p>
+
+  <h3 id="s2-2">2.2 实时口语：成本骤降 97% 与 Max 退场</h3>
+  <p>实时口语是 Duolingo 对外讲得最多的 AI 故事，也走完了最完整的一轮商业模式验证。2023 年 3 月，Duolingo Max 作为最贵订阅档位上线（单月约 29.99 美元、年付约 168 美元），最初只含 Explain My Answer（错题解析）和 Roleplay（场景对话）<sup><a href="#src-7">7</a></sup>。2024 年 9 月，公司推出面向 Max 用户的核心卖点 Video Call with Lily——借助 GPT-4 与定制系统提示词，让用户和自带冷漠人设的虚拟角色 Lily 进行不设脚本的实时视频口语通话，系统按用户的 CEFR 水平动态控词，并保留历史对话记忆<sup><a href="#src-7">7</a></sup><sup><a href="#src-10">10</a></sup>。</p>
+  <p>从使用深度看，Video Call 确实打中了哑巴外语痛点。2026 年 Q1 股东信披露，开启 Video Call 的用户平均开口词数在过去一年内翻了一倍以上；公司同期推出 Spoken tokens，允许用户在绝大多数常规练习里直接开口作答而不用点选词块<sup><a href="#src-3">3</a></sup>。但从付费结构看，高价独立档位的天花板很快见顶。据 Q2 2025 及后续财报电话会披露，Duolingo Max 在总付费用户中的占比从 5% 缓慢爬坡至 7%、2025 年 Q2 的 8%，最终在停售前停留在 9% 的个位数区间<sup><a href="#src-5">5</a></sup><sup><a href="#src-6">6</a></sup>。</p>
+  <p>改变产品形态的转折点来自底层算力成本坍塌。2024 年上线初期，Video Call 每次通话的推理成本高达约 0.30 美元，决定了它只能锁在最贵的 Max 里以防亏损<sup><a href="#src-2">2</a></sup>。2026 年 Q2，Duolingo 通过向开放权重/开源模型迁移与提示词工程优化，把单次通话成本压降约 97% 至 0.01 美元以下<sup><a href="#src-2">2</a></sup>。成本壁垒消失后，保留独立高价档位反而拖累了核心功能普及。2026 年 11 月 3 日，Duolingo 在 Q3 2026 股东信中正式宣布停售独立 Duolingo Max：个人 Max 订阅者按原价自动转为 Super Family 家庭套餐，无限次 Video Call 直接并入主力订阅 Super Duolingo，令该功能的可触达用户规模扩大约 10 倍<sup><a href="#src-1">1</a></sup><sup><a href="#src-6">6</a></sup>。</p>
+
+  <h3 id="s2-3">2.3 跨学科扩张：国际象棋的 AI 原型实验</h3>
+  <p>Duolingo 近年一直在语言之外试探多学科平台边界。早期推出的数学与音乐课程研发周期较长、热度温和；2025 年上线的国际象棋（Chess）课程则成为内部 AI 辅助研发（外界常称“vibe coding”）最成功的标杆案例<sup><a href="#src-10">10</a></sup><sup><a href="#src-23">23</a></sup>。</p>
+  <p>据 Fast Company 披露，2024 年 9 月，资深产品经理 Edwin Bodge 与首席产品设计师 Tyler Murphy 两人使用 AI 代码编辑器 Cursor，直接通过自然语言提示词搭出了含棋盘、AI 教练 Oscar、进度条与残局谜题的可交互原型<sup><a href="#src-23">23</a></sup>。Luis von Ahn 最初担心这会把 Duolingo 变成游戏应用，但在试玩原型后拍板立项，团队仅用 9 个月就完成正式上线<sup><a href="#src-23">23</a></sup>。国际象棋迅速成为 Duolingo 历史上增长最快的单科产品：2025 年 Q2 末突破 100 万 DAU，2025 年 Q4 末至 2026 年初跃升至 700 万以上，到 2026 年底年度学习报告已达 1,100 万日活，并陆续拓展到 Android、Web 端与真人对战（PvP）模式<sup><a href="#src-8">8</a></sup><sup><a href="#src-10">10</a></sup>。</p>
+
+  <h3 id="s2-4">2.4 组织与考核实验：五条约束与绩效回调</h3>
+  <p>相比产品层的渐进测试，Duolingo 在组织管理层的 AI 实验采取了强行政推行路径。2024 年 1 月停续约约 10% 外包人员后，2025 年 4 月 28 日，Luis von Ahn 向全员发送“AI-first”备忘录并主动同步到 LinkedIn，写明五条刚性约束<sup><a href="#src-11">11</a></sup><sup><a href="#src-15">15</a></sup>：</p>
+  <ul>
+    <li>逐步停止使用外包人员处理 AI 能够胜任的工作。</li>
+    <li>将 AI 使用能力纳入招聘评估项。</li>
+    <li>将 AI 使用情况纳入员工绩效考核。</li>
+    <li>只有团队证明无法通过自动化完成更多工作时，才批准新增人员编制。</li>
+    <li>大多数职能部门必须设立专项计划，从根本上改变工作方式。</li>
+  </ul>
+  <p>备忘录里还写了一句引发巨大争议的取舍宣言：公司不能等到技术 100% 完美再动手，“宁愿快速推进并在质量上偶尔承受一点小损失，也不愿动作太慢错过时机”<sup><a href="#src-11">11</a></sup>。配套措施包括内部培训工作坊、顾问委员会以及每周五的“F-r-A-I-days”实验时间<sup><a href="#src-12">12</a></sup>。</p>
+  <p>这项组织实验在一年内出现了明确分化。招聘筛选、编制审批把关与工程/内容工作流改造得以保留，公司也未因 AI 裁撤正式员工<sup><a href="#src-12">12</a></sup>。但最受争议的第三条——绩效考核挂钩 AI 使用率——于 2026 年 4 月被悄然撤销<sup><a href="#src-13">13</a></sup>。Luis von Ahn 公开承认，员工在内部质疑管理层是否在逼大家“为了用 AI 而用 AI”。同一场访谈中他还给出了 AI 编程在内部的真实体检：AI 编程工具跑通“理想路径（happy path）”极快，但一旦遇到复杂故障，排障消耗的时间常常把前面省下的工时全部吃掉<sup><a href="#src-13">13</a></sup>。</p>
+
+  <h3 id="s2-5">2.5 免费端摩擦实验：Energy 替代 Hearts 与松绑</h3>
+  <p>2025 年期间，Duolingo 在推进 AI 的同时，在 iOS 与 Android 端把免费用户沿用多年的“5 颗红心（Hearts）”机制全面切换为“25 点电量（Energy）”机制<sup><a href="#src-18">18</a></sup>。旧机制只在答错时扣心，水平高或零失误的学习者可以无限刷题；新机制每答一题都会消耗电量，即便全部答对，免费用户每天也会触顶，必须等待恢复、看广告、花宝石或升级付费<sup><a href="#src-18">18</a></sup>。</p>
+  <p>管理层在官方博客与财报会中把 Energy 包装为减少新手“答错受罚后直接放弃”的正向激励设计，且早期 A/B 测试确实拉高了免费试用的转化率<sup><a href="#src-18">18</a></sup>。但这项改动叠加同期“AI-first”风波，引发核心免费老用户强烈反感，成为 2025 年下半年口碑下滑的另一重推手。2026 年 Q1 财报明确承认此前变现策略给免费体验加了过多摩擦，随后启动免费端减阻与延长免费试用实验，直接促成了 Q2 和 Q3 的 DAU 增速回升<sup><a href="#src-3">3</a></sup><sup><a href="#src-21">21</a></sup>。</p>
+
+  <div class="tbl">
+    <table>
+      <caption>Duolingo 核心 AI 与增长实验结果汇总（2023—2026）</caption>
+      <thead>
+        <tr>
+          <th scope="col">实验项目</th>
+          <th scope="col">预设目标</th>
+          <th scope="col">可核验证据与结果</th>
+          <th scope="col">当前状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">AI 共享内容系统（148 门新课）</th>
+          <td>突破人工产能上限，快速补齐非英语母语课程</td>
+          <td>不到一年上线 148 门新课（前 100 门耗时约 12 年）；单季产出从约 1,800 单元升至 20,000+ 单元；但 AI 故事可用率仅约 30%，东亚语种报错频发<sup><a href="#src-8">8</a></sup><sup><a href="#src-13">13</a></sup><sup><a href="#src-17">17</a></sup>。</td>
+          <td><span class="pill good">持续主力</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Duolingo Max 独立高价档位</th>
+          <td>借 GPT-4 口语对话收取 29.99 美元/月溢价，拉高 ARPU</td>
+          <td>付费用户占比从 5% 升至最高 9% 后见顶；用户普遍认为单价过高；2026 年 11 月停止新售<sup><a href="#src-1">1</a></sup><sup><a href="#src-6">6</a></sup>。</td>
+          <td><span class="pill bad">已停售</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Video Call 开源模型降本</th>
+          <td>压缩实时语音推理成本，支撑更大规模普及</td>
+          <td>单次通话成本从约 0.30 美元降至 0.01 美元以下（降幅约 97%）；用户年均开口词数翻倍；并入 Super 后覆盖人群扩约 10 倍<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup>。</td>
+          <td><span class="pill good">并入 Super</span></td>
+        </tr>
+        <tr>
+          <th scope="row">国际象棋 AI 原型研发</th>
+          <td>低人力验证语言之外的新学科增长空间</td>
+          <td>2 人用 Cursor 搭原型、9 个月上线；DAU 从 2025 Q2 100 万涨至 2026 年底 1,100 万，成最快单科<sup><a href="#src-8">8</a></sup><sup><a href="#src-23">23</a></sup>。</td>
+          <td><span class="pill good">高速扩张</span></td>
+        </tr>
+        <tr>
+          <th scope="row">绩效考核挂钩 AI 使用率</th>
+          <td>以制度刚性倒逼全员深度采用 AI 工具</td>
+          <td>引发外部公关危机与内部“为用而用”抵触；2026 年 4 月正式取消该条考核要求<sup><a href="#src-11">11</a></sup><sup><a href="#src-13">13</a></sup>。</td>
+          <td><span class="pill bad">已撤销</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Energy 机制替代 Hearts</th>
+          <td>降低新手受挫流失，提升免费转付费效率</td>
+          <td>短期推高试用转化，但答对也扣电量激怒高频免费老用户；2026 年管理层承认摩擦过重并开始回调免费体验<sup><a href="#src-18">18</a></sup><sup><a href="#src-21">21</a></sup>。</td>
+          <td><span class="pill warn">摩擦回调</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s3">三、财务与资本市场检验</h2>
+
+  <h3 id="s3-1">3.1 2023 至 2026 年财务与用户全周期数据</h3>
+  <p>把 2023 财年至 2026 年第三季度的 SEC 申报文件与股东信数据连成一条完整时间轴，可以看到两条方向相反的曲线：日活跃用户（DAU）与毛利率保持了强劲扩张与高水平稳定，而 Bookings 与付费用户增速则在 2026 年战略转向后明显下台阶<sup><a href="#src-1">1</a></sup><sup><a href="#src-4">4</a></sup><sup><a href="#src-5">5</a></sup>。</p>
+
+  <div class="tbl">
+    <table>
+      <caption>Duolingo 年度核心经营与财务指标（FY2023—FY2026 指引）</caption>
+      <thead>
+        <tr>
+          <th scope="col">指标</th>
+          <th scope="col" class="num">FY2023</th>
+          <th scope="col" class="num">FY2024</th>
+          <th scope="col" class="num">FY2025</th>
+          <th scope="col" class="num">FY2026 指引</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">总营收（亿美元）</th>
+          <td class="num">5.311</td>
+          <td class="num">7.480</td>
+          <td class="num">10.376</td>
+          <td class="num">12.210</td>
+        </tr>
+        <tr>
+          <th scope="row">营收同比增速</th>
+          <td class="num">基期</td>
+          <td class="num">+41%</td>
+          <td class="num">+39%</td>
+          <td class="num">+18%</td>
+        </tr>
+        <tr>
+          <th scope="row">Total Bookings（亿美元）</th>
+          <td class="num">6.224</td>
+          <td class="num">8.706</td>
+          <td class="num">11.584</td>
+          <td class="num">12.960</td>
+        </tr>
+        <tr>
+          <th scope="row">Bookings 同比增速</th>
+          <td class="num">基期</td>
+          <td class="num">+40%</td>
+          <td class="num">+33%</td>
+          <td class="num">+12%</td>
+        </tr>
+        <tr>
+          <th scope="row">调整后 EBITDA（亿美元）</th>
+          <td class="num">0.937</td>
+          <td class="num">1.919</td>
+          <td class="num">3.059</td>
+          <td class="num">3.230</td>
+        </tr>
+        <tr>
+          <th scope="row">调整后 EBITDA 利润率</th>
+          <td class="num">17.6%</td>
+          <td class="num">25.7%</td>
+          <td class="num">29.5%</td>
+          <td class="num">26.5%</td>
+        </tr>
+        <tr>
+          <th scope="row">GAAP 毛利率</th>
+          <td class="num">73.2%</td>
+          <td class="num">72.8%</td>
+          <td class="num">72.2%</td>
+          <td class="num">~72.8%</td>
+        </tr>
+        <tr>
+          <th scope="row">期末 Q4 平均 DAU（百万）</th>
+          <td class="num">26.9</td>
+          <td class="num">40.5</td>
+          <td class="num">52.7</td>
+          <td class="num">64.9（Q3）</td>
+        </tr>
+        <tr>
+          <th scope="row">期末付费订阅用户（百万）</th>
+          <td class="num">6.6</td>
+          <td class="num">9.5</td>
+          <td class="num">12.2</td>
+          <td class="num">13.1（Q3）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">注：FY2023 与 FY2024 Bookings 依据 FY2024/FY2025 财报同比增速及基期推算核对；FY2025 全年净利润 4.141 亿美元含 2.567 亿美元递延所得税资产估值备抵释放的一次性税收收益；FY2026 指引为 2026 年 11 月 3 日 Q3 财报上调后的全年口径<sup><a href="#src-1">1</a></sup><sup><a href="#src-4">4</a></sup>。</p>
+
+  <div class="tbl">
+    <table>
+      <caption>Duolingo 分季度用户与财务明细（Q1 2025—Q3 2026）</caption>
+      <thead>
+        <tr>
+          <th scope="col">季度</th>
+          <th scope="col" class="num">DAU（百万）</th>
+          <th scope="col" class="num">MAU（百万）</th>
+          <th scope="col" class="num">付费用户（百万）</th>
+          <th scope="col" class="num">营收（百万美元）</th>
+          <th scope="col" class="num">Bookings（百万美元）</th>
+          <th scope="col" class="num">毛利率</th>
+          <th scope="col" class="num">Adj. EBITDA 率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Q1 2025</th>
+          <td class="num">46.6</td>
+          <td class="num">130.2</td>
+          <td class="num">10.3</td>
+          <td class="num">230.7</td>
+          <td class="num">271.6</td>
+          <td class="num">71.1%</td>
+          <td class="num">27.2%</td>
+        </tr>
+        <tr>
+          <th scope="row">Q2 2025</th>
+          <td class="num">47.7</td>
+          <td class="num">128.3</td>
+          <td class="num">10.9</td>
+          <td class="num">252.3</td>
+          <td class="num">268.0</td>
+          <td class="num">72.4%</td>
+          <td class="num">31.2%</td>
+        </tr>
+        <tr>
+          <th scope="row">Q3 2025</th>
+          <td class="num">50.5</td>
+          <td class="num">135.3</td>
+          <td class="num">11.5</td>
+          <td class="num">271.7</td>
+          <td class="num">281.9</td>
+          <td class="num">72.5%</td>
+          <td class="num">29.5%</td>
+        </tr>
+        <tr>
+          <th scope="row">Q4 2025</th>
+          <td class="num">52.7</td>
+          <td class="num">133.1</td>
+          <td class="num">12.2</td>
+          <td class="num">282.9</td>
+          <td class="num">336.8</td>
+          <td class="num">72.8%</td>
+          <td class="num">29.8%</td>
+        </tr>
+        <tr>
+          <th scope="row">Q1 2026</th>
+          <td class="num">56.5</td>
+          <td class="num">137.8</td>
+          <td class="num">12.5</td>
+          <td class="num">292.0</td>
+          <td class="num">308.5</td>
+          <td class="num">73.0%</td>
+          <td class="num">28.6%</td>
+        </tr>
+        <tr>
+          <th scope="row">Q2 2026</th>
+          <td class="num">58.7</td>
+          <td class="num">140.6</td>
+          <td class="num">12.7</td>
+          <td class="num">298.5</td>
+          <td class="num">289.1</td>
+          <td class="num">72.6%</td>
+          <td class="num">25.9%</td>
+        </tr>
+        <tr>
+          <th scope="row">Q3 2026</th>
+          <td class="num">64.9</td>
+          <td class="num">153.1</td>
+          <td class="num">13.1</td>
+          <td class="num">309.0</td>
+          <td class="num">316.1</td>
+          <td class="num">72.9%</td>
+          <td class="num">25.5%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 680 245" role="img" aria-label="2025 年第一季度至 2026 年第三季度 Duolingo 日活跃用户柱状图：从 46.6 百万连续增长至 64.9 百万，2026 年第三季度单季净增 6.2 百万">
+      <g fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1">
+        <line x1="56" y1="24" x2="656" y2="24"/>
+        <line x1="56" y1="68" x2="656" y2="68"/>
+        <line x1="56" y1="112" x2="656" y2="112"/>
+        <line x1="56" y1="156" x2="656" y2="156"/>
+        <line x1="56" y1="200" x2="656" y2="200" stroke-opacity=".35"/>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="currentColor" fill-opacity=".68" text-anchor="end">
+        <text x="48" y="204">0</text>
+        <text x="48" y="160">20M</text>
+        <text x="48" y="116">40M</text>
+        <text x="48" y="72">60M</text>
+        <text x="48" y="28">80M</text>
+      </g>
+      <g fill="var(--acc)" fill-opacity=".48">
+        <rect x="74" y="97.5" width="52" height="102.5"/>
+        <rect x="158" y="95.1" width="52" height="104.9"/>
+        <rect x="242" y="88.9" width="52" height="111.1"/>
+        <rect x="326" y="84.1" width="52" height="115.9"/>
+      </g>
+      <g fill="var(--acc)">
+        <rect x="410" y="75.7" width="52" height="124.3"/>
+        <rect x="494" y="70.9" width="52" height="129.1"/>
+        <rect x="578" y="57.2" width="52" height="142.8"/>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="currentColor" text-anchor="middle">
+        <text x="100" y="90">46.6</text>
+        <text x="184" y="88">47.7</text>
+        <text x="268" y="82">50.5</text>
+        <text x="352" y="77">52.7</text>
+        <text x="436" y="69">56.5</text>
+        <text x="520" y="64">58.7</text>
+        <text x="604" y="50" font-weight="700">64.9</text>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="currentColor" fill-opacity=".75" text-anchor="middle">
+        <text x="100" y="218">25Q1</text>
+        <text x="184" y="218">25Q2</text>
+        <text x="268" y="218">25Q3</text>
+        <text x="352" y="218">25Q4</text>
+        <text x="436" y="218">26Q1</text>
+        <text x="520" y="218">26Q2</text>
+        <text x="604" y="218">26Q3</text>
+      </g>
+      <g font-size="11.5" fill="currentColor" fill-opacity=".72">
+        <rect x="424" y="6" width="10" height="10" fill="var(--acc)" fill-opacity=".48"/>
+        <text x="439" y="15">2025（变现优先期）</text>
+        <rect x="556" y="6" width="10" height="10" fill="var(--acc)"/>
+        <text x="571" y="15">2026（增长优先期）</text>
+      </g>
+    </svg>
+    <figcaption>Duolingo DAU 在 2025 年下半年增速放缓后，2026 年 Q3 单季净增 620 万至 6,490 万，创近七季最大单季增量。来源：Duolingo 各季度股东信及 SEC Form 10-Q<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup>。</figcaption>
+    <details>
+      <summary>数据表</summary>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">季度</th><th scope="col" class="num">DAU（百万）</th><th scope="col" class="num">环比净增（百万）</th></tr></thead>
+          <tbody>
+            <tr><td>2025 Q1</td><td class="num">46.6</td><td class="num">+6.1</td></tr>
+            <tr><td>2025 Q2</td><td class="num">47.7</td><td class="num">+1.1</td></tr>
+            <tr><td>2025 Q3</td><td class="num">50.5</td><td class="num">+2.8</td></tr>
+            <tr><td>2025 Q4</td><td class="num">52.7</td><td class="num">+2.2</td></tr>
+            <tr><td>2026 Q1</td><td class="num">56.5</td><td class="num">+3.8</td></tr>
+            <tr><td>2026 Q2</td><td class="num">58.7</td><td class="num">+2.2</td></tr>
+            <tr><td>2026 Q3</td><td class="num">64.9</td><td class="num">+6.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <h3 id="s3-2">3.2 毛利率韧性与 Bookings 减速的剪刀差</h3>
+  <p>财务报表里有两个相互拉扯的信号。正面信号在毛利率。外界在 2023—2024 年普遍担心大模型 API 费用会持续吞噬软件毛利，但 Duolingo 的 GAAP 毛利率在 2025 Q1 触及 71.1% 的阶段低点后，随即稳步回升至 2026 Q1 的 73.0%、Q2 的 72.6% 与 Q3 的 72.9%，几乎回到接入大模型前的 FY2023 水平（73.2%）<sup><a href="#src-1">1</a></sup><sup><a href="#src-5">5</a></sup>。核心原因正是开放权重模型替代把单次通话推理成本压缩了 97%。Q3 2026 股东信也交代了边际代价：随着 Video Call 向全部 Super 订阅者放开，管理层预计短期毛利率会出现约 90 个基点的环比波动<sup><a href="#src-1">1</a></sup>。</p>
+  <p>隐忧在于增长指标与变现指标的剪刀差。2026 年前三个季度，DAU 同比增速从 21%（Q1）加速到 23%（Q2）再跳升至 29%（Q3），但付费订阅用户同比增速同期从 21% 降至 17% 再降至 14%，付费渗透率（付费用户/MAU）出现温和稀释<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup>。2026 年 Q2，Duolingo 出现了上市以来首次单季营收（2.985 亿美元）高于 Total Bookings（2.891 亿美元）的现象，当季 Bookings 同比增速掉到 7.9%<sup><a href="#src-2">2</a></sup><sup><a href="#src-20">20</a></sup>。由于 Bookings 对应用户实际预付的现金，是未来营收的先行指标，直到 Q3 Bookings 同比反弹 4 个百分点至 12%（其中订阅 Bookings 增长 16%），市场对变现失速的恐慌才有所缓解<sup><a href="#src-1">1</a></sup>。</p>
+
+  <figure>
+    <svg viewBox="0 0 680 250" role="img" aria-label="2026 年第一至第三季度同比增速分化折线图：DAU 同比增速从 21% 升至 29%，付费用户同比增速从 21% 降至 14%，Bookings 同比增速为 14%、8%、12%">
+      <g fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1">
+        <line x1="60" y1="30" x2="620" y2="30"/>
+        <line x1="60" y1="80" x2="620" y2="80"/>
+        <line x1="60" y1="130" x2="620" y2="130"/>
+        <line x1="60" y1="180" x2="620" y2="180"/>
+        <line x1="60" y1="205" x2="620" y2="205" stroke-opacity=".35"/>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="currentColor" fill-opacity=".68" text-anchor="end">
+        <text x="52" y="209">0%</text>
+        <text x="52" y="184">5%</text>
+        <text x="52" y="134">15%</text>
+        <text x="52" y="84">25%</text>
+        <text x="52" y="34">35%</text>
+      </g>
+      <polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="140,100 340,90 540,60"/>
+      <g fill="var(--acc)">
+        <circle cx="140" cy="100" r="4"/><circle cx="340" cy="90" r="4"/><circle cx="540" cy="60" r="4"/>
+      </g>
+      <polyline fill="none" stroke="var(--warn)" stroke-width="2.2" stroke-dasharray="6,4" points="140,100 340,120 540,135"/>
+      <g fill="var(--warn)">
+        <circle cx="140" cy="100" r="3.5"/><circle cx="340" cy="120" r="3.5"/><circle cx="540" cy="135" r="3.5"/>
+      </g>
+      <polyline fill="none" stroke="var(--bad)" stroke-width="2.2" points="140,135 340,165 540,145"/>
+      <g fill="var(--bad)">
+        <circle cx="140" cy="135" r="3.5"/><circle cx="340" cy="165" r="3.5"/><circle cx="540" cy="145" r="3.5"/>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+        <text x="140" y="90" text-anchor="middle" fill="var(--acc)">21%</text>
+        <text x="340" y="80" text-anchor="middle" fill="var(--acc)">23%</text>
+        <text x="554" y="64" text-anchor="start" fill="var(--acc)" font-weight="700">29% DAU</text>
+        <text x="340" y="112" text-anchor="middle" fill="var(--warn)">17%</text>
+        <text x="554" y="138" text-anchor="start" fill="var(--warn)">14% 付费用户</text>
+        <text x="140" y="152" text-anchor="middle" fill="var(--bad)">14%</text>
+        <text x="340" y="182" text-anchor="middle" fill="var(--bad)">8%</text>
+        <text x="554" y="156" text-anchor="start" fill="var(--bad)">12% Bookings</text>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="currentColor" fill-opacity=".75" text-anchor="middle">
+        <text x="140" y="226">Q1 2026</text>
+        <text x="340" y="226">Q2 2026</text>
+        <text x="540" y="226">Q3 2026</text>
+      </g>
+    </svg>
+    <figcaption>2026 年前三季度 DAU 同比增速一路走高，付费用户增速持续放缓，Bookings 在 Q2 触底 8% 后于 Q3 反弹至 12%。来源：Duolingo Q1—Q3 2026 股东信<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup>。</figcaption>
+    <details>
+      <summary>数据表</summary>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">季度</th><th scope="col" class="num">DAU 同比</th><th scope="col" class="num">付费用户同比</th><th scope="col" class="num">Bookings 同比</th></tr></thead>
+          <tbody>
+            <tr><td>Q1 2026</td><td class="num">+21%</td><td class="num">+21%</td><td class="num">+14%</td></tr>
+            <tr><td>Q2 2026</td><td class="num">+23%</td><td class="num">+17%</td><td class="num">+8%</td></tr>
+            <tr><td>Q3 2026</td><td class="num">+29%</td><td class="num">+14%</td><td class="num">+12%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <h3 id="s3-3">3.3 股价过山车与华尔街分歧</h3>
+  <p>资本市场对 Duolingo AI 叙事的定价在 19 个月内经历了剧烈重估。2025 年上半年，市场把 Duolingo 视作罕见的“AI 变现与降本双赢消费股”，股价年初大涨并在 2025 年 5 月 14 日创下 540.68 美元收盘历史新高<sup><a href="#src-19">19</a></sup>。此后，公关风波叠加北美 DAU 减速与高估值消化，DUOL 2025 年全年收跌约 46%<sup><a href="#src-19">19</a></sup>。</p>
+  <p>2026 年的三次财报把华尔街的焦虑摆到了台面。2 月 26 日 Q4 2025 财报公布全年 Bookings 增速将从 33% 骤降至约 12%、利润率从 29.5% 回落至约 25%—26% 后，股价在盘后及次日重挫 22%—24%<sup><a href="#src-20">20</a></sup>。8 月 5 日 Q2 财报出现 Bookings 仅增 7.9% 且低于营收后，股价再度跳水 11%—15%<sup><a href="#src-20">20</a></sup>。11 月 3 日 Q3 财报交出 DAU 增长 29%、Bookings 反弹至 12% 并上调全年营收与 EBITDA 指引的成绩单后，股价单日反弹逾 25%<sup><a href="#src-20">20</a></sup>。到 2026 年 11 月底，DUOL 曾回踩 141.93 美元低位，12 月中旬交投于约 166.38 美元，较 2025 年 5 月峰值仍低约 69%<sup><a href="#src-19">19</a></sup>。公司账面持有超过 14 亿美元现金、无有息负债，并在 2026 年启动了首笔最高 4 亿美元的股票回购计划，财务底盘充足，估值折价核心反映的是对 2027 年付费转化能否重新跟上 DAU 增速的观望<sup><a href="#src-4">4</a></sup><sup><a href="#src-21">21</a></sup>。</p>
+
+  <h2 id="s4">四、用户反馈、社区舆论与公关危机</h2>
+
+  <h3 id="s4-1">4.1 2025 年 5 月公关崩盘与退订潮</h3>
+  <p>Duolingo 过去十年依靠吉祥物“多儿（Duo）”的毒舌玩梗与人性化品牌形象在 TikTok 上积累了庞大年轻粉丝群。2025 年 4 月 28 日的“AI-first”备忘录由 CEO 亲自发布到 LinkedIn 后，公众的焦点完全落在“逐步淘汰外包”与“宁愿牺牲一点质量也要抢速度”两句话上<sup><a href="#src-11">11</a></sup>。在 TikTok、Reddit 与 X 上，大量学习者和创作者用“AI first means people last（AI 优先就是人垫底）”反讽官方，掀起 #boycottduolingo 退订潮，不少多年连胜（Streak）的老用户录视频直播注销账号<sup><a href="#src-16">16</a></sup>。</p>
+  <p>社媒团队随后的危机处理火上浇油。随着 TikTok 账号流失数十万粉丝，2025 年 5 月中旬，Duolingo 突然清空了 TikTok 和 Instagram 的全部历史内容，把账号名改为 <code>gonefornow123</code> 并配枯萎玫瑰图标，随后发布戴面具员工称“公司失控”的荒诞短片试图延续过往的自黑风格<sup><a href="#src-16">16</a></sup>。这种做法在严肃劳工与质量争议面前被用户视为轻佻敷衍。Duolingo 管理层事后在业绩沟通中承认，公司被迫暂时收起高互动的社媒营销方式以等待舆情冷却，直接导致当季美国与加拿大地区的 DAU 增速低于内部预期下限<sup><a href="#src-11">11</a></sup>。</p>
+
+  <h3 id="s4-2">4.2 课程质量争议：亚裔语种与 AI 报错</h3>
+  <p>比公关风波更持久的伤害来自课程质量投诉。随着 148 门 AI 辅助课程上线和外包译者缩减，Reddit（<code>r/duolingo</code>、<code>r/LearnJapanese</code>）与 App Store 评论区高频出现“AI slop（AI 垃圾内容）”的指责<sup><a href="#src-17">17</a></sup>。投诉最集中的领域是非拉丁语系的东亚语种及跨语种课程：</p>
+  <ul>
+    <li>日语课程的语音合成（TTS）与汉字读音频繁出错，包括音读（Onyomi）与训读（Kunyomi）混用、助词 <code>は</code> 在不自然语境下误读、句子切分破坏正常词界，以及词库提示给出脱离上下文的机械直译<sup><a href="#src-17">17</a></sup>。</li>
+    <li>韩语课程及“韩语学日语”等跨语种模块被指出现生硬语序、缺失语法说明手册（Guidebook）以及不符合母语习惯的生造例句，用户普遍认为这些内容缺乏母语教学者的终审<sup><a href="#src-17">17</a></sup>。</li>
+  </ul>
+  <p>老用户的分歧很清晰：对 Explain My Answer 和口语练习这类辅助型 AI 工具，社区总体持欢迎态度；一旦 AI 取代人工语言学家直接生产核心教学大纲，学习者对“学错东西”的容忍度极低<sup><a href="#src-17">17</a></sup>。</p>
+
+  <h3 id="s4-3">4.3 Video Call 与 Energy 机制的两极口碑</h3>
+  <p>在 <code>r/duolingo</code> 上，用户对 Video Call with Lily 的真实评价呈现明显分化。正向反馈主要来自西语、法语等成熟语种的中高级学习者：和 AI 角色通话没有面对真人外教的紧张感与社恐压力，能把原本只停留在点选词块的被动词汇逼成实时口语输出<sup><a href="#src-17">17</a></sup>。负向反馈集中在三处：一是语音识别误听叠加过于敏感的内容安全护栏，用户正常谈论过敏或日常偏好时，Lily 动辄直接挂断并回复“I cannot continue this conversation”；二是多轮对话容易陷入固定话术循环，显得机械；三是此前绑定 Max 档位近 30 美元的月费性价比远不如直接用通用大模型语音模式<sup><a href="#src-17">17</a></sup>。正因如此，2026 年 11 月 Duolingo 宣布停售 Max 并把 Video Call 免费纳入 Super 后，Reddit 与学习社区整体给出了少见的正面评价<sup><a href="#src-6">6</a></sup><sup><a href="#src-17">17</a></sup>。</p>
+  <p>相比之下，2025 年推行的 Energy 电量机制在免费用户群里几乎一边倒遭遇差评。由于答对题目同样扣减 25 点每日电量，以往能零失误连续学习 20 分钟的免费老用户每天只能做几组题就被迫停手，触发了多份请愿和社区抵制，不少用户转而使用仍保留红心机制的桌面网页版或安装旧版 Android 客户端<sup><a href="#src-18">18</a></sup>。</p>
+
+  <h2 id="s5">五、高管复盘与外部深度评论</h2>
+
+  <h3 id="s5-1">5.1 Luis von Ahn 的三次公开口径调整</h3>
+  <p>从 2025 年 4 月到 2026 年 5 月，Luis von Ahn 在 LinkedIn、《纽约时报》、Stanford GSB《View From The Top》、Marina Mogilko 的《Silicon Valley Girl》YouTube 访谈以及《Rapid Response》播客里，对 AI 战略完成了三次清晰的口径修正<sup><a href="#src-12">12</a></sup><sup><a href="#src-13">13</a></sup><sup><a href="#src-14">14</a></sup>。</p>
+  <p>第一阶段（2025 年 4 月）强调紧迫感与组织铁律，要求全员倒向 AI-first。第二阶段（2025 年 5 月至秋季）进入灭火与补语境模式，他在 LinkedIn 承认“几周前发 AI 备忘录时处理得不好”，在《纽约时报》与 Stanford GSB 演讲中反复澄清公司从未因 AI 裁撤正式员工，AI 的目的是把员工解放到更有创造性的任务上<sup><a href="#src-12">12</a></sup><sup><a href="#src-14">14</a></sup>。第三阶段（2026 年 4—5 月）进入务实复盘模式：他在《Silicon Valley Girl》上坦言 AI 故事只有 30% 能用、AI 编程排障耗时，并公布取消绩效中的 AI 指标；在 5 月的《Rapid Response》播客中进一步把 2026 年定位为“把用户增长放在短期营收与利润之前”的攻坚期<sup><a href="#src-13">13</a></sup><sup><a href="#src-14">14</a></sup>。</p>
+  <blockquote>“绩效考核里最重要的是你把本职工作做到最好。很多时候 AI 能帮上忙；但如果它帮不上，我不会逼着你用。”<cite>来源：Luis von Ahn，2026 年 4 月公开播客访谈（Fortune 与 Business Insider 报道摘译）<sup><a href="#src-13">13</a></sup></cite></blockquote>
+  <p>面对“ChatGPT 语音、Google Translate 实时对话或 Apple AirPods 实时翻译会不会杀死 Duolingo”的外部质疑（每次科技巨头发布类似演示，DUOL 股价常出现约 3% 的单日回调），Luis von Ahn 在 Fast Company Innovation Festival 与财报电话会上给出了始终一致的反驳。他指出科技巨头演示实时翻译已近十年，但 Duolingo 的核心用户分为两类：一类是把学英语当成职业与人生刚需的学习者，靠手机同声传译无法满足工作需求；另一类是把语言学习当成业余爱好与脑力锻炼的用户，类似 1997 年电脑下国际象棋击败人类后，全球下棋的人反而更多<sup><a href="#src-14">14</a></sup>。他同时判断，直接和 ChatGPT 聊天“聊一阵就会很无聊”，通用大模型缺少结构化课程路径、连胜机制和日常习惯养成引擎<sup><a href="#src-14">14</a></sup>。</p>
+
+  <h3 id="s5-2">5.2 外部研究与行业分析的主要分歧</h3>
+  <p>2025 至 2026 年间，在线教育观察机构 Class Central、科技分析通讯 The Diff、管理通讯 Lead with AI，以及多位聚焦消费软件的 Substack 投资研究作者（包括 Amit’s Substack、The Swiss Transparent Portfolio、Business Analytics Review 等），围绕 Duolingo 的 AI 转型形成了鲜明的看多与谨慎两派判断<sup><a href="#src-21">21</a></sup><sup><a href="#src-22">22</a></sup><sup><a href="#src-24">24</a></sup>。</p>
+  <p>看多派将 2026 年的减速类比为亚马逊早期的长期主义策略（部分 Substack 分析称之为“The Bezos Algorithm”）。核心论据有三条：其一，AI 共享内容系统与 Cursor 辅助开发让 Duolingo 具备了跨学科工业化复制能力，国际象棋 1,100 万日活证明其留存引擎可以脱离纯语言品类运行；其二，Video Call 单次成本压到 1 美分以内并下放给 Super，相当于把竞争对手拿来收高价的 AI 口语变成了自家中端订阅的标配，毛利率却仍稳守 72.9%；其三，账面超 14 亿美元现金且零负债，公司完全承受得起牺牲 5,000 万美元短期 Bookings 来换取 1 亿 DAU 的长期蓄水池<sup><a href="#src-1">1</a></sup><sup><a href="#src-21">21</a></sup><sup><a href="#src-24">24</a></sup>。</p>
+  <p>谨慎派（包括部分华尔街卖方与 The Diff、Class Central 的批评视角）指出了三个硬约束。第一，Duolingo Max 渗透率止步 9% 并被迫停售，证明在通用大模型免费或低价普及的背景下，垂直应用很难单靠“套壳 AI 对话”向大众消费者收取 30 美元/月的长期溢价<sup><a href="#src-6">6</a></sup><sup><a href="#src-24">24</a></sup>。第二，Bookings 与 DAU 脱钩的时间窗口已经持续三个季度，如果 2027 年新涌入的免费用户与国际象棋用户付费意愿显著低于传统语言学习者，那么 2026 年的 Bookings 放缓就会演变为需求见顶的前兆，而非短期蹲起<sup><a href="#src-20">20</a></sup><sup><a href="#src-21">21</a></sup>。第三，2025 年“AI-first”备忘录与东亚语种报错损伤了社区口碑，而 Duolingo 过去极低的获客成本高度依赖口碑与自发社媒传播，一旦品牌好感下滑，长期获客效率将面临上升压力<sup><a href="#src-16">16</a></sup><sup><a href="#src-17">17</a></sup>。</p>
+
+  <h2 id="s6">六、综合结论与后续观察点</h2>
+  <p>把四年财报、六项核心实验、高管三次口径调整与社区真实反馈放在同一张底图上，可以得出四条明确的实证结论。</p>
+  <p>第一，AI 为 Duolingo 带来的真实红利在“供给侧降本扩品”，不在“前端独立高价变现”。148 门新语言课程、单季 2 万个课程单元与 9 个月跑出 1,100 万日活的国际象棋课程，证明生成式 AI 与 AI 编程能够把内容型消费软件的产能推高一个数量级；但 Duolingo Max 最高 9% 的渗透率与 2026 年 11 月停售的结局同样证明，AI 语音对话正在快速商品化，无法长期支撑独立高价档位，最终只能作为留存工具并入主力订阅 Super。</p>
+  <p>第二，开源模型打穿了算力成本墙，但没有打穿教学与创意质量墙。Video Call 单次成本下降 97% 至 0.01 美元以下，是 2026 年 Duolingo 敢把口语功能扩大 10 倍覆盖面、同时稳住 72.9% 毛利率的决定性工程突破。然而 AI 故事仅 30% 可用、AI 编程排障耗时以及日韩课程频繁报错说明，AI 擅长生成结构化变体和早期原型，在教学精度、母语语感与复杂工程调试上仍离不开人类专家把关。</p>
+  <p>第三，组织推行 AI 应当考核产出结果，不应考核工具使用率。Duolingo 2025 年 4 月把 AI 使用写进绩效考核、一年后亲手撤销的经历，为科技公司提供了一个高代价的真实对照样本：公开宣示“淘汰外包”和“容忍质量小损失”在用户侧引发剧烈信任反噬，强制工具指标在员工侧诱发形式主义，最终两头受损。</p>
+  <p>第四，2026 年“牺牲变现换规模”的豪赌已通过上半场测试，真正决胜在 2027 年。DAU 同比增速连续两季反弹至 29%（6,490 万），验证了松绑免费摩擦、扩充国际象棋与下放 Video Call 对拉活的有效性。接下来决定 Duolingo 估值能否修复的三个硬指标是：2027 年付费用户同比增速能否止跌回升（扭转 21% → 17% → 14% 的下行斜率）；Video Call 全面并入 Super 后，Q4 2026 与 2027 年的 Super 续费率与转化率是否明显抬升、毛利率能否守住 72% 左右；以及公司能否修复日韩等非拉丁语种的 AI 课程质量口碑。</p>
+
+  <h2 id="s7">七、方法与来源</h2>
+  <p>本报告数据取样截止日为 2026 年 12 月 15 日。核心财务与用户数据以 Duolingo 历次季度股东信、年度 Form 10-K 与季度 Form 10-Q 申报口径为准，对 FY2025 四个季度营收（合计 10.376 亿美元）、Total Bookings（四季度加总 11.583 亿美元，对应全年披露值 11.584 亿美元）及调整后 EBITDA（加总 3.058 亿美元，对应全年 3.059 亿美元）进行了逐季勾稽核验，排除了个别二手金融网站将 Q3 2025 Bookings 环比增幅（+5.2%）误标为同比增幅的口径错误。产品实验、高管表态与用户评价来自 Duolingo 官方博客、Duocon 发布会、公开播客/YouTube 访谈、主流财经科技媒体、Substack 独立研究及 Reddit <code>r/duolingo</code> 社区公开讨论。</p>
+  <p>信息边界说明：Duolingo 财报未拆分披露 148 门 AI 新课程的分语种完课率、Video Call 迁移所采用的具体开源模型名称与参数规模，以及 Energy 机制在不同区域的精确留存对照实验数值；文中所涉相关判断均严格限定在已公开的一手与多方交叉验证证据范围内。</p>
+
+  <ol class="sources">
+    <li id="src-1">Duolingo Investor Relations，<em>Q3 2026 Shareholder Letter</em>（2026-11-03 公布 Q3 财报、6,490 万 DAU、1,310 万付费用户、停售 Duolingo Max 并将 Video Call 并入 Super 及 FY2026 上调指引），<a href="https://investors.duolingo.com/" target="_blank" rel="noopener">investors.duolingo.com</a></li>
+    <li id="src-2">Duolingo Investor Relations &amp; SEC EDGAR，<em>Q2 2026 Shareholder Letter &amp; Form 10-Q</em>（2026-08-05 公布 Q2 财报、5,870 万 DAU、2.891 亿美元 Bookings、开源模型将 Video Call 成本降至 0.01 美元以下），<a href="https://www.sec.gov/edgar/browse/?CIK=0001562088" target="_blank" rel="noopener">sec.gov/edgar (CIK 0001562088)</a></li>
+    <li id="src-3">Duolingo Investor Relations &amp; SEC EDGAR，<em>Q1 2026 Shareholder Letter &amp; Form 10-Q</em>（公布 5,650 万 DAU、1,250 万付费用户、Spoken tokens 与 Video Call 用户开口词数翻倍），<a href="https://investors.duolingo.com/" target="_blank" rel="noopener">investors.duolingo.com</a></li>
+    <li id="src-4">Duolingo Investor Relations &amp; SEC EDGAR，<em>Q4 and Full Year 2025 Shareholder Letter &amp; Form 10-K</em>（2026-02-26 公布 FY2025 营收 10.376 亿美元、5,270 万 DAU、4 亿美元回购及 2028 年 1 亿 DAU 目标），<a href="https://investors.duolingo.com/" target="_blank" rel="noopener">investors.duolingo.com</a></li>
+    <li id="src-5">Duolingo Investor Relations &amp; SEC EDGAR，<em>FY2023–FY2024 Form 10-K 与 Q1–Q3 2025 Form 10-Q</em>（历史年度与分季度 DAU、MAU、营收、Bookings、毛利率及调整后 EBITDA 数据），<a href="https://www.sec.gov/edgar/browse/?CIK=0001562088" target="_blank" rel="noopener">sec.gov/edgar (CIK 0001562088)</a></li>
+    <li id="src-6">Seeking Alpha / Context Elite / Copycat Cafe / Duolingo Guides，<em>Duolingo Q2 2025 Earnings Call Transcript &amp; Q3 2026 Max Sunset Breakdown</em>（Max 占付费用户比例 5%→7%→8%→9% 及个人 Max 迁至 Super Family 细则），2025—2026，<a href="https://seekingalpha.com/" target="_blank" rel="noopener">seekingalpha.com</a></li>
+    <li id="src-7">Duolingo Blog，<em>Video Call lets you have real life conversations with Lily</em> 与 <em>Get to know the AI behind every Video Call with Lily</em>，2024 至 2025 年，<a href="https://blog.duolingo.com/" target="_blank" rel="noopener">blog.duolingo.com</a></li>
+    <li id="src-8">Duolingo Blog，<em>2025 Duolingo Language Report</em> 与 148 门 AI 新课程发布说明（对比前 100 门耗时 12 年及国际象棋课程进展），2025—2026，<a href="https://blog.duolingo.com/" target="_blank" rel="noopener">blog.duolingo.com</a></li>
+    <li id="src-9">Duolingo Blog，<em>Learning how to help you learn: Introducing Birdbrain!</em>，2020，<a href="https://blog.duolingo.com/" target="_blank" rel="noopener">blog.duolingo.com</a></li>
+    <li id="src-10">Duolingo Blog &amp; Stock Titan，<em>Duocon 2025 Announcements</em>（Duolingo Score 0—160 对接 LinkedIn、Video Call 扩至 9 门主课、国际象棋 Android/Web 与 PvP 模式），2025，<a href="https://blog.duolingo.com/" target="_blank" rel="noopener">blog.duolingo.com</a></li>
+    <li id="src-11">Luis von Ahn / Business Insider / Product Leadership Studio，<em>Duolingo “AI-first” All-Hands Memo</em>（2025-04-28 备忘录五条约束原文及北美 DAU 增速影响报道），2025，<a href="https://www.businessinsider.com/" target="_blank" rel="noopener">businessinsider.com</a></li>
+    <li id="src-12">Fortune / Entrepreneur，<em>Luis von Ahn LinkedIn Clarification &amp; New York Times Interview</em>（2025-05 致歉“没交代够背景”、说明未裁正式员工及推出 F-r-A-I-days），2025，<a href="https://fortune.com/" target="_blank" rel="noopener">fortune.com</a></li>
+    <li id="src-13">Marina Mogilko（Silicon Valley Girl YouTube 访谈）/ Fortune / Business Insider，<em>Luis von Ahn on Dropping AI Usage From Performance Reviews, AI Coding &amp; 30% Story Pass Rate</em>，2026-04，<a href="https://www.youtube.com/" target="_blank" rel="noopener">youtube.com</a></li>
+    <li id="src-14">Rapid Response Podcast（<em>Duolingo's battle for learning in an AI world</em>，2026-05）、Stanford GSB <em>View From The Top</em>（2025）与 Fast Company Innovation Festival（回应 ChatGPT 与实时翻译威胁），2025—2026，<a href="https://www.fastcompany.com/" target="_blank" rel="noopener">fastcompany.com</a></li>
+    <li id="src-15">Bloomberg / Washington Post / Slator，<em>Duolingo Offboards Roughly 10% of Contractors Amid AI Shift</em>，2024-01，<a href="https://www.washingtonpost.com/" target="_blank" rel="noopener">washingtonpost.com</a></li>
+    <li id="src-16">Buzz Radar / Daily.dev / Reddit，<em>Duolingo May 2025 Social Media Backlash &amp; “gonefornow123” TikTok/Instagram Wipe</em>，2025-05，<a href="https://www.reddit.com/r/duolingo/" target="_blank" rel="noopener">reddit.com/r/duolingo</a></li>
+    <li id="src-17">Reddit（<code>r/duolingo</code>、<code>r/LearnJapanese</code>）用户讨论汇总，关于日韩 AI 课程 TTS 与语法报错、Video Call 护栏误触发及 Q3 2026 Max 并入 Super 评价，2025—2026，<a href="https://www.reddit.com/r/duolingo/" target="_blank" rel="noopener">reddit.com/r/duolingo</a></li>
+    <li id="src-18">Class Central / Android Authority / Duolingo Blog，<em>Duolingo Replaces Hearts With Energy System: Mechanics and User Backlash</em>，2025 至 2026 年，<a href="https://www.classcentral.com/" target="_blank" rel="noopener">classcentral.com</a></li>
+    <li id="src-19">Macrotrends / Stock Analysis / Investing.com，<em>NASDAQ: DUOL Historical Stock Price</em>（2025-05-14 收盘高点 540.68 美元、2025 全年跌约 46%、2026-11 低点 141.93 美元、2026-12 约 166.38 美元），2025—2026，<a href="https://stockanalysis.com/stocks/duol/" target="_blank" rel="noopener">stockanalysis.com/stocks/duol</a></li>
+    <li id="src-20">Investing.com / Nasdaq / TradingView / Motley Fool，<em>DUOL Earnings Stock Reactions</em>（2026 年 2 月 Q4 跌 22%–24%、8 月 Q2 跌 11%–15%、11 月 Q3 涨 25%–26%），2026，<a href="https://www.nasdaq.com/market-activity/stocks/duol" target="_blank" rel="noopener">nasdaq.com/stocks/duol</a></li>
+    <li id="src-21">Class Central / New Market Pitch / Potential Multibaggers / Substack 独立研究（含 “The Bezos Algorithm” 分析、单季 20,000+ 单元产出与放弃 5,000 万美元 Bookings 测算），2026，<a href="https://substack.com/" target="_blank" rel="noopener">substack.com</a></li>
+    <li id="src-22">Lead with AI / Business Analytics Review（Substack），<em>Duolingo AI-First Operations, Shared Content System &amp; Performance Review Reversal</em>，2025 至 2026 年，<a href="https://substack.com/" target="_blank" rel="noopener">substack.com</a></li>
+    <li id="src-23">Fast Company，<em>How Two Duolingo Leaders Used Cursor to Prototype the Hit Chess Course in Nine Months</em>（Edwin Bodge 与 Tyler Murphy 访谈），2025，<a href="https://www.fastcompany.com/" target="_blank" rel="noopener">fastcompany.com</a></li>
+    <li id="src-24">The Diff / Financial Times，<em>Duolingo AI Strategy, Consumer Edtech Moat &amp; Market Repricing</em>，2025 至 2026 年，<a href="https://www.thediff.co/" target="_blank" rel="noopener">thediff.co</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>
