@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 最佳实践</title>
+<meta name="description" content="官方文档全译：确定性与非确定性指令、上下文精简、自我校验、权限与沙盒、默认配置调优及无人值守实践。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/claude-code-best-practices/">
+<style>
+.code-wrap { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin: 1em 0 1.3em; background: var(--mid); }
+.code-file { padding: 6px 14px; background: var(--surface); border-bottom: 1px solid var(--rule); font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+.code-wrap pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-wrap pre[lang="en"] { white-space: pre; word-break: normal; }
+@media print { .code-wrap { break-inside: avoid; } }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#deterministic-and-non-deterministic-instructions">确定性指令与非确定性指令</a></li>
+      <li><a href="#tell-claude-what-it-cant-see">告诉 Claude 它看不到的信息</a>
+        <ul>
+          <li><a href="#write-a-specific-prompt">写清楚具体的提示词</a></li>
+          <li><a href="#brainstorm-with-claude-first">先和 Claude 一起头脑风暴</a></li>
+          <li><a href="#keep-claude-md-short">让 CLAUDE.md 保持简短</a></li>
+          <li><a href="#scope-rules-to-one-part-of-the-codebase">将规则限定在代码库的局部范围</a></li>
+          <li><a href="#put-team-procedures-in-skills">把团队流程写进技能（Skills）</a></li>
+          <li><a href="#connect-the-tools-claude-needs">接上 Claude 需要的外部工具</a></li>
+        </ul>
+      </li>
+      <li><a href="#give-claude-a-check-to-run">给 Claude 一项可运行的检查</a>
+        <ul>
+          <li><a href="#review-against-your-spec">对照规格文档做审查</a></li>
+          <li><a href="#enforce-the-check-with-a-stop-hook">用 Stop 钩子强制执行检查</a></li>
+        </ul>
+      </li>
+      <li><a href="#enforce-the-rules-that-cant-have-exceptions">强制执行不容例外的规则</a>
+        <ul>
+          <li><a href="#enforce-steps-with-hooks">用钩子强制执行固定步骤</a></li>
+          <li><a href="#limit-access-with-permission-rules-and-the-sandbox">用权限规则与沙盒限制访问范围</a></li>
+          <li><a href="#choose-who-a-rule-applies-to">决定一条规则对谁生效</a></li>
+        </ul>
+      </li>
+      <li><a href="#change-a-default">按需调整默认配置</a>
+        <ul>
+          <li><a href="#change-the-permission-mode">切换权限模式</a></li>
+          <li><a href="#change-the-model-and-effort">调整模型与思考深度</a></li>
+          <li><a href="#know-what-subagents-cost">了解子智能体的代价</a></li>
+          <li><a href="#keep-cost-and-context-down">控制成本与上下文规模</a></li>
+        </ul>
+      </li>
+      <li><a href="#steer-the-session">随时引导和纠偏会话</a></li>
+      <li><a href="#let-claude-run-without-you">让 Claude 无人值守运行</a>
+        <ul>
+          <li><a href="#run-claude-from-a-script">在脚本里运行 Claude</a></li>
+          <li><a href="#start-runs-on-a-schedule-or-an-event">按定时任务或事件触发运行</a></li>
+          <li><a href="#run-sessions-in-parallel">并行运行多个会话</a></li>
+        </ul>
+      </li>
+      <li><a href="#what-you-can-stop-doing">哪些老做法现在可以放下了</a></li>
+      <li><a href="#related-resources">相关资源</a></li>
+      <li><a href="#method-and-sources">方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+  <a href="/research/">返回研究</a>
+</div>
+<header>
+    <p class="eyebrow">官方文档译稿 · Claude Code Docs</p>
+    <h1>Claude Code 最佳实践</h1>
+    <p class="lede">把 Claude Code 用得更顺手：告诉它代码里看不到的信息，给它一项可运行的检查，把不容例外的规则真正强制执行起来。</p>
+    <p class="meta"><span>来源：Claude Code 官方文档</span><span>抓取日期：2026-12-17</span><span><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com/docs/en/best-practices</a></span></p>
+  </header>
+
+  <section class="summary" aria-label="摘要">
+    <p class="label">先说结论</p>
+    <p>大多数场景下，Claude Code 的默认配置（自动模式、自动委派子智能体、自动上下文压缩）已经足够直接开工。只有当项目存在代码库本身看不出的背景、必须通过的检查、零容忍的硬规则，或耗时与费用超出预期时，才需要针对性配置：用精简的 <code>CLAUDE.md</code>、路径规则和技能补充上下文；用测试、<code>/goal</code>、<code>Stop</code> 钩子和 <code>/code-review</code> 建立自我校验；用命令钩子、<code>deny</code> 规则、沙盒和托管配置把硬规则交给运行框架强制执行；最后按任务调整权限模式、思考深度与并行方式，并放掉旧模型时代遗留下来的多余习惯。</p>
+  </section>
+
+  <p>Claude Code 在设计上就力求开箱即用：绝大多数时候，你打开一个新会话，直接发出第一条平实的提示词，不需要任何预先配置，它就能把事情办对。</p>
+  <p>例如：</p>
+  <ul>
+    <li>为了让你不必逐条审批命令，新建的终端和 VS Code 会话默认在<a href="https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode" target="_blank" rel="noopener">自动模式（auto mode）</a>下启动。</li>
+    <li>为了在并行处理独立任务时保持主对话聚焦，Claude 会自主委派给子智能体（subagents），只在必要时回来同步。</li>
+    <li>为了让长会话持续推进而不必由你操心管理，对话会在上下文窗口写满之前自动压缩。</li>
+  </ul>
+  <p>这篇文档专门讲“默认设置不够用时该怎么做”。这种情况通常出现在你的项目里存在一些 Claude 单靠读代码看不出来的知识、规矩或约束时：</p>
+  <ul>
+    <li>只存在某位同事脑子里的部署流程</li>
+    <li>绝对不许被读取的敏感文件</li>
+    <li>任何改动在宣布完成前都必须通过的检查</li>
+    <li>必须守住的费用预算</li>
+  </ul>
+  <p>任何默认设置都不可能提前知道你项目里的这些事，正是在这些地方，你花一点功夫做配置就能换来实打实的回报。</p>
+  <p>当一次会话的走向不如预期，原因几乎总落在以下四种之一：</p>
+  <ul>
+    <li>Claude 做出来的东西和你心里想的不一样，或者每次新开会话都得重新摸索同一个事实。这说明它缺了从仓库代码里读不出来的信息，见<a href="#tell-claude-what-it-cant-see">告诉 Claude 它看不到的信息</a>。</li>
+    <li>Claude 宣布完工了，其实还没彻底做好，多半是因为它手头没有手段验证自己的成果，见<a href="#give-claude-a-check-to-run">给 Claude 一项可运行的检查</a>。</li>
+    <li>Claude 干了在这个仓库里绝不允许发生的事，或者漏掉了一步必须执行的流程。光靠提示词无法保证这两点，见<a href="#enforce-the-rules-that-cant-have-exceptions">强制执行不容例外的规则</a>。</li>
+    <li>Claude 确实把活干对了，但花掉的时间、token 或权限确认次数明显不值这个任务，见<a href="#change-a-default">按需调整默认配置</a>。</li>
+  </ul>
+  <p><a href="#let-claude-run-without-you">让 Claude 无人值守运行</a>将上述四条原则落到后台无人看管的场景，而<a href="#what-you-can-stop-doing">哪些老做法现在可以放下了</a>则列出了新一代模型已经让其变得多余的旧建议。</p>
+
+  <div class="note"><b>说明</b>面向整个团队的配置另见独立文档：<a href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener">为组织配置 Claude Code</a>。</div>
+
+  <h2 id="deterministic-and-non-deterministic-instructions">确定性指令与非确定性指令</h2>
+  <p>你交给 Claude Code 的每一条指令，都属于下面两类之一：</p>
+  <ol>
+    <li><strong>非确定性（Non-deterministic）</strong>：你写下指令，由 Claude（模型）来读。包括提示词、<code>CLAUDE.md</code> 或技能（skill）。接下来怎么处理这些信息，由模型自己判断。它绝大多数时候都会照办，如今的模型即便上下文不多也很擅长领会你的意图，但终究没有<em>绝对保证</em>它次次照做。</li>
+    <li><strong>确定性（Deterministic）</strong>：你写好配置，由 Claude Code（运行框架，harness）<em>强制</em>执行。包括钩子（hook）、拒绝规则（deny rule）或托管配置（managed setting）。不管模型自己怎么打算，Claude Code 每次都会原样套用。</li>
+  </ol>
+  <p>Claude Code 里的大多数机制都同时存在这两种形态：</p>
+
+  <div class="tbl">
+    <table>
+      <caption>非确定性与确定性机制对照</caption>
+      <thead>
+        <tr><th scope="col">维度</th><th scope="col">非确定性（由 Claude 判断）</th><th scope="col">确定性（由 Claude Code 强制执行）</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">做什么</th><td>你的提示词、<code>CLAUDE.md</code>、Claude 自主调用的技能</td><td>钩子，以及限定只能由你手动触发的技能</td></tr>
+        <tr><th scope="row">能碰什么</th><td>自动模式的分类器</td><td>拒绝规则、处于<a href="https://code.claude.com/docs/en/sandbox-setup#turn-off-the-retry-with-strict-sandbox-mode" target="_blank" rel="noopener">严格模式</a>的沙盒、托管配置</td></tr>
+        <tr><th scope="row">何时算完成</th><td>要求提供证据、<code>/goal</code>、<code>/code-review</code></td><td>测试、类型检查、<code>Stop</code> 钩子、CI</td></tr>
+        <tr><th scope="row">花多少成本</th><td>思考深度（effort level）、Claude 自己的节奏</td><td>搭配 <code>-p</code> 使用的 <code>--max-turns</code> 或 <a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener"><code>--max-budget-usd</code></a>、你设定的<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">消费上限</a></td></tr>
+        <tr><th scope="row">谁说了算</th><td>Claude 对自身工作的总结</td><td>分支保护规则、审批合并的人</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>大多数时候，你其实希望把判断权留给 Claude。几乎每条经验准则都有例外，如今的模型很擅长盯着眼前的代码判断某条准则此时合不合适。对着真实代码做决定，Claude 往往比你提前写死的规则拿捏得更准。</p>
+  <p>确定性配置则留给那些“不管模型怎么想，都必须<em>每次</em>发生（或绝不发生）”的事情。它们用不着是什么惊天动地的大事——自动模式已经<a href="https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default" target="_blank" rel="noopener">默认拦住了那些危险大动作</a>，比如生产部署或强制推送覆盖他人代码。需要你亲手加固的，通常是专属于<em>你这个项目</em>的规矩，哪怕非常细碎：</p>
+  <ul>
+    <li>绝不要编辑 <code>src/gen/</code> 里自动生成的客户端代码</li>
+    <li>每次新建文件后必须运行许可证文件头脚本</li>
+  </ul>
+  <p>这两条写进 <code>CLAUDE.md</code> 或提示词里，Claude 几乎每次也会遵守。但无论措辞多严厉，某一轮到底执不执行，最终决定权依然在 Claude 手里。</p>
+
+  <div class="decision"><b>提示</b>如果你不停给 <code>CLAUDE.md</code> 里的某一行加重语气，Claude 还是会漏掉，那就说明这一行该挪进钩子了。反过来也一样：要是你为某些纯属个人偏好的事项写了钩子，删掉它，交给 Claude 自己判断。</div>
+
+  <h2 id="tell-claude-what-it-cant-see">告诉 Claude 它看不到的信息</h2>
+
+  <div class="decision"><b>提示</b>只写下 Claude 读仓库找不到的信息，或者每次新开会话都得花时间重新摸索一遍的信息。</div>
+
+  <p>Claude 接手每项任务的第一件事就是读你的代码，而现在的模型对这件事<em>极其</em>拿手。目录布局、编码惯例、测试框架、现有组件的写法，它自己翻一遍通常比你口头解释还快。也就是说，你本来想替它写下来的大部分说明，它早就自己看懂了。</p>
+  <p>它找不到的是压根没写进仓库里的东西：</p>
+  <ul>
+    <li>团队在某次会议里拍板的决定</li>
+    <li>只留在某个人脑子里的部署步骤</li>
+    <li>集成测试依赖的环境变量</li>
+  </ul>
+  <p>还有一类信息虽然<em>确实</em>藏在仓库里，但得翻好几分钟才能挖出来，每次新会话都得白白重挖一遍。</p>
+  <p>在替 Claude 写下任何说明之前，先过一遍这两个问题：</p>
+  <ol>
+    <li>它单靠读代码能找到吗？</li>
+    <li>它真的会主动去看吗？</li>
+  </ol>
+  <p>如果两个答案都是“会”，那就别写。</p>
+
+  <h3 id="write-a-specific-prompt">写清楚具体的提示词</h3>
+  <p>提示词写具体之所以管用，道理完全一样：你把 Claude 原本不知道的信息直接给了它。只要一开头就点出文件名、讲清现象、说好“修好”长什么样，后面通常能省掉一整轮来回纠偏。</p>
+  <p>面对两种都说得通的实现方案时也一样：Claude 从代码里猜不到你更偏爱哪一种，如果你在意它选哪个，一开始就直说。</p>
+
+  <div class="tbl">
+    <table>
+      <caption>笼统提示词与具体提示词对比</caption>
+      <thead>
+        <tr><th scope="col">别这样写</th><th scope="col">试试这样写</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><em>“修复登录 bug”</em></td><td><em>“用户反馈会话超时后登录失败。查一下 src/auth/ 里的令牌刷新逻辑，先写一条能复现问题的失败测试，再修好它”</em></td></tr>
+        <tr><td><em>“加一个日历组件”</em></td><td><em>“参照 HotDogWidget.php 的模式写一个日历组件，支持选月份和跨年翻页，不要引入新依赖库”</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>如果你手里现成就有 Claude 需要的材料，直接递给它，省得费劲口述：</p>
+  <ul>
+    <li>文件：输入 <code>@</code> 加路径，直接在消息里<a href="https://code.claude.com/docs/en/common-workflows#reference-files-and-directories" target="_blank" rel="noopener">引用文件内容</a>。</li>
+    <li>图片：把设计稿或报错截图直接粘进提示词。</li>
+    <li>命令输出：在 shell 里用管道传进去，例如 <code>cat error.log | claude -p "what's going on here"</code>。</li>
+  </ul>
+  <p>像 <code>think step by step</code>（一步步想）或 <code>be thorough</code>（务必彻底）这类词，只是普通提示词文本，并不触发特殊机制。真正控制 Claude 思考深度的开关是<a href="https://code.claude.com/docs/en/model-config#adjust-effort-level" target="_blank" rel="noopener">思考深度（effort level）</a>，详见下文<a href="#change-the-model-and-effort">调整模型与思考深度</a>。这类措辞在当前思考深度内仍能微调行为，但推不破档位上限。</p>
+  <p>倒有一个短语依然很管用：<code>be ambitious</code>（放开手脚做完整）。因为 Claude 猜不到你心里期望做多深，往往会偏保守地解读需求，只做出刚好满足字面要求的最小版本。如果你想要完整版本——把边界态处理好、把顺理成章的后续交互接上——直接明说：</p>
+
+  <div class="code-wrap">
+    <pre><code>build the settings page from the mockup. be ambitious: empty and error states, the save flow wired up, keyboard navigation, not just the layout</code></pre>
+  </div>
+
+  <p>这句是在向 Claude 交代任务范围（只有你心里有数），和催它“多动脑子”是两码事。</p>
+  <p>当然，如果你只是在探索，并不急着修某个特定问题，一句宽泛的 <code>what would you improve in this file?</code> 完全没问题——大不了边聊边多纠几步，本来就是权衡。</p>
+
+  <h3 id="brainstorm-with-claude-first">先和 Claude 一起头脑风暴</h3>
+  <p>还没完全想清楚自己到底要什么时，不必非得在发提示词之前把所有细节憋出来。改让 Claude 来采访你：</p>
+
+  <div class="code-wrap">
+    <pre><code>I want to add rate limiting to the public API but haven't thought it through yet. Interview me until you could write the spec, then write it to SPEC.md.</code></pre>
+  </div>
+
+  <p>Claude 会就你还没敲定的地方抛出一连串选择题：按用户限流还是按密钥限流、超限请求如何响应、哪些不在范围内。它会一路追问，直到所有回答足以拼出一份完整规格。</p>
+  <p><code>SPEC.md</code> 落成之后，新开一个干净会话照着它动手实现，这样开发一开始就享有清爽的上下文和白纸黑字的完成定义。后面做审查时，你也会把审查者指向这份文件，详见<a href="#give-claude-a-check-to-run">给 Claude 一项可运行的检查</a>。</p>
+
+  <h3 id="keep-claude-md-short">让 <code>CLAUDE.md</code> 保持简短</h3>
+  <p>Claude Code 每次开启会话都会加载 <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener"><code>CLAUDE.md</code></a>，意味着里面的每一行都会在<em>每一项</em>任务里分走 Claude 一点注意力，不管当前任务用不用得上。所以这份文件最理想的写法，是只放 Claude 单靠代码推不出来的内容：</p>
+  <ul>
+    <li>如何验证本仓库的改动：测试、类型检查、lint 的确切命令，以及如何单独跑某一个测试文件</li>
+    <li>代码里容易误导人的地方：遍地都是却严禁新代码效仿的旧写法，或者看似废弃实则仍在运行的目录</li>
+    <li>没写进仓库的团队决策：团队统一选用的错误处理辅助函数、部署流程、哪些变更需要迁移审查</li>
+    <li>任何你已经不得不纠正过两次的事</li>
+  </ul>
+  <p>经得住这套筛选的 <code>CLAUDE.md</code> 自然短小精悍：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">CLAUDE.md</div>
+    <pre lang="en"><code># Commands
+- Install: pnpm install
+- Run one test file: pnpm vitest run path/to/file.test.ts
+- Typecheck: pnpm tsc --noEmit
+
+# Conventions
+- Use the error helpers in src/lib/errors.ts, never throw raw strings
+- src/legacy/ is still live but don't copy its patterns into new code
+
+# Gotchas
+- Integration tests need DATABASE_URL set, see .env.example</code></pre>
+  </div>
+
+  <p>在会话里运行 <a href="https://code.claude.com/docs/en/commands#all-commands" target="_blank" rel="noopener"><code>/context all</code></a>，即可确认 Claude 已经加载了这份文件。</p>
+  <p>留意一下，上面类型检查那一行只写了命令本身。Claude 需要知道命令，好在开发过程中随时自查。如果你想让 Claude Code 在结束前<em>强制</em>把类型检查跑绿，那是 <a href="#enforce-the-check-with-a-stop-hook"><code>Stop</code> 钩子</a>的活。在这个文件里写一句 <code>Always typecheck before you finish</code> 大多数时候管用，但无法保证每次管用。</p>
+  <p>你也不必从零手写 <code>CLAUDE.md</code>：</p>
+  <ul>
+    <li><code>/init</code> 会基于你的代码库生成初稿，之后的工作主要是做减法。<a href="https://code.claude.com/docs/en/memory#write-effective-instructions" target="_blank" rel="noopener">记忆指南</a>建议控制在 200 行以内。</li>
+    <li><code>/doctor</code> 会标出哪些内容 Claude <a href="https://code.claude.com/docs/en/memory#my-claude-md-is-too-large" target="_blank" rel="noopener">自己读代码就能看明白</a>，建议删减。</li>
+    <li><code>/doctor prompt-audit</code> 会挑出针对老模型写的指令、指向已不存在文件的说明，以及<a href="https://code.claude.com/docs/en/memory#audit-your-instruction-files" target="_blank" rel="noopener">自相矛盾的条目</a>。</li>
+  </ul>
+  <p>你个人的偏好放进 <code>CLAUDE.local.md</code>，别放进 <code>CLAUDE.md</code>，并把 <code>CLAUDE.local.md</code> 加入 <code>.gitignore</code>，以免提交进公共仓库。</p>
+
+  <div class="note"><b>说明</b>如果 <code>CLAUDE.md</code> 里明明写了某一行，Claude 却一再忽略，往前面加 <code>IMPORTANT</code> 多半也无济于事。原因只有两个：要么文件长得太长把这一行淹没了，要么它是一条不容例外的硬规则——如果是后者，请移到<a href="#enforce-the-rules-that-cant-have-exceptions">钩子</a>里。</div>
+
+  <h3 id="scope-rules-to-one-part-of-the-codebase">将规则限定在代码库的局部范围</h3>
+  <p>如果某条规则只对代码库里的某一块有意义，就把它放进 <a href="https://code.claude.com/docs/en/memory#path-specific-rules" target="_blank" rel="noopener"><code>.claude/rules/</code></a> 并加上 <code>paths:</code> 过滤条件，只有 Claude 真正在那片区域干活时才会加载。例如下面这份 <code>.claude/rules/api.md</code> 只在处理 <code>src/api/</code> 下的 TypeScript 文件时生效：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.claude/rules/api.md</div>
+    <pre lang="en"><code>---
+paths:
+  - "src/api/**/*.ts"
+---
+- Validate request bodies with the zod schemas in src/api/schemas/, don't hand-roll checks
+- Every new endpoint needs an entry in openapi.yaml, CI fails without it</code></pre>
+  </div>
+
+  <h3 id="put-team-procedures-in-skills">把团队流程写进技能（Skills）</h3>
+  <p>更强的模型懂更多通用工程知识，但它不可能知道<em>你们团队</em>怎么发版、故障应急手册怎么写，或者你们想要什么风格的 API 文档。这类团队专属流程适合放进<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">技能（skill）</a>，保存在 <code>.claude/skills/&lt;name&gt;/SKILL.md</code>。</p>
+  <p>拿来存这类内容，技能在上下文开销上也比 <code>CLAUDE.md</code> 轻得多。对于允许 Claude 自主调用的技能，它每次会话只看得到名字和简介，只有任务真用得上时才会<a href="https://code.claude.com/docs/en/skills#skill-content-lifecycle" target="_blank" rel="noopener">读取完整文件</a>。一整套冗长的发版步骤放在技能里，就不会像塞在 <code>CLAUDE.md</code> 里那样拖累你修一个毫不相干的小 bug。</p>
+
+  <div class="note"><b>说明</b><code>CLAUDE.md</code> 的筛选原则对技能同样适用：只写 Claude 自己找不到的内容。</div>
+
+  <p>对于带有外部副作用的工作流（比如真的切一次发版），加上 <code>disable-model-invocation: true</code>。这样 Claude 就<a href="https://code.claude.com/docs/en/skills#control-who-invokes-a-skill" target="_blank" rel="noopener">不能自作主张启动这个技能</a>，只有你亲自敲下 <code>/release</code> 时才会运行。存为 <code>.claude/skills/release/SKILL.md</code>，大概长这样：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.claude/skills/release/SKILL.md</div>
+    <pre lang="en"><code>---
+name: release
+description: Cut a new release. Bumps the version, writes the changelog entry, tags it and pushes the tag so CI can publish.
+disable-model-invocation: true
+---
+1. Make sure you're on main with a clean tree. If not, stop and ask.
+2. Run `pnpm changeset version` and commit the result.
+3. Summarize the PRs merged since the last tag into CHANGELOG.md, one line each, user-facing changes only.
+4. Tag `v&lt;new version&gt;` and push the tag. CI publishes from there, never publish from your machine.</code></pre>
+  </div>
+
+  <h3 id="connect-the-tools-claude-needs">接上 Claude 需要的外部工具</h3>
+  <p>有些 Claude 看不到的信息根本不在仓库里，而在外部系统中，比如工单系统或错误监控面板。如果这套系统自带命令行工具（CLI），通常是最省事的接入方式。例如本机装好并登录了 <code>gh</code> 之后，不用你做任何解释，Claude 自己就会开 PR、读审查评论。遇到它没见过的 CLI，指给它看一眼 <code>--help</code> 就够了。</p>
+  <p>没有 CLI 的系统，就用 <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP</a>。直接在 shell 里添加服务器：</p>
+
+  <div class="code-wrap">
+    <pre lang="en"><code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre>
+  </div>
+
+  <p>随后这个服务器就会出现在会话的 <code>/mcp</code> 列表里。已连接的 MCP 服务器哪怕当下用不上，也会把工具名和使用说明塞进上下文里，因此不用的服务器记得在 <code>/mcp</code> 里<a href="https://code.claude.com/docs/en/mcp#disable-a-server-without-removing-it" target="_blank" rel="noopener">临时禁用</a>。</p>
+  <p>如果你写的是静态类型语言，装一个<a href="https://code.claude.com/docs/en/plugins/code-intelligence" target="_blank" rel="noopener">代码智能插件（code intelligence plugin）</a>可以让 Claude 一步跳转到符号定义，不必翻遍十几个文件大海捞针。</p>
+
+  <h2 id="give-claude-a-check-to-run">给 Claude 一项可运行的检查</h2>
+  <p>Claude 会在事情“看起来做好了”的时候停手。如果手头没有可运行的手段验证它是不是<em>真的</em>做好了，它就只能凭“看起来差不多”收工。落到现实里，这就等于让你本人充当测试套件，每个疏漏都会潜伏着，直到你哪天碰巧撞见。</p>
+  <p>只要给它一项能明确返回“通过”或“失败”的检查，Claude 就能自己把修正循环跑通：改代码、跑检查，坏了就读报错修好，再重跑一遍。</p>
+
+  <div class="decision"><b>提示</b>给 Claude 一项能跑出明确成败结果的检查。有了这个，它就能自己一路推进，你不用一直盯着。</div>
+
+  <p>只要 Claude 读得懂输出结果，几乎什么都能当检查：</p>
+  <ul>
+    <li>一个测试文件</li>
+    <li>构建命令的退出码</li>
+    <li>一个 linter</li>
+    <li>把实际输出和基准样本（fixture）做比对的脚本</li>
+    <li>一张拿来和设计稿对照的<a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">浏览器截图</a></li>
+  </ul>
+  <p>如果你的仓库里已经备好了其中任何一项，<code>CLAUDE.md</code> 里最有价值的那一行，就是运行它的命令。</p>
+  <p>检查有多严格全由你定，从“Claude 自己把握”到“Claude Code 强制把关”，一共有四个档位：</p>
+  <ul>
+    <li>写在提示词里：<code>run the auth tests after, and keep going until they pass</code>。何时满意由 Claude 自己判断。零配置，今天任何任务都能立刻用。</li>
+    <li>设为目标：运行 <a href="https://code.claude.com/docs/en/goal" target="_blank" rel="noopener"><code>/goal all tests in tests/auth pass and lint is clean</code></a>，由另一个独立模型在每轮结束后对照对话判断是否达标，未达标就让 Claude 继续干。人在屏幕前互动时很少用得上它，它主要针对后台长跑任务——Claude 有时会把未完成项列一份进度总结就停下，<code>/goal</code> 会把它打回去继续做完。</li>
+    <li>做成 <code>Stop</code> 钩子：<a href="https://code.claude.com/docs/en/hooks#stop" target="_blank" rel="noopener"><code>Stop</code> 钩子</a>会在每次 Claude 试图结束当前轮次时运行你的脚本，脚本返回退出码 2 就把 Claude 拦回干活。这一档由 Claude Code（运行框架）强制执行，仅受限于<a href="https://code.claude.com/docs/en/hooks#stop-input" target="_blank" rel="noopener">连续拦截上限</a>以及<a href="https://code.claude.com/docs/en/hooks#stop-decision-control" target="_blank" rel="noopener">符合格式定义的结构化输出</a>等少数例外。下文<a href="#enforce-the-check-with-a-stop-hook">用 Stop 钩子强制执行检查</a>有完整示例。</li>
+    <li>交给没写这段代码的人来审：在终端运行 <a href="https://code.claude.com/docs/en/code-review-local" target="_blank" rel="noopener"><code>/code-review</code></a>，让一个从未看过你这段对话的全新子智能体审查 diff。</li>
+  </ul>
+  <p>不管选哪一档，都记得向 Claude 要<em>证据</em>：跑了哪条命令、实际输出是什么，或者贴出截图。干巴巴一句“所有测试都通过了”几乎提供不了信息，直接扫一眼运行输出也比你自己重跑一遍快得多；对于你没盯着的后台会话，这更是你手里唯一的证据。</p>
+
+  <div class="decision"><b>提示</b>Claude 宣布完工后，你还可以在会话里跑一句 <a href="https://code.claude.com/docs/en/skills#run-and-verify-your-app" target="_blank" rel="noopener"><code>/verify</code></a>，让它把应用真正构建启动起来看实际效果。这一招专抓单元测试和类型检查漏掉的问题。</div>
+
+  <h3 id="review-against-your-spec">对照规格文档做审查</h3>
+  <p>如果你希望审查环节紧盯“是否按计划实现”，而不是漫无目的地找 bug，可以直接自己写审查提示词：</p>
+
+  <div class="code-wrap">
+    <pre><code>use a subagent to review the rate limiter diff against SPEC.md, check every requirement is implemented and the listed edge cases have tests, report gaps that affect correctness and skip style</code></pre>
+  </div>
+
+  <div class="note"><b>说明</b>千万别删掉末尾那句 <code>skip style</code>（忽略代码风格）。只要你让审查者去找毛病，它总能挑出<em>点什么</em>；要是每条意见都照单全改，最后往往多出一堆没必要的抽象层，以及针对根本不可能发生场景的测试。</div>
+
+  <h3 id="enforce-the-check-with-a-stop-hook">用 <code>Stop</code> 钩子强制执行检查</h3>
+  <p>把类型检查落成 <code>Stop</code> 钩子，在 <code>.claude/settings.json</code> 里只要几行配置。退出码 2 负责拦住收工动作；命令打印到 stderr 的内容会作为“为什么还不能停”的原因传回给 Claude，所以这里要把编译器输出重定向到 stderr：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.claude/settings.json</div>
+    <pre lang="en"><code>{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "pnpm tsc --noEmit 1&gt;&amp;2 || exit 2" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+  </div>
+
+  <p>想验证它有没有生效，让 Claude 故意做一个会破坏类型的改动：它不会直接收工，而是会拿到编译器报错并一路修到 <code>tsc</code> 通过为止。如果钩子在没有发生任何工具调用的情况下<a href="https://code.claude.com/docs/en/hooks#stop-input" target="_blank" rel="noopener">连续拦截 8 次停止</a>，Claude Code 会越过下一次拦截直接结束该轮。需要调高上限的话，可以设置环境变量 <a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener"><code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code></a>。</p>
+
+  <h2 id="enforce-the-rules-that-cant-have-exceptions">强制执行不容例外的规则</h2>
+
+  <div class="decision"><b>提示</b>凡是必须每次都执行的规矩，就做成钩子、拒绝规则或托管配置。<code>CLAUDE.md</code> 放的是指导方针，Claude 有权视情况判断某条方针当下不适用。</div>
+
+  <p>挑三条你现在大概写在 <code>CLAUDE.md</code> 里的规矩来看：<code>Never read .env</code>、<code>Always run the formatter after editing</code>、<code>Don't touch the migrations folder</code>。Claude 几乎每次都会照办。可针对那少数几条“几乎每次还不够、必须次次做到”的底线，请把它们请出 <code>CLAUDE.md</code>，写进由 Claude Code（运行框架）自己执行的配置里。从此以后，结果不再看模型记不记得、愿不愿意。</p>
+
+  <h3 id="enforce-steps-with-hooks">用钩子强制执行固定步骤</h3>
+  <p><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">钩子（Hooks）</a>会在 Claude 执行循环的固定节点自动跑起你指定的操作：工具调用前、工具调用后、Claude 尝试停下时、会话启动时，等等。它可以是：</p>
+  <ul>
+    <li>一条 shell 命令（最常见）</li>
+    <li>向某个 HTTP 接口发一次 POST 请求</li>
+    <li>调用你某台 MCP 服务器上的一个工具</li>
+    <li>一个 <a href="https://code.claude.com/docs/en/hooks#hook-handler-fields" target="_blank" rel="noopener"><code>prompt</code> 或 <code>agent</code> 钩子</a>，由模型来做决定</li>
+  </ul>
+  <p><code>prompt</code> 和 <code>agent</code> 钩子只是请<em>另一个模型</em>来拍板，所以同样不具备确定性。要做到真正的强制执行，请使用 <code>command</code>、<code>http</code> 或 <code>mcp_tool</code> 钩子，并在必要时加上 <a href="https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails" target="_blank" rel="noopener"><code>onFailure: "block"</code></a>——这样即便钩子本身崩溃或超时，动作也会被一并拦下。举个例子，面对负责扫描提交中是否夹带密钥的钩子，扫描器挂了时你肯定宁愿拦住提交，也不愿它未经检查直接放行。</p>
+  <p>下面是把代码格式化规则改成 <code>PostToolUse</code> 钩子的写法。每次 <code>Edit</code> 或 <code>Write</code> 之后它都会自动跑起来，Claude 记不记得这条规矩再也无关紧要，因为跑格式化的人压根不是它：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.claude/settings.json</div>
+    <pre lang="en"><code>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "f=$(jq -r '.tool_input.file_path') &amp;&amp; npx prettier --write --ignore-unknown \"$f\"" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+  </div>
+
+  <p>验证方式很简单：让 Claude 往一个 Prettier 负责格式化的文件里插一行缩进错乱的代码，保存下来的文件会自动被修整妥当。如果还想覆盖 Claude 通过 <code>sed -i</code> 这类 shell 命令改过的文件，可以<a href="https://code.claude.com/docs/en/hooks-guide#filter-hooks-with-matchers" target="_blank" rel="noopener">加一个扫描工作区变更文件的钩子</a>。</p>
+  <p>至于那条“不许碰 migrations 目录”的规矩，可以做成一个 <a href="https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files" target="_blank" rel="noopener"><code>PreToolUse</code> 钩子</a>，遇到 <code>migrations/</code> 下的路径直接返回退出码 2。直接告诉 Claude <code>write a hook that blocks edits to the migrations folder</code>，再用 <code>/hooks</code> 确认。若要连部分 shell 命令的修改也一并拦住，再补一条 <a href="https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover" target="_blank" rel="noopener"><code>Edit(./migrations/**)</code> 拒绝规则</a>。不过别走极端：钩子只留给<em>零</em>例外的规则，像 <code>Prefer named exports</code> 这种到处都有例外的偏好，老老实实留在 <code>CLAUDE.md</code> 里就好。</p>
+
+  <h3 id="limit-access-with-permission-rules-and-the-sandbox">用权限规则与沙盒限制访问范围</h3>
+  <p><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">权限规则（Permission rules）</a>决定 Claude 允许运行、读取和抓取哪些内容。<code>deny</code> 规则在所有权限模式下都有效——包括自动模式和 <code>bypassPermissions</code>——所以禁止读 <code>.env</code> 这条规矩正该放在这里：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.claude/settings.json</div>
+    <pre lang="en"><code>{
+  "permissions": {
+    "allow": ["Bash(pnpm tsc --noEmit)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
+  }
+}</code></pre>
+  </div>
+
+  <p>要测试 <code>deny</code> 规则，让 Claude 用 <code>Read</code> 工具打开 <code>.env</code>，Claude Code 会当场拦下这次调用。</p>
+  <p>权限规则匹配的是工具调用形式，无法洞悉背后的意图，因此有必要清楚它的边界在哪：</p>
+  <ul>
+    <li>Claude Code 也会把 <code>Read</code> 规则套用到<a href="https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover" target="_blank" rel="noopener">部分 Bash 命令</a>上，比如 <code>cat .env</code>。</li>
+    <li>但规则管不到一个在内部自己打开该文件的脚本。</li>
+    <li>针对某个域名的 <code>WebFetch</code> 拒绝规则拦不住 <code>curl</code> 访问同一域名，除非你开启了沙盒。</li>
+  </ul>
+  <p>想在操作系统层面卡死文件系统或网络访问，在会话里运行 <code>/sandbox</code> 开启<a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">沙盒（sandbox）</a>。它能在 macOS、Linux 和 WSL2 上约束 Claude 执行的 shell 命令，并且会自动<a href="https://code.claude.com/docs/en/sandboxing#permission-rules" target="_blank" rel="noopener">承接你的 <code>Read</code> 拒绝规则和 <code>WebFetch(domain:...)</code> 规则</a>。</p>
+  <p>默认情况下，命令在沙盒里被拦后，Claude 还可以请求退到沙盒外面重试一次，该请求会走正常权限审批流。在 <code>/sandbox</code> 的 <strong>Overrides</strong> 标签页里开启<a href="https://code.claude.com/docs/en/sandbox-setup#turn-off-the-retry-with-strict-sandbox-mode" target="_blank" rel="noopener">严格沙盒模式（Strict sandbox mode）</a>，即可关掉这项重试机制。</p>
+
+  <div class="warn"><b>警告</b>自动模式靠一个分类器模型来评判动作。它确实很擅长这件事，但只要涉及判断就有出错的可能。况且你可以调松它对风险的口径，你的组织也可能彻底关掉自动模式，所以“绝不允许”的硬规则必须写进拒绝规则或钩子里。</div>
+
+  <h3 id="choose-who-a-rule-applies-to">决定一条规则对谁生效</h3>
+  <p>规则写在哪个文件里，就决定了它管到谁：</p>
+  <ul>
+    <li><code>.claude/settings.local.json</code> 和 <code>~/.claude/settings.json</code> 只对你本人有效。每当你对某条命令点了 <strong>Yes, and don't ask again</strong>，Claude Code 就会把那条规则存进本地的 <code>settings.local.json</code>。</li>
+    <li><code>.claude/settings.json</code> 以及里面的钩子属于整个仓库。提交后，所有在这个仓库干活的人都会套用它。其中的 <code>deny</code> 规则立即生效；<code>allow</code> 规则要等每个人确认该目录的<a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder" target="_blank" rel="noopener">信任弹窗</a>后才启用；<a href="https://code.claude.com/docs/en/hooks#workspace-trust" target="_blank" rel="noopener">工作区信任状态</a>同样决定了仓库里的钩子何时开始在对方机器上运行。</li>
+    <li><a href="https://code.claude.com/docs/en/managed-settings" target="_blank" rel="noopener">托管配置（Managed settings）</a>属于整个组织。它来自管理控制台、MDM 或 <code>managed-settings.json</code> 文件，任何个人配置文件都无法覆盖，是安全团队落地策略的唯一稳妥位置。如果你负责配置它，请参阅<a href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener">为组织配置 Claude Code</a>。</li>
+  </ul>
+  <p>无论作用范围多大，强制规则的总数都应该保持精简。每多一条钩子或拒绝规则，就多一处偶尔误伤的隐患，也多一份长期维护负担。如果你哪天发现自己攒了四五十条，里面八成大多只是原本完全可以交给 Claude 自行权衡的偏好。</p>
+
+  <h2 id="change-a-default">按需调整默认配置</h2>
+
+  <div class="decision"><b>提示</b>在某项任务消耗的时间、token 或人工打断明显超出预期之前，默认配置完全够用，不必折腾。一旦真的超标，先在会话里跑 <code>/usage</code> 看钱和时间花在了哪。</div>
+
+  <p>每开一个新会话，系统已经替你定好了几件事：</p>
+  <ul>
+    <li>交互式终端和 VS Code 会话默认在自动模式下启动。</li>
+    <li>在大多数套餐和模型提供方上，默认以<a href="https://code.claude.com/docs/en/model-config#default-model-setting" target="_blank" rel="noopener">中等思考深度运行 Claude Opus 5.5</a>。</li>
+    <li>觉得有必要时，自动把活委派给子智能体。</li>
+    <li>随着对话变长，自动执行上下文压缩。</li>
+  </ul>
+  <p>平时你根本不用惦记这四件事。哪天某个任务真的花得比想象多，原因通常就出在这四项之一。</p>
+
+  <h3 id="change-the-permission-mode">切换权限模式</h3>
+  <p>权限光谱的两端各自都有代价：</p>
+  <ul>
+    <li><strong>手动模式（Manual mode）</strong>：每一次编辑和非只读命令都由你亲手审批。安全是安全，可点到第十次弹窗之后，人往往看都不看就直接点允许；而且你一离开键盘，整个任务就卡住不动了。</li>
+    <li><strong><code>bypassPermissions</code></strong>：除了 <code>deny</code> 和 <code>ask</code> 规则覆盖的项，其余一律放行。这种模式只适合跑在用完即弃的容器里。</li>
+  </ul>
+  <p><a href="https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode" target="_blank" rel="noopener">自动模式（Auto mode）</a>落在两者之间，也是交互式终端和 VS Code 会话<a href="https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in" target="_blank" rel="noopener">默认的启动模式</a>。Claude 干日常活时不再反复停下来等审批，每次动真格前由分类器模型按<a href="https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions" target="_blank" rel="noopener">固定顺序</a>把一道关。它重点盯防那些<a href="https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default" target="_blank" rel="noopener">换作真人也一定会喊停的操作</a>：</p>
+  <ul>
+    <li><code>curl | bash</code></li>
+    <li>生产环境部署与数据库迁移</li>
+    <li>覆盖他人工作的强制推送</li>
+    <li>向外部地址发送敏感数据</li>
+    <li>看上去受外部读取内容诱导、由不得你本意的动作</li>
+  </ul>
+  <p>自动模式拦下某项操作后，该记录会出现在 <code>/permissions</code> 的 <strong>Recently blocked</strong> 下，你可以在那里<a href="https://code.claude.com/docs/en/auto-mode-config#review-denials" target="_blank" rel="noopener">手动放行让 Claude 重试</a>。如果<a href="https://code.claude.com/docs/en/permission-modes#when-auto-mode-falls-back" target="_blank" rel="noopener">连续被拦 3 次</a>（或累计 20 次），自动模式会暂停并切回向你逐条询问。</p>
+  <p>同时，沙盒依然会约束<a href="https://code.claude.com/docs/en/sandbox-reference#what-runs-outside-the-sandbox" target="_blank" rel="noopener">它所包裹的 shell 命令</a>。</p>
+
+  <div class="note"><b>说明</b>你也可以直接在对话里说一句 <code>don't push until I've reviewed</code>（我审完之前别推送），分类器会<a href="https://code.claude.com/docs/en/permission-modes#boundaries-you-state-in-conversation" target="_blank" rel="noopener">把它当成拦截信号</a>。但它终究是模型在读对话记录，对话一压缩这句话就可能丢，所以真正要紧的底线还是要写进拒绝规则。</div>
+
+  <p>另一种常见烦恼正好相反：分类器一再拦住你日常工作里的正常操作。与其每次手动点放行，不如把它加进 <code>autoMode.allow</code>，或者在<a href="https://code.claude.com/docs/en/auto-mode-config" target="_blank" rel="noopener">自动模式配置</a>里用自然语言写明你信任哪些基础设施。这里写的是大白话而非匹配模式，而且 <a href="https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries" target="_blank" rel="noopener"><code>/auto-mode-setup</code></a> 可以根据你的项目和近期会话替你起草 <code>environment</code> 部分：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">~/.claude/settings.json</div>
+    <pre lang="en"><code>{
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: github.com/example-org and every repo under it",
+      "Trusted internal domains: *.internal.example.com"
+    ],
+    "allow": [
+      "$defaults",
+      "Deploying to the staging namespace is fine, it's isolated from production and resets nightly"
+    ]
+  }
+}</code></pre>
+  </div>
+
+  <div class="warn"><b>警告</b><p>在你设置的每个列表里都务必保留 <code>"$defaults"</code>，否则你写进去的条目会<a href="https://code.claude.com/docs/en/auto-mode-config#override-the-block-and-allow-rules" target="_blank" rel="noopener">直接替换</a>而非追加内置规则，可能导致 <code>environment</code> 里的内置上下文、<code>allow</code> 里的默认豁免，以及 <code>soft_deny</code> 里对强制推送和生产部署的拦截全部失效。</p><p>另外，<code>autoMode</code> 块必须写在 <code>~/.claude/settings.json</code> 里，不能写在项目配置里——分类器会忽略项目配置中的 <code>autoMode</code>。</p></div>
+
+  <p>如果你更习惯在每次编辑或命令执行前亲眼过目，可以在会话里按 <code>Shift+Tab</code> 循环切换权限模式（含手动模式），或在启动时传入 <code>claude --permission-mode manual</code>。要是手动模式弹窗太频繁，跑一遍 <code>/fewer-permission-prompts</code>，它会扫描你最近的会话记录，挑出高频只读 Bash 和 MCP 调用加入 <code>.claude/settings.json</code> 的允许清单。</p>
+
+  <h3 id="change-the-model-and-effort">调整模型与思考深度</h3>
+  <p><a href="https://code.claude.com/docs/en/model-config#adjust-effort-level" target="_blank" rel="noopener">思考深度（Effort）</a>是控制 Claude 思考时长的主开关，取代了过去大家在提示词里反复叮嘱的大部分套话。Claude Fable 5.2、Opus 5.5、Sonnet 5.5 和 Haiku 5.5 默认都处于 <code>medium</code>，应付范围清晰的日常功能开发绰绰有余。会话里用 <code>/effort</code> 调档的常见时机如下：</p>
+  <ul>
+    <li>遇到成败系于容易忽略的细节时，用 <code>/effort high</code> 或 <code>/effort xhigh</code> 往上调：比如排查别人代码里的 bug、定位时好时坏的不稳定测试，或者做数据结构变更时需要翻出每一处旧结构读取点。调高后 Claude 会在作答前检查更多边界情况并多做自我验证，多花的时间和 token 正是用在这里。</li>
+    <li>当你和 Claude 快速来回迭代、每一步结果都会亲眼审查时，用 <code>/effort low</code> 往下调：比如头脑风暴、搭个初版草稿、跨几个文件做重命名。Claude 响应更快，既然每步都由你掌舵，额外深思除了拉长等待时间外帮不上多少忙。</li>
+    <li>把 <code>max</code> 留给那些你想放手让 Claude 独自啃下来的硬骨头，比如深挖一处安全漏洞。日常任务开 <code>max</code> 反而容易想过头，花得更多，答案却未必比 <code>high</code> 强。</li>
+    <li>如果整段常规工作里只有下一条消息格外棘手，不必改全局档位，直接在那条提示词里写上 <a href="https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning" target="_blank" rel="noopener"><code>ultrathink</code></a> 即可。</li>
+  </ul>
+  <p>模型选择方面，默认的 Opus 5.5 能胜任绝大多数编码任务，日常常规活换 Sonnet 更省钱。想用 <a href="https://code.claude.com/docs/en/model-config#work-with-fable" target="_blank" rel="noopener">Claude Fable 5.2</a>，运行 <code>/model fable</code>。Haiku 则很适合给干简单活的子智能体用。各套餐与模型提供方的完整清单见<a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">模型配置文档</a>。</p>
+
+  <h3 id="know-what-subagents-cost">了解子智能体的代价</h3>
+  <p>Claude 会自主把部分工作委派给<a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">子智能体（subagents）</a>：</p>
+  <ul>
+    <li>大范围代码库检索交给内置的 Explore 智能体。</li>
+    <li>开启 fork 模式时（默认开启），支线任务会被<a href="https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation" target="_blank" rel="noopener">分叉出去执行</a>。</li>
+    <li>它拉起的子智能体默认在后台跑，不阻塞主对话继续往前走。</li>
+  </ul>
+  <p>这些机制你很少需要手动开口要求，但值得弄明白它带来了什么、又要付什么代价。</p>
+  <p>子智能体在下面四种场景里特别划算：</p>
+  <ul>
+    <li>同时跑多块互不依赖的工作，缩短整体耗时</li>
+    <li>把大段嘈杂输出（比如全量测试日志或大范围检索结果）挡在主对话之外，避免它们在接下来的整场会话里一直跟着占上下文</li>
+    <li>换一个没看过写代码过程的独立审查者</li>
+    <li>给某项任务配更少的工具权限，比如一个只读不能改的审查者</li>
+  </ul>
+  <p>它的代价主要是 token：每个子智能体都会发出自己独立的请求，计入和你主对话相同的总用量。有时还会多花时间——一个全新子智能体得从头收集你主对话里早已掌握的上下文，结果可能比直接在当前对话里动手<em>更慢</em>。</p>
+  <p>而且默认跑的是同一个模型（或更小的模型）去解同一道题。你买到的是并行度和一双没带偏见的新眼睛，并不能凭空买出更聪明的答案。</p>
+  <p>想省下子智能体的开销，可以这样做：</p>
+  <ul>
+    <li>如果子智能体干的是简单活（比如收集引用了某个模块的全部文件、检查文档死链），在它的定义里设上 <a href="https://code.claude.com/docs/en/sub-agents#choose-a-model" target="_blank" rel="noopener"><code>model: haiku</code></a>。这种活儿用不着大模型，Haiku 单次请求便宜得多。</li>
+    <li>要求子智能体只返回简短摘要，免得二十条结果回传进来照样把主上下文撑满。</li>
+    <li>用 <code>/usage</code> 查看各类子智能体占了多少份额，一眼就能分清哪些物有所值。</li>
+    <li>在 <code>.claude/agents/</code> 里定义自定义子智能体时，只给它 <code>tools: Read, Grep, Glob</code>。这样它就成了一个绝对无法改文件的审查者——这项限制由 Claude Code 强制执行，远比在提示词里口头叮嘱靠谱。</li>
+  </ul>
+  <p>这样的审查者只要一份短短的文件 <code>.claude/agents/reviewer.md</code>：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.claude/agents/reviewer.md</div>
+    <pre lang="en"><code>---
+name: reviewer
+description: Reviews changed files against the spec they were built from. Use after implementing a feature, before opening the PR.
+tools: Read, Grep, Glob
+---
+You're reviewing code you didn't write. Compare the changed files against the spec you're given,
+check that every requirement is implemented and the listed edge cases have tests,
+and report only the gaps that affect correctness. Skip style.</code></pre>
+  </div>
+
+  <p>对 Claude 说一句 <code>have the reviewer compare the rate limiter against SPEC.md</code>，缺口清单就会传回你的主会话，Claude 直接接着修。</p>
+
+  <h3 id="keep-cost-and-context-down">控制成本与上下文规模</h3>
+  <p>当前大多数模型都拥有 1M token 的上下文窗口，写满前还会<a href="https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds" target="_blank" rel="noopener">自动压缩</a>，你几乎很难再把上下文撑爆。但你依然会为不需要的历史上下文<em>付钱</em>。每次请求都要把整段对话重新送一遍，如果一个会话里先后塞了三件毫不相干的任务，做第四件任务时每一轮都得把前三件重读一遍——<a href="https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session" target="_blank" rel="noopener">缓存还热的时候享折扣价</a>，一旦缓存过期就按全价计费。</p>
+  <p>排查开销，第一站永远是 <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener"><code>/usage</code></a>。在 Pro、Max、Ultra、Team 和 Enterprise 方案下，它会按技能、子智能体、插件和 MCP 服务器拆解你的用量；一旦长上下文或频繁缓存未命中这类模式占到总用量的 10% 以上，还会直接亮标提醒。查清之后，常用的降本办法有三招：</p>
+  <ul>
+    <li>在不同任务之间顺手跑 <code>/clear</code>。它分文不花，能让下一个任务彻底甩掉上一个任务的历史包袱。运行 <code>/clear oauth-migration</code> 还能顺便给刚离开的会话起个名字，方便日后找回来接着聊。</li>
+    <li>带重点地运行 <code>/compact</code>，比如 <code>/compact keep the API changes and the test commands</code>。注意在长会话里，<code>/compact</code> 本身也是一笔不小的请求（它要通读整段对话才能总结），尤其在缓存已经过期之后更贵。</li>
+    <li>留神后台持续运行的活：<code>/loop</code>、每轮触发的 <code>/goal</code> 校验以及 Claude 自己拉起的子智能体，哪怕你手没敲键盘，它们也照样在发请求。</li>
+  </ul>
+
+  <div class="note"><b>说明</b><p><a href="https://code.claude.com/docs/en/prompt-caching" target="_blank" rel="noopener">提示词缓存（prompt cache）</a>在订阅制下大约保留 1 小时，在 API Key、第三方云厂商或用量额度下保留 5 分钟；子智能体除非单独调整，否则也是 5 分钟。</p><p>在 1 小时缓存机制下，超过约 200K token 且闲置下来的会话会在缓存即将过期前自动压缩，所以你吃顿午饭回来是从摘要接着聊的。但如果你根本不需要旧历史，直接开新会话依然更省钱。</p></div>
+
+  <h2 id="steer-the-session">随时引导和纠偏会话</h2>
+
+  <div class="decision"><b>提示</b>盯紧开场第一分钟，Claude 一跑偏立刻按 <code>Esc</code>；如果同一个地方连纠两次还是不对，直接 <code>/clear</code> 重写一条更清楚的提示词，别去纠第三次。</div>
+
+  <p>再完备的配置，也替代不了开场第一分钟盯着看一眼、发现苗头不对立马介入。用来纠偏的按键和命令拢共就几个，值得记熟：</p>
+  <ul>
+    <li><code>Esc</code>：中途叫停 Claude，同时保留到此刻为止的全部进展，方便你立刻改方向而不丢活。</li>
+    <li><code>/rewind</code>（或在空输入框里连按两次 <code>Esc</code>）：打开<a href="https://code.claude.com/docs/en/checkpointing#rewind-and-summarize" target="_blank" rel="noopener">回退菜单</a>，可以把代码、对话或两者一起滚回到更早的某个提示词节点。有了它，先大胆试激进方案、不行再回退几乎零风险；同一个菜单还能把变得陈旧的一段对话压缩成摘要。</li>
+    <li><code>/clear</code>：推倒重来。要是同一件事你纠正了两次还没改对，硬着头皮纠第三次，多半只是给原本就已经塞满两次失败尝试的对话再添乱，Claude 每一轮还得重读那些弯路。几乎每次都是 <code>/clear</code> 外加一条吸收了教训的新提示词更管用。</li>
+  </ul>
+
+  <div class="warn"><b>警告</b>检查点（checkpoints）只覆盖主对话里 Claude 用自身文件工具编辑过的文件，仅由 Bash 命令改动的文件<a href="https://code.claude.com/docs/en/checkpointing#bash-command-changes-not-tracked" target="_blank" rel="noopener">不会被回退还原</a>。检查点是 Git 的搭档，替代不了 Git。</div>
+
+  <p>另外还有两个趁手的小工具：<a href="https://code.claude.com/docs/en/interactive-mode#side-questions-with-%2Fbtw" target="_blank" rel="noopener"><code>/btw</code></a> 可以随手问一个顺带问题而不污染对话历史；跨几天的大活，在会话里用 <code>/rename oauth-migration</code> 起个名字，回头在终端里跑 <a href="https://code.claude.com/docs/en/sessions#resume-by-session-id-or-name" target="_blank" rel="noopener"><code>claude --resume oauth-migration</code></a> 就能原样接上（含全部检查点），<code>claude --continue</code> 则直接续接最近一次会话。</p>
+
+  <h2 id="let-claude-run-without-you">让 Claude 无人值守运行</h2>
+
+  <div class="decision"><b>提示</b>放手让任务无人值守跑起来之前，先确认三件事：它知道什么算完成、能自己验证结果、只能碰该碰的东西。再设好轮数或费用上限，最后留一个人把关结果。</div>
+
+  <p>这篇文档里的每一条建议，在你人不在电脑前时分量都会更重几分。你在旁边看着时，Claude 少了一两条背景信息不算大事，来回一两句话你就补上了；可要是临睡前发出去的后台任务，夜里没人提醒它，第二天早上醒来才发现它照着错误假设干了一整宿。</p>
+  <p>每次把具体任务交给无人值守会话前，对照这份五问清单过一遍：</p>
+  <ol>
+    <li><strong>它知道什么算完成吗？</strong>一个目标条件、一份规格文档，或者一条必须跑绿的失败测试。</li>
+    <li><strong>它能自查工作成果吗？</strong>测试套件、<code>Stop</code> 钩子，或者某种审查步骤。</li>
+    <li><strong>它被允许触碰什么？</strong>权限规则、<code>dontAsk</code>、沙盒、独立 worktree，以及允许它推送的那一个分支。</li>
+    <li><strong>什么机制能让它停下来？</strong><code>--max-turns</code>、<code>--max-budget-usd</code> 或账户消费上限。</li>
+    <li><strong>结果去向哪里，最后谁签字放行？</strong>提交 PR、发表评论或输出摘要，再由真人批准合并、部署或任何不可逆操作。</li>
+  </ol>
+  <p>只要开跑，Claude 就能把一项长任务从头扛到尾。留给你自己的三件事分别是：按下启动键、定义这一次的“完成标准”，以及在终点点头合并。</p>
+
+  <h3 id="run-claude-from-a-script">在脚本里运行 Claude</h3>
+  <p><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener"><code>claude -p "prompt"</code></a> 跑完一次就退出，正是把 Claude Code 嵌进 CI 任务、Git 钩子和 shell 循环里的标准用法。</p>
+  <p>放进脚本里时，通常还需要顺手带上几个参数：</p>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/headless#start-faster-with-bare-mode" target="_blank" rel="noopener"><code>--bare</code></a>：跳过仓库和用户主目录下的钩子、技能、MCP 服务器和 <code>CLAUDE.md</code>，启动更快、行为更干净。注意 bare 模式不使用 claude.ai 登录态，你需要配置 <code>ANTHROPIC_API_KEY</code>、在 <code>--settings</code> 文件里传入 <a href="https://code.claude.com/docs/en/settings-reference#apikeyhelper" target="_blank" rel="noopener"><code>apiKeyHelper</code></a>，或使用云厂商凭据。</li>
+    <li><code>--append-system-prompt</code>、<code>--mcp-config</code> 和 <code>--settings</code>：显式传入这次运行<em>确实</em>需要的配置。注意通过 <code>--settings</code> 传入的钩子<a href="https://code.claude.com/docs/en/headless#start-faster-with-bare-mode" target="_blank" rel="noopener">在 <code>--bare</code> 下不会执行</a>，如果任务依赖钩子就别加 <code>--bare</code>。</li>
+    <li><code>--allowedTools</code> 预先放行所需工具，再配 <a href="https://code.claude.com/docs/en/permission-modes#allow-only-pre-approved-tools-with-dontask-mode" target="_blank" rel="noopener"><code>--permission-mode dontAsk</code></a>，把其他原本会弹窗询问的调用一律直接拒绝。</li>
+    <li><code>--output-format json</code> 输出单个便于脚本解析的结果对象；<code>stream-json</code> 搭配 <code>--verbose</code> 则按事件实时流式输出。</li>
+  </ul>
+  <p>把这些拼在一起，脚本大概长这样：</p>
+
+  <div class="code-wrap">
+    <pre lang="en"><code>for file in $(cat files.txt); do
+  claude --bare -p "Migrate $file to the new logger API and commit. Reply OK or FAIL." \
+    --allowedTools "Read,Edit,Bash(git add *),Bash(git commit *)" \
+    --permission-mode dontAsk \
+    --max-turns 20
+done</code></pre>
+  </div>
+
+  <p>每次运行结束，Claude 会回复 <code>OK</code> 或 <code>FAIL</code>；撞上轮数上限则会以错误码退出。先拿三个文件试水，看清会出什么岔子、调顺提示词，再放开跑全量。</p>
+  <p><code>-p</code> 同样支持自动模式，只要传入 <code>--permission-mode auto</code>。不过在非交互运行里，分类器拦下某一步时只是拒绝那一次操作，Claude 会继续往下走，连续被拦也不会像在终端里那样暂停等你介入。依赖它之前，务必先读一遍<a href="https://code.claude.com/docs/en/permission-modes#repeated-block-thresholds" target="_blank" rel="noopener">非交互模式下的连续拦截阈值规则</a>。</p>
+
+  <h3 id="start-runs-on-a-schedule-or-an-event">按定时任务或事件触发运行</h3>
+  <p>任务一旦起跑，后面的事 Claude 自己能扛住。它唯一办不到的就是决定“什么时候该<em>启动</em>”，所以总得有东西去拉起它：你本人、一个定时器，或者某个外部事件（比如 CI 挂了、新开了 PR）。</p>
+  <p>在已经打开的会话里，用 <a href="https://code.claude.com/docs/en/scheduled-tasks#run-a-prompt-repeatedly-with-%2Floop" target="_blank" rel="noopener"><code>/loop</code></a> 就能按固定间隔重复执行一条提示词：</p>
+
+  <div class="code-wrap">
+    <pre><code>/loop 15m check CI on this branch, and if it's red pull the failing job's log, fix it and push</code></pre>
+  </div>
+
+  <p>每一次循环都会给当前会话追加一轮对话，所以别在已经很长的会话里挂着 <code>/loop</code>。凡是需要合上笔记本盖子照常跑的任务，用 <a href="https://code.claude.com/docs/en/routines#create-from-the-cli" target="_blank" rel="noopener"><code>/schedule</code></a> 创建一个按时触发的<a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">云端定时任务（cloud scheduled task）</a>。它需要 claude.ai 登录态，不支持 API Key。你还可以直接让 Claude 帮你配 GitHub 事件触发器，或者前往 <a href="https://claude.ai/code/routines" target="_blank" rel="noopener">claude.ai/code/routines</a> 配置 API 触发器。</p>
+
+  <div class="warn"><b>警告</b>把云端定时任务放手挂到后台之前，先给 <code>main</code> 分支加上一条<a href="https://code.claude.com/docs/en/routines#repositories-and-branch-permissions" target="_blank" rel="noopener">任务无法绕过的 GitHub 分支保护规则</a>。任何新配的自动化任务，头几次运行都亲自盯着看一遍，确认无误再彻底放手。</div>
+
+  <h3 id="run-sessions-in-parallel">并行运行多个会话</h3>
+  <p>手头有几项独立工作要同时推进时，给每一项各自配一份检出目录，免得彼此改动撞车。<a href="https://code.claude.com/docs/en/worktrees#start-claude-in-a-worktree" target="_blank" rel="noopener"><code>claude -w feature-auth</code></a> 会在新的 Git worktree 里启动会话，<a href="https://code.claude.com/docs/en/desktop#work-in-parallel-with-sessions" target="_blank" rel="noopener">桌面端 App</a> 可以把多个这类会话并排跑起来，而<a href="https://code.claude.com/docs/en/claude-code-on-the-web" target="_blank" rel="noopener">云端会话</a>则直接把它们放到云上跑，不占你本机资源。</p>
+  <p>由于 worktree 是一份全新检出，被 Git 忽略的文件（如 <code>.env</code>）默认不在里面，依赖也还没装。针对被忽略的文件，在仓库根目录建一份 <a href="https://code.claude.com/docs/en/worktrees#copy-gitignored-files-into-worktrees" target="_blank" rel="noopener"><code>.worktreeinclude</code></a>（语法与 <code>.gitignore</code> 相同），把需要的文件列出来，Claude Code 每次建 worktree 时都会自动拷贝进去：</p>
+
+  <div class="code-wrap">
+    <div class="code-file">.worktreeinclude</div>
+    <pre lang="en"><code>.env
+.env.local
+config/dev-credentials.json</code></pre>
+  </div>
+
+  <p>只放小文件，因为它是复制而不是软链接——把 <code>node_modules</code> 写进去的话，每开一个 worktree 都会完整复制一份。大目录请改用 <a href="https://code.claude.com/docs/en/settings-reference#worktree-symlinkdirectories" target="_blank" rel="noopener"><code>worktree.symlinkDirectories</code></a>，或者在 <code>CLAUDE.md</code> 里写明安装命令，让 Claude 进到新检出目录后自己装。</p>
+  <p>这些 worktree 你大多不用亲手善后：</p>
+  <ul>
+    <li>退出一个未命名的 worktree 会话时，只要 <code>git status</code> 干净且没有新提交，Claude Code 可以<a href="https://code.claude.com/docs/en/worktrees#clean-up-worktrees" target="_blank" rel="noopener">自动清理它通过 Git 创建的 worktree</a>。若仍有改动，或者你用 <a href="https://code.claude.com/docs/en/sessions#name-your-sessions" target="_blank" rel="noopener"><code>-n</code> 或 <code>/rename</code></a> 给会话起过名字，它会先征求你的意见。</li>
+    <li>子智能体和后台会话遗留下来的空 worktree，只要超过 <code>cleanupPeriodDays</code> 且未包含未保存的工作，也会<a href="https://code.claude.com/docs/en/worktrees#clean-up-subagent-and-background-session-worktrees" target="_blank" rel="noopener">自动清理</a>。</li>
+  </ul>
+
+  <div class="note"><b>说明</b>通过 <code>claude -p --worktree</code> 启动的会话跑完直接退出、不会弹窗询问，需要你自己清理：运行 <code>git worktree remove &lt;path&gt;</code>；如果 Git 提示该 worktree 已锁定而拒绝删除，先执行 <code>git worktree unlock &lt;path&gt;</code>。</div>
+
+  <p>遇到横跨几十个文件的大规模机械重构，跑一句 <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener"><code>/batch migrate every handler to the v2 response helpers</code></a>，它会把工作拆成 5 到 30 个单元并先向你展示计划；你批准后，每个单元各自拿一个 worktree 并行干完，最后开 PR 或汇报结果。在终端里运行 <a href="https://code.claude.com/docs/en/agent-view" target="_blank" rel="noopener"><code>claude agents</code></a>（研究预览阶段），可以在一个界面里总览本机后台正在运行的全部会话。</p>
+  <p>开第二个会话也是门槛最低的独立审查方式：第一个会话写限流器，第二个会话直接审查 <code>@src/middleware/rateLimiter.ts</code>（它没看过写的过程），你把挑出的问题贴回第一个会话去修。思路和 <code>/code-review</code> 一脉相承，只不过由你来传递消息。</p>
+
+  <h2 id="what-you-can-stop-doing">哪些老做法现在可以放下了</h2>
+  <p>下面这些建议在当年写下时全都有道理。它们大多是在替当时的模型能力短板打补丁，而如今模型早已追上来了。如果其中几条你还习惯性地沿用着，这里说明为什么现在可以放心放手：</p>
+
+  <div class="tbl">
+    <table>
+      <caption>可以停止沿用的旧习惯及原因</caption>
+      <thead>
+        <tr><th scope="col">旧建议</th><th scope="col">为什么不再需要</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">上下文窗口是最大瓶颈，必须时刻激进管理</th><td>当前大多数模型都有 1M token 窗口且会自动压缩，很少再撑爆上下文。但切换任务时依然值得跑 <code>/clear</code>，聚焦的上下文能换来更好的回答，也更省钱。</td></tr>
+        <tr><th scope="row">Claude 老漏掉某条指令，就加上 <code>IMPORTANT</code> 或全大写</th><td>老模型偶尔吃这一套；新模型读平实句子就能照办，拼命加感叹和全大写反而会让它把规则套用得过宽。真正不能变通的规矩，改做成钩子或拒绝规则；如果那一行被长文件淹没了，该做的是把文件写短。</td></tr>
+        <tr><th scope="row">用子智能体保护主上下文窗口</th><td>上下文写满已经很少成为瓶颈。子智能体在并行提速、隔离嘈杂输出、独立审查上依然好用，只是每次调用都要多付一份 token。</td></tr>
+        <tr><th scope="row">把任务委派给子智能体以求更聪明的答案</th><td>把同一道题转手交给子智能体并不会让答案变聪明。请一个全新审查者确实管用，但那是因为它没看过你原本的推理过程，和单纯把活转包出去是两回事。</td></tr>
+        <tr><th scope="row">在提示词里写 <code>think hard</code>、<code>think harder</code>、<code>be thorough</code></th><td>现在由思考深度（effort）控制这件事。那些词只是普通文本，只能在当前档位内微调，拉不破档位上限。不过 <code>ultrathink</code> 依然有效：它能在不改全局设置的前提下，只对当前这一轮请求更深度的推理。</td></tr>
+        <tr><th scope="row">反复叮嘱 Claude“继续做”“循环到完成”“别偷懒”</th><td>当前模型面对明确达成的任务通常会自觉做到底，加这些催促更容易让它画蛇添足，未必能治卡住。给它一项可验证的检查则完全不同，依然非常值得做。万一真提前停住了，回一句 <code>continue</code>；无人值守的任务交给 <code>/goal</code> 或 <code>Stop</code> 钩子强制执行。</td></tr>
+        <tr><th scope="row">在 <code>CLAUDE.md</code> 里详述系统架构和目录结构</th><td>Claude 自己会读仓库。只写仓库里没有的信息。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>往后，如果本页里的哪条建议用着用着也开始让人觉得像在白忙活，八成就是它该搬进这张表里的时候了。</p>
+
+  <h2 id="related-resources">相关资源</h2>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Claude Code 工作原理</a>：执行循环、内置工具，以及启动时加载的内容</li>
+    <li><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">深入了解上下文窗口</a>：会话里哪些东西占空间、各自何时加载</li>
+    <li><a href="https://code.claude.com/docs/en/features-overview" target="_blank" rel="noopener">扩展 Claude Code</a>：在技能、钩子、MCP、子智能体与插件之间如何选型</li>
+    <li><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">选择权限模式</a>与<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">配置权限规则</a></li>
+    <li><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">高效管理使用成本</a></li>
+    <li><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">以编程方式运行 Claude Code</a>与<a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">使用云端定时任务实现自动化</a></li>
+    <li>面向团队负责人与管理员：<a href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener">为组织配置 Claude Code</a></li>
+  </ul>
+
+  <h2 id="method-and-sources">方法与来源</h2>
+  <p>本页为 Claude Code 官方文档《Best practices for Claude Code》的完整中文译稿，抓取与译制日期为 2026-12-17。译文以官方提供的规范 Markdown 源为基础，并对照在线 HTML 页面确认了章节锚点与无 <code>.md</code> 后缀的网页直链，完整保留全部 9 个二级标题、18 个三级标题、3 张对比表、19 处提示/说明/警告框、15 段配置与命令示例以及全部 88 个去重后的站内文档链接。</p>
+  <p>翻译遵循忠实原意、术语前后一致的原则：文件配置块、JSON 片段、Bash 命令与系统关键词（如 <code>ultrathink</code>、<code>--bare</code>、<code>dontAsk</code>、<code>$defaults</code>）按原样保留，以确保直接复制到终端或配置文件时语法准确无误。</p>
+  <ol class="sources">
+    <li id="src-1">Anthropic，《Best practices for Claude Code》，Claude Code Docs（取样日 2026-12-17），<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com/docs/en/best-practices</a></li>
+    <li id="src-2">Anthropic，同页规范 Markdown 源，<a href="https://code.claude.com/docs/en/best-practices.md" target="_blank" rel="noopener">code.claude.com/docs/en/best-practices.md</a></li>
+    <li id="src-3">Anthropic，《Claude Code Docs 总索引》，<a href="https://code.claude.com/docs/llms.txt" target="_blank" rel="noopener">code.claude.com/docs/llms.txt</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

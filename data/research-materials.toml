@@ -1333,3 +1333,16 @@ year = "2026"
 description = "长时运行编程会话的引导精简、自动审批与拒绝规则、沙盒与云端隔离、强制校验与多会话编排实践中文全译。"
 original_url = "https://claude.dev/blog/rethinking-claude-code-best-practices/"
 research_url = "/research/rethinking-claude-code-best-practices/"
+
+[[materials]]
+slug = "claude-code-best-practices"
+title = "Claude Code 最佳实践"
+subtitle = ""
+author = "Claude Code Docs"
+category = "report"
+tags = ["AI", "Tools", "Tech"]
+date = "2026-12-17T07:28:57+08:00"
+year = "2026"
+description = "官方文档全译：确定性与非确定性指令、上下文精简、自我校验、权限与沙盒、默认配置调优及无人值守实践。"
+original_url = "https://code.claude.com/docs/en/best-practices"
+research_url = "/research/claude-code-best-practices/"

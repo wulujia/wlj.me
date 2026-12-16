@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- 新增资料页《Claude Code 最佳实践》，`static/research/claude-code-best-practices/index.html`。官方文档全译：确定性与非确定性指令、上下文精简、自我校验、权限与沙盒、默认配置调优及无人值守实践。
 - 新增资料页《重新思考 Claude Code 最佳实践》，`static/research/rethinking-claude-code-best-practices/index.html`。长时运行编程会话的引导精简、自动审批与拒绝规则、沙盒与云端隔离、强制校验与多会话编排实践中文全译。
 - 新增资料页《推理小说写作：从入门到精通》，`static/research/mystery-writing-guide/index.html`。推理小说由什么组成、有哪些流派和诡计套路，以及新手从第一篇短篇开始的十个练习步骤，附示例案件、线索表和书单。
 
