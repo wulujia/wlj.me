@@ -3,6 +3,7 @@
 ## 2026-12-16
 
 - 新增资料页《任天堂深度调研：激进实验史、Timing 机制、Don't List 与一手资料清单》，`static/research/nintendo-deep-research-2026/index.html`。结合截至 2026 财年的公开财报、股东大会问答、官方访谈与史料考据，拆解任天堂的早期激进实验、Timing 管理机制、Don't List 不做清单与一手研究资料清单。
+- 新增资料页《让软件插件随装随拆：论文通俗导读》，`static/research/spatiotemporal-composability/index.html`。用初中生能看懂的话，讲论文 A Programming Paradigm for Spatiotemporal Composability（arXiv:2608.25512）：插件怎样随装随拆、拆得干净。
 
 ## 2026-12-15
 
