@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- 新增资料页《推理小说写作：从入门到精通》，`static/research/mystery-writing-guide/index.html`。推理小说由什么组成、有哪些流派和诡计套路，以及新手从第一篇短篇开始的十个练习步骤，附示例案件、线索表和书单。
+
 ## 2026-12-16
 
 - 新增资料页《任天堂深度调研：激进实验史、Timing 机制、Don't List 与一手资料清单》，`static/research/nintendo-deep-research-2026/index.html`。结合截至 2026 财年的公开财报、股东大会问答、官方访谈与史料考据，拆解任天堂的早期激进实验、Timing 管理机制、Don't List 不做清单与一手研究资料清单。

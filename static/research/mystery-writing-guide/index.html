@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推理小说写作：从入门到精通</title>
+<meta name="description" content="推理小说由什么组成、有哪些流派和诡计套路，以及新手从第一篇短篇开始的十个练习步骤，附示例案件、线索表和书单。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/mystery-writing-guide/">
+<style>
+/* Clue IDs in the clue table; wider date column for step labels. */
+.clue { font-family: var(--font-mono); font-size: 13px; color: var(--acc-ink); white-space: nowrap; }
+.timeline.steps li { grid-template-columns: 9ch 1fr; }
+.nowrap-rows th[scope="row"] { white-space: nowrap; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#s1">一、推理小说由什么组成</a>
+        <ul>
+          <li><a href="#s1-1">1.1 三个问题</a></li>
+          <li><a href="#s1-2">1.2 公平原则</a></li>
+          <li><a href="#s1-3">1.3 推理、悬疑和惊悚的区别</a></li>
+        </ul>
+      </li>
+      <li><a href="#s2">二、流派地图</a>
+        <ul>
+          <li><a href="#s2-1">2.1 一条时间线</a></li>
+          <li><a href="#s2-2">2.2 主要流派对照</a></li>
+          <li><a href="#s2-3">2.3 叙述性诡计：一种跨流派的手法</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">三、诡计和套路</a>
+        <ul>
+          <li><a href="#s3-1">3.1 八类常见诡计</a></li>
+          <li><a href="#s3-2">3.2 误导的四种做法</a></li>
+          <li><a href="#s3-3">3.3 已经用滥的套路</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">四、写作方法：倒着设计</a>
+        <ul>
+          <li><a href="#s4-1">4.1 设计顺序</a></li>
+          <li><a href="#s4-2">4.2 示例案件《干伞》</a></li>
+          <li><a href="#s4-3">4.3 线索表</a></li>
+          <li><a href="#s4-4">4.4 嫌疑人和侦探</a></li>
+          <li><a href="#s4-5">4.5 解答章</a></li>
+          <li><a href="#s4-6">4.6 猜凶手测试</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">五、新手入门：十个步骤</a>
+        <ul>
+          <li><a href="#s5-1">5.1 步骤</a></li>
+          <li><a href="#s5-2">5.2 拆书表</a></li>
+          <li><a href="#s5-3">5.3 短篇的五段结构</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">六、从入门到精通的四个阶段</a></li>
+      <li><a href="#s7">七、新手常犯的错误</a></li>
+      <li><a href="#s8">八、书单</a></li>
+      <li><a href="#s9">九、方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<h1>推理小说写作：从入门到精通</h1>
+<p class="lede">这份指南给第一次写推理小说的人。它讲推理小说由什么组成、有哪些流派和诡计套路，以及从第一篇短篇开始的练习顺序。</p>
+<p class="meta">写作指南 · 2026-12-17</p>
+</header>
+<section class="summary" aria-label="摘要">
+    <p>推理小说的核心是作者和读者的一份约定：真相在结尾揭开，揭开真相需要的线索在前文都给过读者。</p>
+    <p>写法要倒着来。先定真相，再写案件真实发生的时间线，最后决定线索按什么顺序、用什么伪装交给读者。</p>
+    <p>新手的第一步：拆解 5 本不同流派的经典，然后写一篇 8,000 字以内、只有一个核心诡计的短篇，再找 3 个人做猜凶手测试。</p>
+  </section>
+
+  <h2 id="s1">一、推理小说由什么组成</h2>
+  <p>一篇推理小说有三样东西：一个谜面（发生了什么怪事），一个谜底（真相），和一条从谜面走到谜底的推理路线。读者的乐趣来自两处：自己试着走这条路线，和看侦探走完以后回头发现线索一直摆在眼前。</p>
+
+  <h3 id="s1-1">1.1 三个问题</h3>
+  <p>每个案子都在回答下面三个问题中的一个或几个。动笔前先定下你的故事主要回答哪一个，它决定了诡计放在哪里。</p>
+  <div class="tbl">
+    <table class="nowrap-rows">
+      <caption>推理小说的三个核心问题</caption>
+      <thead><tr><th scope="col">英文叫法</th><th scope="col">问题</th><th scope="col">悬念放在</th><th scope="col">典型流派</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Whodunit</th><td>凶手是谁</td><td>嫌疑人之间</td><td>古典本格、暴风雪山庄</td></tr>
+        <tr><th scope="row">Howdunit</th><td>凶手怎么做到的</td><td>手法：密室、不在场证明</td><td>密室推理、新本格</td></tr>
+        <tr><th scope="row">Whydunit</th><td>凶手为什么这么做</td><td>动机和人物过去</td><td>社会派</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>新手最好只让一个问题当主角。“凶手是谁”“怎么做到”“为什么”同时都要很惊人，短篇的篇幅装不下。</p>
+
+  <h3 id="s1-2">1.2 公平原则</h3>
+  <p>推理小说和读者之间有一条基本规则：侦探知道的关键信息，读者也要能看到。侦探在解答时才拿出一条读者从没见过的证据，读者会觉得被骗。</p>
+  <p>20 世纪 20 年代末，这条规则被写成了条文。1928 年，美国作家范达因在《美国杂志》发表“推理小说二十条规则”<sup><a href="#src-2">2</a></sup>。1929 年，英国作家罗纳德·诺克斯写了“推理十诫”，其中两条是：秘密房间或秘密通道最多只能有一个；不能用此前没人知道的毒药，也不能用需要一大段科学解释的装置<sup><a href="#src-1">1</a></sup>。1930 年，英国一批推理作家成立了侦探俱乐部（Detection Club），把公平写作当作入会誓言的一部分<sup><a href="#src-3">3</a></sup>。</p>
+  <p>美国作家埃勒里·奎因走得更远。他早期的书在结尾前插一页“挑战读者”：侦探停下叙述，直接告诉读者，解开谜题需要的线索已经全部给出<sup><a href="#src-4">4</a></sup>。</p>
+  <p>今天很少有人逐条遵守这些规则，很多条已经过时。可它们背后的原则没有变：读者要有机会自己解开谜题。</p>
+
+  <h3 id="s1-3">1.3 推理、悬疑和惊悚的区别</h3>
+  <p>三个词常常混用。从写法上看，它们的区别在于读者的注意力朝哪个方向。</p>
+  <div class="tbl">
+    <table>
+      <caption>推理、悬疑、惊悚的写法区别</caption>
+      <thead><tr><th scope="col">类型</th><th scope="col">读者在想</th><th scope="col">时间方向</th><th scope="col">结尾给读者</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">推理</th><td>到底发生了什么</td><td>向后看：解释已经发生的事</td><td>一个能用线索验证的真相</td></tr>
+        <tr><th scope="row">悬疑</th><td>接下来会发生什么、这人可信吗</td><td>两个方向都有</td><td>一个反转或揭秘，不一定有完整推理</td></tr>
+        <tr><th scope="row">惊悚</th><td>主角能不能活下来、能不能阻止</td><td>向前看：危机正在逼近</td><td>危机的解除或爆发</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这份指南讲的是第一种。悬疑和惊悚的技巧（节奏、危机、反转）在推理小说里也有用，但推理小说多了一项要求：解答必须能用前文的线索推出来。</p>
+
+  <h2 id="s2">二、流派地图</h2>
+  <p>推理小说的流派大多是一代作者对上一代的反应。按时间看一遍，比背定义更容易记住每个流派在解决什么问题。</p>
+
+  <h3 id="s2-1">2.1 一条时间线</h3>
+  <ol class="timeline steps">
+    <li><time>1841</time><div>爱伦·坡发表《莫格街凶杀案》，通常被看作第一篇现代推理小说。</div></li>
+    <li><time>1912</time><div>奥斯汀·弗里曼在短篇集《歌唱的白骨》里发明了倒叙推理：先写罪行，再写侦探怎么破案<sup><a href="#src-5">5</a></sup>。</div></li>
+    <li><time>1920 年代</time><div>1920 到 1930 年代是英美推理的黄金时代。克里斯蒂、奎因、卡尔等人确立了古典本格的写法<sup><a href="#src-6">6</a></sup>。</div></li>
+    <li><time>1926</time><div>克里斯蒂出版《罗杰疑案》。它的叙述性诡计在当时引起争论，有人认为它违反了公平原则<sup><a href="#src-7">7</a></sup>。</div></li>
+    <li><time>1929</time><div>哈米特出版《血腥收获》，美国硬汉派推理从此成形<sup><a href="#src-8">8</a></sup>。同年奎因出版《罗马帽子之谜》。</div></li>
+    <li><time>1935</time><div>卡尔出版《三口棺材》，书里的侦探用一整章给密室诡计分类，后来被叫作“密室讲义”<sup><a href="#src-9">9</a></sup>。</div></li>
+    <li><time>1958</time><div>松本清张出版《点与线》（1957 年开始连载）。日本推理转向社会派：动机比诡计重要<sup><a href="#src-10">10</a></sup>。</div></li>
+    <li><time>1987</time><div>绫辻行人出版《十角馆杀人事件》，日本新本格运动开始，诡计重新成为主角<sup><a href="#src-11">11</a></sup>。</div></li>
+    <li><time>1989</time><div>北村薰出版《空中飞马》，“日常之谜”成为一个流派：没有凶杀，只有生活里的小谜题<sup><a href="#src-12">12</a></sup>。</div></li>
+    <li><time>2017</time><div>今村昌弘出版《尸人庄谜案》，特殊设定推理流行：在规则不同的世界里推理<sup><a href="#src-13">13</a></sup>。</div></li>
+  </ol>
+
+  <h3 id="s2-2">2.2 主要流派对照</h3>
+  <p>“适合新手”一栏是这份指南的判断，标准是：第一篇短篇能不能在 8,000 字内写完整。</p>
+  <div class="tbl">
+    <table>
+      <caption>主要流派对照</caption>
+      <thead><tr><th scope="col">流派</th><th scope="col">读者在追什么</th><th scope="col">写法特征</th><th scope="col">代表作</th><th scope="col">适合新手</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">古典本格</th><td>谁是凶手</td><td>封闭的人物圈，公平线索，侦探在结尾集合众人解谜</td><td>克里斯蒂、奎因</td><td><span class="pill good">适合</span> 结构最清楚</td></tr>
+        <tr><th scope="row">倒叙推理</th><td>侦探怎么抓住凶手</td><td>开头就写罪行和凶手，悬念在凶手的破绽</td><td>弗里曼《歌唱的白骨》</td><td><span class="pill good">适合</span> 不用藏凶手，专心练线索</td></tr>
+        <tr><th scope="row">日常之谜</th><td>这件怪事怎么解释</td><td>没有凶杀，谜底常常落在人情上</td><td>北村薰《空中飞马》</td><td><span class="pill good">适合</span> 规模小，素材来自生活</td></tr>
+        <tr><th scope="row">新本格</th><td>诡计本身</td><td>大胆的诡计，常用孤岛、洋馆、叙述性诡计</td><td>绫辻行人《十角馆杀人事件》、岛田庄司《占星术杀人魔法》</td><td><span class="pill warn">第二步</span> 诡计要求高</td></tr>
+        <tr><th scope="row">社会派</th><td>为什么会犯罪</td><td>动机来自社会问题，写实，侦探常常是普通警察或记者</td><td>松本清张《点与线》《砂之器》</td><td><span class="pill warn">第二步</span> 需要对某个行业有积累</td></tr>
+        <tr><th scope="row">硬汉派</th><td>侦探能不能守住自己的原则</td><td>第一人称，街头，暴力，谜底常落在权力和腐败上</td><td>哈米特《血腥收获》、钱德勒《长眠不醒》</td><td><span class="pill warn">第二步</span> 靠叙述声音撑全书</td></tr>
+        <tr><th scope="row">警察程序</th><td>案子怎么一步步办下来</td><td>团队，证据链，法医和侦讯，常有多案并行</td><td>埃德·麦克班恩“87 分局”系列</td><td><span class="pill warn">第二步</span> 需要查很多资料</td></tr>
+        <tr><th scope="row">舒适推理</th><td>小镇里谁做的</td><td>业余侦探，暴力不上台面，重人物和社区</td><td>克里斯蒂的马普尔小姐系列</td><td><span class="pill good">适合</span> 门槛低，难在写出新意</td></tr>
+        <tr><th scope="row">特殊设定</th><td>在新规则下谁能做到</td><td>先公开世界的规则（超能力、丧尸、时间循环），再严格按规则解谜</td><td>今村昌弘《尸人庄谜案》</td><td><span class="pill bad">后面再写</span> 规则讲不清就失去公平</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这些流派可以混用。《嫌疑人X的献身》（东野圭吾，2005）开头就写了杀人，看起来是倒叙推理，真正的诡计却藏在读者以为已经知道的部分<sup><a href="#src-14">14</a></sup>。</p>
+
+  <h3 id="s2-3">2.3 叙述性诡计：一种跨流派的手法</h3>
+  <p>叙述性诡计骗的是读者，书中的侦探不一定被骗。作者利用文字的特点，让读者对某件事形成错误的假设：一个人的性别、年龄、身份，两件事发生的时间或地点，叙述者是谁。到结尾一句话揭开，读者回头看，发现每一句都没有说谎。</p>
+  <p>《罗杰疑案》和《十角馆杀人事件》是两部常被引用的例子。这种手法的风险很大：读者一旦提前识破，整本书就没有悬念。新手建议先写普通诡计，第三篇以后再试叙述性诡计。</p>
+
+  <h2 id="s3">三、诡计和套路</h2>
+  <p>诡计是凶手（或作者）用来让人看错真相的方法。几乎每一类诡计都被写过上千次，新意通常来自组合、场景和动机，很少来自全新的机关。</p>
+
+  <h3 id="s3-1">3.1 八类常见诡计</h3>
+  <div class="tbl">
+    <table>
+      <caption>常见诡计类型</caption>
+      <thead><tr><th scope="col">类型</th><th scope="col">核心问题</th><th scope="col">常见做法</th><th scope="col">新手要注意</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">密室</th><td>凶手怎么进出</td><td>机关锁门；时间差（门锁上时人还活着，或者人死时门还没锁）；在密室外行凶；现场被伪装成密室</td><td>纯机关的密室最容易让读者失望。时间差和心理盲点更耐读</td></tr>
+        <tr><th scope="row">不在场证明</th><td>凶手怎么同时在两个地方</td><td>时刻表；调过的钟；照片和录像；证人认错人或记错时间</td><td>距离、车次、天气要查真实数据，读者会核对</td></tr>
+        <tr><th scope="row">身份诡计</th><td>谁是谁</td><td>替身；一人扮两个角色；死者身份被调换；“已经死了”的人还活着</td><td>双胞胎要在前文早早交代，否则读者会觉得是偷懒</td></tr>
+        <tr><th scope="row">暴风雪山庄</th><td>凶手就在这几个人里</td><td>孤岛、山庄、停运的列车，外界进不来，人一个个死去</td><td>新手好用：人物圈小，线索好控制</td></tr>
+        <tr><th scope="row">比拟杀人</th><td>凶手为什么照某个图样杀人</td><td>照童谣、诗、传说布置现场，例如《无人生还》（1939）</td><td>必须回答凶手为什么要费这个事</td></tr>
+        <tr><th scope="row">死前留言</th><td>死者想说什么</td><td>死者留下一个字、一个手势、一件东西</td><td>要解释死者为什么不直接写名字</td></tr>
+        <tr><th scope="row">凶器和物证</th><td>凶器去哪了、物证为什么矛盾</td><td>凶器藏在显眼处；物证被移动过；一件东西有两种用途</td><td>冰做的凶器已经用滥，见 3.3</td></tr>
+        <tr><th scope="row">叙述性诡计</th><td>读者以为的事实是错的</td><td>性别、时间、地点、叙述者身份的错位</td><td>风险最高，见 2.3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">3.2 误导的四种做法</h3>
+  <p>线索给了读者，又不让读者马上看懂，这一步叫误导。常用四种做法：</p>
+  <ul>
+    <li>红鲱鱼。给读者一个看起来更可疑的人或线索，把注意力引开<sup><a href="#src-15">15</a></sup>。好的红鲱鱼在结尾也有合理解释，例如这个人确实有秘密，只是和命案无关。</li>
+    <li>藏在清单里。把关键物品写进一张普通的物品清单，前后夹着几件无关的东西。</li>
+    <li>拉开时间。线索在第二章出现，到第八章才用上，中间发生很多事，读者已经忘了它。</li>
+    <li>给错解释。线索本身是真的，书中人物马上给它一个合理但错误的解释，读者接受了解释，就不会再想线索。</li>
+  </ul>
+  <p>第四种最有力。读者看到了线索，也想过它，只是想错了。到了解答时，读者会觉得“我本来可以想到”，这正是推理小说要的效果。</p>
+
+  <h3 id="s3-3">3.3 已经用滥的套路</h3>
+  <p>下面这些写法可以用，但要有新的处理方法。否则老读者看到开头就猜到结尾：</p>
+  <ul>
+    <li>冰做的凶器，用完化成水。</li>
+    <li>没有交代过的双胞胎。</li>
+    <li>没人知道的毒药，或需要一大段科学解释的机关。诺克斯在 1929 年已经把它们列为禁止项。</li>
+    <li>凶手是全书最不可疑的人，而且只有这一个理由。老读者会直接去怀疑最不可疑的人。</li>
+    <li>侦探在解答时才拿出读者没见过的证据。</li>
+    <li>一切都是梦、幻觉或精神分裂，事先没有任何线索。</li>
+  </ul>
+
+  <h2 id="s4">四、写作方法：倒着设计</h2>
+  <p>读者是从第一页读到最后一页，作者要反过来，从最后一页设计到第一页。先知道真相，才能决定在哪里埋线索。</p>
+
+  <h3 id="s4-1">4.1 设计顺序</h3>
+  <ol>
+    <li>一句话真相。用一句话写出凶手是谁、怎么做到的、核心诡计是什么。一句话写不出来，说明诡计还没想清楚。</li>
+    <li>案件时间线。写出真实发生的事，精确到分钟。每个人物在每个时间点在哪里、在做什么。</li>
+    <li>破绽。凶手的计划在哪里出了一个小错。侦探就靠这个错破案。</li>
+    <li>线索表。列出读者破案需要的每一条线索，以及每条线索的伪装方式（见 4.3）。</li>
+    <li>揭示顺序。决定读者在第几章看到什么。这条时间线和第 2 步的时间线是两条不同的线。</li>
+    <li>写正文。</li>
+  </ol>
+  <p>第 2 步和第 5 步的区别是推理小说结构的关键。案件时间线是“真正发生了什么”，揭示顺序是“读者按什么顺序知道”。前者要严密，后者要好看。</p>
+
+  <h3 id="s4-2">4.2 示例案件《干伞》</h3>
+  <p>下面用一个为这份指南编的小案子，走一遍前三步。</p>
+  <dl class="kv">
+    <dt>一句话真相</dt><dd>邻居 B 一直在楼里。他行凶后站在门檐下，把伞伸到雨里淋湿，再走进门厅，装作刚从外面回来。</dd>
+    <dt>案情</dt><dd>公寓 3 楼住户 A 在家中被害，死亡时间约 14:50。下午 14:30 开始下雨。</dd>
+    <dt>B 的说法</dt><dd>14:00 到 15:10 在外面办事，15:10 回楼时在门厅碰到管理员。</dd>
+    <dt>破绽</dt><dd>伞是湿的，可皮鞋和裤脚是干的。14:30 以后在雨里走回来的人，鞋不会是干的。</dd>
+  </dl>
+  <ol class="timeline steps">
+    <li><time>14:30</time><div>开始下雨。B 在楼里，没有出门。</div></li>
+    <li><time>14:50</time><div>B 在 3 楼杀害 A。</div></li>
+    <li><time>15:05</time><div>B 从后楼梯下到一楼，从侧门走到正门门檐下，把伞伸出去淋湿。</div></li>
+    <li><time>15:10</time><div>B 从正门进入门厅，在管理员面前用力抖伞。</div></li>
+  </ol>
+
+  <h3 id="s4-3">4.3 线索表</h3>
+  <p>线索表是作者自己用的工作表，读者看不到。每条线索都要回答：它在哪一章第一次出现，用什么方法藏起来，最后在哪里被用上。下面是《干伞》的线索表。</p>
+  <div class="tbl">
+    <table>
+      <caption>示例：《干伞》的线索表</caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">线索</th><th scope="col">第一次出现</th><th scope="col">伪装方式</th><th scope="col">解答时用在</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="clue">C1</span></th><td>14:30 开始下雨</td><td>第 1 节，管理员抱怨门厅地板被踩湿</td><td>当作环境描写</td><td>确定 B 回来时外面一定在下雨</td></tr>
+        <tr><th scope="row"><span class="clue">C2</span></th><td>B 进门时特意抖了很久的伞</td><td>第 2 节，管理员的证词</td><td>给错解释：管理员说 B 一向爱干净</td><td>B 想让管理员记住“伞是湿的”</td></tr>
+        <tr><th scope="row"><span class="clue">C3</span></th><td>B 的皮鞋擦得很亮，放在门口</td><td>第 3 节，侦探去 B 家问话</td><td>藏在清单里：和门口的雨衣、报纸、快递盒写在一起</td><td>鞋是干的，B 没有在雨里走过</td></tr>
+        <tr><th scope="row"><span class="clue">C4</span></th><td>侧门通往正门门檐，有顶棚</td><td>第 1 节，侦探进楼时看到的平面</td><td>拉开时间：第 1 节给出，第 5 节才用</td><td>说明 B 怎么不淋雨走到正门</td></tr>
+        <tr><th scope="row"><span class="clue">R1</span></th><td>住户 C 欠 A 一笔钱</td><td>第 2 节</td><td>红鲱鱼</td><td>C 在第 4 节被排除：他那天在医院，有挂号记录</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>编号用 C 表示真线索，R 表示红鲱鱼。写长篇时这张表会有几十行，每改一次情节都要回来核对一遍。</p>
+
+  <h3 id="s4-4">4.4 嫌疑人和侦探</h3>
+  <p>短篇放 3 到 4 个嫌疑人，长篇放 5 到 7 个，这是常见的经验范围。太少，读者靠排除法就能猜中；太多，读者记不住人。</p>
+  <p>每个嫌疑人准备三样东西：动机、机会、一个秘密。秘密和命案无关，但会让这个人在调查中说谎或躲闪，于是变得可疑。这是红鲱鱼最自然的来源。</p>
+  <p>侦探要想清楚四件事：</p>
+  <ul>
+    <li>为什么是他来查。警察、律师、记者、医生、邻居，身份决定他能接触到什么信息。</li>
+    <li>他靠什么推理。观察细节、读懂人心、查档案、懂某个专业，选一两样。</li>
+    <li>他的限制。无所不知的侦探没有悬念。给他一个短处，或者一件他看不到的事。</li>
+    <li>谁来讲故事。侦探自己讲、助手讲（福尔摩斯和华生的结构），还是第三人称。助手视角有个好处：读者和助手一样，看得到侦探看到的东西，却不知道侦探在想什么。</li>
+  </ul>
+
+  <h3 id="s4-5">4.5 解答章</h3>
+  <p>解答章是全书的回报。写的时候检查四点：</p>
+  <ul>
+    <li>每一步推理都指向前文的一条具体线索，最好能对应到线索表的编号。</li>
+    <li>先排除其他嫌疑人，再锁定凶手。每排除一个人，都要有一条理由。</li>
+    <li>凶手的动机在前文有铺垫，不在解答章临时补一段身世。</li>
+    <li>写凶手被揭穿时的反应。这是人物的最后一场戏，不要只写一句“他低下了头”。</li>
+  </ul>
+  <p>以《干伞》为例，解答的逻辑链是：C1 说明 15:10 外面在下雨；C3 说明 B 的鞋是干的；所以 B 没有从外面走回来；C4 说明他可以不淋雨走到门檐；C2 说明他想让人记住伞是湿的。五条线索，五步推理，每一步读者都在前文见过。</p>
+
+  <h3 id="s4-6">4.6 猜凶手测试</h3>
+  <p>初稿写完，找 3 个以上没读过的读者。让他们读到解答章前停下，写下自己猜的凶手和理由，再读解答。然后问两个问题：猜中了吗？读完解答，能不能在前文找到线索？</p>
+  <div class="tbl">
+    <table>
+      <caption>猜凶手测试的结果怎么看</caption>
+      <thead><tr><th scope="col">结果</th><th scope="col">说明</th><th scope="col">怎么改</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">多数人猜中，理由也对</th><td>线索太明显</td><td>加误导，或者给关键线索换一个错误解释</td></tr>
+        <tr><th scope="row">多数人猜中，理由不对</th><td>凶手太显眼（例如“最不可疑的人”）</td><td>给其他嫌疑人更强的动机和秘密</td></tr>
+        <tr><th scope="row">没人猜中，读完觉得“原来如此”</th><td>理想结果</td><td>保留</td></tr>
+        <tr><th scope="row">没人猜中，读完觉得被骗</th><td>线索不够，或者藏得不公平</td><td>补线索，检查解答是否用了读者没见过的信息</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s5">五、新手入门：十个步骤</h2>
+  <p>目标是写完第一篇完整的推理短篇。按每周写作 5 到 10 小时估算，整个过程约 6 到 8 周。这个时间是估计值，因人而异。</p>
+
+  <h3 id="s5-1">5.1 步骤</h3>
+  <ol class="timeline steps">
+    <li><time>第 1 步</time><div><strong>选方向。</strong>第一篇建议在三种里选：古典本格、倒叙推理、日常之谜。它们结构清楚，篇幅可控。</div></li>
+    <li><time>第 2 步</time><div><strong>拆 5 本书。</strong>从第八节书单里挑 5 本不同流派的书。读两遍：第一遍当读者，自己猜凶手；第二遍当作者，填 5.2 的拆书表。</div></li>
+    <li><time>第 3 步</time><div><strong>攒点子。</strong>准备一个本子，记下生活里的怪事、职业里的冷知识、一个物件的两种用法。攒到 10 条再挑。</div></li>
+    <li><time>第 4 步</time><div><strong>写一句话真相。</strong>从点子里挑一个，写成一句话真相（见 4.1）。只用一个核心诡计。</div></li>
+    <li><time>第 5 步</time><div><strong>写案件时间线。</strong>精确到分钟。查清楚涉及的真实细节：车程、天气、营业时间。</div></li>
+    <li><time>第 6 步</time><div><strong>列线索表。</strong>3 到 5 条真线索，1 到 2 条红鲱鱼。每条都写好伪装方式和回收位置。</div></li>
+    <li><time>第 7 步</time><div><strong>设人物。</strong>3 到 4 个嫌疑人，每人有动机、机会、秘密。定下侦探和叙述视角。</div></li>
+    <li><time>第 8 步</time><div><strong>写大纲，再写初稿。</strong>按 5.3 的五段结构排线索。初稿 8,000 字以内，两周内写完，中途不回头改。</div></li>
+    <li><time>第 9 步</time><div><strong>做猜凶手测试。</strong>找 3 个以上读者，按 4.6 的方法记录结果。</div></li>
+    <li><time>第 10 步</time><div><strong>改稿，再写下一篇。</strong>按测试结果改一轮。然后换一类诡计写第二篇。</div></li>
+  </ol>
+
+  <h3 id="s5-2">5.2 拆书表</h3>
+  <p>每读完一本，填一张表。填到第 5 张，你会开始看到不同作者在同一个问题上的不同做法。</p>
+  <div class="tbl">
+    <table>
+      <caption>拆书表（每本书一张）</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">要填的内容</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">一句话真相</th><td>用一句话写出凶手、手法、诡计</td></tr>
+        <tr><th scope="row">主问题</th><td>Whodunit、Howdunit 还是 Whydunit</td></tr>
+        <tr><th scope="row">案件时间线</th><td>按真实发生的顺序重排一遍</td></tr>
+        <tr><th scope="row">关键线索</th><td>每条线索在第几章出现，作者用什么方法藏</td></tr>
+        <tr><th scope="row">红鲱鱼</th><td>谁或什么被用来引开注意，最后怎么解释</td></tr>
+        <tr><th scope="row">我猜的结果</th><td>第一遍读时猜了谁，在哪一章被骗</td></tr>
+        <tr><th scope="row">可以学的一处</th><td>只写一条，越具体越好</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-3">5.3 短篇的五段结构</h3>
+  <p>8,000 字的推理短篇可以分五段。字数比例是参考，按故事调整。</p>
+  <div class="tbl">
+    <table>
+      <caption>推理短篇的五段结构（以 8,000 字计）</caption>
+      <thead><tr><th scope="col">段落</th><th scope="col" class="num">约占字数</th><th scope="col">做什么</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">发现案件</th><td class="num">1,000</td><td>谜面出现。介绍场景和主要人物，第一批线索混在环境描写里</td></tr>
+        <tr><th scope="row">调查</th><td class="num">2,500</td><td>问话、勘查。每个嫌疑人登场，红鲱鱼出现</td></tr>
+        <tr><th scope="row">误导高峰</th><td class="num">1,500</td><td>出现一个错误的答案，看起来很合理，读者跟着相信</td></tr>
+        <tr><th scope="row">关键发现</th><td class="num">1,000</td><td>侦探注意到一个小矛盾。读者也能看到这个矛盾，但不知道它的意义</td></tr>
+        <tr><th scope="row">解答</th><td class="num">2,000</td><td>逻辑链、排除、揭穿凶手、凶手的反应</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>如果想学奎因，可以在“关键发现”和“解答”之间加一段“挑战读者”。这会逼你检查：到这里为止，线索是不是真的给全了。</p>
+
+  <h2 id="s6">六、从入门到精通的四个阶段</h2>
+  <p>阶段的划分和字数是经验值，只用来定目标。</p>
+  <div class="tbl">
+    <table>
+      <caption>推理写作的四个阶段</caption>
+      <thead><tr><th scope="col">阶段</th><th scope="col">写什么</th><th scope="col">练什么</th><th scope="col">过关标准</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">入门</th><td>3 篇 8,000 字以内的短篇，每篇一类诡计</td><td>一句话真相、线索表、公平原则</td><td>猜凶手测试里，读者读完解答都能在前文找到线索</td></tr>
+        <tr><th scope="row">熟练</th><td>3 万到 5 万字的中篇</td><td>多条线索交叉、两层误导、人物动机</td><td>能写出一个读者真心相信的错误答案</td></tr>
+        <tr><th scope="row">长篇</th><td>10 万字以上的长篇</td><td>多个案子或多层诡计、节奏、副线和人物成长</td><td>中段不拖，读者在中段有理由继续翻页</td></tr>
+        <tr><th scope="row">精通</th><td>系列作品，或者一个流派里的新写法</td><td>自己的侦探、自己的题材领域、诡计和主题的结合</td><td>诡计能被一句话说出来，也能说出它在讲什么人或什么事</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>到了精通阶段，大多数作者都有一个自己熟悉的领域：松本清张写的是日本战后社会，北村薰写的是大学校园和文学。你的职业、城市和经历是诡计最好的来源，别人很难照搬。</p>
+
+  <h2 id="s7">七、新手常犯的错误</h2>
+  <ul>
+    <li>先写开头，边写边想凶手。写到一半发现线索对不上，只能推倒重来。先定真相，再动笔。</li>
+    <li>一篇里放太多诡计。第一篇只用一个，把它藏好。</li>
+    <li>侦探推理靠灵光一闪。每一步推理都要能指向前文的线索。</li>
+    <li>凶手的动机在解答章才出现。动机要在前文有痕迹。</li>
+    <li>线索只出现一次，而且写得太刻意。读者会注意到作者突然花三行写一个杯子。把线索写进一段有别的作用的描写里。</li>
+    <li>不查资料。车程、药物、法医常识出错，懂行的读者会直接放下书。</li>
+    <li>人物只是棋子。嫌疑人没有自己的生活，读者不在乎谁是凶手。</li>
+    <li>解答太长。一条推理反复解释三遍，读者已经懂了。</li>
+  </ul>
+
+  <h2 id="s8">八、书单</h2>
+  <p>按“读它学什么”挑书。入门时每个流派先读一本，比一个作者读十本更有用。年份为原版首次出版年。</p>
+  <div class="tbl">
+    <table>
+      <caption>推荐书单</caption>
+      <thead><tr><th scope="col">书名</th><th scope="col">作者</th><th scope="col" class="num">年份</th><th scope="col">读它学什么</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">《罗杰疑案》</th><td>阿加莎·克里斯蒂</td><td class="num">1926</td><td>叙述性诡计；怎样在公平的前提下骗过读者</td></tr>
+        <tr><th scope="row">《罗马帽子之谜》</th><td>埃勒里·奎因</td><td class="num">1929</td><td>“挑战读者”；用逻辑排除法锁定凶手</td></tr>
+        <tr><th scope="row">《三口棺材》</th><td>约翰·狄克森·卡尔</td><td class="num">1935</td><td>密室；第 17 章的密室讲义</td></tr>
+        <tr><th scope="row">《无人生还》</th><td>阿加莎·克里斯蒂</td><td class="num">1939</td><td>暴风雪山庄；比拟杀人</td></tr>
+        <tr><th scope="row">《长眠不醒》</th><td>雷蒙德·钱德勒</td><td class="num">1939</td><td>硬汉派的叙述声音</td></tr>
+        <tr><th scope="row">《点与线》</th><td>松本清张</td><td class="num">1958</td><td>不在场证明；社会派的动机</td></tr>
+        <tr><th scope="row">《占星术杀人魔法》</th><td>岛田庄司</td><td class="num">1981</td><td>大诡计；“挑战读者”的日本写法</td></tr>
+        <tr><th scope="row">《十角馆杀人事件》</th><td>绫辻行人</td><td class="num">1987</td><td>新本格；孤岛；一句话揭开真相</td></tr>
+        <tr><th scope="row">《空中飞马》</th><td>北村薰</td><td class="num">1989</td><td>日常之谜；没有凶杀也能写推理</td></tr>
+        <tr><th scope="row">《嫌疑人X的献身》</th><td>东野圭吾</td><td class="num">2005</td><td>流派混用；诡计和人物动机合在一起</td></tr>
+        <tr><th scope="row">《元年春之祭》</th><td>陆秋槎</td><td class="num">2016</td><td>中文作者的本格；古代背景下的公平线索</td></tr>
+        <tr><th scope="row">《尸人庄谜案》</th><td>今村昌弘</td><td class="num">2017</td><td>特殊设定；先讲规则再推理</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>讲写作方法的书可以读帕特里夏·海史密斯的《悬疑小说的构思与写作》（Plotting and Writing Suspense Fiction，1966）。她写的是悬疑，但讲构思和改稿的部分对推理同样有用。</p>
+
+  <h2 id="s9">九、方法与来源</h2>
+  <p>这份指南的流派划分、写作方法和练习步骤是作者根据推理小说的通行写法整理的，示例案件《干伞》是为本文编写的。人数、字数、周数等数字是经验值，不来自统计。</p>
+  <p>历史年份和规则条文在 2026-12-16 对照下列维基百科条目核对过。《莫格街凶杀案》（1841）、《血腥收获》（1929）、《长眠不醒》（1939）、87 分局系列、《元年春之祭》（2016）和海史密斯一书的年份没有逐条重新核对，按通行资料填写。</p>
+  <ol class="sources">
+    <li id="src-1">Wikipedia，“Ronald Knox”（推理十诫，1929），<a href="https://en.wikipedia.org/wiki/Ronald_Knox" target="_blank" rel="noopener">en.wikipedia.org/wiki/Ronald_Knox</a></li>
+    <li id="src-2">Wikipedia，“S. S. Van Dine”（Twenty Rules for Writing Detective Stories，1928），<a href="https://en.wikipedia.org/wiki/S._S._Van_Dine" target="_blank" rel="noopener">en.wikipedia.org/wiki/S._S._Van_Dine</a></li>
+    <li id="src-3">Wikipedia，“Detection Club”（1930 年成立），<a href="https://en.wikipedia.org/wiki/Detection_Club" target="_blank" rel="noopener">en.wikipedia.org/wiki/Detection_Club</a></li>
+    <li id="src-4">Wikipedia，“Ellery Queen”（Challenge to the Reader），<a href="https://en.wikipedia.org/wiki/Ellery_Queen" target="_blank" rel="noopener">en.wikipedia.org/wiki/Ellery_Queen</a></li>
+    <li id="src-5">Wikipedia，“Inverted detective story”（The Singing Bone，1912），<a href="https://en.wikipedia.org/wiki/Inverted_detective_story" target="_blank" rel="noopener">en.wikipedia.org/wiki/Inverted_detective_story</a></li>
+    <li id="src-6">Wikipedia，“Golden Age of Detective Fiction”，<a href="https://en.wikipedia.org/wiki/Golden_Age_of_Detective_Fiction" target="_blank" rel="noopener">en.wikipedia.org/wiki/Golden_Age_of_Detective_Fiction</a></li>
+    <li id="src-7">Wikipedia，“The Murder of Roger Ackroyd”，<a href="https://en.wikipedia.org/wiki/The_Murder_of_Roger_Ackroyd" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Murder_of_Roger_Ackroyd</a></li>
+    <li id="src-8">Wikipedia，“Hardboiled”，<a href="https://en.wikipedia.org/wiki/Hardboiled" target="_blank" rel="noopener">en.wikipedia.org/wiki/Hardboiled</a></li>
+    <li id="src-9">Wikipedia，“The Hollow Man (novel)”，<a href="https://en.wikipedia.org/wiki/The_Hollow_Man_(novel)" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Hollow_Man_(novel)</a>；另见“Locked-room mystery”，<a href="https://en.wikipedia.org/wiki/Locked-room_mystery" target="_blank" rel="noopener">en.wikipedia.org/wiki/Locked-room_mystery</a></li>
+    <li id="src-10">Wikipedia，“Seichō Matsumoto”，<a href="https://en.wikipedia.org/wiki/Seich%C5%8D_Matsumoto" target="_blank" rel="noopener">en.wikipedia.org/wiki/Seichō_Matsumoto</a></li>
+    <li id="src-11">Wikipedia，“The Decagon House Murders”，<a href="https://en.wikipedia.org/wiki/The_Decagon_House_Murders" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Decagon_House_Murders</a>；另见“Honkaku”，<a href="https://en.wikipedia.org/wiki/Honkaku" target="_blank" rel="noopener">en.wikipedia.org/wiki/Honkaku</a></li>
+    <li id="src-12">Wikipedia，“Kaoru Kitamura”（1989 年以《空中飞马》出道），<a href="https://en.wikipedia.org/wiki/Kaoru_Kitamura" target="_blank" rel="noopener">en.wikipedia.org/wiki/Kaoru_Kitamura</a></li>
+    <li id="src-13">维基百科，“屍人莊殺人事件”（2017-10-13 出版），<a href="https://zh.wikipedia.org/wiki/%E5%B1%8D%E4%BA%BA%E8%8E%8A%E6%AE%BA%E4%BA%BA%E4%BA%8B%E4%BB%B6" target="_blank" rel="noopener">zh.wikipedia.org/wiki/屍人莊殺人事件</a></li>
+    <li id="src-14">Wikipedia，“The Devotion of Suspect X”，<a href="https://en.wikipedia.org/wiki/The_Devotion_of_Suspect_X" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Devotion_of_Suspect_X</a></li>
+    <li id="src-15">Wikipedia，“Red herring”，<a href="https://en.wikipedia.org/wiki/Red_herring" target="_blank" rel="noopener">en.wikipedia.org/wiki/Red_herring</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>
