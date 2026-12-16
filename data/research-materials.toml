@@ -1320,3 +1320,16 @@ year = "2026"
 description = "推理小说由什么组成、有哪些流派和诡计套路，以及新手从第一篇短篇开始的十个练习步骤，附示例案件、线索表和书单。"
 original_url = ""
 research_url = "/research/mystery-writing-guide/"
+
+[[materials]]
+slug = "rethinking-claude-code-best-practices"
+title = "重新思考 Claude Code 最佳实践"
+subtitle = ""
+author = "Lydia Hallie"
+category = "report"
+tags = ["AI", "Tools", "Tech"]
+date = "2026-12-17T07:28:33+08:00"
+year = "2026"
+description = "长时运行编程会话的引导精简、自动审批与拒绝规则、沙盒与云端隔离、强制校验与多会话编排实践中文全译。"
+original_url = "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+research_url = "/research/rethinking-claude-code-best-practices/"
