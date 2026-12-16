@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任天堂深度调研：激进实验史、Timing 机制、Don't List 与一手资料清单</title>
+<meta name="description" content="结合截至 2026 财年的公开财报、股东大会问答、官方访谈与史料考据，拆解任天堂的早期激进实验、Timing 管理机制、Don't List 不做清单与一手研究资料清单。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/nintendo-deep-research-2026/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+<li><a href="#s1">一、年轻时的激进与疯癫：早于行业 10 到 30 年的实验</a>
+<ul>
+<li><a href="#s1-1">1. 1950–1975 年：花札之外的跨界乱撞与差点破产</a></li>
+<li><a href="#s1-2">2. 1988–2001 年：把今天的概念提前二十年做出来</a></li>
+<li><a href="#s1-3">3. 把“反主流实验”变成方法论</a></li>
+</ul>
+</li>
+<li><a href="#s2">二、Timing 管理：穿越硬件与内容周期的四套机制</a>
+<ul>
+<li><a href="#s2-1">1. “游戏库存”机制：做完了不急着卖，等排期空档</a></li>
+<li><a href="#s2-2">2. 常青软件（Evergreen）与克制的发售频率</a></li>
+<li><a href="#s2-3">3. 世代切换的平滑过桥：从 Switch 1 到 Switch 2</a></li>
+<li><a href="#s2-4">4. IP 跨界扩张的耐心：忍了 30 年再碰电影</a></li>
+</ul>
+</li>
+<li><a href="#s3">三、Don't List 不做清单：八条反行业共识的铁律</a>
+<ul>
+<li><a href="#s3-1">1. 不在业绩低谷裁员，不靠裁员修复财报</a></li>
+<li><a href="#s3-2">2. 不背有息负债，长期囤积现金堡垒</a></li>
+<li><a href="#s3-3">3. 不拼硬件算力军备竞赛，也不搞硬件大额亏本补贴</a></li>
+<li><a href="#s3-4">4. 不放任手游重度抽卡透支品牌</a></li>
+<li><a href="#s3-5">5. 不把第一方大作首发塞进订阅制（拒绝 Game Pass 模式）</a></li>
+<li><a href="#s3-6">6. 不靠砸钱并购拼盘规模</a></li>
+<li><a href="#s3-7">7. 不拿生成式 AI 替代核心人类创作</a></li>
+<li><a href="#s3-8">8. 不放任平台被劣质内容淹没</a></li>
+</ul>
+</li>
+<li><a href="#s4">四、系统了解任天堂的资料清单</a>
+<ul>
+<li><a href="#s4-1">1. 官方数据与原始文档</a></li>
+<li><a href="#s4-2">2. 核心访谈与公开演讲</a></li>
+<li><a href="#s4-3">3. 纪录片与深度视频专题</a></li>
+<li><a href="#s4-4">4. 必读书籍</a></li>
+</ul>
+</li>
+<li><a href="#s5">五、方法与来源</a></li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<h1>任天堂深度调研：激进实验史、Timing 机制、Don't List 与一手资料清单</h1>
+<p class="lede">拆解游戏业从业者对任天堂的三个判断——年轻时更早更疯癫、Timing 管理能力、Don't List 不做清单——并整理可直接核验的一手数据、访谈、纪录片与书籍清单。</p>
+<p class="meta"><span>数据截至 2026 财年及 2027 财年 Q1</span><span>取样日 2026-12-16</span></p>
+</header>
+
+<section class="summary" aria-label="摘要">
+<p class="label">先说结论</p>
+<p>任天堂 1889 年在京都卖花札起家，截至 2026 年走过 137 年。它在 1950–2001 年间干过出租车、即食米饭、红白机炒股、VR 头显和卫星直播游戏等一连串超前实验，也因 1973 年激光打靶场背上约 50 亿日元债务差点破产。活下来之后，它把教训制度化为“游戏库存排期 + 常青软件不降价 + 跨代账号兼容”的 Timing 机制，以及截至 2026 财年末仍坚持的 2.22 万亿日元现金、0 有息负债、约 98% 日本本部年留存率、拒绝重度抽卡与拒绝首发进订阅池的八条 Don't List 铁律。</p>
+</section>
+
+<h2 id="s1">一、年轻时的激进与疯癫：早于行业 10 到 30 年的实验</h2>
+
+<h3 id="s1-1">1. 1950–1975 年：花札之外的跨界乱撞与差点破产</h3>
+<p>第三代社长山内溥在 1949 年接班后，发现传统纸牌业务见顶，带着公司做了一连串跨界尝试。</p>
+<div class="note"><b>史料勘误</b>中文互联网和 David Sheff 的《Game Over》里广为流传“任天堂开过爱情旅馆”，但历史学者 Florent Gorges 和 Erik Voskuil 核查任天堂 1960 年代有价证券报告书后，没有发现公司持有或经营旅馆业务的纸面记录，学界普遍认为这是口耳相传的都市传说<sup><a href="#src-1">1</a></sup>。</div>
+<p>真正留有完整产品和财务记录的跨界，已经足够离谱：</p>
+<ul>
+<li>出租车公司（ダイヤ交通）：1960 年涉足，后来因工会和劳资谈判成本过高退出<sup><a href="#src-2">2</a></sup>。</li>
+<li>即食米饭（三近食品）：试图用“像泡面一样冲泡的米饭”切入快消品，因为口感极差滞销收场<sup><a href="#src-2">2</a></sup>。</li>
+<li>塑料积木、吸尘器（チリトリー）、婴儿车（ママベリカ）和测爱机（Love Tester）：1966 年设备维护工横井军平随手做的“超级怪手”（Ultra Hand）卖出超过 120 万套，才把任天堂拽进玩具行业<sup><a href="#src-3">3</a></sup>。</li>
+<li>激光飞碟射击场（Laser Clay Shooting System，1973 年）：日本保龄球热退潮后，任天堂联合横井军平收购或改造倒闭的保龄球馆，用投影和光枪改造成室内激光打靶场。项目初期大卖，任天堂大举借债扩产，同年遭遇第一次石油危机，订单大面积取消，公司背上约 50 亿日元债务，濒临破产。任天堂靠把这套技术缩小成单台投币街机（如 1974 年的《荒野枪手》）才熬过死劫<sup><a href="#src-4">4</a></sup>。</li>
+</ul>
+<p>这场 1973 年的债务危机，成了后来任天堂死守零负债、狂囤现金的直接源头。</p>
+
+<h3 id="s1-2">2. 1988–2001 年：把今天的概念提前二十年做出来</h3>
+<p>进入电子游戏时代后，任天堂在硬件外设和联机形态上做过一批超前的产品，很多在当时商业失败，但在几十年后成了主流行业形态。</p>
+<div class="tbl">
+<table>
+<caption>任天堂 1988–2000 年超前硬件与联机实验记录</caption>
+<thead>
+<tr>
+<th scope="col" class="num">年份</th>
+<th scope="col">产品</th>
+<th scope="col">做了什么</th>
+<th scope="col">相当于今天的什么</th>
+<th scope="col">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="num">1988</th>
+<td>Famicom Network System<sup><a href="#src-5">5</a></sup></td>
+<td>联合野村证券，给红白机接上拨号调制解调器，在日本家庭电视上实时查行情、炒股、买赛马、看天气</td>
+<td>家庭互联网终端 / 在线券商</td>
+<td>成本过高，几年后停服</td>
+</tr>
+<tr>
+<th scope="row" class="num">1995</th>
+<td>Virtual Boy<sup><a href="#src-6">6</a></sup></td>
+<td>推出双目立体 3D 便携主机，使用红黑单色 LED 扫描显示</td>
+<td>消费级 VR 头显（早了 20 年）</td>
+<td>佩戴眩晕、赶工上架、夹在 N64 前夕，全球仅卖约 77 万台，任天堂史上最著名硬件惨败</td>
+</tr>
+<tr>
+<th scope="row" class="num">1995</th>
+<td>Satellaview<sup><a href="#src-7">7</a></sup></td>
+<td>给超任（SFC）接上卫星广播接收器，联合 St.GIGA 卫星电台按固定时段下发游戏，游玩时同步直播真人声优配音与配乐（SoundLink）</td>
+<td>剧集式网游 / 云分发 / 实时互动直播</td>
+<td>仅限日本，商业规模有限，留下大量绝版作品</td>
+</tr>
+<tr>
+<th scope="row" class="num">1998</th>
+<td>Game Boy Camera &amp; Printer<sup><a href="#src-8">8</a></sup></td>
+<td>把掌机变成低像素自拍相机和热敏贴纸打印机，内置涂鸦和小游戏，并设计了接入 64DD 做内容创作的接口</td>
+<td>智能手机自拍 / UGC 创作工具</td>
+<td>意外畅销，成为当年吉尼斯最小数码相机</td>
+</tr>
+<tr>
+<th scope="row" class="num">1998</th>
+<td>Pocket Sonar<sup><a href="#src-8">8</a></sup></td>
+<td>联合万代、本多电子推出的官方外设，给 Game Boy 接上水下探头直接测水深和找鱼</td>
+<td>智能垂钓硬件</td>
+<td>仅限日本发售</td>
+</tr>
+<tr>
+<th scope="row" class="num">2000</th>
+<td>Mobile System GB<sup><a href="#src-5">5</a></sup></td>
+<td>用线缆把 Game Boy Color / GBA 连上日本移动电话（KDDI 网络），在《宝可梦 水晶》里实现移动联机对战、下载道具和收发邮件</td>
+<td>手游移动联机与在线活动</td>
+<td>受限于当年高昂通话资费，2002 年停服</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s1-3">3. 把“反主流实验”变成方法论</h3>
+<p>横井军平给这套做法起过一个名字：“枯萎技术的水平思考”（枯れた技術の水平思考）<sup><a href="#src-9">9</a></sup>。“枯萎技术”指已经成熟、便宜、供应链稳定、被大厂嫌弃过时的技术；“水平思考”指把这些旧器件挪到完全意想不到的娱乐场景里。</p>
+<p>1970 年代末日本计算器价格战导致廉价液晶屏过剩，横井军平用它做出了 Game &amp; Watch；1989 年对手都在卷彩色背光掌机，Game Boy 故意用黑白屏幕换取超长续航和低价，卖掉 1.18 亿台。这个脉络一直延续到后来的 Wii 体感、纸板拼装套件 Nintendo Labo（2018）、《健身环大冒险》（2019），以及 2024 年推出的毫米波雷达体感闹钟 Nintendo Sound Clock: Alarmo。</p>
+<p>任天堂也敢在内部直接毙掉不达标的产品。2009 年 E3 岩田聪公开展示过套在手指上测脉搏的 Wii Vitality Sensor，后来内部测试发现传感器对不同体质的识别稳定性无法达到 99% 以上的消费级标准，最终直接取消上市。</p>
+
+<h2 id="s2">二、Timing 管理：穿越硬件与内容周期的四套机制</h2>
+<p>游戏行业是强周期生意，主机换代常伴随用户流失和业绩断崖。任天堂能穿越几十年周期，靠的是四套可执行的时间管理机制。</p>
+
+<h3 id="s2-1">1. “游戏库存”机制：做完了不急着卖，等排期空档</h3>
+<p>多名前任天堂市场与发行高管（如前北美公关总监 Kit Ellis 和 Krysta Yang）以及各国游戏分级机构的公开备案都证实，任天堂经常提前一年以上完成游戏主体开发，再压在手里，等财年排期出现空档或硬件需要拉动时再发布<sup><a href="#src-10">10</a></sup>。</p>
+<ul>
+<li>《火焰之纹章 Engage》：澳大利亚和德国分级机构（USK）的备案记录显示，核心开发早在 2021 年就已收尾，任天堂压了一年多，刻意避开《风花雪月》和《无双》的档期，直到 2023 年 1 月才发售<sup><a href="#src-10">10</a></sup>。</li>
+<li>《银河战士 究极 复刻版》：完成多年后一直留在储备库里，直到 2023 年 2 月直面会才当天宣布数字版上架<sup><a href="#src-10">10</a></sup>。</li>
+<li>《塞尔达传说 王国之泪》：制作人青沼英二证实，游戏在 2023 年 5 月发售前一年左右就已经可以完整通关，多出来的整整一年几乎全部用来打磨究极手物理交互和清理边缘 Bug。</li>
+<li>《超级马力欧兄弟 惊奇》：官方访谈《Ask the Developer》第 11 期披露，制作人手冢卓志在原型阶段特意不设截止日期、给足预算，让团队先把能打破十年 2D 马力欧惯性的创意磨出来，才进入量产排期<sup><a href="#src-11">11</a></sup>。</li>
+</ul>
+<div class="note"><b>语录勘误</b>网上常把“跳票的游戏终会变好，赶工的游戏永远烂”（A delayed game is eventually good, but a rushed game is forever bad）归在宫本茂名下。游戏史研究者 Kate Willaert 查证过原始文献，这句话源自 1980–1990 年代欧美 PC 游戏圈（如 Origin Systems 的内部信条和 1998 年制作人 Jason Schreiber 的采访），后来被论坛网友嫁接到了宫本茂头上<sup><a href="#src-12">12</a></sup>。宫本茂没说过这句原话，但任天堂的开发排期确实执行着同样的逻辑。</div>
+
+<h3 id="s2-2">2. 常青软件（Evergreen）与克制的发售频率</h3>
+<p>多数大厂把主力 IP 做成年货，发售三个月后就开始打折清仓。任天堂反向操作：每代主机周期里，马力欧正统 3D 作品、塞尔达正传、马力欧卡丁车往往只出一两部，同时第一方数字版和实体版常年维持原价，靠新入场主机用户持续消化。</p>
+<div class="tbl">
+<table>
+<caption>初代 Switch 硬件与常青软件累计销量（任天堂官方 IR 口径）<sup><a href="#src-13">13</a></sup><sup><a href="#src-14">14</a></sup></caption>
+<thead>
+<tr>
+<th scope="col">产品</th>
+<th scope="col" class="num">首售年份</th>
+<th scope="col" class="num">累计销量</th>
+<th scope="col">数据截止日</th>
+<th scope="col">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Nintendo Switch（初代）</th>
+<td class="num">2017</td>
+<td class="num">超 1.559 亿台</td>
+<td>FY2026 末（2026-03-31）</td>
+<td>生命周期拉长至 8 年以上，超越 NDS 成为任天堂历史销量最高主机</td>
+</tr>
+<tr>
+<th scope="row">《马力欧卡丁车 8 豪华版》</th>
+<td class="num">2017</td>
+<td class="num">7,108 万份</td>
+<td>2026-03-31</td>
+<td>本质为 2014 年 Wii U 作品的移植增强版，常年维持原价</td>
+</tr>
+<tr>
+<th scope="row">《集合啦！动物森友会》</th>
+<td class="num">2020</td>
+<td class="num">5,029 万份</td>
+<td>2026-06-30（Q1 FY2027）</td>
+<td>2026 年第二季度累计销量超过 5,000 万份</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s2-3">3. 世代切换的平滑过桥：从 Switch 1 到 Switch 2</h3>
+<p>任天堂历史上吃过换代断层的大亏（Wii 卖了 1.01 亿台，紧接着的 Wii U 只卖了 1,356 万台）。这一轮换代，任天堂提前用十年搭好了两个桥梁：一是统一的 Nintendo Account 账号体系，二是 Switch 2 原生向后兼容初代 Switch 软件。</p>
+<div class="tbl">
+<table>
+<caption>FY2025 与 FY2026 关键财务及 Switch 2 换代表现对比<sup><a href="#src-13">13</a></sup></caption>
+<thead>
+<tr>
+<th scope="col">指标</th>
+<th scope="col" class="num">FY2025（截至 2025-03-31）</th>
+<th scope="col" class="num">FY2026（截至 2026-03-31）</th>
+<th scope="col">变化说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">营业收入</th>
+<td class="num">1.165 万亿日元</td>
+<td class="num">2.313 万亿日元</td>
+<td>FY2025 同比下降 30.3%（初代 Switch 第九年），FY2026 同比反弹 98.6%</td>
+</tr>
+<tr>
+<th scope="row">营业利润</th>
+<td class="num">2,825 亿日元</td>
+<td class="num">3,601 亿日元</td>
+<td>低谷年仍保持高额盈利，换代首年同比增长 27.5%</td>
+</tr>
+<tr>
+<th scope="row">归母净利润</th>
+<td class="num">2,788 亿日元</td>
+<td class="num">4,240 亿日元</td>
+<td>FY2026 同比增长 52.1%</td>
+</tr>
+<tr>
+<th scope="row">Switch 2 硬件出货</th>
+<td class="num">未发售</td>
+<td class="num">约 1,980–2,000 万台</td>
+<td>2025-06-05 全球发售，首周 4 天卖 350 万台，半年多超 Wii U 全生命周期；《马力欧卡丁车 世界》数月破 1,400 万份</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s2-4">4. IP 跨界扩张的耐心：忍了 30 年再碰电影</h3>
+<p>1993 年好莱坞拍出的真人版《超级马力欧兄弟》口碑和票房双崩，任天堂从此对影视改编关上大门，整整三十年没有再把 IP 交给外部片厂乱拍。直到公司确立“扩大接触任天堂 IP 人口”的长期战略，且能够以联合出资方身份握住创意否决权、由宫本茂亲自深度参与制片，才逐步铺开影视与线下版图<sup><a href="#src-15">15</a></sup>：</p>
+<ol class="timeline">
+<li><time>1993</time><div>好莱坞真人版《超级马力欧兄弟》惨败，任天堂停止影视外授近三十年。</div></li>
+<li><time>2023-04</time><div>与照明娱乐联合出品的《超级马力欧兄弟大电影》上映，全球票房达 13.6 亿美元。</div></li>
+<li><time>2024-10</time><div>由京都宇治老工厂改建的任天堂博物馆于 2024 年 10 月 2 日正式开馆，补足大阪、好莱坞等地的超级任天堂世界主题园区版图。</div></li>
+<li><time>2026-04</time><div>续集《超级马力欧银河大电影》于 2026 年 4 月 1 日上映，全球票房再次突破 10 亿美元<sup><a href="#src-15">15</a></sup>。</div></li>
+<li><time>2027-04</time><div>与索尼影业合拍、由宫本茂担任制片的真人版《塞尔达传说》电影已于 2026 年初完成拍摄，定档 2027 年 4 月 30 日全球上映<sup><a href="#src-15">15</a></sup>。</div></li>
+</ol>
+
+<h2 id="s3">三、Don't List 不做清单：八条反行业共识的铁律</h2>
+<p>把任天堂和同业拉开差距的，往往是它反复说“不”的地方。以下八条均有公开财报、股东大会问答或权威报道佐证。</p>
+
+<h3 id="s3-1">1. 不在业绩低谷裁员，不靠裁员修复财报</h3>
+<p>2013 年 Wii U 销量远低于预期，华尔街分析师和投资人施压要求裁员降本。岩田聪在当年股东大会上公开拒绝，2014 年初任天堂下调业绩预期时，岩田聪主动减薪 50%，其余高管减薪 20% 至 30%<sup><a href="#src-9">9</a></sup>。</p>
+<blockquote>如果为了短期财务数字更好看而削减员工数量，士气必然崩溃。我不相信整天担心自己会被裁掉的员工，能够做出打动全世界玩家的游戏。<cite>来源：岩田聪，2013 年任天堂股东大会发言</cite></blockquote>
+<p>这套用人纪律延续至今。根据任天堂公开的 ESG 与有价证券数据，日本本部员工年留存率约 98%（年离职率仅约 1.9%），平均司龄 14 到 15 年<sup><a href="#src-16">16</a></sup>。2023–2025 年全球游戏业大裁员期间，任天堂反而在扩招京都研发人员、加盖新研发大楼，让老一代设计经验能手把手传给新人。</p>
+
+<h3 id="s3-2">2. 不背有息负债，长期囤积现金堡垒</h3>
+<p>截至 2026 财年末（2026 年 3 月 31 日），任天堂账上的现金、存款及短期有价证券合计约 2.22 万亿日元，有息银行借款为 0<sup><a href="#src-17">17</a></sup>。资本市场长期批评任天堂资金使用效率低、现金趴在账上浪费 ROE，但从山内溥到古川俊太郎始终不松口。</p>
+<p>逻辑很直白：娱乐业波动极大，一个硬件世代判断失误就能连续亏损三五年。账上常备能撑过两代主机失败的现金，任天堂才不需要为了下个季度的股价去妥协产品节奏或贱卖 IP。</p>
+
+<h3 id="s3-3">3. 不拼硬件算力军备竞赛，也不搞硬件大额亏本补贴</h3>
+<p>任天堂不做性能最强的机器，也极少像传统主机厂那样深度亏本卖硬件、再靠软件抽成赌回本。2026 财年进入 Switch 2 周期后，面对全球元器件涨价和关税带来的约 1,000 亿日元成本压力，任天堂在 2027 财年业绩指引中宁可下调销量预期、在欧美及加拿大地区调整主机定价保毛利，也没有选择补贴换市场份额<sup><a href="#src-13">13</a></sup>。</p>
+
+<h3 id="s3-4">4. 不放任手游重度抽卡透支品牌</h3>
+<p>2019 年 3 月，《华尔街日报》披露任天堂明确要求手游合作方（包括开发《失落的龙约》的 Cygames 以及长期伙伴 DeNA）调低微交易和抽卡诱导，避免让玩家产生大额氪金压力，进而损害任天堂的家庭品牌形象<sup><a href="#src-18">18</a></sup>。CyberAgent 内部人士在接受采访时直接抱怨：“任天堂根本不想靠单款手游赚大钱。如果我们自己运营，早就赚得多得多。”</p>
+<p>后来任天堂逐步收缩了重度抽卡手游线。2024 年底，《动物森友会 口袋露营广场》停止内购运营后，直接改版成一次性买断的离线完整版《Complete》，把 7 年积累的道具全部打包给玩家，没有继续做长尾压榨。</p>
+
+<h3 id="s3-5">5. 不把第一方大作首发塞进订阅制（拒绝 Game Pass 模式）</h3>
+<p>面对微软力推 Xbox Game Pass 首发入库，任天堂态度坚决：不会把马力欧、塞尔达这类高投入第一方主力新作首发放入包月订阅池<sup><a href="#src-19">19</a></sup>。管理层认为“自助餐式”平价订阅会破坏玩家对单款精品游戏的价格锚定，削弱长尾销售。Nintendo Switch Online 保持低价，功能严格限定在联机、怀旧主机游戏库以及 Nintendo Music 等轻度增值服务。</p>
+
+<h3 id="s3-6">6. 不靠砸钱并购拼盘规模</h3>
+<p>2022 至 2024 年微软收购动视暴雪、索尼收购 Bungie 期间，股东多次在大会上追问任天堂手握上万亿日元现金为什么不大举并购。社长古川俊太郎的回答非常明确：任天堂的作品依赖内部长期积累的“任天堂 DNA”（独创性、灵活性与诚意），硬把大批不具备这种文化基因的外部团队买进来，未必能产生正面效果<sup><a href="#src-19">19</a></sup>。</p>
+<p>任天堂确实也会收购工作室，但对象几乎清一色是合作多年、已验证磨合默契的伙伴，例如 Monolith Soft（《异度神剑》与塞尔达地图协力）、Next Level Games（《路易吉洋馆 3》）、SRD（与任天堂合署办公数十年的程序外包伙伴）、Dynamo Pictures（改组为 Nintendo Pictures 负责影像制作）以及负责移植的 Shiver Entertainment。</p>
+
+<h3 id="s3-7">7. 不拿生成式 AI 替代核心人类创作</h3>
+<p>2024 年股东大会问答中，有投资人询问公司对生成式 AI 的布局。古川俊太郎给出冷静定调：游戏开发早就一直在用传统 AI（如控制敌人行动）；生成式 AI 虽然有创意辅助潜力，但伴随严重的知识产权风险；任天堂拥有数十年积累的开发经验，好游戏不是光靠技术就能堆出来的，公司不会为了追逐技术热点放弃人类主导的独创性<sup><a href="#src-16">16</a></sup>。</p>
+
+<h3 id="s3-8">8. 不放任平台被劣质内容淹没</h3>
+<p>1983 年北美爆发“雅达利大崩溃”，原因在于雅达利放任第三方无门槛发卡带，劣质游戏把零售渠道和玩家信任一起冲垮。山内溥总结教训后，在 1985 年 NES 登陆北美时设下三条铁律：卡带内置硬件防盗版芯片、每款游戏须经审核贴上“官方品质印章”（Official Nintendo Seal of Quality）、每家第三方发行商一年最多只能发 5 款游戏<sup><a href="#src-20">20</a></sup>。这套强管控当年引发无数开发商抗议（科乐美甚至专门注册马甲公司 Ultra Games 绕过限制），但它直接重建了整个北美主机市场的信用秩序。</p>
+
+<h2 id="s4">四、系统了解任天堂的资料清单</h2>
+<p>如果想跳出二手自媒体叙事，直接接触原始事实，下面这份清单按“一手数据—访谈演讲—纪录片—书籍”四个层级整理。</p>
+
+<h3 id="s4-1">1. 官方数据与原始文档</h3>
+<ul>
+<li>任天堂官方投资者关系网站（IR）：<a href="https://www.nintendo.co.jp/ir/en/" target="_blank" rel="noopener">nintendo.co.jp/ir/en/</a>。每季度更新的财务决算短信、硬件与第一方百万销量软件明细表（Top Selling Title Sales Units），所有销量和现金数字均以此为准。</li>
+<li>股东大会问答全文（Annual General Meeting of Shareholders Q&amp;A）：官网 IR 页面的 Investor Relations &gt; Events / Shareholder Meetings 栏目。每年 6 月公布完整问答纪要，古川俊太郎、宫本茂、高桥伸也、小泉欢晃等高管直接回应 AI、并购、继任、开发成本、手游策略等尖锐提问，含金量远高于普通媒体专访。</li>
+<li>经营方针说明会（Corporate Management Policy Briefing）：官网 IR 页面每年秋冬季发布。自带几十页官方 PPT，系统交代任天堂 5 到 10 年的战略主轴（如 Nintendo Account 活跃人数、IP 影视与乐园布局、主机跨代策略）。</li>
+<li>有价证券报告书（EDINET / 官网 IR 日文版）：查看日本本部员工数、平均年龄、平均司龄、平均年薪、研发投入和资产负债表零负债结构的唯一原始来源。</li>
+</ul>
+
+<h3 id="s4-2">2. 核心访谈与公开演讲</h3>
+<ul>
+<li>《社长询问》（Iwata Asks）：<a href="https://iwataasks.nintendo.com/" target="_blank" rel="noopener">iwataasks.nintendo.com</a>。岩田聪亲自对话内部软硬件骨干的长篇深度访谈，是游戏史罕见的组织口述史。优先推荐读 Wii 硬件开发篇、Nintendo DS 篇、《超级马力欧银河》篇，以及《塞尔达传说 时之笛 3D》篇。</li>
+<li>《Ask the Developer》（开发者访谈）：<a href="https://www.nintendo.com/us/whatsnew/ask-the-developer/" target="_blank" rel="noopener">nintendo.com/us/whatsnew/ask-the-developer/</a>。岩田聪之后推出的官方继任栏目。重点推荐 Vol. 9《塞尔达传说 王国之泪》、Vol. 11《超级马力欧兄弟 惊奇》（拆解原型期不设死线的做法）、Vol. 14《Alarmo》（展示枯萎技术如何变成生活硬件），以及 Switch 2 硬件开发特辑。</li>
+<li>岩田聪 GDC 2005 主题演讲《Heart of a Gamer》（YouTube / GDC Vault 有完整录像与文字稿）：系统讲透任天堂如何放弃画质内卷、转向“扩大游戏人口”（NDS 与代号 Revolution 的 Wii），以及那句著名的“名片上我是社长，脑子里我是开发者，内心里我是玩家”。</li>
+<li>GDC 2017 技术设计复盘《Change and Constant: Breaking Conventions with The Legend of Zelda: Breath of the Wild》（YouTube GDC 官方频道免费观看）：导演藤林秀麿、美术总监泷泽智、技术总监堂田卓宏完整演示如何用 2D 红白机原型验证 3D 开放世界的物理化学引擎，是理解任天堂“玩法先行”工作流的最佳教材。</li>
+<li>Shmuplations 复古访谈档案馆：<a href="https://shmuplations.com/" target="_blank" rel="noopener">shmuplations.com</a>。收录大量 1980–2000 年代日本游戏杂志的英译原始采访，能看到山内溥、横井军平、宫本茂当年最直接、未经公关润色的发言，包括 1997 年横井军平追悼专访。</li>
+<li>樱井政博《制作游戏》（YouTube 频道 Masahiro Sakurai on Creating Games）：樱井政博虽为独立制作人，但与任天堂和岩田聪渊源极深（《星之卡比》《任天堂明星大乱斗》生父），200 多期短视频把任天堂系动作手感、反馈节奏和项目管理拆解得很透彻。</li>
+</ul>
+
+<h3 id="s4-3">3. 纪录片与深度视频专题</h3>
+<ul>
+<li>《Playing with Power: The Nintendo Story》（2021，共 6 集，Crackle / 流媒体）：目前叙事最完整的任天堂通史纪录片，从花札一路拍到 Switch。需注意京都本部一向拒绝西方摄制组深入内部，因此主要受访者多为前任天堂美国高管、前开发者和资深记者。</li>
+<li>Netflix《剑指高分》（High Score，2020，共 6 集，重点看第 2 集与第 4 集）：节奏明快，还原了 1983 年游戏业崩盘后 NES 如何单枪匹马重启北美市场，以及世嘉与任天堂的主机大战。</li>
+<li>《Console Wars》（2020，Paramount+）：站在对手世嘉（Sega of America）的视角反看 1990 年代任天堂，能看清任天堂温柔形象之外在渠道、法务和第三方条款上的强硬手段。</li>
+<li>YouTube 频道 Gaming Historian（Norman Caruso）：个人独立制作但考据密度极高，优先看《The Story of the NES》《The Story of the Virtual Boy》《The Story of Super Mario Bros. 3》《The Story of Game Boy》。</li>
+<li>YouTube 频道 DidYouKnowGaming：《Gunpei Yokoi》三部曲：大量引用日本绝版传记史料，完整还原横井军平从玩具发明家到离开任天堂的全过程。</li>
+</ul>
+
+<h3 id="s4-4">4. 必读书籍</h3>
+<div class="tbl">
+<table>
+<caption>任天堂研究书单（按切入维度）</caption>
+<thead>
+<tr>
+<th scope="col">书名</th>
+<th scope="col">作者与年份</th>
+<th scope="col">切入维度</th>
+<th scope="col">阅读要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">《Game Over》（中译本《游戏结束》）</th>
+<td>David Sheff，1993</td>
+<td>商业铁腕与早期全球扩张</td>
+<td>拿到了山内溥、荒川实等人的罕见访谈，写透 NES 崛起、俄罗斯方块版权战和反垄断官司；留意书中“爱情旅馆”等少量传闻缺乏日方档案佐证</td>
+</tr>
+<tr>
+<th scope="row">《岩田先生》（Ask Iwata）</th>
+<td>ほぼ日刊イトイ新聞编，2019</td>
+<td>领导力与组织文化</td>
+<td>篇幅精炼，汇集岩田聪关于管理、同理心、危机处理和创意团队协作的论述，宫本茂和糸井重里作序追忆，有简体中文版</td>
+</tr>
+<tr>
+<th scope="row">《横井军平游戏馆》</th>
+<td>牧野武文，1997</td>
+<td>产品方法论</td>
+<td>“枯萎技术的水平思考”最原始的一手访谈录，读完能明白为什么任天堂总能用旧技术做出新品类，有中文版</td>
+</tr>
+<tr>
+<th scope="row">《Before Mario》与《The History of Nintendo》四卷本</th>
+<td>Erik Voskuil（2014）/ Florent Gorges</td>
+<td>严谨考据与前游戏时代疯癫史</td>
+<td>档案级图文史料，还原任天堂成为游戏巨头前二十年的玩具和硬件实验</td>
+</tr>
+<tr>
+<th scope="row">《任天堂：创造“惊喜”的方程式》（Nintendo Magic）</th>
+<td>井上理，2009</td>
+<td>日本商业记者视角下的组织剖析</td>
+<td>拆解 Wii 和 NDS 时代任天堂内部的研发机制、跨部门协作以及如何制度化地制造“惊奇感”</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s5">五、方法与来源</h2>
+<p>本页所有财务、销量与管理层表态均于 2026-12-16 通过公开网络检索交叉核验。财务口径覆盖任天堂 FY2025（截至 2025-03-31）、FY2026（截至 2026-03-31）及 Q1 FY2027（截至 2026-06-30）的官方 IR 披露与媒体转引汇总；历史实验与语录勘误结合学术档案、分级机构记录与公开访谈复核。</p>
+<p>数据局限：任天堂京都本部不公开单款游戏的内部研发预算、未上市原型立项清单及内部留存率分部门明细；部分 1990 年代硬件销量（如 Virtual Boy 约 77 万台）以及 1973 年债务规模（约 50 亿日元）为历史研究二手汇总口径；《马力欧卡丁车 世界》1,400 万份与 Switch 2 FY2026 约 1,980–2,000 万台出货为财报转述范围值，精确到万位的最终定稿以任天堂官方 IR PDF 原件为准。</p>
+<ol class="sources">
+<li id="src-1">Automaton Media，关于 1960 年代任天堂有价证券报告书与“爱情旅馆”传闻的史料核查，检索日 2026-12-16，<a href="https://automaton-media.com/" target="_blank" rel="noopener">automaton-media.com</a></li>
+<li id="src-2">Inc. / Business Insider，任天堂早期多元化（出租车、即食米饭）商业史整理，检索日 2026-12-16，<a href="https://www.inc.com/" target="_blank" rel="noopener">inc.com</a></li>
+<li id="src-3">Erik Voskuil，《Before Mario: The Untold Story of Nintendo's Toy Period (1969-1985)》，2014</li>
+<li id="src-4">Kotaku / Wikipedia，《Laser Clay Shooting System》与 1973 年第一次石油危机债务记录，检索日 2026-12-16，<a href="https://en.wikipedia.org/wiki/Laser_Clay_Shooting_System" target="_blank" rel="noopener">en.wikipedia.org/wiki/Laser_Clay_Shooting_System</a></li>
+<li id="src-5">Wikipedia，《Family Computer Network System》与《Mobile System GB》条目，检索日 2026-12-16，<a href="https://en.wikipedia.org/wiki/Family_Computer_Network_System" target="_blank" rel="noopener">en.wikipedia.org/wiki/Family_Computer_Network_System</a></li>
+<li id="src-6">Wikipedia，《Virtual Boy》条目，检索日 2026-12-16，<a href="https://en.wikipedia.org/wiki/Virtual_Boy" target="_blank" rel="noopener">en.wikipedia.org/wiki/Virtual_Boy</a></li>
+<li id="src-7">Wikipedia，《Satellaview》条目，检索日 2026-12-16，<a href="https://en.wikipedia.org/wiki/Satellaview" target="_blank" rel="noopener">en.wikipedia.org/wiki/Satellaview</a></li>
+<li id="src-8">Game Boy Essentials，Game Boy Camera &amp; Printer 与 Pocket Sonar 历史资料，检索日 2026-12-16，<a href="https://gameboyessentials.com/" target="_blank" rel="noopener">gameboyessentials.com</a></li>
+<li id="src-9">Wikipedia，《Gunpei Yokoi》与 2013 年岩田聪股东大会反裁员发言记录，检索日 2026-12-16，<a href="https://en.wikipedia.org/wiki/Gunpei_Yokoi" target="_blank" rel="noopener">en.wikipedia.org/wiki/Gunpei_Yokoi</a></li>
+<li id="src-10">GamesRadar，任天堂提前完成开发并储备游戏排期的业内证言与分级记录整理，检索日 2026-12-16，<a href="https://www.gamesradar.com/" target="_blank" rel="noopener">gamesradar.com</a></li>
+<li id="src-11">Nintendo 官方，《Ask the Developer Vol. 11, Super Mario Bros. Wonder》，<a href="https://www.nintendo.com/us/whatsnew/ask-the-developer/" target="_blank" rel="noopener">nintendo.com/us/whatsnew/ask-the-developer/</a></li>
+<li id="src-12">A Critical Hit! / IGN，Kate Willaert 对“A delayed game is eventually good”语录出处的文献考证，检索日 2026-12-16，<a href="https://www.acriticalhit.com/" target="_blank" rel="noopener">acriticalhit.com</a></li>
+<li id="src-13">Nintendo Co., Ltd. Investor Relations，FY2025 与 FY2026 决算短信及 Switch / Switch 2 出货披露，<a href="https://www.nintendo.co.jp/ir/en/" target="_blank" rel="noopener">nintendo.co.jp/ir/en/</a></li>
+<li id="src-14">GameSpot / Nintendo IR，截至 2026-03-31 及 2026-06-30（Q1 FY2027）畅销软件销量更新，检索日 2026-12-16，<a href="https://www.gamespot.com/" target="_blank" rel="noopener">gamespot.com</a></li>
+<li id="src-15">IGN / Kotaku / Wikipedia，《The Super Mario Galaxy Movie》（2026-04-01 上映）票房、《The Legend of Zelda》真人电影档期及京都宇治任天堂博物馆（2024-10-02 开馆），检索日 2026-12-16，<a href="https://www.ign.com/" target="_blank" rel="noopener">ign.com</a></li>
+<li id="src-16">Game Developer / Forbes / IGN，古川俊太郎 2024 年股东大会关于生成式 AI 的问答及任天堂日本本部约 98% 留存率报道，检索日 2026-12-16，<a href="https://www.gamedeveloper.com/" target="_blank" rel="noopener">gamedeveloper.com</a></li>
+<li id="src-17">Simply Wall St / Nintendo IR 资产负债表摘要，截至 2026-03-31 约 2.22 万亿日元流动资金与 0 有息负债，检索日 2026-12-16，<a href="https://simplywall.st/" target="_blank" rel="noopener">simplywall.st</a></li>
+<li id="src-18">GamesIndustry.biz 转述《华尔街日报》（2019-03），任天堂要求手游合作方克制抽卡与内购消费，检索日 2026-12-16，<a href="https://www.gamesindustry.biz/" target="_blank" rel="noopener">gamesindustry.biz</a></li>
+<li id="src-19">IGN，古川俊太郎股东大会关于并购与“任天堂 DNA”的发言及任天堂对订阅制的公开立场，检索日 2026-12-16，<a href="https://www.ign.com/" target="_blank" rel="noopener">ign.com</a></li>
+<li id="src-20">Wikipedia，《Nintendo Entertainment System》关于 Official Nintendo Seal of Quality、锁区芯片与第三方年度 5 款上限的历史记录，检索日 2026-12-16，<a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" target="_blank" rel="noopener">en.wikipedia.org/wiki/Nintendo_Entertainment_System</a></li>
+</ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

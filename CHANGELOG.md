@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- 新增资料页《任天堂深度调研：激进实验史、Timing 机制、Don't List 与一手资料清单》，`static/research/nintendo-deep-research-2026/index.html`。结合截至 2026 财年的公开财报、股东大会问答、官方访谈与史料考据，拆解任天堂的早期激进实验、Timing 管理机制、Don't List 不做清单与一手研究资料清单。
+
 ## 2026-12-15
 
 - 浏览器标签页图标改用 `static/avatar.png` 的裁切：整个头部居中，下巴不再被切掉。重新生成 `favicon.png`（192×192）、`apple-touch-icon.png`（180×180）和 `favicon.ico`（16、32）。
