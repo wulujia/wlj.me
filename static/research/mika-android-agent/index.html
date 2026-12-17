@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mika：住在 Android 手机里的 AI 代办</title>
+<meta name="description" content="开源 Android 智能体 Mika 是什么、怎么安装、适合哪些场景、社区里的真实用法、成本和风险。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/mika-android-agent/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+
+<nav class="outline" aria-label="目录">
+  <p class="label">Outline</p>
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#what">一、Mika 是什么</a>
+        <ul>
+          <li><a href="#what-can">1.1 能做的事</a></li>
+          <li><a href="#what-how">1.2 工作原理</a></li>
+          <li><a href="#what-status">1.3 项目现状</a></li>
+        </ul>
+      </li>
+      <li><a href="#start">二、怎么开始用</a>
+        <ul>
+          <li><a href="#start-steps">2.1 三步安装</a></li>
+          <li><a href="#start-agent">2.2 让电脑上的 AI 代装</a></li>
+          <li><a href="#start-entry">2.3 五种下指令的入口</a></li>
+        </ul>
+      </li>
+      <li><a href="#fit">三、最佳使用场景</a>
+        <ul>
+          <li><a href="#fit-good">3.1 适合交给它的事</a></li>
+          <li><a href="#fit-bad">3.2 不要交给它的事</a></li>
+        </ul>
+      </li>
+      <li><a href="#luca">四、对做 App 的小团队的用处</a>
+        <ul>
+          <li><a href="#luca-test">4.1 让编程 AI 在真机上测自家 App</a></li>
+          <li><a href="#luca-remote">4.2 在外面用 Telegram 给手机派活</a></li>
+          <li><a href="#luca-watch">4.3 定时巡检和条件提醒</a></li>
+          <li><a href="#luca-research">4.4 收集用户在各平台的反馈</a></li>
+          <li><a href="#luca-files">4.5 账单、收据和录音</a></li>
+        </ul>
+      </li>
+      <li><a href="#social">五、社区和社交媒体上的用法</a>
+        <ul>
+          <li><a href="#social-issues">5.1 GitHub issue 里的真实用例</a></li>
+          <li><a href="#social-posts">5.2 X、博客和评测</a></li>
+          <li><a href="#social-complaints">5.3 常见问题</a></li>
+          <li><a href="#social-peers">5.4 同类项目</a></li>
+        </ul>
+      </li>
+      <li><a href="#cost">六、成本和模型</a></li>
+      <li><a href="#risk">七、风险和底线</a></li>
+      <li><a href="#src">八、方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+  <header>
+    <p class="eyebrow">调研报告　2026-12-16</p>
+    <h1>Mika：住在 Android 手机里的 AI 代办</h1>
+    <p class="lede">这页说明 Mika 是什么、怎么装、适合做什么、社区里的人拿它做了什么，以及它对做 App 的小团队有什么用。</p>
+    <p class="meta"><span>数据截至 2026-12-16</span><span>版本 v0.1.65</span><span>仓库 github.com/wangzan101/Mika</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>Mika 是一个 Android App（Apache-2.0 开源，免费）。你说一句话，它在一块看不见的后台屏幕上替你点 App、开网页、跑 Python，你照常用手机<sup><a href="#src-1">1</a></sup>。</p>
+    <p>它没有自己的服务器，模型费用按你自己填的 API key 计。一个 4 步小任务用 DeepSeek 约 0.0024 美元<sup><a href="#src-6">6</a></sup>，一个复杂任务用掉过 78 万输入 token<sup><a href="#src-7">7</a></sup>。</p>
+    <p>对做 App 的人最有用的一点：Claude Code 这类电脑上的 AI 可以经 MCP 把任务派给手机上的 Mika，让编程 AI 在真机上走一遍自家 App 的流程。</p>
+    <p>它在 2026-10-29 才发布，还是早期公测版。微信有风控，付款前它会停下来等你；重要账号和钱不要交给它。</p>
+  </div>
+
+  <h2 id="what">一、Mika 是什么</h2>
+  <p>Mika 是作者 wangzan101 写的 Kotlin 项目，装在手机上的一个 APK。它把一个大模型接到手机的屏幕、浏览器、文件和电话上。README 的原话是：</p>
+  <blockquote lang="en">The AI assistant that lives in your phone: say one sentence, and it gets the job done in the background.<cite>来源：Mika README<sup><a href="#src-1">1</a></sup></cite></blockquote>
+  <p>和手机厂商自带的 AI 助手比，它有三个不同点：任何 App 都能操作，不需要 App 方面配合；它在单独的虚拟屏上做事，不占你的屏幕；它不需要 root，也不需要一直插着电脑。</p>
+
+  <h3 id="what-can">1.1 能做的事</h3>
+  <div class="tbl">
+    <table>
+      <caption>Mika 的七类能力和 README 里的示例指令</caption>
+      <thead><tr><th scope="col">能力</th><th scope="col">示例指令</th><th scope="col">怎么做到</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">操作 App</th><td>“在美团上点一份和上次一样的外卖”</td><td>读界面结构，必要时看截图，决定下一步点哪里；付款前停下</td></tr>
+        <tr><th scope="row">浏览网页</th><td>“用表格对比 iPhone 17 Pro 和小米 17 Pro”</td><td>内置桌面版浏览器，保持登录，能下载和上传，附来源</td></tr>
+        <tr><th scope="row">文件和计算</th><td>“上个月钱花哪了，画个图”</td><td>每个对话一个 Linux 沙箱，能跑 Python、Node 和 shell（仅 arm64）</td></tr>
+        <tr><th scope="row">图片和视频</th><td>“给周末读书会做张海报”</td><td>用你自己的 OpenAI、Gemini、火山方舟等 key</td></tr>
+        <tr><th scope="row">接打电话</th><td>“打给修空调的师傅，问明天几点能来”</td><td>语音识别加对话模型加语音合成，或实时语音模型；挂断后写摘要</td></tr>
+        <tr><th scope="row">手机数据</th><td>“刚才那个验证码是多少”</td><td>直接读短信、日历、联系人、使用时长，不开 App</td></tr>
+        <tr><th scope="row">定时和条件</th><td>“这个降价超过 50 美元就告诉我”</td><td>一次性、每天、每周、条件触发；结果回到原对话或聊天渠道</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>另外三个功能值得知道。“教 Mika”：你示范一遍操作，它把步骤整理成一份技能，下次照做。“小应用”：在对话里让它做一个喝水记录之类的小工具，有自己的数据和界面。“记忆”：你说一次“咖啡以后都少冰”，它记住，可以查看和删除<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup>。</p>
+
+  <h3 id="what-how">1.2 工作原理</h3>
+  <p>手机上开一次“无线调试”并配对后，Mika 启动一个手机助手进程。这个进程开一块虚拟屏，把要操作的 App 放进去。Mika 读这块屏的界面结构（无障碍接口），读不够时再截图给模型看，然后决定点哪里、输什么。Android 14 起这块屏有独立焦点，所以你在主屏打字不受影响，不同对话的任务也能同时跑<sup><a href="#src-1">1</a></sup><sup><a href="#src-4">4</a></sup>。</p>
+  <div class="tbl">
+    <table>
+      <caption>系统版本要求</caption>
+      <thead><tr><th scope="col">功能</th><th scope="col">最低要求</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">聊天、网页、文件</th><td>Android 10</td></tr>
+        <tr><th scope="row">操作手机 App</th><td>Android 12；推荐 Android 14 及以上</td></tr>
+        <tr><th scope="row">Linux 沙箱</th><td>arm64 手机</td></tr>
+        <tr><th scope="row">AI 接打电话</th><td>看手机通话音频；少数机型对方听不到 AI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="what-status">1.3 项目现状</h3>
+  <p>项目在 2026-10-29 发布 v0.1.0，到 2026-12-16 共 48 天。下面的数字都在 2026-12-16 从 GitHub API 取得。</p>
+  <div class="stats">
+    <div><b>11,481</b><span>Star</span></div>
+    <div><b>2,581</b><span>Fork</span></div>
+    <div><b>168,088</b><span>APK 累计下载（68 个版本）</span></div>
+    <div><b>约 2,378</b><span>提交数</span></div>
+    <div><b>92</b><span>贡献者</span></div>
+  </div>
+  <p>更新非常快：2026-12-15 一天发了 3 个版本（v0.1.62 到 v0.1.64）。作者在 X 上说发布 7 天下载超过 4 万、Star 7,300，这是作者自己的数字<sup><a href="#src-10">10</a></sup>。免责声明写明这是早期公测版，主要在一台 Android 14 手机上测过<sup><a href="#src-3">3</a></sup>。</p>
+
+  <h2 id="start">二、怎么开始用</h2>
+  <h3 id="start-steps">2.1 三步安装</h3>
+  <ol>
+    <li>从 <a href="https://github.com/wangzan101/Mika/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> 下载 APK 并安装。三星和 Google Play Protect 可能拦截，需要手动放行<sup><a href="#src-8">8</a></sup>。</li>
+    <li>打开 设置 › 模型，填一个 API key。也可以直接登录 ChatGPT（Plus / Pro）、xAI 或 OpenRouter 账号。主模型必须支持工具调用<sup><a href="#src-5">5</a></sup>。</li>
+    <li>要它操作 App，就跟着设置里的“设置手机操作”向导，在手机上配对一次无线调试。只用聊天、网页和文件可以跳过这步。</li>
+  </ol>
+  <p>装好后先跑 设置 › 手机操作 › 兼容性自检，约一分钟，能看出你的手机哪些功能可用。第一句可以试：“明天早上 9:40 和 10:00 各定一个闹钟”。</p>
+
+  <h3 id="start-agent">2.2 让电脑上的 AI 代装</h3>
+  <p>手机用 USB 连上电脑，打开 USB 调试，然后把这句话发给 Claude Code 或 Codex：</p>
+  <pre lang="en"><code>Follow https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md to install Mika on the Android phone connected over USB.</code></pre>
+  <p>这份文档是写给 AI 看的安装手册，规定了 AI 不能做的事：不碰无关系统设置，不卸载任何 App，不经手你的 API key，遇到要在手机上点的步骤就停下来叫你<sup><a href="#src-4">4</a></sup>。</p>
+
+  <h3 id="start-entry">2.3 五种下指令的入口</h3>
+  <div class="tbl">
+    <table>
+      <caption>从哪里给 Mika 派任务</caption>
+      <thead><tr><th scope="col">入口</th><th scope="col">怎么用</th><th scope="col">适合</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">悬浮胶囊</th><td>在任何 App 里点胶囊，选“问问这一屏”，把当前屏幕发给它</td><td>“这条消息怎么回”“把这几家店收藏了”</td></tr>
+        <tr><th scope="row">长按电源键</th><td>设为默认数字助理后，长按电源键带着当前屏幕唤起</td><td>替代系统助手</td></tr>
+        <tr><th scope="row">聊天渠道</th><td>微信、Telegram、Discord、Slack 私聊；飞书要电脑上跑一个连接器</td><td>人不在手机旁</td></tr>
+        <tr><th scope="row">电脑（MCP / CLI）</th><td>Mika 作为 MCP 服务器，Claude Code、ChatGPT 等直接对它说话；或用 <code>mika</code> 命令和 <code>mika ui</code> 任务台</td><td>编程 AI 调用手机、写脚本</td></tr>
+        <tr><th scope="row">电话</th><td>开自动接听，或让它替你拨出去</td><td>骚扰电话、预约、问事</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>聊天渠道默认只认你本人的私聊。Telegram、Discord、Slack 可以逐级开放到群里；“允许别人用我的手机办事”这一级要在信任的小群里才开<sup><a href="#src-2">2</a></sup>。电脑连接走 USB 最稳；走 Wi-Fi 只接受局域网和私有 VPN 地址，远程要用 Tailscale 或自建网关。</p>
+
+  <h2 id="fit">三、最佳使用场景</h2>
+  <p>判断标准有三条：任务步骤多但每步简单；做错了能撤回；App 没有现成接口。三条都满足的任务最适合它。</p>
+
+  <h3 id="fit-good">3.1 适合交给它的事</h3>
+  <div class="tbl">
+    <table>
+      <caption>按适合程度排序</caption>
+      <thead><tr><th scope="col">场景</th><th scope="col">例子</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">读手机数据</th><td>“过去 7 天哪个 App 用得最多”“刚才的验证码”</td><td>不开 App，几秒出结果，只读不写</td></tr>
+        <tr><th scope="row">网页调研</th><td>“看看大家怎么评价这款耳机，总结优缺点”</td><td>后台浏览器带来源，不受 App 风控影响</td></tr>
+        <tr><th scope="row">文件处理</th><td>收据照片合成 PDF；截图里的表格合成 Excel；录音转会议纪要</td><td>在沙箱里算，结果是文件，错了重跑</td></tr>
+        <tr><th scope="row">定时巡检</th><td>“每天 8 点看 GitHub 新 issue，挑出 bug 排序”</td><td>重复、低风险，结果推到聊天渠道</td></tr>
+        <tr><th scope="row">只读型 App 操作</th><td>“总结今天群里聊了什么”“比较附近三家奶茶店”</td><td>只看不发，出错没有后果</td></tr>
+        <tr><th scope="row">示范一次后重复</th><td>每天的签到、固定的查询路径</td><td>“教 Mika”把步骤存成技能，下次更稳更省 token</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="fit-bad">3.2 不要交给它的事</h3>
+  <ul>
+    <li>交易和付款。有用户把 MT5 交易交给它，它没有照技能规则做，用户亏了钱<sup><a href="#src-9">9</a></sup>。付款步骤 Mika 会停下来等你，下单交易类 App 里的操作不一定被识别为付款。</li>
+    <li>用重要微信号批量发消息、看朋友圈。微信会弹安全提示，作者说 Mika 改变不了这件事<sup><a href="#src-8">8</a></sup>。</li>
+    <li>发帖、评论、删除。确认机制只在花钱前问你，发送、发布和删除不问<sup><a href="#src-12">12</a></sup>。</li>
+    <li>需要登录、验证码、支付密码的步骤。这些页面禁止截图，Mika 会交给你接管。</li>
+  </ul>
+
+  <h2 id="luca">四、对做 App 的小团队的用处</h2>
+  <p>下面五个场景面向有 Android 产品、常用 Claude Code 这类编程 AI 的小团队。前提是有一台 Android 12 以上的手机，最好是一台备用机。</p>
+
+  <h3 id="luca-test">4.1 让编程 AI 在真机上测自家 App</h3>
+  <p>这是最直接的用处。手机用 USB 接电脑，Mika 开“电脑访问”后就是一个 MCP 服务器，地址是 <code>http://127.0.0.1:8765/mcp</code><sup><a href="#src-4">4</a></sup>。Claude Code 改完 App 的代码，可以直接对手机说：</p>
+  <blockquote>打开我们的 App，用新账号走一遍注册流程，到首页后截图，告诉我哪一步卡住了。</blockquote>
+  <p>两个附带工具也有用。<code>mika screen --json</code> 只读地导出所有屏幕的无障碍元素树，能检查自家 App 的按钮有没有标签。<code>mika notification-doctor</code> 能查某个 App 的通知为什么没到<sup><a href="#src-4">4</a></sup>。它代替不了 Espresso 这类正式测试，适合做“像真人一样点一遍”的冒烟检查。</p>
+
+  <h3 id="luca-remote">4.2 在外面用 Telegram 给手机派活</h3>
+  <p>手机放在家里或办公室，你在外面用 Telegram 发一句话，结果以文字和图片回来。Telegram 机器人用你自己的 bot token，消息只经过 Telegram，没有 Mika 中转服务器<sup><a href="#src-2">2</a></sup>。手机锁屏时，开着“亮屏和解锁”它也能做事；不过 ColorOS 和 HyperOS 上解锁常失败，先实测<sup><a href="#src-8">8</a></sup>。</p>
+
+  <h3 id="luca-watch">4.3 定时巡检和条件提醒</h3>
+  <ul>
+    <li>每天早上 8 点检查各产品仓库的新 issue，挑出 bug 按严重程度排，推到 Telegram。README 里就有这个例子。</li>
+    <li>条件提醒：“这周末下雨就提醒我”“这台设备降价超过 50 美元告诉我”。</li>
+    <li>每天看一次各应用商店里自家 App 的新评价，汇总差评。</li>
+  </ul>
+
+  <h3 id="luca-research">4.4 收集用户在各平台的反馈</h3>
+  <p>Mika 内置了小红书、即刻、知乎、微博、X、Reddit 等 App 和网站的使用知识<sup><a href="#src-1">1</a></sup>。可以让它搜自家产品名在这些平台上的新帖子，整理成一张表：平台、链接、观点、情绪。只读不发，风控风险低。量大时用网页版比用 App 更稳。</p>
+
+  <h3 id="luca-files">4.5 账单、收据和录音</h3>
+  <ul>
+    <li>把一个月的收据照片合成一个 PDF，给报销或记账用。</li>
+    <li>发一份信用卡账单，让它在沙箱里用 Python 画支出图。</li>
+    <li>会议录音转成纪要，发回 Telegram。</li>
+  </ul>
+
+  <h2 id="social">五、社区和社交媒体上的用法</h2>
+  <p>公开讨论比想象中少。Hacker News 上只有一个帖子，1 分、0 条评论<sup><a href="#src-11">11</a></sup>；Reddit、V2EX、小红书、即刻上没搜到帖子。用户的真实用法主要在 GitHub issue 里：到 2026-12-16 有 379 个 issue，来自 233 个作者。</p>
+
+  <h3 id="social-issues">5.1 GitHub issue 里的真实用例</h3>
+  <div class="tbl">
+    <table>
+      <caption>用户在 issue 里报告的用法和结果</caption>
+      <thead><tr><th scope="col">用法</th><th scope="col">结果</th><th scope="col">Issue</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">电脑程序经 MCP 让 Mika 在 MT5 里交易</th><td>没照技能规则做，用户亏损；作者在 PR #1242 修了根因</td><td><a href="https://github.com/wangzan101/Mika/issues/1236" target="_blank" rel="noopener">#1236</a></td></tr>
+        <tr><th scope="row">给 Telegram 文件夹里的联系人发消息</th><td>成功，但用了 24 次模型调用、78.3 万输入 token</td><td><a href="https://github.com/wangzan101/Mika/issues/735" target="_blank" rel="noopener">#735</a></td></tr>
+        <tr><th scope="row">在 BOSS 直聘按城市、薪资、关键词筛职位</th><td>纠正几次后成功，存成个人技能</td><td><a href="https://github.com/wangzan101/Mika/issues/165" target="_blank" rel="noopener">#165</a></td></tr>
+        <tr><th scope="row">多个 App 每日签到</th><td>完成，但 App 留在后台没关</td><td><a href="https://github.com/wangzan101/Mika/issues/240" target="_blank" rel="noopener">#240</a></td></tr>
+        <tr><th scope="row">在闲鱼发布商品</th><td>失败：输入框是 Flutter 写的，输不进字</td><td><a href="https://github.com/wangzan101/Mika/issues/371" target="_blank" rel="noopener">#371</a></td></tr>
+        <tr><th scope="row">读微信朋友圈和账单</th><td>微信弹安全提示</td><td><a href="https://github.com/wangzan101/Mika/issues/1033" target="_blank" rel="noopener">#1033</a></td></tr>
+        <tr><th scope="row">在小红书写评论</th><td>华为 Android 12 上失败</td><td><a href="https://github.com/wangzan101/Mika/issues/1387" target="_blank" rel="noopener">#1387</a></td></tr>
+        <tr><th scope="row">鸿蒙 4.3 没有无线调试</th><td>改用 USB 启动手机助手后可用</td><td><a href="https://github.com/wangzan101/Mika/issues/75" target="_blank" rel="noopener">#75</a></td></tr>
+        <tr><th scope="row">在 Termux 里跑 Ollama 本地模型</th><td>任务几秒后停止</td><td><a href="https://github.com/wangzan101/Mika/issues/617" target="_blank" rel="noopener">#617</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="social-posts">5.2 X、博客和评测</h3>
+  <ul>
+    <li>作者在 X 上的发布帖演示了发微信、总结群聊、总结一个小红书博主、在 BOSS 直聘批量打招呼<sup><a href="#src-10">10</a></sup>。</li>
+    <li>一位日本 X 用户列了四个用法：聊天总结、社交平台信息收集、商品搜索、定时任务。帖子还提到一个能控制多台手机的分支项目 phongent<sup><a href="#src-13">13</a></sup>。</li>
+    <li>explainx 的介绍文提到的例子：Google Flights 查航班、Amazon 加购物车到结账前、美团叠优惠券、早上 8 点下雨提醒<sup><a href="#src-14">14</a></sup>。</li>
+    <li>掘金上的一篇代码评审认为它适合做原型，不适合放在高价值账号上<sup><a href="#src-12">12</a></sup>。</li>
+    <li>一位用户在 issue 里写：“以前的手机自动化压根就完全不可用，这个真的太屌了”<sup><a href="#src-15">15</a></sup>。</li>
+  </ul>
+  <p>多数博客文章是转述 README，有几位作者写明自己没有装过。X 的帖子只能看到搜索摘要。</p>
+
+  <h3 id="social-complaints">5.3 常见问题</h3>
+  <div class="tbl">
+    <table>
+      <caption>issue 里反复出现的问题</caption>
+      <thead><tr><th scope="col">问题</th><th scope="col">表现</th><th scope="col">相关 issue</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">微信风控</th><td>安全提示；输入和发送常失败</td><td>#1033、#74、#92、#749</td></tr>
+        <tr><th scope="row">无线调试</th><td>配对失败；华为、荣耀没有无线调试；鸿蒙 NEXT 不能用</td><td>#215、#741、#150</td></tr>
+        <tr><th scope="row">锁屏</th><td>定时任务唤不醒手机；ColorOS、HyperOS 解锁失败</td><td>#358、#1055、#881</td></tr>
+        <tr><th scope="row">安装被拦</th><td>三星和 Google Play Protect 拦 APK</td><td>#1085、#1051</td></tr>
+        <tr><th scope="row">token 消耗</th><td>复杂任务用量大；曾有缓存失效的 bug</td><td>#223、#735、#263</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>作者回复和修复都快，#1236 和 #1033 都在几天内找到根因并修掉。</p>
+
+  <h3 id="social-peers">5.4 同类项目</h3>
+  <ul>
+    <li>AutoGLM（智谱）、UI-TARS（字节）、DroidRun：同属手机 GUI 智能体。一个 65 题的测评里 DroidRun 第一，成功率 43%，这个测评没有测 Mika<sup><a href="#src-16">16</a></sup>。</li>
+    <li>一篇知乎文章比较了五个开源手机智能体，说 Mika 最大的特点是后台屏，弱点是机型兼容和长任务成功率<sup><a href="#src-17">17</a></sup>。原页面打不开，只看到搜索摘要，具体内容待确认。</li>
+    <li>没有找到 Mika 和豆包手机、AutoGLM 的直接对比测试。</li>
+  </ul>
+
+  <h2 id="cost">六、成本和模型</h2>
+  <p>Mika 本身免费，钱花在模型 API 上。它支持 DeepSeek、通义千问、Kimi、智谱、火山方舟、MiniMax、OpenRouter、Anthropic、Gemini、OpenAI、xAI 等预设，也能填任何 OpenAI 兼容地址，或局域网里的 Ollama、LM Studio<sup><a href="#src-1">1</a></sup>。</p>
+  <div class="tbl">
+    <table>
+      <caption>用户实测的两个任务</caption>
+      <thead><tr><th scope="col">任务</th><th scope="col">模型</th><th scope="col">用量</th><th scope="col">费用</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">打开系统设置并滑动，4 步</th><td>deepseek-flash</td><td class="num">94% 输入命中缓存</td><td class="num">0.0024 美元</td></tr>
+        <tr><th scope="row">给 Telegram 联系人发消息</th><td>ChatGPT Plus 登录</td><td class="num">24 次调用，783K 输入</td><td>按订阅，未单算</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>来源分别是 issue #1398<sup><a href="#src-6">6</a></sup> 和 #735<sup><a href="#src-7">7</a></sup>。用 DeepSeek 官方 API 时，任务详情里会显示人民币估算费用；其他服务商不显示。设置里有按天、按服务商的 token 用量页。</p>
+  <p>选模型的建议：主模型选支持工具调用、带缓存折扣的便宜模型，先用 DeepSeek 跑通；另配一个看得懂截图的视觉模型和一个便宜的轻量模型。没有来源说哪个模型“最好”，你可以用自己的任务各跑一遍比较。</p>
+
+  <h2 id="risk">七、风险和底线</h2>
+  <div class="warn"><b>风险</b>自动操作第三方 App 可能违反它们的服务条款，有限制功能或封号的风险。作者在免责声明里写明后果自负<sup><a href="#src-3">3</a></sup>。</div>
+  <ul>
+    <li>隐私：没有 Mika 服务器。你说的话、屏幕内容和截图会发给你选的模型服务商。API key 加密存在手机上<sup><a href="#src-1">1</a></sup>。</li>
+    <li>确认：只有花钱、拨电话、重置这几类步骤先问你。登录、验证码、支付密码交给你接管。</li>
+    <li>群聊：在群里打开“允许别人用我的手机办事”，群里的人就能操作你的手机、用你存的信息。</li>
+    <li>稳定性：早期版本，一天发几个版本，升级可能有不兼容改动。</li>
+  </ul>
+  <p>底线建议：用一个不重要的副号或备用机起步；交给它的第一批任务只读不写；重要账号的发送、发布、交易一律自己点。</p>
+
+  <h2 id="src">八、方法与来源</h2>
+  <p>2026-12-16 克隆了仓库（最新提交 v0.1.65），读了 README 和 docs 下的使用说明、渠道、电脑访问、模型、免责声明和路线图。Star、Fork、下载数、提交数和贡献者数用 GitHub API 取得；下载数是 68 个版本 APK 下载次数之和。社区用法来自 GitHub issue 和网页搜索。</p>
+  <p>没拿到的：Reddit 拒绝抓取，X 帖子只看到搜索摘要，知乎文章返回 403，小红书、即刻、V2EX 没有搜到相关帖子。第四节的场景是根据项目能力推出的建议，没有实测。</p>
+  <ol class="sources">
+    <li id="src-1">Mika README，<a href="https://github.com/wangzan101/Mika" target="_blank" rel="noopener">github.com/wangzan101/Mika</a></li>
+    <li id="src-2">Mika 文档《Use Mika from WeChat, Telegram, Discord and Slack》，<a href="https://github.com/wangzan101/Mika/blob/main/docs/channels.en.md" target="_blank" rel="noopener">docs/channels.en.md</a></li>
+    <li id="src-3">Mika 文档《Disclaimer, data and privacy》，<a href="https://github.com/wangzan101/Mika/blob/main/docs/disclaimer.en.md" target="_blank" rel="noopener">docs/disclaimer.en.md</a></li>
+    <li id="src-4">Mika 文档《Use Mika from a computer》《Computer access (MCP)》《Computer CLI and Agent Skill》《Installing Mika with an AI agent》，<a href="https://github.com/wangzan101/Mika/blob/main/docs/computer.en.md" target="_blank" rel="noopener">docs/computer.en.md</a>、<a href="https://github.com/wangzan101/Mika/blob/main/docs/mcp.en.md" target="_blank" rel="noopener">docs/mcp.en.md</a>、<a href="https://github.com/wangzan101/Mika/blob/main/docs/cli.en.md" target="_blank" rel="noopener">docs/cli.en.md</a>、<a href="https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md" target="_blank" rel="noopener">docs/install-with-agent.en.md</a></li>
+    <li id="src-5">Mika 文档《Models and sign-in》，<a href="https://github.com/wangzan101/Mika/blob/main/docs/models.en.md" target="_blank" rel="noopener">docs/models.en.md</a></li>
+    <li id="src-6">GitHub issue #1398，4 步任务费用拆解，2026-12-15，<a href="https://github.com/wangzan101/Mika/issues/1398" target="_blank" rel="noopener">github.com/wangzan101/Mika/issues/1398</a></li>
+    <li id="src-7">GitHub issue #735，Telegram 任务 token 用量，2026-11-18，<a href="https://github.com/wangzan101/Mika/issues/735" target="_blank" rel="noopener">github.com/wangzan101/Mika/issues/735</a></li>
+    <li id="src-8">GitHub issues：微信安全提示 #1033、ColorOS 解锁 #1055、APK 被拦 #1085，<a href="https://github.com/wangzan101/Mika/issues" target="_blank" rel="noopener">github.com/wangzan101/Mika/issues</a></li>
+    <li id="src-9">GitHub issue #1236 和 #1355，MT5 交易事故，2026-12-09 到 12-12，<a href="https://github.com/wangzan101/Mika/issues/1236" target="_blank" rel="noopener">github.com/wangzan101/Mika/issues/1236</a></li>
+    <li id="src-10">wangzan101 在 X 上的帖子，<a href="https://x.com/wangzan101/status/2115957353648664966" target="_blank" rel="noopener">x.com/wangzan101/status/2115957353648664966</a>、<a href="https://x.com/wangzan101/status/2118726639135895965" target="_blank" rel="noopener">x.com/wangzan101/status/2118726639135895965</a></li>
+    <li id="src-11">Hacker News，2026-11-24，<a href="https://news.ycombinator.com/item?id=50623449" target="_blank" rel="noopener">news.ycombinator.com/item?id=50623449</a></li>
+    <li id="src-12">掘金代码评审，<a href="https://juejin.cn/post/7707933893765382186" target="_blank" rel="noopener">juejin.cn/post/7707933893765382186</a>；dev.to 介绍文，<a href="https://dev.to/renolu/this-android-agent-works-your-apps-on-a-hidden-second-screen-1pbg" target="_blank" rel="noopener">dev.to/renolu</a>；aiidelist 指南，<a href="https://aiidelist.com/blog/mika-ai-phone-agent-android-mcp-guide" target="_blank" rel="noopener">aiidelist.com</a></li>
+    <li id="src-13">X 用户 rS_alonewolf 的帖子，日期待确认，<a href="https://x.com/rS_alonewolf/status/2117249498816872492" target="_blank" rel="noopener">x.com/rS_alonewolf/status/2117249498816872492</a></li>
+    <li id="src-14">explainx 介绍文，<a href="https://explainx.ai/blog/mika-open-source-android-ai-agent-hidden-background-screen-apps-mcp-apache-2026" target="_blank" rel="noopener">explainx.ai/blog</a></li>
+    <li id="src-15">GitHub issue #87，2026-10-31，<a href="https://github.com/wangzan101/Mika/issues/87" target="_blank" rel="noopener">github.com/wangzan101/Mika/issues/87</a></li>
+    <li id="src-16">AIMultiple 手机智能体测评，<a href="https://aimultiple.com/mobile-ai-agent" target="_blank" rel="noopener">aimultiple.com/mobile-ai-agent</a>；GUI 智能体综述，<a href="https://github.com/DemonDamon/gui-agent-research" target="_blank" rel="noopener">github.com/DemonDamon/gui-agent-research</a></li>
+    <li id="src-17">知乎专栏，五个开源手机智能体对比（仅见摘要），<a href="https://zhuanlan.zhihu.com/p/2102536974200463748" target="_blank" rel="noopener">zhuanlan.zhihu.com/p/2102536974200463748</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

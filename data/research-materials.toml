@@ -1359,3 +1359,16 @@ year = "2026"
 description = "小尺寸、不带键盘的 Linux 平板：LCD 和墨水屏两条路线的现成产品、在研项目、驱动状态、华南供应链和起步建议。"
 original_url = ""
 research_url = "/research/mini-linux-tablet/"
+
+[[materials]]
+slug = "mika-android-agent"
+title = "Mika：住在 Android 手机里的 AI 代办"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["AI", "Tech", "Product"]
+date = "2026-12-17T08:55:13+08:00"
+year = "2026"
+description = "开源 Android 智能体 Mika 是什么、怎么安装、适合哪些场景、社区里的真实用法、成本和风险。"
+original_url = ""
+research_url = "/research/mika-android-agent/"
