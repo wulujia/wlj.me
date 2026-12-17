@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- 新增资料页《AI 原生软件开发流程手册（编译）》，`static/research/ai-native-sdlc-playbook-2026/index.html`。六阶段软件开发流程：intent.md、spec.md、plan.md 怎么衔接，hook 怎么做审批，agent 能走到哪一步。
 - 新增资料页《Claude Code 团队怎么交付产品（编译）》，`static/research/how-claude-code-team-ships-2026/index.html`。设计负责人 Meaghan Choi 访谈：3 至 5 人小组、用可运行的代码做质量决定、内部日活达标才对外发布。
 - 新增资料页《给 AI 公司上下文，建一个公司大脑（编译）》，`static/research/ramp-company-brain-2026/index.html`。Ramp 的七步做法：一到两页的上下文文档、五种存放方式、先设权限再连接工具、用 10 至 20 个已知答案的问题测试。
 - 新增资料页《Mika：住在 Android 手机里的 AI 代办》，`static/research/mika-android-agent/index.html`。开源 Android 智能体 Mika 是什么、怎么安装、适合哪些场景、社区里的真实用法、成本和风险。

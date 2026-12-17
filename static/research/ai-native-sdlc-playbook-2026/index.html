@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 原生软件开发流程手册（编译）</title>
+<meta name="description" content="六阶段软件开发流程：intent.md、spec.md、plan.md 怎么衔接，hook 怎么做审批，agent 能走到哪一步。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/ai-native-sdlc-playbook-2026/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+<li><a href="#s1">代码之后的三个问题</a></li>
+<li><a href="#s2">六个阶段的对照</a></li>
+<li><a href="#s3">阶段一：规划</a><ul><li><a href="#s4">意图写成 intent.md</a></li></ul></li>
+<li><a href="#s5">阶段二：设计</a><ul><li><a href="#s6">需求和设计合成一次会话</a></li></ul></li>
+<li><a href="#s7">阶段三：开发</a><ul><li><a href="#s8">先有计划再写代码</a></li><li><a href="#s9">CLAUDE.md 和 skill</a></li><li><a href="#s10">hook 做硬约束</a></li><li><a href="#s11">并行会话和子 agent</a></li></ul></li>
+<li><a href="#s12">阶段四：测试</a><ul><li><a href="#s13">让 Claude 自己检查</a></li><li><a href="#s14">持续评测</a></li></ul></li>
+<li><a href="#s15">阶段五：部署</a><ul><li><a href="#s16">AI 参与 PR 评审</a></li><li><a href="#s17">审批写成 hook</a></li><li><a href="#s18">按环境分级放权</a></li></ul></li>
+<li><a href="#s19">阶段六：维护</a><ul><li><a href="#s20">监控触发下一轮</a></li><li><a href="#s21">定期扫描和值班</a></li></ul></li>
+<li><a href="#s22">和旧系统共存</a></li>
+<li><a href="#s23">方法与来源</a></li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<h1>AI 原生软件开发流程手册（编译）</h1>
+<p class="lede">Anthropic 应用 AI 团队把软件开发分成六个阶段，逐段说明交付什么文件、由谁批准、看什么指标。</p>
+<p class="meta"><span>原文 Anthropic，页面未取到发布日期</span><span>中文编译 2026-12-17</span></p>
+</header>
+<section class="summary" aria-label="摘要">
+<p>写代码变快以后，瓶颈移到规划、评审、测试和部署。手册的做法是每个阶段提交一份人和 agent 都能读的文件，由它启动下一阶段。</p><p>agent 可以一直做到生产环境的关口，过关必须由人授权。</p>
+</section>
+<h2 id="s1">代码之后的三个问题</h2>
+<p>传统流程假设写代码最慢、最贵，也假设每一步都由人完成。代码变快以后，原文列出三个结果：</p><ul><li>瓶颈移到开发前后的规划、评审、测试和部署</li><li>逐行评审跟不上 agent 的产出</li><li>治理成本上升，因为例外仍要等每周或每月的会议</li></ul><p>例如安全团队的人数按人的产出配置。agent 把代码量放大以后，要么评审排队，要么代码没有充分评审就上线。</p>
+<h2 id="s2">六个阶段的对照</h2>
+<div class="tbl"><table><thead><tr><th scope="col">阶段</th><th scope="col">传统流程</th><th scope="col">AI 原生流程</th><th scope="col">留下的文件</th></tr></thead><tbody><tr><td>规划</td><td>委员会收集需求，开会签字</td><td>Claude 从来源整理痛点</td><td>intent.md</td></tr><tr><td>设计</td><td>分析师写规格，设计师再解读</td><td>一次会话完成需求和设计</td><td>spec.md</td></tr><tr><td>开发</td><td>手写代码和测试，事后补文档</td><td>AI 生成，知识写成机器可读的文件</td><td>plan.md</td></tr><tr><td>测试</td><td>阶段之间设 QA 关口</td><td>评测贯穿开发过程</td><td>代码改动和测试</td></tr><tr><td>部署</td><td>人看每一行代码，定期开会治理</td><td>多层 agent 评审，人看受监管和关键代码</td><td>PR 和评审记录</td></tr><tr><td>维护</td><td>人盯着线上</td><td>agent 监控，异常写回流程起点</td><td>事故记录、新的 intent.md</td></tr></tbody></table></div><p>每个阶段以提交一份文件结束，下一阶段从读取它开始。这串提交同时是审计记录，能查到谁提出要求、agent 做了什么、谁批准。</p>
+<h2 id="s3">阶段一：规划</h2>
+
+<h3 id="s4">意图写成 intent.md</h3>
+<p>提出想法的人直接和 Claude 讨论，由 Claude 追问范围、用户、限制和成功标准，再按公司模板写成 intent.md。发起人改正误解后提交，产品负责人决定接受还是关闭。</p><p>文件包含五部分：问题、期望结果、受影响的用户和系统、限制、未决问题。原文的例子是保险理赔进度自助查询，起因是客服约三分之一的通话时间在回答进度。</p><p>不会用 git 的人可以通过连接器让 Claude 代为提交。</p><p><b>指标：</b>从第一次讨论到提交的时间；被产品负责人接受的比例。</p>
+<h2 id="s5">阶段二：设计</h2>
+
+<h3 id="s6">需求和设计合成一次会话</h3>
+<p>Claude 读取已接受的 intent.md，在品牌、安全、合规和 UX 的 skill 约束下写出 spec.md，并标出有疑问的地方，特别是互相矛盾的政策。</p><p>产品负责人审阅规格，不动手写。他先和政策负责人解决标出的疑问，再交给工程师。是否进入开发必须由人决定，风险较高的改动要咨询技术负责人。</p><p><b>指标：</b>intent.md 到 spec.md 的间隔；开工后规格又改了几次。</p>
+<h2 id="s7">阶段三：开发</h2>
+
+<h3 id="s8">先有计划再写代码</h3>
+<p>工程师在 plan mode 里让 Claude 读代码库并写计划，列出要改的文件、顺序、风险和证明方法。没看过对话的工程师只凭计划也能实现，计划才算合格。批准后提交为 plan.md，实现偏离计划时在同一次提交里更新它。</p><p>计划成熟、测试覆盖充分、影响范围小的常规工作，可以用 auto mode，不再逐次确认修改。</p>
+<h3 id="s9">CLAUDE.md 和 skill</h3>
+<p>CLAUDE.md 写新人第一天需要知道的内容：命令、约定、架构、Claude 常犯的错。它要控制在一页以内。同一个错误出现两次，就把纠正写进去。</p><p>skill 用来写必须一致执行的制度知识，每份有负责人，政策变了就改 skill。</p>
+<h3 id="s10">hook 做硬约束</h3>
+<p>skill 是建议，Claude 很可能照做，但没有强制力。必须成立的规则要加 hook，用程序拦截，例如禁止改受保护的目录、修改后自动跑格式检查、防止密钥进入代码。</p>
+<h3 id="s11">并行会话和子 agent</h3>
+<p>一名工程师可以同时开几个会话，每个会话用独立的 git worktree，处理不同文件。原文建议从两三个开始，上限是一个人能认真评审多少。重复的工作做成子 agent，例如只负责运行应用并报告结果的验证者。</p>
+<h2 id="s12">阶段四：测试</h2>
+
+<h3 id="s13">让 Claude 自己检查</h3>
+<p>给每个会话一种验证办法：测试、构建或截图对比。目标要能量化，例如“接口返回 200 并带有新字段”。</p><p>修缺陷时先写能重现问题的测试，确认它失败，再让 Claude 修复。修复期间用 hook 禁止修改测试文件。</p>
+<h3 id="s14">持续评测</h3>
+<p>从近期工作中收集 20 到 50 个真实任务，写明合格标准，做成评测集。CLAUDE.md、skill 或 hook 有改动时自动运行，通过率下降就先审查再合并。每次线上事故都补一个评测。</p>
+<h2 id="s15">阶段五：部署</h2>
+
+<h3 id="s16">AI 参与 PR 评审</h3>
+<p>REVIEW.md 规定评审内容：缺陷、安全、是否符合 spec.md 和 plan.md。它还规定什么算重要问题，并限制小问题的数量，原文示例是每次最多五条。</p><p>Claude 的意见不能批准或拦截 PR，合并仍要代码负责人同意。写代码的 agent 无法批准自己的代码。</p><p><b>指标：</b>首次评审等待时间；合并前发现的缺陷和流到线上的缺陷之比。</p>
+<h3 id="s17">审批写成 hook</h3>
+<p>管理层和合规团队先列出必须保留的人工审批，平台工程师再把每一项写成脚本，结果分为放行、询问和拦截。不可关闭的规则放在统一管理的设置里，工程师改不了。</p>
+<h3 id="s18">按环境分级放权</h3>
+<div class="tbl"><table><thead><tr><th scope="col">环境</th><th scope="col">agent 的权限</th></tr></thead><tbody><tr><td>开发</td><td>自由部署</td></tr><tr><td>预发布</td><td>介于两者之间</td></tr><tr><td>生产</td><td>准备发布，由发布经理授权</td></tr></tbody></table></div><p>agent 从只读工作开始，例如分析构建失败。之后再增加写操作，结果一律以 PR 提交。回滚要做成一条命令，并在预发布环境经常演练。</p>
+<h2 id="s19">阶段六：维护</h2>
+
+<h3 id="s20">监控触发下一轮</h3>
+<p>检测由固定脚本完成，不用模型。脚本比较指标和滚动基线，按偏离程度分级：</p><div class="tbl"><table><thead><tr><th scope="col">偏离</th><th scope="col">动作</th></tr></thead><tbody><tr><td>1σ</td><td>只记录</td></tr><tr><td>2σ</td><td>Claude 只读诊断</td></tr><tr><td>3σ</td><td>Claude 提交 PR，或触发预先批准的操作手册</td></tr></tbody></table></div><p>诊断结果写成新的 intent.md，回到阶段一。负责人决定马上修、排期还是忽略。</p>
+<h3 id="s21">定期扫描和值班</h3>
+<p>代码每周在变，新模型也能发现旧模型漏掉的漏洞，所以安全扫描改成定期运行，活跃服务建议每周一次。能用一个 PR 修好的走评审，更大的问题写成 intent.md。</p><p>Claude Tag 可以在 Slack 频道里响应事故，确认指标恢复，再把复盘写进受版本控制的文件。这两部分介绍的是 Anthropic 自己的产品。</p>
+<h2 id="s22">和旧系统共存</h2>
+<p>需求可能在 Jira，设计在 Figma，审批在变更委员会。审计人员已经认可这些系统，很难替换。原文要求每类文件只指定一个权威来源，有三种配置：</p><ul><li>代码仓库为准，旧系统引用提交记录</li><li>旧系统为准，markdown 是工作副本，由 Claude 写回结果</li><li>最低要求是互相链接：文件记录工单编号，工单记录提交编号</li></ul>
+<h2 id="s23">方法与来源</h2>
+<p>本页是中文编译，用自己的话转述原文的做法、数字和例子，没有逐句翻译。英文引文是原文原句。文章版权归原作者，完整内容请读原文。取样日 2026-12-17。</p><ul class="sources"><li><a href="https://claude.com/blog/the-ai-native-sdlc-playbook">Anthropic：The AI-Native SDLC Playbook</a></li><li>原文约 40 分钟读完，含配置文件和脚本示例。本页没有收录代码，需要照做时请看原文。</li></ul>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

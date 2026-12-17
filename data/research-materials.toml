@@ -1398,3 +1398,16 @@ year = "2026"
 description = "设计负责人 Meaghan Choi 访谈：3 至 5 人小组、用可运行的代码做质量决定、内部日活达标才对外发布。"
 original_url = "https://productschool.com/blog/ai-for-product-managers/how-AI-native-teams-ship"
 research_url = "/research/how-claude-code-team-ships-2026/"
+
+[[materials]]
+slug = "ai-native-sdlc-playbook-2026"
+title = "AI 原生软件开发流程手册（编译）"
+subtitle = "中文编译"
+author = "Anthropic"
+category = "report"
+tags = ["AI", "Tech", "Management"]
+date = "2026-12-17T09:03:36+08:00"
+year = "2026"
+description = "六阶段软件开发流程：intent.md、spec.md、plan.md 怎么衔接，hook 怎么做审批，agent 能走到哪一步。"
+original_url = "https://claude.com/blog/the-ai-native-sdlc-playbook"
+research_url = "/research/ai-native-sdlc-playbook-2026/"
