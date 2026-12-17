@@ -47,6 +47,9 @@
     {{- $secURL := cond (eq .Section "startupnotes") "startupnotes/" "posts/" -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" 2 "name" $secName "item" ($secURL | absURL)) -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+  {{- else if and .IsPage (eq .Section "checklists") -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" 2 "name" "清单" "item" ("checklists/" | absURL)) -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
   {{- else if not .IsHome -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
   {{- end -}}

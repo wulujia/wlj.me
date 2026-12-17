@@ -79,6 +79,11 @@ enableRobotsTXT = true
     url = "/research/"
     weight = 20
   [[menu.main]]
+    identifier = "checklists"
+    name = "清单"
+    url = "/checklists/"
+    weight = 25
+  [[menu.main]]
     identifier = "notes"
     name = "笔记"
     url = "/notes/"

@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- 新增“清单”栏目 `/checklists/`，收录《不为清单》和《重大事项决策清单》。主菜单在“研究”和“笔记”之间加“清单”，全部研究页的页眉同步更新。清单页可索引，进入 sitemap、`llms.txt` 和站内搜索，JSON-LD 带面包屑。
 - 新增资料页《2026 年底的“小而增长”市场：60 多个候选的检验》，`static/research/small-growing-markets-2026-12/index.html`。用 Byrne Hobart《The Gift of a Small But Growing Addressable Market》提出的四项条件，检验 2026 年 12 月的 60 多个候选市场：哪些通过，哪些没有，哪些适合 20 人以下的软件团队进入，并对照 YC 的投资方向。数据截至 2026 年 12 月 8 日。
 - 新增资料页《管理一个 AI 原生的工程组织（编译）》，`static/research/ai-native-engineering-org-2026-06/index.html`。工程总监 Fiona Fung 讲规划、找上下文、代码评审和团队构成怎么改，以及三条强制规则和三个跟踪指标。
 - 新增资料页《改了一半的组织：贝恩谈 AI 与软件公司（编译）》，`static/research/bain-ai-software-org-redesign-2026/index.html`。贝恩 2026 技术报告：金字塔结构从 66% 降到 29%，团队缩到 3 至 5 人，但 70% 的公司仍集中决策，瓶颈留在审批和交接。

@@ -12,6 +12,7 @@ content/
 ├── notes/         # 笔记（约 1070 条）
 ├── startupnotes/  # 创业笔记（约 980 篇，只发前半段）
 ├── research/      # 研究列表页；研究页本身在 static/research/（约 90 个）
+├── checklists/    # 清单（不为清单、重大事项决策清单）
 ├── about/         # 关于页面
 └── archives.md    # 归档页面
 ```
