@@ -1385,3 +1385,16 @@ year = "2026"
 description = "Ramp 的七步做法：一到两页的上下文文档、五种存放方式、先设权限再连接工具、用 10 至 20 个已知答案的问题测试。"
 original_url = "https://ramp.com/blog/how-to-give-ai-context"
 research_url = "/research/ramp-company-brain-2026/"
+
+[[materials]]
+slug = "how-claude-code-team-ships-2026"
+title = "Claude Code 团队怎么交付产品（编译）"
+subtitle = "中文编译"
+author = "Product School"
+category = "report"
+tags = ["AI", "Product", "Management"]
+date = "2026-12-17T09:03:31+08:00"
+year = "2026"
+description = "设计负责人 Meaghan Choi 访谈：3 至 5 人小组、用可运行的代码做质量决定、内部日活达标才对外发布。"
+original_url = "https://productschool.com/blog/ai-for-product-managers/how-AI-native-teams-ship"
+research_url = "/research/how-claude-code-team-ships-2026/"
