@@ -1424,3 +1424,16 @@ year = "2026"
 description = "贝恩 2026 技术报告：金字塔结构从 66% 降到 29%，团队缩到 3 至 5 人，但 70% 的公司仍集中决策，瓶颈留在审批和交接。"
 original_url = "https://www.bain.com/insights/the-half-finished-redesign-how-ai-reshapes-software-organizations-technology-report-2026/"
 research_url = "/research/bain-ai-software-org-redesign-2026/"
+
+[[materials]]
+slug = "ai-native-engineering-org-2026-06"
+title = "管理一个 AI 原生的工程组织（编译）"
+subtitle = "中文编译"
+author = "Fiona Fung"
+category = "report"
+tags = ["AI", "Management", "Tech"]
+date = "2026-12-17T09:03:45+08:00"
+year = "2026"
+description = "工程总监 Fiona Fung 讲规划、找上下文、代码评审和团队构成怎么改，以及三条强制规则和三个跟踪指标。"
+original_url = "https://claude.com/blog/running-an-ai-native-engineering-org"
+research_url = "/research/ai-native-engineering-org-2026-06/"
