@@ -1346,3 +1346,16 @@ year = "2026"
 description = "官方文档全译：确定性与非确定性指令、上下文精简、自我校验、权限与沙盒、默认配置调优及无人值守实践。"
 original_url = "https://code.claude.com/docs/en/best-practices"
 research_url = "/research/claude-code-best-practices/"
+
+[[materials]]
+slug = "mini-linux-tablet"
+title = "超小型 Linux 平板调研：LCD 与墨水屏"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["Tech", "Product"]
+date = "2026-12-17T08:42:49+08:00"
+year = "2026"
+description = "小尺寸、不带键盘的 Linux 平板：LCD 和墨水屏两条路线的现成产品、在研项目、驱动状态、华南供应链和起步建议。"
+original_url = ""
+research_url = "/research/mini-linux-tablet/"

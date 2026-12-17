@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超小型 Linux 平板调研：LCD 与墨水屏</title>
+<meta name="description" content="小尺寸、不带键盘的 Linux 平板：LCD 和墨水屏两条路线的现成产品、在研项目、驱动状态、华南供应链和起步建议。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/mini-linux-tablet/">
+<style>
+li.grp { font-size: 12px; color: var(--acc-ink); font-weight: 600; margin: 14px 0 6px; }
+li.grp:first-child { margin-top: 0; }
+.st { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; line-height: 1.5; padding: 0 5px; border: 1px solid; border-radius: 2px; vertical-align: 1px; white-space: nowrap; }
+.st-ml { color: var(--acc-ink); border-color: var(--acc); background: var(--acc-wash); }
+.st-bsp { color: var(--warn); border-color: var(--warn); background: var(--warn-wash); }
+.st-oot { color: var(--ink-2); border-color: var(--ink-3); border-style: dashed; }
+.unv { color: var(--warn); }
+td.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13.5px; }
+table.wide { min-width: 640px; }
+.part-label { font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--acc-ink); margin: 72px 0 12px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.part:first-of-type .part-label { margin-top: 0; }
+.part-label + p { color: var(--ink-2); }
+.sources .url { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+@media print {
+  .sources .url { display: none; }
+  .part-label { border-top-color: #000; }
+}
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+
+<nav class="outline" aria-label="目录">
+  <p class="label">目录</p>
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li class="grp">LCD 路线</li>
+      <li><a href="#lcd-products">现成产品：9 英寸以下没有驱动齐全的通用 Linux 平板</a></li>
+      <li><a href="#lcd-crowdfunding">众筹项目：资金流向带键盘的口袋机，没有一个按时交货</a></li>
+      <li><a href="#lcd-drivers">驱动：缺口集中在 Wi-Fi、摄像头和电池，CPU 架构影响较小</a></li>
+      <li><a href="#lcd-supply">深圳供应链：公模、屏幕和打样便宜，内存和认证是门槛</a></li>
+      <li class="grp">墨水屏路线</li>
+      <li><a href="#eink-products">现成产品：只有停产的 PineNote 出厂带通用 Linux 桌面</a>
+        <ul>
+          <li><a href="#eink-pinenote">PineNote 是唯一的 Linux 墨水屏平板，新机已经买不到</a></li>
+          <li><a href="#eink-remarkable">reMarkable、Kobo 和 Kindle 跑 Linux，但显示要走厂商程序</a></li>
+          <li><a href="#eink-others">其余小尺寸墨水屏设备不跑通用 Linux</a></li>
+        </ul>
+      </li>
+      <li><a href="#eink-projects">研发和众筹：Modos 在交货，其余项目多数不跑 Linux</a>
+        <ul>
+          <li><a href="#eink-modos-paper">Modos Paper 开发套件已发货</a></li>
+          <li><a href="#eink-modos-flow">Modos Flow 的价格和交期，各来源说法不一</a></li>
+          <li><a href="#eink-other-projects">其他项目：形态接近的不跑 Linux，跑 Linux 的没有众筹</a></li>
+        </ul>
+      </li>
+      <li><a href="#eink-drivers">驱动：主线内核没有 SoC 墨水屏显示驱动，波形文件是第二道门槛</a>
+        <ul>
+          <li><a href="#eink-mainline">主线只合入了小屏 SPI 驱动和墨水屏电源芯片驱动</a></li>
+          <li><a href="#eink-ebc">Rockchip EBC 靠社区内核维持，RFC 已停在 2022 年</a></li>
+          <li><a href="#eink-nxp">NXP 和外置控制器各有短板</a></li>
+          <li><a href="#eink-waveform">波形文件和屏幕绑定，发行版不能附带</a></li>
+          <li><a href="#eink-refresh">刷新和残影要在桌面层调，没有统一标准</a></li>
+        </ul>
+      </li>
+      <li><a href="#eink-supply">供应链：元太握着平板级膜片，深圳能买到裸屏和 RK3566 公模平板</a>
+        <ul>
+          <li><a href="#eink-taiwan">台湾：元太供膜片，振曜做代工</a></li>
+          <li><a href="#eink-shenzhen">深圳和华南：裸屏起订量为 1，价格差 2 倍</a></li>
+          <li><a href="#eink-odm">公模平板：RK3566 机型起订量为 1</a></li>
+          <li><a href="#eink-cost">2026 年的成本因素：内存涨价，专利风险低</a></li>
+        </ul>
+      </li>
+      <li class="grp">两条路线对比与起步建议</li>
+      <li><a href="#compare">墨水屏路线和 LCD 路线的四点差别</a></li>
+      <li><a href="#lcd-plan">结论：从 CM5 样机起步，同时评估公模路线</a></li>
+      <li><a href="#eink-plan">结论：外接显示器先出样机，RK3566 定整机方向</a></li>
+      <li><a href="#sources">方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <p class="eyebrow">调研报告　2026-12-16</p>
+    <h1>超小型 Linux 平板调研：LCD 与墨水屏</h1>
+    <p class="lede">想买或自己做一台小尺寸、不带键盘的 Linux 平板，这页按 LCD 和墨水屏两条路线回答：能买到什么，哪些项目在研发或众筹，驱动做到哪一步，深圳和华南供应链能做什么，从哪里起步。</p>
+    <p class="meta"><span>数据截至 2026-12-16</span><span>范围：屏幕约 5～9 英寸、可以不带键盘的 Linux 平板</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>截至 2026 年 12 月，9 英寸以下没有一台出厂带通用 Linux、驱动齐全的平板。墨水屏里唯一出厂带 Linux 桌面的 PineNote 是 10.3 英寸，已在 2026 年随 Pine64 的全部 Linux 设备停产。</p>
+    <p>众筹资金流向带键盘的 LCD 口袋机；墨水屏项目里只有 Modos 在交货，卖的是显示器和开发套件。</p>
+    <p>墨水屏比 LCD 多两道门槛：主线内核到 7.4-rc7 仍没有 Rockchip 或 NXP 芯片的墨水屏显示驱动，每块屏幕还要一份波形文件。</p>
+    <p>两条路线的样机都从 CM5 起步：LCD 接官方 7 英寸 Touch Display 2，墨水屏接 Modos 6 英寸开发套件。量产方向分别评估 RK3576/RK3588 和 RK3566 公模平板。</p>
+  </div>
+
+<section class="part" aria-label="LCD 路线">
+<p class="part-label" id="part-lcd">LCD 路线</p>
+
+<p>截至 2026 年 12 月，没有一台在售平板同时满足三个条件：屏幕小于 9 英寸、出厂预装通用 Linux、驱动齐全。最接近的现成机有三类：二手 Surface Go 2/3、预装 SteamOS 的游戏掌机、GPD 的 x86 小电脑。三类各缺一项，分别是尺寸、用途和屏幕方向支持。众筹资金流向带键盘的口袋机。2025—2026 年没有新的 Linux 平板众筹，同类项目也没有一个按时交货。</p>
+
+<p>深圳 ODM 能卖带 Linux 的公模平板，单价约 50～120 美元，系统是 Rockchip BSP 内核。驱动是否齐全，主要看 Wi-Fi、摄像头和电池电路，CPU 架构的影响排在后面。2026 年的新风险是内存涨价，Pine64 因此停产了全部 Linux 设备。本报告建议用树莓派 CM5 加官方触控屏做第一台样机，同时买 2～3 台 RK3576/RK3588 公模平板评估量产路线。Intel N 系列只在需要 x86 软件时选用，并且优先买整机。</p>
+
+<h2 id="lcd-products">现成产品：9 英寸以下没有驱动齐全的通用 Linux 平板</h2>
+<p>本报告把“超小型”理解为屏幕约 5～9 英寸、可以不带键盘的设备。价格都注明来源时间。标“<span class="unv">未核实</span>”的内容来自研究者已有知识，本次调研没有查证。</p>
+<p>出厂带 Linux 的平板里，驱动最完整的三台都用 Intel 芯片。Star Labs StarLite 用 N200，屏幕 12.5 英寸，起价 498 美元，可选 Ubuntu、Mint 等多个发行版（来源未注明日期）（<a href="https://www.linux-magazine.com/Online/News/Star-Labs-Reveals-a-New-Surface-like-Linux-Tablet" target="_blank" rel="noopener">Linux Magazine</a>）。Juno Tab 3 用 N100，屏幕 12.1 英寸，2024 年 9 月上市，售价 699～799 美元（<a href="https://www.tomshardware.com/tablets/intel-alder-lake-n-cpu-powers-news-linux-tablet-pc-juno-tab-3-features-n100-cpu-12gb-ram-and-512gb-ssd-for-dollar699" target="_blank" rel="noopener">Tom's Hardware</a>）。Purism Librem 11 用 N5100，屏幕 11.5 英寸，商店标价 949 美元，平板分类页显示缺货（<a href="https://shop.puri.sm/shop/librem-11/" target="_blank" rel="noopener">Purism</a>）。三台的 GPU、Wi-Fi 和音频驱动都在主线内核里，所以装好系统就能用。三台的屏幕都在 11 英寸以上，不符合“超小型”。</p>
+<p>ARM 和 RISC-V 的 Linux 平板驱动缺口大。PineTab2 用 RK3566，Wi-Fi 芯片 BES2600 的驱动“常常让系统崩溃”，蓝牙不可用（<a href="https://pine64.org/documentation/PineTab2/Development/Known_issues/" target="_blank" rel="noopener">Pine64</a>）。PineTab2 的摄像头有两个冲突的说法：Pine64 文档说不可用，2026 年 FOSDEM 更新说已加上支持（<a href="https://pine64.org/documentation/PineTab2/_full/" target="_blank" rel="noopener">Pine64 文档</a>；<a href="https://linuxgizmos.com/pine64-fosdem-2026-update-details-pinenote-and-pinetab2-progress/" target="_blank" rel="noopener">LinuxGizmos</a>）。2026 年 8 月，Pine64 因 DRAM 和 eMMC 短缺停产全部 Linux 设备，PineTab2 库存预计 3 个月内卖完（<a href="https://www.cnx-software.com/2026/08/19/pine64-hits-pause-on-linux-devices-due-to-ram-and-emmc-shortage-high-prices/" target="_blank" rel="noopener">CNX Software</a>）。Fydetab Duo 用 RK3588S，屏幕 12.35 英寸，售价 4688 元，跑厂商内核，限量约 400 台（<a href="https://www.ithome.com/0/779/494.htm" target="_blank" rel="noopener">IT之家</a>；<a href="https://wiki.postmarketos.org/wiki/Fydetab_Duo_(fyde-fydetab-duo)" target="_blank" rel="noopener">postmarketOS wiki</a>；<a href="https://www.producthunt.com/products/fydetab-duo" target="_blank" rel="noopener">Product Hunt</a>）。</p>
+<p>小尺寸通用平板里，驱动最齐的是已停产的 Surface Go 2/3。linux-surface 项目的功能表显示，这两款的触控、手写笔、Wi-Fi、挂起和传感器全部可用。摄像头在内核 6.14 以上配合 libcamera 可用（<a href="https://github.com/linux-surface/linux-surface/wiki/Supported-Devices-and-Features" target="_blank" rel="noopener">linux-surface wiki</a>）。Surface Go 4 的摄像头仍在开发中。Surface Pro 9、10、11（Intel 版）的摄像头不可用，触控也要装 linux-surface 内核（<a href="https://github.com/linux-surface/linux-surface/wiki/Supported-Devices-and-Features" target="_blank" rel="noopener">linux-surface wiki</a>）。Surface Go 的屏幕约 10.5 英寸（<span class="unv">未核实</span>），现在只能买二手。GPD Pocket 4 在主线内核上基本可用，但屏幕方向和触控坐标要手动修正（<a href="https://wiki.archlinux.org/title/GPD_Pocket_4" target="_blank" rel="noopener">ArchWiki</a>）。修正补丁 2025 年 9 月已提交，2026 年 3 月 Fedora 仍有相关缺陷单（<a href="https://bugzilla.redhat.com/show_bug.cgi?id=2448915" target="_blank" rel="noopener">Red Hat Bugzilla</a>）。</p>
+<p>游戏掌机是“无键盘、出厂带 Linux”最成熟的一类。Steam Deck OLED 在 2026 年 5 月涨价，512 GB 版 789 美元，1 TB 版 949 美元（<a href="https://www.thurrott.com/?p=336600" target="_blank" rel="noopener">Thurrott</a>）。涨价后补货几小时就卖完（<a href="https://notebookcheck.net/both-steam-deck-oleds-sold-out-hours-after-price-hike.1308527.0.html" target="_blank" rel="noopener">Notebookcheck</a>）。Legion Go 2 的 SteamOS 版 2026 年 6 月上市，8.8 英寸 OLED 触控屏，起价 1199 美元（<a href="https://www.notebookcheck.net/Lenovo-Legion-Go-2-gets-a-SteamOS-edition-with-a-starting-price-of-1-199.1195210.0.html" target="_blank" rel="noopener">Notebookcheck</a>）。这两台由厂商负责挂起、电池、音频和 Wi-Fi 驱动。限制在系统：SteamOS 以游戏为主，桌面模式是次要功能，反作弊游戏不能运行（<a href="https://gizmodo.com/lenovos-legion-go-2-now-comes-with-steamos-2000704396" target="_blank" rel="noopener">Gizmodo</a>）。社区系统 Bazzite 支持 AYANEO 3 等深圳掌机，但部分机型缺音频驱动（<a href="https://gamingonlinux.com/2025/08/bazzite-adds-support-for-ayaneo-3-and-the-aokzoe-a1x-with-work-towards-msi-claw-a8-and-legion-go-2" target="_blank" rel="noopener">GamingOnLinux</a>；<a href="https://docs.bazzite.gg/zh_HK/Handheld_and_HTPC_edition/Handheld_Wiki/" target="_blank" rel="noopener">Bazzite</a>）。</p>
+<p>走主线内核的 ARM 平板，主要是二手 Chromebook 二合一。Lenovo IdeaPad Duet 3（骁龙 SC7180）在 postmarketOS 上走主线内核，亮屏续航至少 6 小时（<a href="https://wiki.postmarketos.org/wiki/Lenovo_IdeaPad_Duet_3_(google-wormdingler)" target="_blank" rel="noopener">postmarketOS wiki</a>）。第一代 Duet（MT8183）的摄像头不可用，原因是主线缺少 MTK DIP 驱动（<a href="https://wiki.postmarketos.org/wiki/Lenovo_IdeaPad_Duet_Chromebook_(google-krane)" target="_blank" rel="noopener">postmarketOS wiki</a>）。Surface Pro 11 骁龙版只有社区内核，设备树“远未完成”，前摄像头开发已放弃（<a href="https://github.com/dwhinham/linux-surface-pro-11" target="_blank" rel="noopener">GitHub</a>）。8.8 英寸的 Lenovo Legion Y700 第四代正在提交上游 Linux 补丁，目前没有证据显示可以日用（<a href="https://phoronix.com/news/Lenovo-Y700-Gen4-Linux-Patches" target="_blank" rel="noopener">Phoronix</a>）。iPad 没有可行的 Linux 路线（<span class="unv">未核实</span>）。</p>
+<div class="note"><p><b>标签</b>表格里的驱动状态：<span class="st st-ml">主线</span> 表示驱动已在 Linux 主线内核里；<span class="st st-bsp">BSP</span> 表示驱动只在芯片厂商的内核里；<span class="st st-oot">树外</span> 表示驱动在主线和厂商内核以外单独维护。没有标签的格子，来源没有写明状态。</p></div>
+<div class="tbl"><table class="wide">
+<caption>小尺寸和出厂带 Linux 的现成设备</caption>
+<thead><tr>
+<th scope="col">设备</th>
+<th scope="col">芯片</th>
+<th scope="col">屏幕</th>
+<th scope="col">价格（时间）</th>
+<th scope="col">Linux 状态</th>
+<th scope="col">主要缺口</th>
+</tr></thead><tbody>
+<tr><th scope="row">Surface Go 2/3</th><td>Intel</td><td class="mono">约 10.5 英寸（<span class="unv">未核实</span>）</td><td class="mono">二手</td><td>linux-surface 全部可用，含摄像头</td><td>停产，只有二手</td></tr>
+<tr><th scope="row">Legion Go 2 SteamOS 版</th><td>AMD Z2 Extreme</td><td class="mono">8.8 英寸 OLED</td><td class="mono">1199 美元起（2026-01）</td><td>预装 SteamOS</td><td>以游戏为主</td></tr>
+<tr><th scope="row">Steam Deck OLED</th><td>AMD</td><td class="mono">OLED</td><td class="mono">789/949 美元（2026-05）</td><td>预装 SteamOS</td><td>以游戏为主，常缺货</td></tr>
+<tr><th scope="row">GPD Pocket 4</th><td>AMD</td><td class="mono">2K 竖装屏幕</td><td class="mono">未查到</td><td><span class="st st-ml">主线</span> 主线内核可用</td><td>屏幕方向和触控要修正</td></tr>
+<tr><th scope="row">Star Labs StarLite</th><td>Intel N200</td><td class="mono">12.5 英寸</td><td class="mono">498 美元起（日期不明）</td><td>预装多个发行版</td><td>尺寸大</td></tr>
+<tr><th scope="row">Lenovo Duet 3</th><td>骁龙 SC7180</td><td class="mono"><span class="unv">未核实</span></td><td class="mono">二手</td><td><span class="st st-ml">主线</span> postmarketOS 主线内核</td><td>只有二手</td></tr>
+</tbody></table></div>
+
+<h2 id="lcd-crowdfunding">众筹项目：资金流向带键盘的口袋机，没有一个按时交货</h2>
+<p>Flipper One 是 2026 年金额最大的 Linux 掌上设备众筹。项目 2026 年 11 月 17 日在 Kickstarter 上线，到 11 月 26 日筹得 1700 万美元以上，支持者超过 3.2 万人（<a href="https://the-gadgeteer.com/2026/11/26/flipper-one-linux-network-toolkit-kickstarter/" target="_blank" rel="noopener">The Gadgeteer</a>）。众筹在 2026 年 12 月 17 日结束，售价 399 美元，预计 2027 年 7 月交货（<a href="https://www.hackster.io/news/flipper-devices-opens-crowdfunding-for-the-flipper-one-pocket-sized-linux-computer-at-399-819b005d35ed" target="_blank" rel="noopener">Hackster.io</a>）。芯片是 RK3576，Collabora 负责把这颗芯片推进主线内核。项目方称没有厂商锁定的 BSP，也没有二进制固件（<a href="https://the-gadgeteer.com/2026/11/26/flipper-one-linux-network-toolkit-kickstarter/" target="_blank" rel="noopener">The Gadgeteer</a>）。内存容量还没定，项目方说可能减配。Flipper One 定位为网络工具，屏幕尺寸未公布。2027 年交货后，它会成为一份公开的 RK3576 主线内核参考设计。</p>
+<p>Mecha Comet 最接近“无键盘、有屏幕”的口袋机。主机是 3.92 英寸 1080×1240 AMOLED 触控屏，键盘和手柄是 50 美元的选配模块（<a href="https://www.cnx-software.com/2026/01/25/mecha-comet-is-an-open-source-hardware-modular-linux-handheld-computer/" target="_blank" rel="noopener">CNX Software</a>）。芯片可选 NXP i.MX 8M Plus 或 i.MX 95，整机约 225 g，带 40 针 GPIO 和 M.2 接口。Kickstarter 在 2026 年 8 月 23 日结束，3346 人支持，筹得约 120 万美元（<a href="https://www.digitec.ch/en/page/mecha-comet-modular-linux-handheld-raises-over-a-million-dollars-on-kickstarter-43582" target="_blank" rel="noopener">Digitec</a>）。交期已从 2026 年 5—6 月推迟到“秋季”。本次调研没有找到已发货的证据。系统用下游的 Linux 6.12 内核，主板 PCB 源文件计划“稍后”公开（<a href="https://www.cnx-software.com/2026/01/25/mecha-comet-is-an-open-source-hardware-modular-linux-handheld-computer/" target="_blank" rel="noopener">CNX Software</a>）。</p>
+<p>其余项目大多是“CM5 加键盘加铝壳”。TypixDeck Pro 带 3.2 英寸触控屏和 61 键键盘，众筹价 359～439 美元，2027 年 2 月起交货（<a href="https://www.electronicsforu.com/news/this-pocket-computer-packs-a-raspberry-pi-and-61-keys" target="_blank" rel="noopener">electronicsforu</a>；<a href="https://www.notebookcheck.net/Modular-BlackBerry-style-handheld-PC-launches-with-touchscreen-and-USB-C.1474958.0.html" target="_blank" rel="noopener">Notebookcheck</a>）。piBrick PocketCM5 在 Tindie 直接销售，套件约 240 美元。它的原理图和 Linux 驱动按 GPL-3.0 公开（<a href="https://www.cnx-software.com/2026/06/11/pibrick-pocketcm5-an-open-source-handheld-linux-computer-kit-for-raspberry-pi-cm5/?amp=1" target="_blank" rel="noopener">CNX Software</a>）。Hackberry Pi CM5 在 Elecrow 有货，158～168 美元，不含 CM5（<a href="https://atomiccreations.co/blogs/news/pocket-computers" target="_blank" rel="noopener">atomiccreations</a>）。这类项目门槛低，失败也多。Lini 在 BackerKit 记录到 1.25 万英镑认捐，Kickstarter 页面现在显示“已暂停”，暂停会取消全部认捐（<a href="https://www.backerkit.com/projects/staticcat/lini-your-everywhere-open-source-mini-computer" target="_blank" rel="noopener">BackerKit</a>；<a href="https://www.kickstarter.com/projects/staticcat/lini-your-everywhere-open-source-mini-computer/creator_bio" target="_blank" rel="noopener">Kickstarter</a>）。Pilet 在 2025 年筹得 110 万～126 万美元，原定 2025 年 7 月交货。到 2026 年 4 月，团队仍在改设计（<a href="https://liliputing.com/crowdfunded-pilet-handheld-pc-redesigned-to-use-raspberry-pi-cm5-for-brains-even-though-backers-expected-it-to-work-with-a-raspberry-pi-5-cm5/" target="_blank" rel="noopener">Liliputing</a>）。</p>
+<p>平板形态在众筹里几乎空白。本次调研没有找到 2025—2026 年新发起的 Linux 平板众筹。摩点上相关的科技项目只有一个 Arduino 掌机，不跑 Linux（<a href="https://zhongchou.modian.com/technology/top_money/end/18" target="_blank" rel="noopener">摩点</a>）。最近的 RISC-V 平板是 DeepComputing 的 DC-ROMA Pad II。它用 SpacemiT K1，屏幕 10.1 英寸，2024 年 8 月开放预订，149～299 美元（<a href="https://cnx-software.com/2024/08/23/dc-roma-risc-v-pad-ii-octa-core-risc-v-tablet" target="_blank" rel="noopener">CNX Software</a>）。</p>
+<p>同类项目的交货记录都很差。MNT Pocket Reform 原定 2023 年 10 月交货，2024 年 6 月才开始发货（<a href="https://liliputing.com/mnt-pocket-reform-is-now-shipping-crowdfunded-open-hardware-mini-laptop/" target="_blank" rel="noopener">Liliputing</a>）。MNT Reform Next 原定 2025 年秋季交货，到 2026 年 11 月只发出约 21% 的众筹订单。SSD 容量也因闪存涨价减半（<a href="https://www.techtimes.com/articles/330972/20261117/open-source-laptop-mnt-reform-next-ships-21-crowdfunded-units-halves-ssd-sizes-flash-costs.htm" target="_blank" rel="noopener">TechTimes</a>）。JingPad A1 在 2021 年众筹成功。2022 年公司裁员、降价 45%、开放 bootloader，JingOS 停止开发（<a href="https://www.notebookcheck.net/Jingling-reduces-the-JingPad-A1-tablet-by-45-following-bootloader-unlock-and-Android-ROM-source-code-publication.597602.0.html" target="_blank" rel="noopener">Notebookcheck</a>）。JingPad 后来靠 Ubuntu Touch 移植继续可用（<a href="https://liliputing.com/ubuntu-touch-could-breathe-new-life-into-the-troubled-jingpad-a1-linux-tablet/" target="_blank" rel="noopener">Liliputing</a>）。这些记录给出一条规律：芯片有主线或社区内核，设备才能在厂商消失后继续用。对想尽快拿到设备的人，支持众筹不是可靠路线。</p>
+
+<h2 id="lcd-drivers">驱动：缺口集中在 Wi-Fi、摄像头和电池，CPU 架构影响较小</h2>
+<p>x86 设备用 ACPI 和 UEFI 描述硬件，一个通用内核能适配所有机型。Intel 的 GPU、Wi-Fi 和音频驱动都在主线内核里。ARM 平板要为每块板子写设备树和屏幕驱动，Wi-Fi 芯片还常常没有上游驱动。PineTab2 的 BES2600 要用树外驱动（<a href="https://pine64.org/documentation/PineTab2/Development/Known_issues/" target="_blank" rel="noopener">Pine64</a>）。Radxa Dragon Q6A 的 Wi-Fi 模块基于 AIC8800，也只能用树外驱动（<a href="https://lkml.iu.edu/2605.2/12735.html" target="_blank" rel="noopener">LKML</a>）。x86 的短板是摄像头：新款 Surface Pro 的 Intel 摄像头仍不可用（<a href="https://github.com/linux-surface/linux-surface/wiki/Supported-Devices-and-Features" target="_blank" rel="noopener">linux-surface wiki</a>）。</p>
+<div class="tbl"><table class="wide">
+<caption>各平台的主线内核状态（2026 年）</caption>
+<thead><tr>
+<th scope="col">平台</th>
+<th scope="col">主线内核状态（2026 年）</th>
+<th scope="col">挂起</th>
+<th scope="col">功耗</th>
+<th scope="col">主要缺口</th>
+</tr></thead><tbody>
+<tr><th scope="row">Intel N 系列</th><td><span class="st st-ml">主线</span> GPU、显示在主线；Panther Lake 从 6.17 起稳定支持</td><td>s2idle（<span class="unv">未核实</span>）</td><td>N100 待机功耗约为 Pi 5 的 2 倍</td><td>耗电高；Radxa X4 要 12 V PD 供电</td></tr>
+<tr><th scope="row">树莓派 CM5</th><td>以厂商内核为主，主线支持不完整</td><td>2026-12-09 起有测试版，150～370 mW</td><td>Pi 5 待机约 2.5 W</td><td>Lite 版无 Wi-Fi；挂起只支持 Raspberry Pi OS</td></tr>
+<tr><th scope="row">RK3576</th><td><span class="st st-ml">主线</span> 大部分可用</td><td>PCIe 挂起缺失</td><td>未找到数据</td><td>NPU、视频编码、CSI 摄像头缺失</td></tr>
+<tr><th scope="row">RK3588</th><td><span class="st st-ml">主线</span> GPU、HDMI、H.264/HEVC 解码在主线</td><td>未找到 2026 年来源</td><td>未找到数据</td><td>ISP 和 3A 仍未完成</td></tr>
+<tr><th scope="row">骁龙 QCS6490</th><td><span class="st st-ml">主线</span> 基础设备树已合入，GPU 和显示补丁待合入</td><td>未找到</td><td>未找到</td><td><span class="st st-oot">树外</span> Wi-Fi 要树外驱动</td></tr>
+<tr><th scope="row">SpacemiT K3</th><td><span class="st st-ml">主线</span> 从 Linux 7.0 起初步支持</td><td>未找到</td><td>未找到</td><td>GPU 未在上游启用</td></tr>
+</tbody></table></div>
+<p>表中数据来源：Intel 见 <a href="https://www.punto-informatico.it/linux-6-17-abilita-il-supporto-nativo-per-xe3-su-intel-panther-lake/" target="_blank" rel="noopener">Punto Informatico</a>、<a href="https://www.jeffgeerling.com/blog/2024/radxa-x4-sbc-unites-intel-n100-and-raspberry-pi-rp2040/" target="_blank" rel="noopener">Jeff Geerling</a> 和 <a href="https://dl.radxa.com/x/x4/radxa_x4_product_brief.pdf" target="_blank" rel="noopener">Radxa X4 产品简介</a>。CM5 见 <a href="https://www.cnx-software.com/2026/12/09/raspberry-pi-5-suspend-to-ram-support-lowers-power-consumption-to-230mw/" target="_blank" rel="noopener">CNX Software</a>。RK3576 见 <a href="https://docs.flipper.net/one/cpu-software/rk3576-mainlining" target="_blank" rel="noopener">Flipper 文档</a>。RK3588 见 <a href="https://collabora.com/news-and-blog/news-and-events/kernel-7.2-rk3588-media,-smarter-gpu-memory,-and-rust-foundations.html" target="_blank" rel="noopener">Collabora</a>。QCS6490 见 <a href="https://lkml.iu.edu/2605.2/12735.html" target="_blank" rel="noopener">LKML</a>。K3 见 <a href="https://phoronix.com/news/linux-7.0-soc-pulls" target="_blank" rel="noopener">Phoronix</a> 和 <a href="https://lkml.iu.edu/2607.3/06724.html" target="_blank" rel="noopener">LKML</a>。</p>
+<p>树莓派的优势是一家厂商维护全部驱动。2026 年 12 月 9 日，树莓派为 Pi 5 和 CM5 推出挂起到内存的测试版（<a href="https://raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5" target="_blank" rel="noopener">Raspberry Pi</a>）。使用条件有四个：64 位 Raspberry Pi OS（Debian 13）、<code>kernel_2712.img</code> 6.18.66 以上、2026-12-02 之后的 bootloader、在 raspi-config 里打开测试选项。官方挂起功耗是 230～370 mW，Jeff Geerling 实测约 150 mW。唤醒只支持电源键、RTC 闹钟和 HDMI CEC，不支持 USB 唤醒（<a href="https://www.cnx-software.com/2026/12/09/raspberry-pi-5-suspend-to-ram-support-lowers-power-consumption-to-230mw/" target="_blank" rel="noopener">CNX Software</a>）。第三方载板的电源键和电源轨接法决定唤醒能否工作，本次没有找到第三方载板的实测（<a href="https://hwbusters.com/news/raspberry-pi-5-suspend-to-ram-arrives-in-preview-sleeping-on-under-half-a-watt/" target="_blank" rel="noopener">hwbusters</a>）。换成别的发行版或通用的 <code>kernel8.img</code>，挂起功能就没有了。</p>
+<p>Rockchip 是主线内核进展最快的 ARM 平台。RK3588 和 RK3576 的 H.264/HEVC 硬件解码在 Linux 7.0 合入（<a href="https://www.collabora.com/news-and-blog/news-and-events/rk3588-and-rk3576-video-decoders-support-merged-in-the-upstream-linux-kernel.html" target="_blank" rel="noopener">Collabora</a>）。RK3588 的 Mali-G610 由主线 Panthor 驱动支持，用户态驱动从 Mesa 24.1.1 起可用（<a href="https://www.collabora.com/news-and-blog/news-and-events/release-the-panthor.html" target="_blank" rel="noopener">Collabora</a>）。RK3576 的 GPU 是 Mali-G52，用 Panfrost 驱动（<a href="https://forum.banana-pi.org/t/overview-of-rk3576-mainline-kernel-support/19073" target="_blank" rel="noopener">Banana Pi 论坛</a>）。Flipper 文档写明，RK3576 的 NPU、视频编码、CSI 摄像头和 PCIe 挂起在主线上仍不可用。Rockchip 自己的 BSP 内核基于 Linux 6.1（<a href="https://docs.flipper.net/one/cpu-software/rk3576-mainlining" target="_blank" rel="noopener">Flipper 文档</a>）。</p>
+<p>屏幕、触控和 Wi-Fi 的选型决定大部分驱动工作量。树莓派官方 Touch Display 2 有 5 英寸和 7 英寸两种，分辨率 720×1280，五点触控，40 美元起。官方承诺至少生产到 2030 年 1 月（<a href="https://raspberrypi.com/products/touch-display-2" target="_blank" rel="noopener">Raspberry Pi</a>）。CM5 本身没有 DSI 接口，要靠 IO 板或载板引出（<a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html" target="_blank" rel="noopener">Raspberry Pi 文档</a>）。Goodix GT911 触控芯片的驱动在主线 <code>goodix.c</code> 里（<a href="https://codebrowser.dev/linux/linux/drivers/input/touchscreen/goodix.c.html" target="_blank" rel="noopener">codebrowser.dev</a>）。Wi-Fi 选 M.2 2230 的 Intel AX210 或 MediaTek MT7922，两者驱动都在内核树内（<span class="unv">未核实</span>）。电量计选 bq27xxx、MAX17048 这类有主线驱动的芯片（<span class="unv">未核实</span>）。摄像头优先用 USB UVC 模块，避开 MIPI 和 Intel IPU 方案（本报告推断）。</p>
+<p>触控桌面可以参考 postmarketOS 26.06。它在 2026 年 6 月 21 日发布，带 GNOME 50、Plasma Mobile 6.6.5 和 Phosh 0.55（<a href="https://postmarketos.org/blog/2026/06/21/v26.06-release/" target="_blank" rel="noopener">postmarketOS</a>）。在 CM5 或 x86 上，标准的 Debian、Fedora、Ubuntu 也能跑 GNOME 或 Plasma。</p>
+
+<h2 id="lcd-supply">深圳供应链：公模、屏幕和打样便宜，内存和认证是门槛</h2>
+<p>深圳 ODM 已把 Linux 当作工业平板的常规选项。深圳 Pretech 的 7 英寸 Linux 公模平板，2～999 台每台 62 美元，2000 台以上每台 49.9 美元（<a href="https://szpretech.en.made-in-china.com/product/cQLpPhVlgYWF/China-Custom-4G-Linux-Tablet-PC-OEM-ODM-Android-WiFi-Super-Narrow-Bezel-Tablet-PC-Touch-Screen-7-Inch-Waterproof-Tablet-PC.html" target="_blank" rel="noopener">Made-in-China</a>）。同一家的 RK3588 10 英寸平板，2～2999 台每台 88 美元，样机 120 美元，最多买 2 台（<a href="https://chinese.alibaba.com/product-detail/China-factory-custom-made-tablet-pc-1600651292426.html" target="_blank" rel="noopener">Alibaba</a>）。只换 logo、开机画面和系统镜像，500～1000 台就能做。改触控屏外形，Pretech 要求起订 5000 台。这些都是挂牌价，没有经过议价。这里的“Linux”通常指 Rockchip BSP 内核（5.10 或 6.1）加 Debian 或 Buildroot（本报告推断）。公模平板的设计费没有找到公开数字。</p>
+<p>深圳和华南的 RK3588 方案商包括华创科智、东胜物联、前海高乐和福州的牛新牛（<a href="https://piotechsz.com/rk3588fanganxilie/" target="_blank" rel="noopener">华创科智</a>；<a href="https://www.sekorm.com/news/527737428.html" target="_blank" rel="noopener">世强</a>；<a href="http://www.golechina.com/product/158-cn.html" target="_blank" rel="noopener">前海高乐</a>；<a href="https://nnewn.com/SupportArticle?article_id=360" target="_blank" rel="noopener">牛新牛</a>）。万霖的主板 OEM/ODM 起订 500 片，现货混批 100 片起（<a href="https://cn.androidsbc.com/products/1432.html" target="_blank" rel="noopener">万霖</a>）。GPD、壹号本、AYANEO 都是深圳公司（<a href="https://www.cnpp.cn/china/paihang_9017.html" target="_blank" rel="noopener">CNPP</a>）。它们是品牌商，很难接 500 台的 Linux 代工单（本报告推断）。</p>
+<p>标准屏幕模组的起订量低。一款 8 英寸 1024×768 LVDS 模组标价 22 美元，10 片起订，交期 7～15 天（<a href="https://www.globalsources.com/Custom-display/lcd-display-1235345256p.htm" target="_blank" rel="noopener">Global Sources</a>）。8 英寸 1200×1920 MIPI 屏有多家深圳模组厂供货（<a href="https://sourcing.hktdc.com/en/Product-Detail/8-Inch-lcd-Display-800-1280-1920-1200-MIPI-Interface-ips-viewing-panel-with-touch-screen-optional-1X21OLHS" target="_blank" rel="noopener">HKTDC</a>）。微雪（Waveshare）的半定制屏幕起订 500 片，全定制 1000 片以上（<a href="https://waveshare.com/customization.html" target="_blank" rel="noopener">Waveshare</a>）。注塑模具一般 5000～3 万美元。一套 1.5 万美元的模具摊到 1000 台，每台多 15 美元（<a href="http://www.newbuyingagent.com/resources/sourcing-consumer-electronics-from-shenzhen-factory-districts-moq-reality-and-ip-protection-in-2026" target="_blank" rel="noopener">NewBuyingAgent</a>）。1000 台以下，CNC 铝壳或 3D 打印更合算。MNT Pocket Reform 就用 CNC 铝件和 3D 打印电池座（<a href="https://mntre.com/media/reform_md/2023-11-22-november-update.html" target="_blank" rel="noopener">MNT</a>）。嘉立创把 PCB 打样费降到几十元，最快 12 小时交货（<a href="http://en.people.cn/n3/2026/0731/c90000-20484029.html" target="_blank" rel="noopener">人民网英文版</a>）。piBrick 就在嘉立创完成可制造性设计（<a href="https://jlcpcb.com/blog/pibrick-cm5-jlcpcb-case-study" target="_blank" rel="noopener">JLCPCB</a>）。</p>
+<p>2026 年的瓶颈是内存。Pine64 在 2026 年 8 月宣布，至少到 2027 年中期不生产 Linux 设备，原因是 DRAM 和 eMMC 短缺（<a href="https://www.cnx-software.com/2026/08/19/pine64-hits-pause-on-linux-devices-due-to-ram-and-emmc-shortage-high-prices/" target="_blank" rel="noopener">CNX Software</a>）。一块 16 GB 带 Wi-Fi 的 CM5 Lite，下单时 140 美元，2026 年 4 月涨到 300 美元（<a href="https://forum.clockworkpi.com/t/cm5-prices-crazy/22026" target="_blank" rel="noopener">ClockworkPi 论坛</a>）。Pi 5 16 GB 版两次涨价后到 385 美元（二手来源，<span class="unv">需核实</span>）（<a href="https://sooperarticles.com/raspberry-pi-5-16gb-hits-385-what-each-pi-costs-now-and-why-1951106" target="_blank" rel="noopener">Sooper Articles</a>）。MNT 等 RK3588 模块要等 5～6 个月（<a href="https://mntre.com/faq.html" target="_blank" rel="noopener">MNT FAQ</a>）。小买家拿不到内存配额。用核心板可以把内存风险转给模块厂，也能省掉 LPDDR 布线（本报告推断）。</p>
+<p>认证在中国实验室做便宜很多。中国实验室的无线设备 FCC ID 约 1000 美元（<a href="https://www.jjrlab.com/news/how-much-does-fcc-certification-cost.html" target="_blank" rel="noopener">JJR Lab</a>）。美国实验室用预认证模块也要 4900～1 万美元（<a href="https://hbcompliance.com/how-much-does-fcc-certification-really-cost-a-breakdown-for-2025/" target="_blank" rel="noopener">H.B. Compliance</a>）。UN38.3 电池测试每个型号 1500～3000 美元，耗时 2～4 周（<a href="https://www.sino-shipping.com/licensing-compliance-china/dangerous-goods/lithium-batteries-shipping-compliance-un383/" target="_blank" rel="noopener">Sino-Shipping</a>）。从样机到拿齐证书一般 6～12 周，每次测试失败再加 4～8 周（<a href="http://www.newbuyingagent.com/resources/sourcing-consumer-electronics-from-shenzhen-factory-districts-moq-reality-and-ip-protection-in-2026" target="_blank" rel="noopener">NewBuyingAgent</a>）。欧盟 RED 网络安全条款从 2025 年 8 月起对无线设备强制执行（<a href="https://markready.io/compare/ce-vs-fcc" target="_blank" rel="noopener">markready.io</a>）。用预认证的 Wi-Fi 模块能缩小射频测试范围（本报告推断）。新加坡 IMDA 注册的费用本次没有调研。</p>
+<p>渠道上，1688 和方案商微信适合询价，华强北适合买样机和现货零件。HAX 已把驻场计划搬到美国纽瓦克，深圳只留工程人员（<a href="https://chinawithme.com/prototypein/shenzhen-hardware-founder-playbook" target="_blank" rel="noopener">China With Me</a>）。创客麻烦（Troublemaker）在华强北做加速器，介绍工厂时起订量可低到 100 台。外包打样服务 4500 美元起，周期 4～6 周（<a href="https://chinawithme.com/prototypein/shenzhen-hardware-founder-playbook" target="_blank" rel="noopener">China With Me</a>）。这两项数字来自服务商的宣传页。</p>
+
+</section>
+<section class="part" aria-label="墨水屏路线">
+<p class="part-label" id="part-eink">墨水屏路线</p>
+
+<p>截至 2026 年 12 月 16 日，没有一台在售的小尺寸墨水屏平板出厂带通用 Linux，并且驱动齐全。本报告里的墨水屏指 e-ink，也叫电子纸。出厂带 Linux 桌面的墨水屏平板只有一台：Pine64 PineNote，屏幕 10.3 英寸，系统是 Debian 和 GNOME。它在 2026 年随 Pine64 的全部 Linux 设备停产。主线内核到 7.4-rc7 仍没有 Rockchip 或 NXP 芯片的墨水屏显示驱动。所以每台 Linux 墨水屏设备都靠社区内核，还要一份和屏幕绑定的波形文件。在研项目里，只有 Modos 正在交货，产品是显示器和开发套件，没有整机。</p>
+
+<p>深圳能买到起订量为 1 的裸屏和 RK3566 公模墨水屏平板。平板级墨水屏膜片仍由台湾的元太（E Ink）供应。本报告建议两条线并行起步。第一条线用 CM5 接 Modos 6 英寸开发套件，几周内拿到一台不需要内核驱动的样机。第二条线买 RK3566 公模平板，按 PineNote 和汉王 N10 的移植经验评估整机。和 LCD 路线相比，墨水屏路线的驱动更不成熟，还多一个波形文件问题。它的屏幕贵 2～4 倍，刷新要按用途切换模式。</p>
+
+<h2 id="eink-products">现成产品：只有停产的 PineNote 出厂带通用 Linux 桌面</h2>
+<p>本报告把“超小型”理解为屏幕约 5～9 英寸、可以不带键盘的设备。标“<span class="unv">未核实</span>”的内容来自研究者已有知识，本次调研没有找到来源。标“本报告推断”的内容是研究者的分析。</p>
+<h3 id="eink-pinenote">PineNote 是唯一的 Linux 墨水屏平板，新机已经买不到</h3>
+<p>PineNote 用 RK3566 芯片，4 GB 内存，128 GB eMMC。屏幕是 10.3 英寸 1404×1872，16 级灰度，带冷暖前光、电容触控和 Wacom 电磁笔（<a href="https://pine64.org/documentation/PineNote/_full/" target="_blank" rel="noopener">Pine64 文档</a>）。触控驱动 <code>cyttsp5</code> 从 6.2-rc1 起进入主线内核。Wi-Fi 驱动 <code>brcmfmac</code> 和加速度计驱动也在主线里。显示驱动 <code>rockchip-ebc</code> 的主线状态写着“tbd”，GPU 也要等它合入才能启用（<a href="https://pine64.org/documentation/PineNote/_full/" target="_blank" rel="noopener">Pine64 文档</a>）。</p>
+<p>日常使用要接受几处缺陷。2024 年 10 月以后出厂的机器，挂起功能要先刷一个 U-Boot 修复脚本。蓝牙音频会卡顿，触控和手写笔要配 X.org，笔的方向默认是反的（<a href="https://pine64.org/documentation/PineNote/_full/" target="_blank" rel="noopener">Pine64 文档</a>）。Xournal++、KOReader、Foliate、Obsidian 和 Firefox 可以运行。Pine64 文档列出的其他发行版有 Alpine、Arch、postmarketOS 和 Chimera Linux。</p>
+<p>PineNote 早期版本售价 399 美元，含保护套和电磁笔（<a href="https://www.omgubuntu.co.uk/2024/10/pinenote-linux-powered-e-ink-tablet-returns?noamp=mobile" target="_blank" rel="noopener">OMG! Ubuntu</a>）。2024 年 10 月的第二批出厂即带社区 Debian 镜像，最终零售价<span class="unv">未核实</span>。停产时间有两个说法。Pine64 在 2026 年 3 月 24 日的博客里说生产“暂停”，剩余库存卖完为止（<a href="https://pine64.org/2026/03/24/march_2026_fosdem/" target="_blank" rel="noopener">Pine64</a>）。2026 年 8 月的报道把停产当作新消息，说库存约 3 个月卖完，2027 年年中以后再评估（<a href="https://www.tomshardware.com/pc-components/dram/pine64-halts-all-linux-device-production-until-at-least-mid-2027-as-memory-shortage-bites" target="_blank" rel="noopener">Tom's Hardware</a>；<a href="https://itsfoss.com/news/pine64-kills-off-linux-hardware/" target="_blank" rel="noopener">It's FOSS</a>）。本次调研没有找到 8 月以后的库存数据。按 8 月的说法，新机到 2026 年 11 月前后已卖完（本报告推断），现在主要靠二手。</p>
+<h3 id="eink-remarkable">reMarkable、Kobo 和 Kindle 跑 Linux，但显示要走厂商程序</h3>
+<p>reMarkable 2 在 2026 年 5 月 6 日停产（<a href="https://bgr.com/2168175/why-remarkable-2-discontinued-paper-tablet-explained/" target="_blank" rel="noopener">BGR</a>）。社区包管理器 Toltec 只支持到系统 3.3.2.1666，官方系统 2026 年 5 月已更新到 3.27（<a href="https://www.github.com/toltec-dev/toltec/releases" target="_blank" rel="noopener">Toltec</a>；<a href="https://support.remarkable.com/articles/Knowledge/Release-notes-overview" target="_blank" rel="noopener">reMarkable</a>）。有人称 Toltec 的显示垫片支持到 3.8.2，这一说法<span class="unv">未核实</span>。在不支持的系统版本上装 Toltec，屏幕会完全不显示（<a href="https://remarkable.guide/faqs.html" target="_blank" rel="noopener">remarkable.guide</a>）。</p>
+<p>reMarkable Paper Pro、Paper Pro Move 和 Paper Pure 要打开开发者模式才能用 SSH。打开开发者模式会恢复出厂设置，由此造成的损坏不保修（<a href="https://rm-guide.pages.dev/tech/developer-mode" target="_blank" rel="noopener">rm-guide</a>）。这几台的根文件系统只读，第三方程序靠 xovi、AppLoad 和 qtfb 挂进厂商界面程序 Xochitl（<a href="https://github.com/asivery/rm-appload/wiki" target="_blank" rel="noopener">rm-appload wiki</a>）。一位 Paper Pro Move 用户报告 AppLoad 一直不出现（<a href="https://www.mobileread.com/forums/showthread.php?p=4578364" target="_blank" rel="noopener">MobileRead</a>）。Paper Pure 在 2026 年 6 月发货，10.3 英寸黑白屏，没有前光（<a href="https://www.notebookcheck.net/reMarkable-Paper-Pure-launches-as-the-successor-to-the-reMarkable-2.1290609.0.html" target="_blank" rel="noopener">Notebookcheck</a>）。它的价格有冲突：多数来源写 399 美元含笔，TechRadar 写 359 美元（<a href="https://techcrunch.com/2026/05/06/remarkables-new-paper-pure-tablet-goes-back-to-basics-with-a-monochrome-screen/" target="_blank" rel="noopener">TechCrunch</a>；<a href="https://www.techradar.com/tablets/remarkable-paper-pure-review" target="_blank" rel="noopener">TechRadar</a>）。</p>
+<p>尺寸最接近“超小型”的是二手 Kobo Clara HD（约 6 英寸，<span class="unv">未核实</span>）。它在 postmarketOS 上处于“测试”状态，内核“接近主线”（<a href="https://wiki.postmarketos.org/wiki/Kobo_Clara_HD_(kobo-clara)" target="_blank" rel="noopener">postmarketOS wiki</a>）。它的 Wi-Fi 芯片 RTL8189FS 要用树外驱动。墨水屏显示驱动也在树外。Kindle 可以越狱后装 KOReader。越狱方法取决于固件版本，比如 WinterBreak 不支持 5.18.1 以上的固件（<a href="https://kindlemodding.org/jailbreaking/WinterBreak/?pubDate=20260128" target="_blank" rel="noopener">Kindle Modding Wiki</a>）。Kindle 只适合阅读，不能当通用桌面。</p>
+<h3 id="eink-others">其余小尺寸墨水屏设备不跑通用 Linux</h3>
+<p>Boox Picco 是 3.97 英寸阅读器，系统基于 Linux，2026 年 11 月上市（<a href="https://www.notebookcheck.net/Boox-Picco-Ultra-compact-e-reader-with-Linux-set-for-November-launch.1390936.0.html" target="_blank" rel="noopener">Notebookcheck</a>）。它的售价是 99.99 美元（香港仓）或 109.99 美元（美国）（<a href="https://goodereader.com/blog/commentary/e-notebooks-and-e-readers-are-getting-more-expensive-in-2026" target="_blank" rel="noopener">Good e-Reader</a>）。芯片、root 权限和 SSH 都没有公开，大概率不能装第三方程序。Boox 和 Bigme 的其他机型跑 Android。postmarketOS 把 2021 年的 Boox Page 标为无法启动（<a href="https://wiki.postmarketos.org/wiki/Onyx_Boox_Page" target="_blank" rel="noopener">postmarketOS wiki</a>）。Mudita Kompakt 是基于 AOSP 的墨水屏手机（<a href="https://mudita.com/products/phones/mudita-kompakt/full-feature-list/" target="_blank" rel="noopener">Mudita</a>）。Light Phone III 的屏幕是 OLED，不在范围内（<a href="https://techcrunch.com/2025/03/13/minimalist-light-phone-iii-launches-march-27" target="_blank" rel="noopener">TechCrunch</a>）。TRMNL 和 Inkplate 用 ESP32 单片机，不能跑 Linux（<a href="https://www.cnx-software.com/2025/06/20/trmnl-customizable-7-5-inch-wireless-e-ink-display-supports-plugins-for-greater-ease-of-use/?amp=1&amp;noamp=mobile" target="_blank" rel="noopener">CNX Software</a>；<a href="https://soldered.com/products/inkplate-6-6-e-paper-board" target="_blank" rel="noopener">Soldered</a>）。</p>
+<div class="tbl"><table class="wide">
+<caption>跑 Linux 的墨水屏设备（2026-12）</caption>
+<thead><tr>
+<th scope="col">设备</th>
+<th scope="col">屏幕</th>
+<th scope="col">系统</th>
+<th scope="col">状态（2026-12）</th>
+<th scope="col">墨水屏显示驱动</th>
+<th scope="col">适合用途</th>
+</tr></thead><tbody>
+<tr><th scope="row">PineNote</th><td class="mono">10.3 英寸</td><td>Debian、GNOME</td><td>停产，只有二手</td><td><span class="st st-oot">树外</span> 社区内核，树外</td><td>通用 Linux 桌面</td></tr>
+<tr><th scope="row">reMarkable 2</th><td class="mono">10.3 英寸</td><td>厂商 Linux</td><td>2026-05 停产</td><td>厂商程序加垫片</td><td>只用旧系统时可装 Toltec</td></tr>
+<tr><th scope="row">Paper Pro / Move / Pure</th><td class="mono">7.3～11.8 英寸（部分<span class="unv">未核实</span>）</td><td>厂商 Linux</td><td>在售</td><td>厂商程序加 qtfb</td><td>笔记，轻度改装</td></tr>
+<tr><th scope="row">Kobo Clara HD</th><td class="mono">约 6 英寸（<span class="unv">未核实</span>）</td><td>postmarketOS 测试版</td><td>二手</td><td><span class="st st-oot">树外</span> i.MX6 树外驱动</td><td>小尺寸实验机</td></tr>
+<tr><th scope="row">Kindle（越狱）</th><td class="mono">多种</td><td>厂商 Linux</td><td>在售</td><td>厂商程序</td><td>阅读</td></tr>
+<tr><th scope="row">Boox Picco</th><td class="mono">3.97 英寸</td><td>厂商 Linux</td><td>2026-11 上市</td><td>未公开</td><td>阅读</td></tr>
+</tbody></table></div>
+
+<h2 id="eink-projects">研发和众筹：Modos 在交货，其余项目多数不跑 Linux</h2>
+<p>2025—2026 年，没有一台通用 Linux 墨水屏平板或笔记本在售。在线众筹里也没有一个确认支持 Linux。Modos 是最强的开放项目。它卖墨水屏显示器和开发套件，主控是开源的 FPGA 控制器。Linux 主机把它当普通显示器用，不需要墨水屏内核驱动。</p>
+<h3 id="eink-modos-paper">Modos Paper 开发套件已发货</h3>
+<p>Modos Paper 开发套件在 Crowd Supply 众筹。6 英寸 1448×1072 版售价 199 美元，13.3 英寸 1600×1200 版 599 美元，都是黑白屏（<a href="https://www.cnx-software.com/2025/08/06/fpga-modos-paper-dev-kit-supports-e-ink-displays-75-hz-refresh-rate/" target="_blank" rel="noopener">CNX Software</a>）。刷新最高 75 Hz，控制器处理延迟低于 20 µs。输入接口有 USB-C DisplayPort Alt Mode 和 microHDMI，提供 Rust、Python、C 接口。原定 2026 年 1 月底交货。2026 年 2 月 4 日第一批 60 台发出（<a href="https://www.crowdsupply.com/modos-tech/modos-paper-monitor/updates/first-shipment-starting-soon" target="_blank" rel="noopener">Crowd Supply</a>）。到 2026 年 4 月 1 日，共发出 260 台 13 英寸和 215 台 6 英寸套件（<a href="https://www.crowdsupply.com/modos-tech/modos-paper-monitor/updates" target="_blank" rel="noopener">Crowd Supply 更新</a>）。本次调研没有查到 6 英寸套件是否带触控，也没有查到现在能否零售下单。</p>
+<p>Modos 的硬件 Glider 用 CERN-OHL-S 许可，固件用 MIT 许可（<a href="https://github.com/Modos-Labs/Glider" target="_blank" rel="noopener">Glider</a>）。FPGA 逻辑 Caster 在单独的仓库里。编译 Caster 要用 Xilinx ISE 14.7，这是 Windows 7 时代的旧工具，项目提供虚拟机。Glider 支持 4～42 英寸、不带内置控制器的墨水屏。Modos 讨论过笔记本，没有发布（<a href="https://www.hackster.io/news/modos-opens-crowdfunding-for-the-fastest-epaper-display-the-modos-paper-dev-kit-0de6a8f8d242" target="_blank" rel="noopener">Hackster</a>）。</p>
+<h3 id="eink-modos-flow">Modos Flow 的价格和交期，各来源说法不一</h3>
+<p>Modos Flow 是 13.3 英寸 3200×2400 的墨水屏显示器，2026 年 5 月下旬开始众筹（<a href="https://www.cnx-software.com/2026/05/27/modos-flow-an-fpga-based-13-3-inch-usb-c-touchscreen-color-e-paper-monitor/" target="_blank" rel="noopener">CNX Software</a>）。外接电源时刷新 60 Hz，只接一根 USB-C 线时 40 Hz。它只刷新变化的区域，端到端延迟低于 100 ms（<a href="https://linuxgizmos.com/modos-flow-is-a-paper-like-13-3-inch-monitor-with-60-hz-refresh-and-touch-support/" target="_blank" rel="noopener">LinuxGizmos</a>）。两个型号都带触控，彩色版另带手写笔和前光。输入只有 USB-C DisplayPort Alt Mode。</p>
+<div class="tbl"><table>
+<caption>Modos Flow 两种说法对照</caption>
+<thead><tr>
+<th scope="col">项目</th>
+<th scope="col">说法 A</th>
+<th scope="col">说法 B</th>
+</tr></thead><tbody>
+<tr><th scope="row">价格</th><td>黑白 619 美元、彩色 719 美元（CNX，众筹首发价）</td><td>黑白 699 美元、彩色 799 美元（Crowd Supply 页面快照，当前价）</td></tr>
+<tr><th scope="row">众筹目标</th><td>15 万美元（CNX）</td><td>17.5 万美元（Crowd Supply 页面快照）</td></tr>
+<tr><th scope="row">筹得金额</th><td>58.8 万美元（Crowd Supply 页面快照）</td><td>59.2 万美元，617 人支持（7items）</td></tr>
+<tr><th scope="row">交期</th><td>2026 年 12 月中旬起（CNX）</td><td>2026 年 12 月 10 日起（TechTimes、GIGAZINE）；新订单 2027 年 1 月 29 日（页面快照）</td></tr>
+</tbody></table></div>
+<p>表中来源：<a href="https://www.cnx-software.com/2026/05/27/modos-flow-an-fpga-based-13-3-inch-usb-c-touchscreen-color-e-paper-monitor/" target="_blank" rel="noopener">CNX Software</a>、<a href="https://www.crowdsupply.com/modos-tech/modos-flow" target="_blank" rel="noopener">Crowd Supply</a>、<a href="https://7items.com/monitor/60hz-e-paper-lands-on-the-13-3-inch-modos-flow-monitor/" target="_blank" rel="noopener">7items</a>、<a href="https://www.techtimes.com/articles/317344/20260528/e-paper-monitor-modos-flow-launches-open-source-60-hz-beats-rivals-crowd-supply.htm" target="_blank" rel="noopener">TechTimes</a>、<a href="https://gigazine.net/gsc_news/en/20260622-modos-flow/" target="_blank" rel="noopener">GIGAZINE</a>。本报告推断，619/719 美元是首发价，699/799 美元是现价。Crowd Supply 页面拒绝自动抓取，本次调研无法确认 Flow 是否已开始发货。</p>
+<h3 id="eink-other-projects">其他项目：形态接近的不跑 Linux，跑 Linux 的没有众筹</h3>
+<p>Kitiki 是 13.3 英寸开源墨水屏笔记本，在 2026 年湾区 Maker Faire 上展出。作者称它“能跑完整 Linux”，以套件形式提供（<a href="https://makerfaire.com/maker/entry/kitiki-computer-open-source-e-ink-laptop-78878/" target="_blank" rel="noopener">Maker Faire</a>）。本次调研没有找到它的众筹和价格。Zerowriter Fold 在 Kickstarter 上筹得 43.05 万加元，1038 人支持，预计 2027 年 3 月交货（<a href="https://www.kickstarter.com/projects/zerowriter/zerowriter-fold" target="_blank" rel="noopener">Kickstarter</a>）。它的芯片没有确认，前代 Zerowriter Ink 用 ESP32-S3（<a href="https://www.cnx-software.com/2024/09/18/zerowriter-ink-open-source-esp32-s3-epaper-word-processor/" target="_blank" rel="noopener">CNX Software</a>）。</p>
+<p>PocketMage 是 3.1 英寸墨水屏加全键盘的翻盖机，185 美元起，2027 年 3 月 25 日前交货（<a href="https://liliputing.com/pocketmage-pda-with-e-ink-screen-and-qwerty-keyboard-hits-crowdfunding-for-185-and-up/" target="_blank" rel="noopener">Liliputing</a>）。它用 ESP32-S3，不跑 Linux（<a href="https://www.hackster.io/news/the-pocketmage-crowdfunding-campaign-is-finally-underway-120b7562c6f0" target="_blank" rel="noopener">Hackster.io</a>）。Open Book Touch 是 4.26 英寸触控阅读器，149 美元，目标 2027 年初交货（<a href="https://itsfoss.com/news/open-book-touch-crowdfunding/" target="_blank" rel="noopener">It's FOSS</a>）。来源没有说它跑 Linux。Krono 跑 Android，OpenPaper L 是相框（<a href="https://www.kickstarter.com/projects/durobo-krono/krono-your-smart-epaper-focus-hub" target="_blank" rel="noopener">Kickstarter</a>；<a href="https://linuxiac.com/openpaper-l-launches-as-a-13-3-inch-open-source-color-e-ink-frame/" target="_blank" rel="noopener">Linuxiac</a>）。</p>
+<p>摩点上没有墨水屏 Linux 设备的项目。中文媒体报道过的只有 Modos Flow（<a href="https://www.ithome.com/0/936/640.htm" target="_blank" rel="noopener">IT之家</a>）。CM5 和树莓派口袋机都用 LCD 或 AMOLED，没有一款用墨水屏（<a href="https://www.cnx-software.com/2026/06/11/pibrick-pocketcm5-an-open-source-handheld-linux-computer-kit-for-raspberry-pi-cm5/" target="_blank" rel="noopener">CNX Software</a>）。Pine64 没有宣布 PineNote 的后继机型。这类开放硬件的交货记录普遍延误：MNT Pocket Reform 原定 2023 年 10 月交货，2024 年 6 月才发货（<a href="https://liliputing.com/mnt-pocket-reform-is-now-shipping-crowdfunded-open-hardware-mini-laptop/" target="_blank" rel="noopener">Liliputing</a>）。本报告推断，内存短缺会让 2027 年以前的新墨水屏 Linux 设备更少。</p>
+
+<h2 id="eink-drivers">驱动：主线内核没有 SoC 墨水屏显示驱动，波形文件是第二道门槛</h2>
+<h3 id="eink-mainline">主线只合入了小屏 SPI 驱动和墨水屏电源芯片驱动</h3>
+<p>2026 年 12 月 16 日，Linus 的主线内核是 7.4-rc7（<a href="https://github.com/torvalds/linux/blob/master/Makefile" target="_blank" rel="noopener">torvalds/linux</a>）。<code>drivers/gpu/drm/rockchip/</code> 里没有 <code>rockchip_ebc.c</code>（<a href="https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/rockchip" target="_blank" rel="noopener">GitHub</a>）。<code>drivers/gpu/drm/imx/</code> 里也没有 NXP 的墨水屏控制器驱动（<a href="https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/imx" target="_blank" rel="noopener">GitHub</a>）。主线只有两个小屏 SPI 墨水屏驱动：<code>repaper.c</code> 和 <code>pixpaper.c</code>。<code>pixpaper.c</code> 的部分指令“没有文档”，是从示例程序里反推的（<a href="https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/tiny/pixpaper.c" target="_blank" rel="noopener">pixpaper.c</a>）。</p>
+<p>墨水屏电源芯片的驱动在 2025—2026 年陆续合入。<code>fp9931.c</code>（FP9931/JD9930）在 2025 年 11 月 20 日提交，<code>tps65185.c</code> 在 2026 年 1 月 12 日提交（<a href="https://github.com/torvalds/linux/tree/master/drivers/regulator" target="_blank" rel="noopener">drivers/regulator</a>）。<code>sy7636a-regulator.c</code> 也在主线里。主线的 PineNote 设备树已经声明 TPS65185 电源芯片，但没有显示驱动使用它（<a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3566-pinenote.dtsi" target="_blank" rel="noopener">rk3566-pinenote.dtsi</a>）。2026 年 3 月 10 日，PineNote 的 GPU 设备树补丁合入，补丁说明写明 EBC“还没有在设备树里描述”（<a href="https://lists.infradead.org/pipermail/linux-rockchip/2026-March/068697.html" target="_blank" rel="noopener">linux-rockchip</a>）。</p>
+<h3 id="eink-ebc">Rockchip EBC 靠社区内核维持，RFC 已停在 2022 年</h3>
+<p>EBC 是 Rockchip 芯片内置的墨水屏控制器。Samuel Holland 在 2022 年 4 月提交了 16 个补丁的 RFC，之后没有 v2（<a href="https://lwn.net/Articles/891304/" target="_blank" rel="noopener">LWN</a>）。社区内核先由 m-weigand 维护，最后推送在 2025 年 2 月 18 日（<a href="https://github.com/m-weigand/linux" target="_blank" rel="noopener">m-weigand/linux</a>）。hrdl 接手后，分支已变基到 6.18，重点改显示响应速度。hrdl 的一个提交警告：超过 29 相的 DU 波形提前取消，“可能损坏屏幕”（<a href="https://ayakael.net/forge/linux-pinenote/commits/branch/hrdl-pinenote-6.18" target="_blank" rel="noopener">hrdl-pinenote-6.18</a>）。PNDeb 的 Debian 镜像最新版是 2025 年 1 月 1 日的 Trixie 2025.1（<a href="https://github.com/PNDeb/pinenote-debian-image/releases" target="_blank" rel="noopener">PNDeb</a>）。</p>
+<p>汉王 N10 的移植证明，同一套驱动能搬到别的 RK3566 平板。一个第三方项目在这台 10.3 英寸平板上跑通了主线 Linux 6.6，含 EBC 显示和电磁笔（<a href="https://github.com/ple-ma/hanvon-n10-mainline-linux" target="_blank" rel="noopener">ple-ma/hanvon-n10-mainline-linux</a>）。项目从机器里提取了波形文件，还要做温度补偿。</p>
+<p>RK3576 的 EBC 规格更高。数据手册写最高 2560×1600@60 Hz、32 级灰度（<a href="https://www.scribd.com/document/848912966/Rockchip-RK3576-DatasheetV1-1-20240430" target="_blank" rel="noopener">RK3576 数据手册</a>）。核心板厂商写最高 2560×1920（<a href="https://www.cnx-software.com/2025/05/23/graperain-gr3576_cv2-a-rockchip-rk3576-260-pin-so-dimm-som-with-up-to-16gb-ram/" target="_blank" rel="noopener">CNX Software</a>），两者不一致。RK3576 的 EBC 只在 Rockchip 的 6.1 BSP 内核里可用（<a href="https://www.forlinx.net/product/rk3576-c-sbc-157.html" target="_blank" rel="noopener">Forlinx</a>）。本次调研没有找到任何非厂商内核支持它。</p>
+<h3 id="eink-nxp">NXP 和外置控制器各有短板</h3>
+<p>NXP i.MX6 的墨水屏控制器驱动在 2022 年 2 月提交 RFC，用 Kobo Clara HD 和 Tolino 测试过（<a href="https://patchwork.kernel.org/project/linux-arm-kernel/cover/20220206080016.796556-1-andreas@kemnade.info" target="_blank" rel="noopener">patchwork</a>），至今没有合入。2026 年 1 月，同一作者把 TPS65185 接进 Kobo 和 Tolino 的设备树，说明里写显示驱动“还要打磨”（<a href="https://patchew.org/linux/20260113-tps65185-dt-v1-0-66d376ba5f65@kemnade.info" target="_blank" rel="noopener">patchew</a>）。i.MX 8ULP 的 BSP 驱动用 fbdev 软件渲染，有用户报告 CPU 占用“超过 100%”（<a href="https://community.nxp.com/t5/i-MX-Graphics/IMX8ULP-Hardware-acceleration-with-EPDC-display/m-p/2145918" target="_blank" rel="noopener">NXP 社区</a>）。全志 B300 和 B288 内置墨水屏控制器，但都是老的 Cortex-A7，没有主线支持（<a href="https://wiki.postmarketos.org/wiki/Allwinner_B300" target="_blank" rel="noopener">postmarketOS wiki</a>）。</p>
+<p>外置控制器 IT8951 是做样机最便宜的路线。微雪 10.3 英寸 IT8951 扩展板全刷一次 450 ms，在树莓派上用用户态 C 程序走 SPI。USB 方式的示例代码要签保密协议（<a href="https://www.waveshare.com/product/displays/e-paper/10.3inch-e-paper-hat.htm" target="_blank" rel="noopener">Waveshare</a>）。唯一找到的 IT8951 内核驱动是树外 fbdev 驱动，最后更新在 2025 年 2 月（<a href="https://awesome.ecosyste.ms/projects/github.com%2Flefucjusz%2Fit8951-linux-usb-driver" target="_blank" rel="noopener">ecosyste.ms</a>）。桌面可以用 einkway 或 epd-wm 这两个 Wayland 工具（<a href="https://codeberg.org/platosha/einkway" target="_blank" rel="noopener">einkway</a>；<a href="https://www.github.com/dj311/epd-wm" target="_blank" rel="noopener">epd-wm</a>）。</p>
+<h3 id="eink-waveform">波形文件和屏幕绑定，发行版不能附带</h3>
+<p>墨水屏每次改变像素，都要按波形文件给出一串电压序列。波形文件按屏幕批次校准，并且和温度有关。PineNote 的波形文件每台不同，Debian 镜像从 <code>waveform</code> 分区复制到 <code>/usr/lib/firmware/rockchip/ebc.wbf</code>（<a href="https://github.com/PNDeb/pinenote-debian-image" target="_blank" rel="noopener">PNDeb</a>）。重刷系统前必须先备份这个分区。Pine64 发布的出厂文件标题写明“不含波形”（<a href="https://github.com/PNDeb/pinenote-debian-image/releases" target="_blank" rel="noopener">PNDeb 发布页</a>）。所以任何发行版都无法附带一个“装好就能用”的完整驱动。</p>
+<p>开源工具能读和转换波形文件。inkwave 用 GPLv2，waved 用 GPLv3，NekoInk 是转换器（<a href="https://github.com/fread-ink/inkwave" target="_blank" rel="noopener">inkwave</a>；<a href="https://github.com/matteodelabre/waved" target="_blank" rel="noopener">waved</a>；<a href="https://github.com/zephray/NekoInk" target="_blank" rel="noopener">NekoInk</a>）。Glider 定义了开放的 IWF 文本格式，也能从屏幕闪存或 T1000/T2000 的闪存里提取波形（<a href="https://github.com/Modos-Labs/Glider" target="_blank" rel="noopener">Glider</a>）。本次调研没有找到元太关于波形文件再分发的官方条款。“不能再分发”是从社区做法推断的。</p>
+<h3 id="eink-refresh">刷新和残影要在桌面层调，没有统一标准</h3>
+<p>内核只负责基本的刷新逻辑。什么时候全屏清除残影、打字和阅读各用哪种波形，都由合成器或守护程序决定。在 PineNote 的终端里，每打约 20 个字符，整个屏幕就闪一次。原因是小区域刷新达不到驱动的累计阈值（<a href="https://github.com/CVERInc/pinenote" target="_blank" rel="noopener">CVERInc/pinenote</a>）。社区文档说 PineNote 的“画质”模式约 5 Hz，“性能”模式约 80 Hz。这组数字来自搜索摘要，没有在原页面核对（<a href="https://pndeb.github.io/pinenote-tweaks/user_guide" target="_blank" rel="noopener">pinenote-tweaks</a>）。</p>
+<p>传统单区域控制器每次刷新约 100 ms，相当于每秒约 10 帧（<a href="https://github.com/Modos-Labs/Glider" target="_blank" rel="noopener">Glider</a>）。Caster 按像素自动在快速黑白和 16 级灰度之间切换，所以 Modos 在任何系统上都能直接用。Linux App Summit 2025 的一个演讲提议，合成器按 Wayland 内容类型提示选刷新模式（<a href="https://conf.linuxappsummit.org/event/7/contributions/206/attachments/44/73/las2025-building-open-eink-ecosystem.html" target="_blank" rel="noopener">LAS 2025</a>）。NLnet 资助了 epd-wayland 项目（<a href="https://nlnet.nl/project/epd-wayland/" target="_blank" rel="noopener">NLnet</a>）。这两项都还没有成为标准。</p>
+
+<h2 id="eink-supply">供应链：元太握着平板级膜片，深圳能买到裸屏和 RK3566 公模平板</h2>
+<h3 id="eink-taiwan">台湾：元太供膜片，振曜做代工</h3>
+<p>平板级墨水屏膜片（Carta、Kaleido、Gallery）仍由台湾的元太供应。2025 年的中国品牌榜单列出奥翼、京东方、威峰和东方科脉（<a href="https://www.cnpp.cn/china/2025/list_10541.html" target="_blank" rel="noopener">CNPP</a>）。这类榜单是营销排名，没有市场份额数据。四家分别在广州、北京、无锡和大连，东方科脉就是 DKE。威峰的主业是双稳态电泳显示，有黑白、三色和全彩产品线。本次调研没有找到这些厂商大量供应 7.8 或 10.3 英寸平板级屏幕的证据。华南的膜片厂只有广州的奥翼，深圳的强项在裸屏零售、公模整机和方案商。</p>
+<p>元太在 2026 年两次下调全年预期。2026 年 8 月，增长预期从 20%～25% 降到 10%～15%（<a href="https://goodereader.com/blog/e-paper/e-ink-lowers-its-revenue-forecast-for-2026" target="_blank" rel="noopener">Good e-Reader</a>）。理由是内存涨价压低了阅读器需求，客户推迟新品，黑白转彩色也慢于计划。第三季度以后，预期又降到约 9%。2026 年前三季度营收 8.73 亿美元，同比下降 1%，毛利率从 55.9% 降到 52.2%（<a href="https://uk.investing.com/news/stock-market-news/earnings-call-transcript-e-ink-holdings-posts-strong-q3-2026-results-shares-rise-93CH-4976400" target="_blank" rel="noopener">Investing.com</a>）。毛利下降的原因是模组出货变多，模组毛利低于膜片。</p>
+<p>振曜（Netronix）是全球最大的阅读器代工厂，客户有 Kobo 和博客来（<a href="https://www.digitimes.com/news/a20250917PD223/growth-e-book-market-sales-2025.html" target="_blank" rel="noopener">Digitimes</a>）。它 2025 年的订单比 2024 年多约 30%，正在台湾、越南和美国扩产。Kobo 的 FCC ID 持有人就是振曜（<a href="https://fccid.io/NOIKBN289" target="_blank" rel="noopener">FCC ID</a>）。本次调研没有找到振曜接小批量订单的证据。</p>
+<h3 id="eink-shenzhen">深圳和华南：裸屏起订量为 1，价格差 2 倍</h3>
+<p>下表是 2026 年 12 月看到的挂牌价，没有议价。人民币按约 7.1 元兑 1 美元折算。</p>
+<div class="tbl"><table class="wide">
+<caption>墨水屏裸屏挂牌价（2026-12，未议价）</caption>
+<thead><tr>
+<th scope="col">裸屏</th>
+<th scope="col">来源</th>
+<th scope="col">价格</th>
+<th scope="col">起订量</th>
+</tr></thead><tbody>
+<tr><th scope="row">10.3 英寸 1872×1404，无驱动板</th><td><a href="https://www.waveshare.com/10.3inch-e-paper.htm" target="_blank" rel="noopener">Waveshare</a></td><td class="mono">159.99 美元；100 片以上 156.59 美元</td><td class="mono">1</td></tr>
+<tr><th scope="row">10.3 英寸 GDEP103TC2（Good Display）</th><td><a href="https://buyepaper.com/products/gdep103tc2" target="_blank" rel="noopener">buyepaper</a></td><td class="mono">95.54～98.90 美元</td><td class="mono">1</td></tr>
+<tr><th scope="row">7.8 英寸 1872×1404，16 级灰度</th><td><a href="https://spotpear.cn/index/product/detail/id/140.html" target="_blank" rel="noopener">Spotpear</a></td><td class="mono">552 元（约 78 美元）</td><td class="mono">1</td></tr>
+<tr><th scope="row">7.8 英寸加 IT8951 驱动板</th><td><a href="https://spotpear.cn/index/product/detail/id/141.html" target="_blank" rel="noopener">Spotpear</a></td><td class="mono">790 元（约 111 美元）</td><td class="mono">1</td></tr>
+<tr><th scope="row">7.8 英寸快刷黑白屏，深圳卖家</th><td><a href="https://www.1688.com/chanpin/-372E38B4E7C6C1.html" target="_blank" rel="noopener">1688</a></td><td class="mono">300 元（约 42 美元）</td><td class="mono">1，48 小时发货</td></tr>
+<tr><th scope="row">13.3 英寸 Kaleido 3 开发套件</th><td><a href="https://shopkits.eink.com/en/product" target="_blank" rel="noopener">E Ink Shop</a></td><td class="mono">449 美元</td><td class="mono">1</td></tr>
+</tbody></table></div>
+<p>1688 上 300 元的 7.8 英寸屏只有零售价的一半多。本报告推断它可能是拆机件、B 品或价签级屏幕。下单前要向卖家要元太的料号和近期的生产日期码。彩色的 7.8 英寸 Kaleido 3 屏幕 EC078KH6 带触控和前光，但没有公开价格和购买渠道（<a href="https://www.eink.com/product/detail/EC078KH6" target="_blank" rel="noopener">E Ink</a>）。表中卖家都只卖裸屏，不卖“屏幕加触控加前光”的贴合组件。本次调研没有找到小批量贴合组件的价格。</p>
+<h3 id="eink-odm">公模平板：RK3566 机型起订量为 1</h3>
+<p>深圳卖家在 Alibaba 上挂了 10.3 英寸 RK3566 安卓墨水屏平板，4 GB 加 64 GB，带笔，起订量 1（<a href="https://electronics.alibaba.com/supplier/best-e-ink-tablet" target="_blank" rel="noopener">Alibaba 供应商指南</a>）。Vitek 的安卓阅读器起订 1000 台，每台约 155～157 美元，10 英寸款约 184～186 美元。深圳 Letine 的 10.3/13.3 英寸彩色机 395～423 美元，起订量 1；青岛安森科的 10.3 英寸机 181～205 美元（<a href="https://www.made-in-china.com/factory/book-readers-with-e-ink-technology.html" target="_blank" rel="noopener">Made-in-China</a>）。Alibaba 的指南提醒，卖家很少写明打样费、交期，也很少说明安卓授权。</p>
+<p>成品阅读器的芯片决定移植难度。小米多看电纸书 Pro II 用 RK3566，7.8 英寸 1872×1404（<a href="https://www.caigou.com.cn/news/2021012727.shtml" target="_blank" rel="noopener">采购网</a>）。科大讯飞 AINOTE 2 用 RK3576，10.65 英寸（<a href="https://www.iflytek.com/en/products/air/ainote-2.html" target="_blank" rel="noopener">iFlytek</a>）。Bigme InkNote X Color 用联发科天玑 900（<a href="https://liliputing.com/bigme-inknote-x-color-is-a-10-3-inch-e-ink-tablet-with-pen-support-and-a-dimensity-900-processor/" target="_blank" rel="noopener">Liliputing</a>）。手机芯片要外接控制器，BSP 也是闭源的，不适合做 Linux 底座（本报告推断）。方案商 ScenSmart 做过 RK3566 的 Linux 电子书主板项目，能提供 PCBA 样品和固件（<a href="https://www.scensmart.com/project/development-of-linux-ebook-pcba-based-on-rk3566/" target="_blank" rel="noopener">ScenSmart</a>），所在地<span class="unv">未核实</span>。7.8 英寸的白牌 RK3566 公模机，本次调研没有找到挂牌。</p>
+<h3 id="eink-cost">2026 年的成本因素：内存涨价，专利风险低</h3>
+<p>内存短缺是 2026 年最大的成本变量。亚马逊在 2026 年 8 月 21 日把几乎所有 Kindle 涨价 40～50 美元，理由是内存成本（<a href="https://goodereader.com/blog/commentary/e-notebooks-and-e-readers-are-getting-more-expensive-in-2026" target="_blank" rel="noopener">Good e-Reader</a>）。Kobo 在 2026 年 5 月把 Clara BW 从 139.99 美元涨到 159.99 美元（<a href="https://blog.the-ebook-reader.com/2026/05/19/kobo-ereaders-now-20-30-more-expensive-after-price-hike/" target="_blank" rel="noopener">The eBook Reader</a>）。另一个来源说 Kobo 没有跟涨，两者冲突（<a href="https://gavler.com/brief/kindle-price-hike-2026" target="_blank" rel="noopener">Gavler</a>）。上表的公模平板价格多数早于这轮涨价。</p>
+<p>专利方面，元太 2012 年起诉 Trekstor，涉事阅读器用的是奥翼的屏幕。德国曼海姆法院 2013 年判定不侵权，联邦专利法院 2014—2015 年部分宣告元太专利无效（<a href="https://blog.the-ebook-reader.com/2015/03/02/german-court-finds-e-ink-patent-invalid-files-in-favor-of-trekstor/" target="_blank" rel="noopener">The eBook Reader</a>）。本次调研没有找到 2025—2026 年的新案件。本报告推断，从正规渠道买元太屏幕，专利风险很低。</p>
+<p>墨水屏没有专门的认证要求，按普通平板做 FCC、CE、UN38.3 等认证。在中国实验室做无线设备的 FCC ID 约 1000 美元（<a href="https://www.jjrlab.com/news/how-much-does-fcc-certification-cost.html" target="_blank" rel="noopener">JJR Lab</a>）。UN38.3 电池测试每个型号 1500～3000 美元（<a href="https://www.sino-shipping.com/licensing-compliance-china/dangerous-goods/lithium-batteries-shipping-compliance-un383/" target="_blank" rel="noopener">Sino-Shipping</a>）。裸屏是玻璃或 PET 材质，运输时要放在原厂托盘里。</p>
+
+</section>
+<section class="part" aria-label="两条路线对比与起步建议">
+<p class="part-label" id="part-plan">两条路线对比与起步建议</p>
+
+<h2 id="compare">墨水屏路线和 LCD 路线的四点差别</h2>
+<p>LCD 路线以 CM5 加树莓派官方 Touch Display 2 做样机。Touch Display 2 有 5 和 7 英寸两种，40 美元起，插上就能用，官方承诺至少生产到 2030 年 1 月（<a href="https://raspberrypi.com/products/touch-display-2" target="_blank" rel="noopener">Raspberry Pi</a>）。墨水屏路线不能照搬这个起点。CM5 的芯片没有内置墨水屏控制器，Glider 列出的内置控制器芯片里没有它（<a href="https://github.com/Modos-Labs/Glider" target="_blank" rel="noopener">Glider</a>）。CM5 只能通过 Modos 或 IT8951 这类外置控制器接墨水屏。</p>
+<div class="tbl"><table>
+<caption>LCD 路线和墨水屏路线对比</caption>
+<thead><tr>
+<th scope="col">维度</th>
+<th scope="col">LCD 路线</th>
+<th scope="col">墨水屏路线</th>
+</tr></thead><tbody>
+<tr><th scope="row">驱动成熟度</th><td>树莓派官方内核加官方屏幕，插上可用；触控芯片 Goodix 的驱动在主线</td><td>主线没有 SoC 墨水屏显示驱动；EBC 停在 2022 年的 RFC，靠 hrdl 社区内核</td></tr>
+<tr><th scope="row">波形文件</th><td>不需要</td><td>每块屏幕一份，和温度有关，通常不能再分发；重刷前必须备份</td></tr>
+<tr><th scope="row">屏幕成本</th><td>官方 7 英寸触控屏 40 美元起；8 英寸 LVDS 模组 22 美元，10 片起订</td><td>7.8 英寸裸屏约 78 美元，不含触控和前光；10.3 英寸 96～160 美元</td></tr>
+<tr><th scope="row">公模整机</th><td>7 英寸 Linux 公模平板 62 美元（2～999 台）</td><td>10.3 英寸 RK3566 墨水屏平板 155～205 美元，彩色 395～423 美元</td></tr>
+<tr><th scope="row">刷新</th><td>普通显示器，不用管刷新模式</td><td>按用途切换模式：传统控制器约 10 Hz；PineNote 约 5～80 Hz（<span class="unv">未核实</span>）；Modos 40～75 Hz；IT8951 全刷 450 ms</td></tr>
+<tr><th scope="row">样机平台</th><td>CM5</td><td>整机用 RK3566；外接显示器方案用 CM5 加 Modos</td></tr>
+</tbody></table></div>
+<p>LCD 一列的公模价来自 Pretech 的挂牌（<a href="https://szpretech.en.made-in-china.com/product/cQLpPhVlgYWF/China-Custom-4G-Linux-Tablet-PC-OEM-ODM-Android-WiFi-Super-Narrow-Bezel-Tablet-PC-Touch-Screen-7-Inch-Waterproof-Tablet-PC.html" target="_blank" rel="noopener">Made-in-China</a>），8 英寸模组价来自 Global Sources（<a href="https://www.globalsources.com/Custom-display/lcd-display-1235345256p.htm" target="_blank" rel="noopener">Global Sources</a>）。按这些挂牌价，墨水屏裸屏约是 LCD 屏幕的 2～4 倍（本报告推算）。墨水屏公模整机约是 LCD 公模整机的 2.5～3 倍。墨水屏的差价还没有算触控和前光贴合。两条路线共同的风险是内存涨价。一块 16 GB 带 Wi-Fi 的 CM5，下单时 140 美元，2026 年 4 月涨到 300 美元（<a href="https://forum.clockworkpi.com/t/cm5-prices-crazy/22026" target="_blank" rel="noopener">ClockworkPi 论坛</a>）。</p>
+
+<h2 id="lcd-plan">结论：从 CM5 样机起步，同时评估公模路线</h2>
+<p>现成产品里，“驱动齐全”和“9 英寸以下”无法兼得，差距落在板级零件上。所以自制设备的主要工作是选对 Wi-Fi、屏幕、电量计和摄像头，CPU 的选择排第二。2026 年的内存涨价又给出第二个约束：任何路线都要先锁定内存来源。下表比较五个起点。</p>
+<div class="tbl"><table class="wide">
+<caption>五个起点对比</caption>
+<thead><tr>
+<th scope="col">起点</th>
+<th scope="col">驱动完整度</th>
+<th scope="col">屏幕尺寸</th>
+<th scope="col">单台成本</th>
+<th scope="col">主要风险</th>
+<th scope="col">适合场景</th>
+</tr></thead><tbody>
+<tr><th scope="row">直接买</th><td>最高（Surface Go 2/3、SteamOS 掌机）</td><td class="mono">8.8～10.5 英寸</td><td class="mono">二手到 1199 美元</td><td>尺寸或用途不符</td><td>只要一台能用的设备</td></tr>
+<tr><th scope="row">改公模平板</th><td><span class="st st-bsp">BSP</span> BSP 内核下基本可用，主线内核要自己移植</td><td class="mono">7～10 英寸</td><td class="mono">62～120 美元（挂牌价）</td><td>没有原理图；Wi-Fi 芯片可能无主线驱动</td><td>500 台以上的小批量</td></tr>
+<tr><th scope="row">CM5 自制</th><td>官方内核，官方屏幕插上可用，挂起为测试版</td><td class="mono">5～7 英寸</td><td class="mono">屏幕 40 美元起，CM5 价格波动大</td><td>CM5 涨价；电池电路要自己做</td><td>第一台样机</td></tr>
+<tr><th scope="row">Intel N 系列自制</th><td><span class="st st-ml">主线</span> 主线内核最完整</td><td class="mono">小尺寸载板少（<span class="unv">未核实</span>）</td><td class="mono">未找到 2026 年价格</td><td>耗电高，要 12 V 供电</td><td>必须跑 x86 软件</td></tr>
+<tr><th scope="row">RK3576 自制</th><td><span class="st st-ml">主线</span> 主线内核大部分可用</td><td class="mono">不限</td><td class="mono">未找到</td><td>摄像头和 PCIe 挂起缺失</td><td>2027 年以后量产</td></tr>
+</tbody></table></div>
+<p>本报告建议以 CM5 作为第一台样机的平台。CM5 有官方屏幕、官方内核和刚上线的挂起功能，是自制路线里驱动风险最低的一个。piBrick 已按 GPL-3.0 公开 CM5 的屏幕、触控和电源驱动，可以直接改用。量产另走一条线：500 台以上，公模 RK3576/RK3588 平板的单价和整机成熟度占优，代价是自己移植主线内核。Intel N 系列排最后。它的待机功耗约为 Pi 5 的 2 倍，小尺寸载板也少。需要 x86 软件时，买 GPD 或二手 Surface Go 比自制省事。</p>
+<div class="tbl"><table class="wide">
+<caption>LCD 路线分阶段建议</caption>
+<thead><tr>
+<th scope="col">阶段</th>
+<th scope="col">时间</th>
+<th scope="col">动作</th>
+<th scope="col">通过标准</th>
+</tr></thead><tbody>
+<tr><th scope="row">0 判断能否直接买</th><td class="mono">第 1 周</td><td>列出必须运行的软件和可接受的屏幕尺寸。能接受约 10.5 英寸，就买二手 Surface Go 3，装 linux-surface 内核。只用来玩游戏，就买 Steam Deck OLED 或 Legion Go 2。</td><td>现成机满足需求就停止；否则进入阶段 1</td></tr>
+<tr><th scope="row">1 CM5 样机</th><td class="mono">第 2—6 周</td><td>买带 Wi-Fi 的 CM5、CM5 IO 板和 7 英寸 Touch Display 2。装 64 位 Raspberry Pi OS，内核升级到 <code>kernel_2712.img</code> 6.18.66 以上。在 raspi-config 里打开挂起测试选项。装 GNOME 或 Plasma，测试屏幕旋转和屏幕键盘。</td><td>触控、Wi-Fi、蓝牙、音频可用；挂起功耗低于 0.5 W；能从电源键唤醒</td></tr>
+<tr><th scope="row">2 自制载板和电池</th><td class="mono">第 2—4 个月</td><td>以 piBrick 或官方 CM5 IO 板设计文件为底改载板。选有主线驱动的充电芯片和电量计。在嘉立创打样。用 3D 打印或 CNC 做外壳。</td><td>一台不接电源也能用的整机；记录实测续航和挂起功耗</td></tr>
+<tr><th scope="row">3 公模样机评估（与阶段 1、2 并行）</th><td class="mono">第 1—3 个月</td><td>从 1688 或 Alibaba 买 2～3 台 RK3576/RK3588 公模平板。向 ODM 要原理图和 Wi-Fi 芯片型号。刷 postmarketOS 或主线内核的 Debian 镜像。</td><td>找到一台 Wi-Fi、屏幕、触控都有主线驱动的机型</td></tr>
+<tr><th scope="row">4 小批量（只在要做 500 台以上时）</th><td class="mono">第 4—9 个月</td><td>在 CM5 载板和公模平板之间选定一条。提前买齐内存或核心板。在深圳实验室先做 EMC 预扫，再做 FCC、CE 和 UN38.3。</td><td>拿齐证书；报价里含内存涨价余量</td></tr>
+</tbody></table></div>
+<p>任何阶段没达到通过标准，就回到上一阶段换零件，不要带着缺口往下走。Flipper One 的众筹在 2026 年 12 月 17 日结束。如果计划 2027 年走 RK3576 主线路线，可以花 399 美元订一台作为参考设计，它不能替代阶段 1 的样机。</p>
+
+<h2 id="eink-plan">结论：外接显示器先出样机，RK3566 定整机方向</h2>
+<p>墨水屏路线最难的部分在屏幕这一层。LCD 路线的风险在 Wi-Fi、电量计和摄像头，墨水屏路线额外多出显示驱动和波形文件两项。所以选平台的第一标准是“墨水屏怎么驱动”，CPU 性能排第二。外置 FPGA 控制器（Modos Caster）把墨水屏的全部难题移出 Linux，代价是体积、成本和功耗（本报告推断）。芯片内置控制器（RK3566 EBC）做得出真正的平板，代价是长期维护一个社区内核。2027 年年中以前，内存短缺会让新的现成产品继续缺席（本报告推断）。因此自制是更现实的选择。</p>
+<p>可以借用的现成成果如下。</p>
+<div class="tbl"><table class="wide">
+<caption>可以借用的现成成果</caption>
+<thead><tr>
+<th scope="col">项目</th>
+<th scope="col">提供什么</th>
+<th scope="col">状态</th>
+<th scope="col">用在哪个阶段</th>
+</tr></thead><tbody>
+<tr><th scope="row">Modos Glider 和 Caster</th><td>开源墨水屏控制器硬件和 FPGA 逻辑</td><td>CERN-OHL-S、MIT；编译要 ISE 14.7</td><td>1A、2</td></tr>
+<tr><th scope="row">PineNote 文档和 PNDeb 镜像</th><td>整机参考设计、Debian 镜像、波形处理流程</td><td>镜像最新 2025-01-01</td><td>1B</td></tr>
+<tr><th scope="row">hrdl / m-weigand 内核分支</th><td>RK3566 EBC 驱动，已到 6.18</td><td><span class="st st-oot">树外</span></td><td>1B、2</td></tr>
+<tr><th scope="row">汉王 N10 主线移植</th><td>把 EBC 驱动搬到另一台 RK3566 平板的完整记录</td><td><span class="st st-ml">主线</span> 主线 6.6</td><td>1B</td></tr>
+<tr><th scope="row">主线电源芯片驱动</th><td>TPS65185、FP9931/JD9930、SY7636A</td><td><span class="st st-ml">主线</span> 已合入主线</td><td>2</td></tr>
+<tr><th scope="row">inkwave、waved、NekoInk</th><td>读和转换波形文件</td><td>GPL</td><td>1B、2</td></tr>
+<tr><th scope="row">einkway、epd-wm</th><td>IT8951 屏幕的 Wayland 桌面</td><td>社区项目</td><td>备选</td></tr>
+<tr><th scope="row">piBrick PocketCM5</th><td>CM5 载板、电源和外壳设计</td><td>GPL-3.0</td><td>1A、2</td></tr>
+<tr><th scope="row">Kobo Clara HD 的 postmarketOS 移植</th><td>i.MX6 小尺寸墨水屏参考</td><td>测试版</td><td>备选</td></tr>
+</tbody></table></div>
+<p>本报告建议两条线并行，以 RK3566 作为整机方向。阶段 1A 用 CM5 加 Modos 6 英寸套件，最快拿到一台能用的 Linux 墨水屏样机。它也是整机失败时的退路。6 英寸套件有 microHDMI 输入，能直接接 CM5 的 HDMI。Modos Flow 只有 USB-C DisplayPort 输入，CM5 没有这个输出，需要转接（本报告推断，买前核实）。阶段 1B 评估 RK3566 公模平板，这是唯一在两台机器上验证过的整机驱动方案。</p>
+<div class="tbl"><table class="wide">
+<caption>墨水屏路线分阶段建议</caption>
+<thead><tr>
+<th scope="col">阶段</th>
+<th scope="col">时间</th>
+<th scope="col">动作</th>
+<th scope="col">通过标准</th>
+</tr></thead><tbody>
+<tr><th scope="row">0 判断能否直接买</th><td class="mono">第 1 周</td><td>列出必须运行的软件和可接受的屏幕尺寸。只读书或记笔记，就买 Kobo、Kindle 或 reMarkable。需要 10.3 英寸 Linux 桌面，就找二手 PineNote。</td><td>现成机满足需求就停止；否则进入阶段 1</td></tr>
+<tr><th scope="row">1A CM5 加 Modos 样机</th><td class="mono">第 1—4 周</td><td>确认 6 英寸套件能否下单，以及是否带触控。用 microHDMI 线把套件接到 CM5 IO 板。装 64 位 Raspberry Pi OS。测试终端、浏览器和 Modos 的模式切换。</td><td>系统不装任何墨水屏内核驱动就能显示；终端打字不触发全屏闪烁；记下每种模式的刷新率和套件功耗</td></tr>
+<tr><th scope="row">1B RK3566 公模评估</th><td class="mono">第 1—8 周</td><td>从 1688 或 Alibaba 买 2～3 台 RK3566 墨水屏平板。先完整备份 eMMC，单独存好波形分区。向卖家要主板型号、屏幕料号和 Wi-Fi 芯片型号。编译 hrdl 6.18 内核，参照 PineNote 和汉王 N10 写设备树。保持驱动默认参数，不改 DU 波形的提前取消设置。</td><td>波形文件已备份到机器以外；16 级灰度显示正常；触控和笔可用；Wi-Fi 用主线驱动；挂起后能唤醒</td></tr>
+<tr><th scope="row">2 选定架构</th><td class="mono">第 2—3 个月</td><td>比较 1A 和 1B 的体积、待机功耗、续航和物料成本。选 1B，就向方案商要原理图、BSP、屏幕料号、书面的波形文件和贴合组件供应商。选 1A，就评估把 Glider 做进自己的 CM5 载板。</td><td>每个零件都有具名供应商和驱动来源；波形文件有书面授权</td></tr>
+<tr><th scope="row">3 小批量（只在要做 500 台以上时）</th><td class="mono">第 4—9 个月</td><td>锁定内存价格，或买已贴好内存的主板。按料号和生产日期码订屏幕。在深圳实验室先做 EMC 预扫，再做 FCC、CE 和 UN38.3。</td><td>拿齐证书；报价含内存涨价余量</td></tr>
+</tbody></table></div>
+<p>任何阶段没达到通过标准，就回到上一阶段换零件，不要带着缺口往下走。1B 的整机方向有一个长期成本。EBC 驱动 4 年多没有进主线，团队要自己跟进 hrdl 内核的每次变基。</p>
+
+</section>
+
+<h2 id="sources">方法与来源</h2>
+<p>本页合并两份调研报告：《超小型 Linux 平板调研：现成产品、众筹项目与深圳供应链》和《超小型 Linux 墨水屏平板调研：现成产品、驱动与华南供应链》。LCD 部分的数据截至 2026 年 12 月，墨水屏部分截至 2026 年 12 月 16 日。</p>
+<p>数据来自厂商文档和商店页、内核源码树和邮件列表、社区 wiki、众筹页面、新闻报道和电商挂牌价。价格都注明来源时间。供应链价格是挂牌价，没有议价。人民币按约 7.1 元兑 1 美元折算。</p>
+<p>标“未核实”的内容来自研究者已有知识，本次调研没有找到来源。标“需核实”的内容来自二手来源。标“本报告推断”或“本报告推算”的内容是研究者的分析。</p>
+<p>本次调研没有拿到这些数据：公模平板的设计费，新加坡 IMDA 注册的费用，第三方 CM5 载板的挂起实测，元太关于波形文件再分发的官方条款，小批量贴合组件的价格，PineNote 在 2026 年 8 月以后的库存。Crowd Supply 页面拒绝自动抓取，所以无法确认 Modos Flow 是否已开始发货。</p>
+<p>下面的来源按在本页首次出现的顺序排列，同一网址只列一次，共 178 个。</p>
+<ol class="sources">
+<li><a href="https://www.linux-magazine.com/Online/News/Star-Labs-Reveals-a-New-Surface-like-Linux-Tablet" target="_blank" rel="noopener">Linux Magazine</a> <span class="url">linux-magazine.com/Online/News/Star-Labs-Reveals-a-New-Surface-…</span></li>
+<li><a href="https://www.tomshardware.com/tablets/intel-alder-lake-n-cpu-powers-news-linux-tablet-pc-juno-tab-3-features-n100-cpu-12gb-ram-and-512gb-ssd-for-dollar699" target="_blank" rel="noopener">Tom's Hardware</a> <span class="url">tomshardware.com/tablets/intel-alder-lake-n-cpu-powers-news-lin…</span></li>
+<li><a href="https://shop.puri.sm/shop/librem-11/" target="_blank" rel="noopener">Purism</a> <span class="url">shop.puri.sm/shop/librem-11/</span></li>
+<li><a href="https://pine64.org/documentation/PineTab2/Development/Known_issues/" target="_blank" rel="noopener">Pine64</a> <span class="url">pine64.org/documentation/PineTab2/Development/Known_issues/</span></li>
+<li><a href="https://pine64.org/documentation/PineTab2/_full/" target="_blank" rel="noopener">Pine64 文档</a> <span class="url">pine64.org/documentation/PineTab2/_full/</span></li>
+<li><a href="https://linuxgizmos.com/pine64-fosdem-2026-update-details-pinenote-and-pinetab2-progress/" target="_blank" rel="noopener">LinuxGizmos</a> <span class="url">linuxgizmos.com/pine64-fosdem-2026-update-details-pinenote-and-…</span></li>
+<li><a href="https://www.cnx-software.com/2026/08/19/pine64-hits-pause-on-linux-devices-due-to-ram-and-emmc-shortage-high-prices/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2026/08/19/pine64-hits-pause-on-linux-devices-…</span></li>
+<li><a href="https://www.ithome.com/0/779/494.htm" target="_blank" rel="noopener">IT之家</a> <span class="url">ithome.com/0/779/494.htm</span></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Fydetab_Duo_(fyde-fydetab-duo)" target="_blank" rel="noopener">postmarketOS wiki</a> <span class="url">wiki.postmarketos.org/wiki/Fydetab_Duo_(fyde-fydetab-duo)</span></li>
+<li><a href="https://www.producthunt.com/products/fydetab-duo" target="_blank" rel="noopener">Product Hunt</a> <span class="url">producthunt.com/products/fydetab-duo</span></li>
+<li><a href="https://github.com/linux-surface/linux-surface/wiki/Supported-Devices-and-Features" target="_blank" rel="noopener">linux-surface wiki</a> <span class="url">github.com/linux-surface/linux-surface/wiki/Supported-Devices-a…</span></li>
+<li><a href="https://wiki.archlinux.org/title/GPD_Pocket_4" target="_blank" rel="noopener">ArchWiki</a> <span class="url">wiki.archlinux.org/title/GPD_Pocket_4</span></li>
+<li><a href="https://bugzilla.redhat.com/show_bug.cgi?id=2448915" target="_blank" rel="noopener">Red Hat Bugzilla</a> <span class="url">bugzilla.redhat.com/show_bug.cgi?id=2448915</span></li>
+<li><a href="https://www.thurrott.com/?p=336600" target="_blank" rel="noopener">Thurrott</a> <span class="url">thurrott.com/?p=336600</span></li>
+<li><a href="https://notebookcheck.net/both-steam-deck-oleds-sold-out-hours-after-price-hike.1308527.0.html" target="_blank" rel="noopener">Notebookcheck</a> <span class="url">notebookcheck.net/both-steam-deck-oleds-sold-out-hours-after-pr…</span></li>
+<li><a href="https://www.notebookcheck.net/Lenovo-Legion-Go-2-gets-a-SteamOS-edition-with-a-starting-price-of-1-199.1195210.0.html" target="_blank" rel="noopener">Notebookcheck</a> <span class="url">notebookcheck.net/Lenovo-Legion-Go-2-gets-a-SteamOS-edition-wit…</span></li>
+<li><a href="https://gizmodo.com/lenovos-legion-go-2-now-comes-with-steamos-2000704396" target="_blank" rel="noopener">Gizmodo</a> <span class="url">gizmodo.com/lenovos-legion-go-2-now-comes-with-steamos-20007043…</span></li>
+<li><a href="https://gamingonlinux.com/2025/08/bazzite-adds-support-for-ayaneo-3-and-the-aokzoe-a1x-with-work-towards-msi-claw-a8-and-legion-go-2" target="_blank" rel="noopener">GamingOnLinux</a> <span class="url">gamingonlinux.com/2025/08/bazzite-adds-support-for-ayaneo-3-and…</span></li>
+<li><a href="https://docs.bazzite.gg/zh_HK/Handheld_and_HTPC_edition/Handheld_Wiki/" target="_blank" rel="noopener">Bazzite</a> <span class="url">docs.bazzite.gg/zh_HK/Handheld_and_HTPC_edition/Handheld_Wiki/</span></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Lenovo_IdeaPad_Duet_3_(google-wormdingler)" target="_blank" rel="noopener">postmarketOS wiki</a> <span class="url">wiki.postmarketos.org/wiki/Lenovo_IdeaPad_Duet_3_(google-wormdi…</span></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Lenovo_IdeaPad_Duet_Chromebook_(google-krane)" target="_blank" rel="noopener">postmarketOS wiki</a> <span class="url">wiki.postmarketos.org/wiki/Lenovo_IdeaPad_Duet_Chromebook_(goog…</span></li>
+<li><a href="https://github.com/dwhinham/linux-surface-pro-11" target="_blank" rel="noopener">GitHub</a> <span class="url">github.com/dwhinham/linux-surface-pro-11</span></li>
+<li><a href="https://phoronix.com/news/Lenovo-Y700-Gen4-Linux-Patches" target="_blank" rel="noopener">Phoronix</a> <span class="url">phoronix.com/news/Lenovo-Y700-Gen4-Linux-Patches</span></li>
+<li><a href="https://the-gadgeteer.com/2026/11/26/flipper-one-linux-network-toolkit-kickstarter/" target="_blank" rel="noopener">The Gadgeteer</a> <span class="url">the-gadgeteer.com/2026/11/26/flipper-one-linux-network-toolkit-…</span></li>
+<li><a href="https://www.hackster.io/news/flipper-devices-opens-crowdfunding-for-the-flipper-one-pocket-sized-linux-computer-at-399-819b005d35ed" target="_blank" rel="noopener">Hackster.io</a> <span class="url">hackster.io/news/flipper-devices-opens-crowdfunding-for-the-fli…</span></li>
+<li><a href="https://www.cnx-software.com/2026/01/25/mecha-comet-is-an-open-source-hardware-modular-linux-handheld-computer/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2026/01/25/mecha-comet-is-an-open-source-hardw…</span></li>
+<li><a href="https://www.digitec.ch/en/page/mecha-comet-modular-linux-handheld-raises-over-a-million-dollars-on-kickstarter-43582" target="_blank" rel="noopener">Digitec</a> <span class="url">digitec.ch/en/page/mecha-comet-modular-linux-handheld-raises-ov…</span></li>
+<li><a href="https://www.electronicsforu.com/news/this-pocket-computer-packs-a-raspberry-pi-and-61-keys" target="_blank" rel="noopener">electronicsforu</a> <span class="url">electronicsforu.com/news/this-pocket-computer-packs-a-raspberry…</span></li>
+<li><a href="https://www.notebookcheck.net/Modular-BlackBerry-style-handheld-PC-launches-with-touchscreen-and-USB-C.1474958.0.html" target="_blank" rel="noopener">Notebookcheck</a> <span class="url">notebookcheck.net/Modular-BlackBerry-style-handheld-PC-launches…</span></li>
+<li><a href="https://www.cnx-software.com/2026/06/11/pibrick-pocketcm5-an-open-source-handheld-linux-computer-kit-for-raspberry-pi-cm5/?amp=1" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2026/06/11/pibrick-pocketcm5-an-open-source-ha…</span></li>
+<li><a href="https://atomiccreations.co/blogs/news/pocket-computers" target="_blank" rel="noopener">atomiccreations</a> <span class="url">atomiccreations.co/blogs/news/pocket-computers</span></li>
+<li><a href="https://www.backerkit.com/projects/staticcat/lini-your-everywhere-open-source-mini-computer" target="_blank" rel="noopener">BackerKit</a> <span class="url">backerkit.com/projects/staticcat/lini-your-everywhere-open-sour…</span></li>
+<li><a href="https://www.kickstarter.com/projects/staticcat/lini-your-everywhere-open-source-mini-computer/creator_bio" target="_blank" rel="noopener">Kickstarter</a> <span class="url">kickstarter.com/projects/staticcat/lini-your-everywhere-open-so…</span></li>
+<li><a href="https://liliputing.com/crowdfunded-pilet-handheld-pc-redesigned-to-use-raspberry-pi-cm5-for-brains-even-though-backers-expected-it-to-work-with-a-raspberry-pi-5-cm5/" target="_blank" rel="noopener">Liliputing</a> <span class="url">liliputing.com/crowdfunded-pilet-handheld-pc-redesigned-to-use-…</span></li>
+<li><a href="https://zhongchou.modian.com/technology/top_money/end/18" target="_blank" rel="noopener">摩点</a> <span class="url">zhongchou.modian.com/technology/top_money/end/18</span></li>
+<li><a href="https://cnx-software.com/2024/08/23/dc-roma-risc-v-pad-ii-octa-core-risc-v-tablet" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2024/08/23/dc-roma-risc-v-pad-ii-octa-core-ris…</span></li>
+<li><a href="https://liliputing.com/mnt-pocket-reform-is-now-shipping-crowdfunded-open-hardware-mini-laptop/" target="_blank" rel="noopener">Liliputing</a> <span class="url">liliputing.com/mnt-pocket-reform-is-now-shipping-crowdfunded-op…</span></li>
+<li><a href="https://www.techtimes.com/articles/330972/20261117/open-source-laptop-mnt-reform-next-ships-21-crowdfunded-units-halves-ssd-sizes-flash-costs.htm" target="_blank" rel="noopener">TechTimes</a> <span class="url">techtimes.com/articles/330972/20261117/open-source-laptop-mnt-r…</span></li>
+<li><a href="https://www.notebookcheck.net/Jingling-reduces-the-JingPad-A1-tablet-by-45-following-bootloader-unlock-and-Android-ROM-source-code-publication.597602.0.html" target="_blank" rel="noopener">Notebookcheck</a> <span class="url">notebookcheck.net/Jingling-reduces-the-JingPad-A1-tablet-by-45-…</span></li>
+<li><a href="https://liliputing.com/ubuntu-touch-could-breathe-new-life-into-the-troubled-jingpad-a1-linux-tablet/" target="_blank" rel="noopener">Liliputing</a> <span class="url">liliputing.com/ubuntu-touch-could-breathe-new-life-into-the-tro…</span></li>
+<li><a href="https://lkml.iu.edu/2605.2/12735.html" target="_blank" rel="noopener">LKML</a> <span class="url">lkml.iu.edu/2605.2/12735.html</span></li>
+<li><a href="https://www.punto-informatico.it/linux-6-17-abilita-il-supporto-nativo-per-xe3-su-intel-panther-lake/" target="_blank" rel="noopener">Punto Informatico</a> <span class="url">punto-informatico.it/linux-6-17-abilita-il-supporto-nativo-per-…</span></li>
+<li><a href="https://www.jeffgeerling.com/blog/2024/radxa-x4-sbc-unites-intel-n100-and-raspberry-pi-rp2040/" target="_blank" rel="noopener">Jeff Geerling</a> <span class="url">jeffgeerling.com/blog/2024/radxa-x4-sbc-unites-intel-n100-and-r…</span></li>
+<li><a href="https://dl.radxa.com/x/x4/radxa_x4_product_brief.pdf" target="_blank" rel="noopener">Radxa X4 产品简介</a> <span class="url">dl.radxa.com/x/x4/radxa_x4_product_brief.pdf</span></li>
+<li><a href="https://www.cnx-software.com/2026/12/09/raspberry-pi-5-suspend-to-ram-support-lowers-power-consumption-to-230mw/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2026/12/09/raspberry-pi-5-suspend-to-ram-suppo…</span></li>
+<li><a href="https://docs.flipper.net/one/cpu-software/rk3576-mainlining" target="_blank" rel="noopener">Flipper 文档</a> <span class="url">docs.flipper.net/one/cpu-software/rk3576-mainlining</span></li>
+<li><a href="https://collabora.com/news-and-blog/news-and-events/kernel-7.2-rk3588-media,-smarter-gpu-memory,-and-rust-foundations.html" target="_blank" rel="noopener">Collabora</a> <span class="url">collabora.com/news-and-blog/news-and-events/kernel-7.2-rk3588-m…</span></li>
+<li><a href="https://phoronix.com/news/linux-7.0-soc-pulls" target="_blank" rel="noopener">Phoronix</a> <span class="url">phoronix.com/news/linux-7.0-soc-pulls</span></li>
+<li><a href="https://lkml.iu.edu/2607.3/06724.html" target="_blank" rel="noopener">LKML</a> <span class="url">lkml.iu.edu/2607.3/06724.html</span></li>
+<li><a href="https://raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5" target="_blank" rel="noopener">Raspberry Pi</a> <span class="url">raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5</span></li>
+<li><a href="https://hwbusters.com/news/raspberry-pi-5-suspend-to-ram-arrives-in-preview-sleeping-on-under-half-a-watt/" target="_blank" rel="noopener">hwbusters</a> <span class="url">hwbusters.com/news/raspberry-pi-5-suspend-to-ram-arrives-in-pre…</span></li>
+<li><a href="https://www.collabora.com/news-and-blog/news-and-events/rk3588-and-rk3576-video-decoders-support-merged-in-the-upstream-linux-kernel.html" target="_blank" rel="noopener">Collabora</a> <span class="url">collabora.com/news-and-blog/news-and-events/rk3588-and-rk3576-v…</span></li>
+<li><a href="https://www.collabora.com/news-and-blog/news-and-events/release-the-panthor.html" target="_blank" rel="noopener">Collabora</a> <span class="url">collabora.com/news-and-blog/news-and-events/release-the-panthor…</span></li>
+<li><a href="https://forum.banana-pi.org/t/overview-of-rk3576-mainline-kernel-support/19073" target="_blank" rel="noopener">Banana Pi 论坛</a> <span class="url">forum.banana-pi.org/t/overview-of-rk3576-mainline-kernel-suppor…</span></li>
+<li><a href="https://raspberrypi.com/products/touch-display-2" target="_blank" rel="noopener">Raspberry Pi</a> <span class="url">raspberrypi.com/products/touch-display-2</span></li>
+<li><a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html" target="_blank" rel="noopener">Raspberry Pi 文档</a> <span class="url">raspberrypi.com/documentation/accessories/touch-display-2.html</span></li>
+<li><a href="https://codebrowser.dev/linux/linux/drivers/input/touchscreen/goodix.c.html" target="_blank" rel="noopener">codebrowser.dev</a> <span class="url">codebrowser.dev/linux/linux/drivers/input/touchscreen/goodix.c.…</span></li>
+<li><a href="https://postmarketos.org/blog/2026/06/21/v26.06-release/" target="_blank" rel="noopener">postmarketOS</a> <span class="url">postmarketos.org/blog/2026/06/21/v26.06-release/</span></li>
+<li><a href="https://szpretech.en.made-in-china.com/product/cQLpPhVlgYWF/China-Custom-4G-Linux-Tablet-PC-OEM-ODM-Android-WiFi-Super-Narrow-Bezel-Tablet-PC-Touch-Screen-7-Inch-Waterproof-Tablet-PC.html" target="_blank" rel="noopener">Made-in-China</a> <span class="url">szpretech.en.made-in-china.com/product/cQLpPhVlgYWF/China-Custo…</span></li>
+<li><a href="https://chinese.alibaba.com/product-detail/China-factory-custom-made-tablet-pc-1600651292426.html" target="_blank" rel="noopener">Alibaba</a> <span class="url">chinese.alibaba.com/product-detail/China-factory-custom-made-ta…</span></li>
+<li><a href="https://piotechsz.com/rk3588fanganxilie/" target="_blank" rel="noopener">华创科智</a> <span class="url">piotechsz.com/rk3588fanganxilie/</span></li>
+<li><a href="https://www.sekorm.com/news/527737428.html" target="_blank" rel="noopener">世强</a> <span class="url">sekorm.com/news/527737428.html</span></li>
+<li><a href="http://www.golechina.com/product/158-cn.html" target="_blank" rel="noopener">前海高乐</a> <span class="url">golechina.com/product/158-cn.html</span></li>
+<li><a href="https://nnewn.com/SupportArticle?article_id=360" target="_blank" rel="noopener">牛新牛</a> <span class="url">nnewn.com/SupportArticle?article_id=360</span></li>
+<li><a href="https://cn.androidsbc.com/products/1432.html" target="_blank" rel="noopener">万霖</a> <span class="url">cn.androidsbc.com/products/1432.html</span></li>
+<li><a href="https://www.cnpp.cn/china/paihang_9017.html" target="_blank" rel="noopener">CNPP</a> <span class="url">cnpp.cn/china/paihang_9017.html</span></li>
+<li><a href="https://www.globalsources.com/Custom-display/lcd-display-1235345256p.htm" target="_blank" rel="noopener">Global Sources</a> <span class="url">globalsources.com/Custom-display/lcd-display-1235345256p.htm</span></li>
+<li><a href="https://sourcing.hktdc.com/en/Product-Detail/8-Inch-lcd-Display-800-1280-1920-1200-MIPI-Interface-ips-viewing-panel-with-touch-screen-optional-1X21OLHS" target="_blank" rel="noopener">HKTDC</a> <span class="url">sourcing.hktdc.com/en/Product-Detail/8-Inch-lcd-Display-800-128…</span></li>
+<li><a href="https://waveshare.com/customization.html" target="_blank" rel="noopener">Waveshare</a> <span class="url">waveshare.com/customization.html</span></li>
+<li><a href="http://www.newbuyingagent.com/resources/sourcing-consumer-electronics-from-shenzhen-factory-districts-moq-reality-and-ip-protection-in-2026" target="_blank" rel="noopener">NewBuyingAgent</a> <span class="url">newbuyingagent.com/resources/sourcing-consumer-electronics-from…</span></li>
+<li><a href="https://mntre.com/media/reform_md/2023-11-22-november-update.html" target="_blank" rel="noopener">MNT</a> <span class="url">mntre.com/media/reform_md/2023-11-22-november-update.html</span></li>
+<li><a href="http://en.people.cn/n3/2026/0731/c90000-20484029.html" target="_blank" rel="noopener">人民网英文版</a> <span class="url">en.people.cn/n3/2026/0731/c90000-20484029.html</span></li>
+<li><a href="https://jlcpcb.com/blog/pibrick-cm5-jlcpcb-case-study" target="_blank" rel="noopener">JLCPCB</a> <span class="url">jlcpcb.com/blog/pibrick-cm5-jlcpcb-case-study</span></li>
+<li><a href="https://forum.clockworkpi.com/t/cm5-prices-crazy/22026" target="_blank" rel="noopener">ClockworkPi 论坛</a> <span class="url">forum.clockworkpi.com/t/cm5-prices-crazy/22026</span></li>
+<li><a href="https://sooperarticles.com/raspberry-pi-5-16gb-hits-385-what-each-pi-costs-now-and-why-1951106" target="_blank" rel="noopener">Sooper Articles</a> <span class="url">sooperarticles.com/raspberry-pi-5-16gb-hits-385-what-each-pi-co…</span></li>
+<li><a href="https://mntre.com/faq.html" target="_blank" rel="noopener">MNT FAQ</a> <span class="url">mntre.com/faq.html</span></li>
+<li><a href="https://www.jjrlab.com/news/how-much-does-fcc-certification-cost.html" target="_blank" rel="noopener">JJR Lab</a> <span class="url">jjrlab.com/news/how-much-does-fcc-certification-cost.html</span></li>
+<li><a href="https://hbcompliance.com/how-much-does-fcc-certification-really-cost-a-breakdown-for-2025/" target="_blank" rel="noopener">H.B. Compliance</a> <span class="url">hbcompliance.com/how-much-does-fcc-certification-really-cost-a-…</span></li>
+<li><a href="https://www.sino-shipping.com/licensing-compliance-china/dangerous-goods/lithium-batteries-shipping-compliance-un383/" target="_blank" rel="noopener">Sino-Shipping</a> <span class="url">sino-shipping.com/licensing-compliance-china/dangerous-goods/li…</span></li>
+<li><a href="https://markready.io/compare/ce-vs-fcc" target="_blank" rel="noopener">markready.io</a> <span class="url">markready.io/compare/ce-vs-fcc</span></li>
+<li><a href="https://chinawithme.com/prototypein/shenzhen-hardware-founder-playbook" target="_blank" rel="noopener">China With Me</a> <span class="url">chinawithme.com/prototypein/shenzhen-hardware-founder-playbook</span></li>
+<li><a href="https://pine64.org/documentation/PineNote/_full/" target="_blank" rel="noopener">Pine64 文档</a> <span class="url">pine64.org/documentation/PineNote/_full/</span></li>
+<li><a href="https://www.omgubuntu.co.uk/2024/10/pinenote-linux-powered-e-ink-tablet-returns?noamp=mobile" target="_blank" rel="noopener">OMG! Ubuntu</a> <span class="url">omgubuntu.co.uk/2024/10/pinenote-linux-powered-e-ink-tablet-ret…</span></li>
+<li><a href="https://pine64.org/2026/03/24/march_2026_fosdem/" target="_blank" rel="noopener">Pine64</a> <span class="url">pine64.org/2026/03/24/march_2026_fosdem/</span></li>
+<li><a href="https://www.tomshardware.com/pc-components/dram/pine64-halts-all-linux-device-production-until-at-least-mid-2027-as-memory-shortage-bites" target="_blank" rel="noopener">Tom's Hardware</a> <span class="url">tomshardware.com/pc-components/dram/pine64-halts-all-linux-devi…</span></li>
+<li><a href="https://itsfoss.com/news/pine64-kills-off-linux-hardware/" target="_blank" rel="noopener">It's FOSS</a> <span class="url">itsfoss.com/news/pine64-kills-off-linux-hardware/</span></li>
+<li><a href="https://bgr.com/2168175/why-remarkable-2-discontinued-paper-tablet-explained/" target="_blank" rel="noopener">BGR</a> <span class="url">bgr.com/2168175/why-remarkable-2-discontinued-paper-tablet-expl…</span></li>
+<li><a href="https://www.github.com/toltec-dev/toltec/releases" target="_blank" rel="noopener">Toltec</a> <span class="url">github.com/toltec-dev/toltec/releases</span></li>
+<li><a href="https://support.remarkable.com/articles/Knowledge/Release-notes-overview" target="_blank" rel="noopener">reMarkable</a> <span class="url">support.remarkable.com/articles/Knowledge/Release-notes-overview</span></li>
+<li><a href="https://remarkable.guide/faqs.html" target="_blank" rel="noopener">remarkable.guide</a> <span class="url">remarkable.guide/faqs.html</span></li>
+<li><a href="https://rm-guide.pages.dev/tech/developer-mode" target="_blank" rel="noopener">rm-guide</a> <span class="url">rm-guide.pages.dev/tech/developer-mode</span></li>
+<li><a href="https://github.com/asivery/rm-appload/wiki" target="_blank" rel="noopener">rm-appload wiki</a> <span class="url">github.com/asivery/rm-appload/wiki</span></li>
+<li><a href="https://www.mobileread.com/forums/showthread.php?p=4578364" target="_blank" rel="noopener">MobileRead</a> <span class="url">mobileread.com/forums/showthread.php?p=4578364</span></li>
+<li><a href="https://www.notebookcheck.net/reMarkable-Paper-Pure-launches-as-the-successor-to-the-reMarkable-2.1290609.0.html" target="_blank" rel="noopener">Notebookcheck</a> <span class="url">notebookcheck.net/reMarkable-Paper-Pure-launches-as-the-success…</span></li>
+<li><a href="https://techcrunch.com/2026/05/06/remarkables-new-paper-pure-tablet-goes-back-to-basics-with-a-monochrome-screen/" target="_blank" rel="noopener">TechCrunch</a> <span class="url">techcrunch.com/2026/05/06/remarkables-new-paper-pure-tablet-goe…</span></li>
+<li><a href="https://www.techradar.com/tablets/remarkable-paper-pure-review" target="_blank" rel="noopener">TechRadar</a> <span class="url">techradar.com/tablets/remarkable-paper-pure-review</span></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Kobo_Clara_HD_(kobo-clara)" target="_blank" rel="noopener">postmarketOS wiki</a> <span class="url">wiki.postmarketos.org/wiki/Kobo_Clara_HD_(kobo-clara)</span></li>
+<li><a href="https://kindlemodding.org/jailbreaking/WinterBreak/?pubDate=20260128" target="_blank" rel="noopener">Kindle Modding Wiki</a> <span class="url">kindlemodding.org/jailbreaking/WinterBreak/?pubDate=20260128</span></li>
+<li><a href="https://www.notebookcheck.net/Boox-Picco-Ultra-compact-e-reader-with-Linux-set-for-November-launch.1390936.0.html" target="_blank" rel="noopener">Notebookcheck</a> <span class="url">notebookcheck.net/Boox-Picco-Ultra-compact-e-reader-with-Linux-…</span></li>
+<li><a href="https://goodereader.com/blog/commentary/e-notebooks-and-e-readers-are-getting-more-expensive-in-2026" target="_blank" rel="noopener">Good e-Reader</a> <span class="url">goodereader.com/blog/commentary/e-notebooks-and-e-readers-are-g…</span></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Onyx_Boox_Page" target="_blank" rel="noopener">postmarketOS wiki</a> <span class="url">wiki.postmarketos.org/wiki/Onyx_Boox_Page</span></li>
+<li><a href="https://mudita.com/products/phones/mudita-kompakt/full-feature-list/" target="_blank" rel="noopener">Mudita</a> <span class="url">mudita.com/products/phones/mudita-kompakt/full-feature-list/</span></li>
+<li><a href="https://techcrunch.com/2025/03/13/minimalist-light-phone-iii-launches-march-27" target="_blank" rel="noopener">TechCrunch</a> <span class="url">techcrunch.com/2025/03/13/minimalist-light-phone-iii-launches-m…</span></li>
+<li><a href="https://www.cnx-software.com/2025/06/20/trmnl-customizable-7-5-inch-wireless-e-ink-display-supports-plugins-for-greater-ease-of-use/?amp=1&amp;noamp=mobile" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2025/06/20/trmnl-customizable-7-5-inch-wireles…</span></li>
+<li><a href="https://soldered.com/products/inkplate-6-6-e-paper-board" target="_blank" rel="noopener">Soldered</a> <span class="url">soldered.com/products/inkplate-6-6-e-paper-board</span></li>
+<li><a href="https://www.cnx-software.com/2025/08/06/fpga-modos-paper-dev-kit-supports-e-ink-displays-75-hz-refresh-rate/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2025/08/06/fpga-modos-paper-dev-kit-supports-e…</span></li>
+<li><a href="https://www.crowdsupply.com/modos-tech/modos-paper-monitor/updates/first-shipment-starting-soon" target="_blank" rel="noopener">Crowd Supply</a> <span class="url">crowdsupply.com/modos-tech/modos-paper-monitor/updates/first-sh…</span></li>
+<li><a href="https://www.crowdsupply.com/modos-tech/modos-paper-monitor/updates" target="_blank" rel="noopener">Crowd Supply 更新</a> <span class="url">crowdsupply.com/modos-tech/modos-paper-monitor/updates</span></li>
+<li><a href="https://github.com/Modos-Labs/Glider" target="_blank" rel="noopener">Glider</a> <span class="url">github.com/Modos-Labs/Glider</span></li>
+<li><a href="https://www.hackster.io/news/modos-opens-crowdfunding-for-the-fastest-epaper-display-the-modos-paper-dev-kit-0de6a8f8d242" target="_blank" rel="noopener">Hackster</a> <span class="url">hackster.io/news/modos-opens-crowdfunding-for-the-fastest-epape…</span></li>
+<li><a href="https://www.cnx-software.com/2026/05/27/modos-flow-an-fpga-based-13-3-inch-usb-c-touchscreen-color-e-paper-monitor/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2026/05/27/modos-flow-an-fpga-based-13-3-inch-…</span></li>
+<li><a href="https://linuxgizmos.com/modos-flow-is-a-paper-like-13-3-inch-monitor-with-60-hz-refresh-and-touch-support/" target="_blank" rel="noopener">LinuxGizmos</a> <span class="url">linuxgizmos.com/modos-flow-is-a-paper-like-13-3-inch-monitor-wi…</span></li>
+<li><a href="https://www.crowdsupply.com/modos-tech/modos-flow" target="_blank" rel="noopener">Crowd Supply</a> <span class="url">crowdsupply.com/modos-tech/modos-flow</span></li>
+<li><a href="https://7items.com/monitor/60hz-e-paper-lands-on-the-13-3-inch-modos-flow-monitor/" target="_blank" rel="noopener">7items</a> <span class="url">7items.com/monitor/60hz-e-paper-lands-on-the-13-3-inch-modos-fl…</span></li>
+<li><a href="https://www.techtimes.com/articles/317344/20260528/e-paper-monitor-modos-flow-launches-open-source-60-hz-beats-rivals-crowd-supply.htm" target="_blank" rel="noopener">TechTimes</a> <span class="url">techtimes.com/articles/317344/20260528/e-paper-monitor-modos-fl…</span></li>
+<li><a href="https://gigazine.net/gsc_news/en/20260622-modos-flow/" target="_blank" rel="noopener">GIGAZINE</a> <span class="url">gigazine.net/gsc_news/en/20260622-modos-flow/</span></li>
+<li><a href="https://makerfaire.com/maker/entry/kitiki-computer-open-source-e-ink-laptop-78878/" target="_blank" rel="noopener">Maker Faire</a> <span class="url">makerfaire.com/maker/entry/kitiki-computer-open-source-e-ink-la…</span></li>
+<li><a href="https://www.kickstarter.com/projects/zerowriter/zerowriter-fold" target="_blank" rel="noopener">Kickstarter</a> <span class="url">kickstarter.com/projects/zerowriter/zerowriter-fold</span></li>
+<li><a href="https://www.cnx-software.com/2024/09/18/zerowriter-ink-open-source-esp32-s3-epaper-word-processor/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2024/09/18/zerowriter-ink-open-source-esp32-s3…</span></li>
+<li><a href="https://liliputing.com/pocketmage-pda-with-e-ink-screen-and-qwerty-keyboard-hits-crowdfunding-for-185-and-up/" target="_blank" rel="noopener">Liliputing</a> <span class="url">liliputing.com/pocketmage-pda-with-e-ink-screen-and-qwerty-keyb…</span></li>
+<li><a href="https://www.hackster.io/news/the-pocketmage-crowdfunding-campaign-is-finally-underway-120b7562c6f0" target="_blank" rel="noopener">Hackster.io</a> <span class="url">hackster.io/news/the-pocketmage-crowdfunding-campaign-is-finall…</span></li>
+<li><a href="https://itsfoss.com/news/open-book-touch-crowdfunding/" target="_blank" rel="noopener">It's FOSS</a> <span class="url">itsfoss.com/news/open-book-touch-crowdfunding/</span></li>
+<li><a href="https://www.kickstarter.com/projects/durobo-krono/krono-your-smart-epaper-focus-hub" target="_blank" rel="noopener">Kickstarter</a> <span class="url">kickstarter.com/projects/durobo-krono/krono-your-smart-epaper-f…</span></li>
+<li><a href="https://linuxiac.com/openpaper-l-launches-as-a-13-3-inch-open-source-color-e-ink-frame/" target="_blank" rel="noopener">Linuxiac</a> <span class="url">linuxiac.com/openpaper-l-launches-as-a-13-3-inch-open-source-co…</span></li>
+<li><a href="https://www.ithome.com/0/936/640.htm" target="_blank" rel="noopener">IT之家</a> <span class="url">ithome.com/0/936/640.htm</span></li>
+<li><a href="https://www.cnx-software.com/2026/06/11/pibrick-pocketcm5-an-open-source-handheld-linux-computer-kit-for-raspberry-pi-cm5/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2026/06/11/pibrick-pocketcm5-an-open-source-ha…</span></li>
+<li><a href="https://github.com/torvalds/linux/blob/master/Makefile" target="_blank" rel="noopener">torvalds/linux</a> <span class="url">github.com/torvalds/linux/blob/master/Makefile</span></li>
+<li><a href="https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/rockchip" target="_blank" rel="noopener">GitHub</a> <span class="url">github.com/torvalds/linux/tree/master/drivers/gpu/drm/rockchip</span></li>
+<li><a href="https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/imx" target="_blank" rel="noopener">GitHub</a> <span class="url">github.com/torvalds/linux/tree/master/drivers/gpu/drm/imx</span></li>
+<li><a href="https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/tiny/pixpaper.c" target="_blank" rel="noopener">pixpaper.c</a> <span class="url">github.com/torvalds/linux/blob/master/drivers/gpu/drm/tiny/pixp…</span></li>
+<li><a href="https://github.com/torvalds/linux/tree/master/drivers/regulator" target="_blank" rel="noopener">drivers/regulator</a> <span class="url">github.com/torvalds/linux/tree/master/drivers/regulator</span></li>
+<li><a href="https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3566-pinenote.dtsi" target="_blank" rel="noopener">rk3566-pinenote.dtsi</a> <span class="url">github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockc…</span></li>
+<li><a href="https://lists.infradead.org/pipermail/linux-rockchip/2026-March/068697.html" target="_blank" rel="noopener">linux-rockchip</a> <span class="url">lists.infradead.org/pipermail/linux-rockchip/2026-March/068697.…</span></li>
+<li><a href="https://lwn.net/Articles/891304/" target="_blank" rel="noopener">LWN</a> <span class="url">lwn.net/Articles/891304/</span></li>
+<li><a href="https://github.com/m-weigand/linux" target="_blank" rel="noopener">m-weigand/linux</a> <span class="url">github.com/m-weigand/linux</span></li>
+<li><a href="https://ayakael.net/forge/linux-pinenote/commits/branch/hrdl-pinenote-6.18" target="_blank" rel="noopener">hrdl-pinenote-6.18</a> <span class="url">ayakael.net/forge/linux-pinenote/commits/branch/hrdl-pinenote-6…</span></li>
+<li><a href="https://github.com/PNDeb/pinenote-debian-image/releases" target="_blank" rel="noopener">PNDeb</a> <span class="url">github.com/PNDeb/pinenote-debian-image/releases</span></li>
+<li><a href="https://github.com/ple-ma/hanvon-n10-mainline-linux" target="_blank" rel="noopener">ple-ma/hanvon-n10-mainline-linux</a> <span class="url">github.com/ple-ma/hanvon-n10-mainline-linux</span></li>
+<li><a href="https://www.scribd.com/document/848912966/Rockchip-RK3576-DatasheetV1-1-20240430" target="_blank" rel="noopener">RK3576 数据手册</a> <span class="url">scribd.com/document/848912966/Rockchip-RK3576-DatasheetV1-1-202…</span></li>
+<li><a href="https://www.cnx-software.com/2025/05/23/graperain-gr3576_cv2-a-rockchip-rk3576-260-pin-so-dimm-som-with-up-to-16gb-ram/" target="_blank" rel="noopener">CNX Software</a> <span class="url">cnx-software.com/2025/05/23/graperain-gr3576_cv2-a-rockchip-rk3…</span></li>
+<li><a href="https://www.forlinx.net/product/rk3576-c-sbc-157.html" target="_blank" rel="noopener">Forlinx</a> <span class="url">forlinx.net/product/rk3576-c-sbc-157.html</span></li>
+<li><a href="https://patchwork.kernel.org/project/linux-arm-kernel/cover/20220206080016.796556-1-andreas@kemnade.info" target="_blank" rel="noopener">patchwork</a> <span class="url">patchwork.kernel.org/project/linux-arm-kernel/cover/20220206080…</span></li>
+<li><a href="https://patchew.org/linux/20260113-tps65185-dt-v1-0-66d376ba5f65@kemnade.info" target="_blank" rel="noopener">patchew</a> <span class="url">patchew.org/linux/20260113-tps65185-dt-v1-0-66d376ba5f65@kemnad…</span></li>
+<li><a href="https://community.nxp.com/t5/i-MX-Graphics/IMX8ULP-Hardware-acceleration-with-EPDC-display/m-p/2145918" target="_blank" rel="noopener">NXP 社区</a> <span class="url">community.nxp.com/t5/i-MX-Graphics/IMX8ULP-Hardware-acceleratio…</span></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Allwinner_B300" target="_blank" rel="noopener">postmarketOS wiki</a> <span class="url">wiki.postmarketos.org/wiki/Allwinner_B300</span></li>
+<li><a href="https://www.waveshare.com/product/displays/e-paper/10.3inch-e-paper-hat.htm" target="_blank" rel="noopener">Waveshare</a> <span class="url">waveshare.com/product/displays/e-paper/10.3inch-e-paper-hat.htm</span></li>
+<li><a href="https://awesome.ecosyste.ms/projects/github.com%2Flefucjusz%2Fit8951-linux-usb-driver" target="_blank" rel="noopener">ecosyste.ms</a> <span class="url">awesome.ecosyste.ms/projects/github.com%2Flefucjusz%2Fit8951-li…</span></li>
+<li><a href="https://codeberg.org/platosha/einkway" target="_blank" rel="noopener">einkway</a> <span class="url">codeberg.org/platosha/einkway</span></li>
+<li><a href="https://www.github.com/dj311/epd-wm" target="_blank" rel="noopener">epd-wm</a> <span class="url">github.com/dj311/epd-wm</span></li>
+<li><a href="https://github.com/PNDeb/pinenote-debian-image" target="_blank" rel="noopener">PNDeb</a> <span class="url">github.com/PNDeb/pinenote-debian-image</span></li>
+<li><a href="https://github.com/fread-ink/inkwave" target="_blank" rel="noopener">inkwave</a> <span class="url">github.com/fread-ink/inkwave</span></li>
+<li><a href="https://github.com/matteodelabre/waved" target="_blank" rel="noopener">waved</a> <span class="url">github.com/matteodelabre/waved</span></li>
+<li><a href="https://github.com/zephray/NekoInk" target="_blank" rel="noopener">NekoInk</a> <span class="url">github.com/zephray/NekoInk</span></li>
+<li><a href="https://github.com/CVERInc/pinenote" target="_blank" rel="noopener">CVERInc/pinenote</a> <span class="url">github.com/CVERInc/pinenote</span></li>
+<li><a href="https://pndeb.github.io/pinenote-tweaks/user_guide" target="_blank" rel="noopener">pinenote-tweaks</a> <span class="url">pndeb.github.io/pinenote-tweaks/user_guide</span></li>
+<li><a href="https://conf.linuxappsummit.org/event/7/contributions/206/attachments/44/73/las2025-building-open-eink-ecosystem.html" target="_blank" rel="noopener">LAS 2025</a> <span class="url">conf.linuxappsummit.org/event/7/contributions/206/attachments/4…</span></li>
+<li><a href="https://nlnet.nl/project/epd-wayland/" target="_blank" rel="noopener">NLnet</a> <span class="url">nlnet.nl/project/epd-wayland/</span></li>
+<li><a href="https://www.cnpp.cn/china/2025/list_10541.html" target="_blank" rel="noopener">CNPP</a> <span class="url">cnpp.cn/china/2025/list_10541.html</span></li>
+<li><a href="https://goodereader.com/blog/e-paper/e-ink-lowers-its-revenue-forecast-for-2026" target="_blank" rel="noopener">Good e-Reader</a> <span class="url">goodereader.com/blog/e-paper/e-ink-lowers-its-revenue-forecast-…</span></li>
+<li><a href="https://uk.investing.com/news/stock-market-news/earnings-call-transcript-e-ink-holdings-posts-strong-q3-2026-results-shares-rise-93CH-4976400" target="_blank" rel="noopener">Investing.com</a> <span class="url">uk.investing.com/news/stock-market-news/earnings-call-transcrip…</span></li>
+<li><a href="https://www.digitimes.com/news/a20250917PD223/growth-e-book-market-sales-2025.html" target="_blank" rel="noopener">Digitimes</a> <span class="url">digitimes.com/news/a20250917PD223/growth-e-book-market-sales-20…</span></li>
+<li><a href="https://fccid.io/NOIKBN289" target="_blank" rel="noopener">FCC ID</a> <span class="url">fccid.io/NOIKBN289</span></li>
+<li><a href="https://www.waveshare.com/10.3inch-e-paper.htm" target="_blank" rel="noopener">Waveshare</a> <span class="url">waveshare.com/10.3inch-e-paper.htm</span></li>
+<li><a href="https://buyepaper.com/products/gdep103tc2" target="_blank" rel="noopener">buyepaper</a> <span class="url">buyepaper.com/products/gdep103tc2</span></li>
+<li><a href="https://spotpear.cn/index/product/detail/id/140.html" target="_blank" rel="noopener">Spotpear</a> <span class="url">spotpear.cn/index/product/detail/id/140.html</span></li>
+<li><a href="https://spotpear.cn/index/product/detail/id/141.html" target="_blank" rel="noopener">Spotpear</a> <span class="url">spotpear.cn/index/product/detail/id/141.html</span></li>
+<li><a href="https://www.1688.com/chanpin/-372E38B4E7C6C1.html" target="_blank" rel="noopener">1688</a> <span class="url">1688.com/chanpin/-372E38B4E7C6C1.html</span></li>
+<li><a href="https://shopkits.eink.com/en/product" target="_blank" rel="noopener">E Ink Shop</a> <span class="url">shopkits.eink.com/en/product</span></li>
+<li><a href="https://www.eink.com/product/detail/EC078KH6" target="_blank" rel="noopener">E Ink</a> <span class="url">eink.com/product/detail/EC078KH6</span></li>
+<li><a href="https://electronics.alibaba.com/supplier/best-e-ink-tablet" target="_blank" rel="noopener">Alibaba 供应商指南</a> <span class="url">electronics.alibaba.com/supplier/best-e-ink-tablet</span></li>
+<li><a href="https://www.made-in-china.com/factory/book-readers-with-e-ink-technology.html" target="_blank" rel="noopener">Made-in-China</a> <span class="url">made-in-china.com/factory/book-readers-with-e-ink-technology.ht…</span></li>
+<li><a href="https://www.caigou.com.cn/news/2021012727.shtml" target="_blank" rel="noopener">采购网</a> <span class="url">caigou.com.cn/news/2021012727.shtml</span></li>
+<li><a href="https://www.iflytek.com/en/products/air/ainote-2.html" target="_blank" rel="noopener">iFlytek</a> <span class="url">iflytek.com/en/products/air/ainote-2.html</span></li>
+<li><a href="https://liliputing.com/bigme-inknote-x-color-is-a-10-3-inch-e-ink-tablet-with-pen-support-and-a-dimensity-900-processor/" target="_blank" rel="noopener">Liliputing</a> <span class="url">liliputing.com/bigme-inknote-x-color-is-a-10-3-inch-e-ink-table…</span></li>
+<li><a href="https://www.scensmart.com/project/development-of-linux-ebook-pcba-based-on-rk3566/" target="_blank" rel="noopener">ScenSmart</a> <span class="url">scensmart.com/project/development-of-linux-ebook-pcba-based-on-…</span></li>
+<li><a href="https://blog.the-ebook-reader.com/2026/05/19/kobo-ereaders-now-20-30-more-expensive-after-price-hike/" target="_blank" rel="noopener">The eBook Reader</a> <span class="url">blog.the-ebook-reader.com/2026/05/19/kobo-ereaders-now-20-30-mo…</span></li>
+<li><a href="https://gavler.com/brief/kindle-price-hike-2026" target="_blank" rel="noopener">Gavler</a> <span class="url">gavler.com/brief/kindle-price-hike-2026</span></li>
+<li><a href="https://blog.the-ebook-reader.com/2015/03/02/german-court-finds-e-ink-patent-invalid-files-in-favor-of-trekstor/" target="_blank" rel="noopener">The eBook Reader</a> <span class="url">blog.the-ebook-reader.com/2015/03/02/german-court-finds-e-ink-p…</span></li>
+</ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>
