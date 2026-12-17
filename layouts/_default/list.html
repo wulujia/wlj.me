@@ -35,7 +35,7 @@
         {{ partial "cover.html" . }}
 
         <div class="post-content">
-          <p>{{ if eq .Section "checklists" }}{{ .Description }}{{ else }}{{ .Plain | truncate 200 }}{{ end }}</p>
+          <p>{{ .Plain | truncate 200 }}</p>
         </div>
 
         <div>

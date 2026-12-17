@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <h1 class="page-title page-title--hidden">{{ .Title }}</h1>
+  <div class="posts">
+    {{/* Show every checklist in full. Headings move down one level, under the h2 title. */}}
+    {{ range .RegularPages.ByWeight }}
+      <article class="post on-list checklist">
+        <h2 class="post-title">
+          <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+        </h2>
+        <div class="post-content">
+          {{ .Content | replaceRE "<h2([^>]*)>" `<h3${1}>` | replaceRE "</h2>" "</h3>" | safeHTML }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+{{ end }}
