@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="post" data-pagefind-body>
+<article class="post{{ if eq .Section "checklists" }} checklist{{ end }}" data-pagefind-body>
   <h1 class="post-title">
     <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
   </h1>
