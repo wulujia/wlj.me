@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- 新增资料页《给 AI 公司上下文，建一个公司大脑（编译）》，`static/research/ramp-company-brain-2026/index.html`。Ramp 的七步做法：一到两页的上下文文档、五种存放方式、先设权限再连接工具、用 10 至 20 个已知答案的问题测试。
 - 新增资料页《Mika：住在 Android 手机里的 AI 代办》，`static/research/mika-android-agent/index.html`。开源 Android 智能体 Mika 是什么、怎么安装、适合哪些场景、社区里的真实用法、成本和风险。
 - 新增资料页《超小型 Linux 平板调研：LCD 与墨水屏》，`static/research/mini-linux-tablet/index.html`。小尺寸、不带键盘的 Linux 平板：LCD 和墨水屏两条路线的现成产品、在研项目、驱动状态、华南供应链和起步建议。
 - 新增资料页《Claude Code 最佳实践》，`static/research/claude-code-best-practices/index.html`。官方文档全译：确定性与非确定性指令、上下文精简、自我校验、权限与沙盒、默认配置调优及无人值守实践。

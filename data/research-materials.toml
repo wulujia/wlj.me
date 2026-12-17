@@ -1372,3 +1372,16 @@ year = "2026"
 description = "开源 Android 智能体 Mika 是什么、怎么安装、适合哪些场景、社区里的真实用法、成本和风险。"
 original_url = ""
 research_url = "/research/mika-android-agent/"
+
+[[materials]]
+slug = "ramp-company-brain-2026"
+title = "给 AI 公司上下文，建一个公司大脑（编译）"
+subtitle = "中文编译"
+author = "Ramp"
+category = "report"
+tags = ["AI", "Management", "Business"]
+date = "2026-12-17T09:03:26+08:00"
+year = "2026"
+description = "Ramp 的七步做法：一到两页的上下文文档、五种存放方式、先设权限再连接工具、用 10 至 20 个已知答案的问题测试。"
+original_url = "https://ramp.com/blog/how-to-give-ai-context"
+research_url = "/research/ramp-company-brain-2026/"
