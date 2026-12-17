@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 年底的“小而增长”市场：60 多个候选的检验</title>
+<meta name="description" content="用 Byrne Hobart《The Gift of a Small But Growing Addressable Market》提出的四项条件，检验 2026 年 12 月的 60 多个候选市场：哪些通过，哪些没有，哪些适合 20 人以下的软件团队进入，并对照 YC 的投资方向。数据截至 2026 年 12 月 8 日。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/small-growing-markets-2026-12/">
+<style>
+.conds { list-style: none; counter-reset: c; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); border-top: 3px solid var(--acc); padding: 0; margin: 1.2em 0 1.6em; }
+.conds li { counter-increment: c; background: var(--surface); padding: 12px 16px 14px; margin: 0; }
+.conds li::before { content: counter(c); display: block; font-family: var(--font-mono); font-size: 13px; color: var(--acc-ink); margin-bottom: 2px; }
+.conds b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.conds span { display: block; font-size: 14px; color: var(--ink-2); margin-top: 4px; line-height: 1.6; }
+@media (max-width: 600px) { .conds { grid-template-columns: 1fr; } }
+table.w4 { min-width: 640px; }
+table.w5 { min-width: 920px; }
+@media print { .conds { break-inside: avoid; } table.w4, table.w5 { min-width: 0; } }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+      <li><a href="#s1">结论</a></li>
+      <li><a href="#s2">原文的论点</a>
+        <ul>
+          <li><a href="#s2-1">文章说了什么</a></li>
+          <li><a href="#s2-2">本文用的四项条件</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">框架是否站得住</a>
+        <ul>
+          <li><a href="#s3-1">文章引用的论文</a></li>
+          <li><a href="#s3-2">历史案例的核对</a></li>
+          <li><a href="#s3-3">反面证据</a></li>
+          <li><a href="#s3-4">框架成立需要的条件</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">通过检验的市场</a>
+        <ul>
+          <li><a href="#s4-1">电子发票强制令</a></li>
+          <li><a href="#s4-2">后量子密码迁移</a></li>
+          <li><a href="#s4-3">欧盟的产品准入法规</a></li>
+          <li><a href="#s4-4">电网灵活性软件</a></li>
+          <li><a href="#s4-5">住房审批软件</a></li>
+          <li><a href="#s4-6">美国的择校资金和远程处方</a></li>
+          <li><a href="#s4-7">用户自己的智能体读自己的账户</a></li>
+          <li><a href="#s4-8">AI 落地实施服务</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">部分通过的市场</a>
+        <ul>
+          <li><a href="#s5-1">企业稳定币支付</a></li>
+          <li><a href="#s5-2">无人出租车和配套服务</a></li>
+          <li><a href="#s5-3">无人机配送和卫星直连手机</a></li>
+          <li><a href="#s5-4">医疗设备和药物周边</a></li>
+          <li><a href="#s5-5">智能眼镜和健康可穿戴</a></li>
+          <li><a href="#s5-6">东亚的老龄护理</a></li>
+          <li><a href="#s5-7">新兴市场的支付和光伏</a></li>
+          <li><a href="#s5-8">服务出海的中国企业</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">没有通过的市场</a>
+        <ul>
+          <li><a href="#s6-1">四个常被看好的候选</a></li>
+          <li><a href="#s6-2">六种落选方式</a></li>
+        </ul>
+      </li>
+      <li><a href="#s7">跨市场的规律</a></li>
+      <li><a href="#s8">YC 的投资方向对照</a>
+        <ul>
+          <li><a href="#s8-1">数据和口径</a></li>
+          <li><a href="#s8-2">拥挤的方向</a></li>
+          <li><a href="#s8-3">YC 几乎没有投的方向</a></li>
+          <li><a href="#s8-4">和本文结论一致的方向</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">对 Slax Reader 和知识星球的含义</a>
+        <ul>
+          <li><a href="#s9-1">两款产品的起点</a></li>
+          <li><a href="#s9-2">排序</a></li>
+          <li><a href="#s9-3">中国管辖风险</a></li>
+          <li><a href="#s9-4">会改变排序的证据</a></li>
+        </ul>
+      </li>
+      <li><a href="#s10">2027 年到 2030 年的放宽日历</a></li>
+      <li><a href="#s11">局限</a>
+        <ul>
+          <li><a href="#s11-1">证据等级</a></li>
+          <li><a href="#s11-2">来源冲突</a></li>
+          <li><a href="#s11-3">没有覆盖的内容</a></li>
+        </ul>
+      </li>
+      <li><a href="#s12">方法与来源</a></li>
+    </ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <h1>2026 年底的“小而增长”市场：60 多个候选的检验</h1>
+    <p class="lede">2026 年 12 月 7 日，Byrne Hobart 在通讯 The Diff 上发表 <a href="https://www.thediff.co/archive/the-gift-of-a-small-but-growing-addressable-market" target="_blank" rel="noopener">《The Gift of a Small But Growing Addressable Market》</a>，讨论创业时机。本文用这篇文章提出的四项条件，逐个检验 2026 年 12 月的 60 多个候选市场，再评估哪些适合一个小型软件团队进入。数据截至 2026 年 12 月 8 日。</p>
+    <p class="meta"><span>数据截至 2026-12-08</span><span>范围：60 多个候选市场</span></p>
+  </header>
+<section class="summary" aria-label="摘要">
+<p class="label">先说结论</p>
+    <p>四项条件出自 Byrne Hobart 在 The Diff 上的文章 <a href="https://www.thediff.co/archive/the-gift-of-a-small-but-growing-addressable-market" target="_blank" rel="noopener">《The Gift of a Small But Growing Addressable Market》</a>（2026-12-07）。2026 年底完整通过四项条件、小型软件团队又进得去的市场有三类：按日程强制企业采用的法规软件，例如新加坡 2028 年到 2031 年分批实施的电子发票；卖给实物资产运营方的轻量记录软件，例如北美年增 25.9% 的虚拟电厂；以及让用户自己的智能体读取自己账户的产品。</p>
+    <p>智能体购物、本地 AI、AI 病历记录和预测市场这四个常被看好的候选没有通过。</p>
+    <p>对 Slax Reader 和知识星球，排在最前的是把阅读库和社群内容开放给用户自己的智能体；最大风险是中国管辖会跟随创始人和技术跨境。</p>
+    <p>多数数字只核对到搜索结果摘要，引用前先打开文内链接。</p>
+  </section>
+<h2 id="s1">结论</h2>
+  <p>Byrne Hobart 在 2026 年 12 月 7 日的文章 <a href="https://www.thediff.co/archive/the-gift-of-a-small-but-growing-addressable-market" target="_blank" rel="noopener">《The Gift of a Small But Growing Addressable Market》</a>里提出：创业时机好的市场，产品已经能用，买家数量却被一个公司控制不了的外部因素卡住，而这个外部因素每年按可预期的速度放宽。按这四项条件检查，2026 年底完整通过、小型软件团队又进得去的市场集中在三类。</p>
+
+  <ol class="conds" aria-label="四项条件">
+    <li><b>产品能用</b><span>产品今天就能做到它承诺的事。</span></li>
+    <li><b>买家受外部限制</b><span>买家数量被公司控制不了的慢因素卡住，例如基础设施、法规、社会习惯和设备存量。</span></li>
+    <li><b>限制按可预期的速度放宽</b><span>限制每年放宽，不会一夜全开，也不会倒退。</span></li>
+    <li><b>外部环境构成壁垒</b><span>懂法规、行业规则或本地关系本身是门槛，后来者花钱也买不快。</span></li>
+  </ol>  <p>第一类是法规按日程强制一批企业用上某种软件，而且不合规就不能开票或卖货。新加坡的电子发票要求从 2028 年到 2031 年每年 4 月扩一档，约 9 万家企业要新接入。欧盟网络韧性法案从 2027 年 12 月 11 日起，没有合规标志的联网产品不能在欧盟销售。美国联邦高价值系统要在 2030 年底前换上抗量子计算的加密算法。</p>
+  <p>第二类是卖给实物资产运营方的轻量记录软件。北美虚拟电厂的容量在 2026 年达到 47.2 GW，一年增长 25.9%。美国 28 个州在 2026 年通过了 89 项放宽住房建设的法案，每一项都会带来新的审批流程。</p>
+  <p>第三类是让用户自己的 AI 智能体读取用户自己的账户，例如阅读库、笔记和付费社群的内容。产品已经能用。限制是每天使用智能体的人数，这个人数由模型公司出钱推高。目前没有任何来源给出这类市场的规模。</p>
+  <p>四个常被看好的候选没有通过。智能体替人购物在 2026 年网购旺季的转化率约 0.17%。本地运行的 AI 受内存涨价影响，限制在收紧。AI 病历记录在一年内回到 Microsoft 和 Epic 手里，两家拿走了 2026 年新增支出的 68%。美国预测市场靠一张联邦牌照一次开放 50 个州，变成了烧钱抢地盘。</p>
+  <p>这个框架是从活下来的公司身上总结出来的。1909 年美国有 272 家车厂，1941 年剩 9 家。框架成立还要满足几个附加条件：外部限制有公开的数字可以跟踪，限制靠别人的钱放宽，没有大公司控制它，公司能靠受限的小市场活到限制放宽。</p>
+  <p>YC 的投资方向和这个检验大体一致。2026 年 YC 投了 29 家给智能体做基础设施的公司，这一层很挤；电子发票和后量子密码在 YC 的 2,004 家公司里是 0 家。</p>
+  <p>对 Slax Reader 和知识星球这两款产品，排在前三的方向是：把阅读库和社群内容开放给用户自己的智能体；中英跨语言阅读；为出海的中国企业提供支付以外的知识和合规服务。最大的风险来自中国管辖：2026 年的 Manus 案显示，在新加坡注册不能隔离中国监管。</p>
+  <p>本文多数数字只核对到搜索结果摘要，原始页面没有逐一打开。引用其中的数字前，先打开文内链接核对。</p>
+  <h2 id="s2">原文的论点</h2>
+  <h3 id="s2-1">文章说了什么</h3>
+  <p>Byrne Hobart 在付费通讯 The Diff 上发表了《The Gift of a Small But Growing Addressable Market》，日期是 2026 年 12 月 7 日（<a href="https://www.thediff.co/archive/the-gift-of-a-small-but-growing-addressable-market" target="_blank" rel="noopener">The Diff</a>）。中文对照版标题译作《小而增长的市场，是创业公司的礼物》（<a href="https://r.slax.com/b/0d9d5b73-f715-4d3a-a82d-e949d6b034f0" target="_blank" rel="noopener">Slax Reader 中英对照版</a>）。文章的核心句是：“如果你想创办一家大公司，最好的时机或许是：你会不断为所有人都行动太慢而感到沮丧。”</p>
+  <p>Hobart 的第一个例子是汽车。汽车刚出现时，拥有一辆车很不方便：要自己买汽油，还要指望油品合格；乡村道路不是为汽车修的，城市道路照顾的是行人和马匹。之后每年，加油网络、修车铺、合适的道路和承认汽车的法律都多一点，买车的家庭数随之增加。这个增加有速度上限，所以活下来的 Ford、GM 和 Chrysler 知道自己能为增长投入多少钱。</p>
+  <p>第二个例子是网络视频。RealPlayer 时代太早，看一段两分钟的视频要等半小时缓冲。Hobart 写道，YouTube 和 Netflix 都在 2007 年美国宽带普及率达到 50% 前后推出视频服务，当时宽带够用，可看的内容却不多。十年后进入同一市场的字节跳动，要花巨额广告费才能起量。</p>
+  <p>第三个例子是特斯拉。它进入的电动车市场缺少充电设施，和一百年前汽车缺少加油站一样。Hobart 的解释是：在这类环境里胜出的公司，选了一个外部环境构成主要进入门槛的行业。等外部力量慢慢打开市场时，公司没有多少机会把事情做过头；它只需服务好数量有限的客户，以后扩张更容易。</p>
+  <p>文章最后谈 AI 实验室。Hobart 认为 AI 是许多边界还没摸清的小市场的集合：翻译、客服、写代码、起草合同等等。所以实验室大量招聘驻场工程师（forward-deployed engineers），并和业务覆盖面广的公司合作。</p>
+  <h3 id="s2-2">本文用的四项条件</h3>
+  <p>本文把文章的论点拆成四项条件，逐个市场检查。买家数量背后的那个慢因素，下文统称“外部限制”。</p>
+  <ol class="conds" aria-label="四项条件">
+    <li><b>产品能用</b><span>产品今天就能做到它承诺的事。</span></li>
+    <li><b>买家受外部限制</b><span>买家数量被公司控制不了的慢因素卡住，例如基础设施、法规、社会习惯和设备存量。</span></li>
+    <li><b>限制按可预期的速度放宽</b><span>限制每年放宽，不会一夜全开，也不会倒退。</span></li>
+    <li><b>外部环境构成壁垒</b><span>懂法规、行业规则或本地关系本身是门槛，后来者花钱也买不快。</span></li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">条件</th><th scope="col">不满足时的例子</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">产品能用</th><td>人形机器人：限制来自机器人自己的能力</td></tr>
+      <tr><th scope="row">买家受外部限制</th><td>通用 AI 聊天：买家已经上亿，增长靠广告和价格</td></tr>
+      <tr><th scope="row">限制按可预期的速度放宽</th><td>巴西网上博彩：一次开放，21 个月后被禁</td></tr>
+      <tr><th scope="row">外部环境构成壁垒</th><td>智能体支付：Stripe、Visa 在需求出现前就占好了位置</td></tr>
+    </tbody>
+  </table></div>
+  <p>四项都满足，还要看第五个问题：一个 20 人以下的软件团队进不进得去。牌照、资产负债表和硬件都会把小团队挡在外面。</p>
+  <h2 id="s3">框架是否站得住</h2>
+  <h3 id="s3-1">文章引用的论文</h3>
+  <p>Hobart 引用的论文是 Ma、Pugsley、Qin 和 Zimmermann 的《Superstar Firms through the Generations》，2025 年 8 月作为 NBER 工作论文 34194 发布（<a href="https://www.nber.org/papers/w34194" target="_blank" rel="noopener">NBER</a>）。文章复述的事实与论文一致。1880 年到 1920 年创立的工业企业在 1910 年代、1950 年代和 2010 年代都占据榜首，2018 年榜单上的 388 家工业企业里有 137 家出自这一代。大型零售和批发企业的平均年龄长期在 60 到 70 岁（<a href="https://bfi.uchicago.edu/wp-content/uploads/2025/10/Superstar-Firms-Through-the-Generations.pdf" target="_blank" rel="noopener">芝加哥大学 BFI 研究简报，2025-10</a>）。</p>
+  <p>论文解释这些事实的机制是两条：可规模化技术的采用成本下降，以及边做边学。论文摘要写明，市场规模增速和进入成本的变化不足以解释数据（<a href="https://www.nber.org/papers/w34194" target="_blank" rel="noopener">NBER</a>）。论文没有讨论外部因素给需求设的限制。“外部限制慢慢放宽”是 Hobart 在论文之外的延伸。</p>
+  <p>论文的数据也不支持“那一代进入就能赢”的读法。1955 年的顶级工业企业只有 21% 留在 2018 年的榜单上；2018 年榜单上那 137 家老企业里，只有 50 家在 1955 年已经是头部（<a href="https://bfi.uchicago.edu/wp-content/uploads/2025/10/Superstar-Firms-Through-the-Generations.pdf" target="_blank" rel="noopener">BFI 简报</a>）。</p>
+  <h3 id="s3-2">历史案例的核对</h3>
+  <p>宽带的数字需要修正。按 Pew 的统计，美国成年人家庭宽带普及率在 2005 年 2 月到 3 月是 29%，2005 年 6 月是 33%，2006 年 12 月是 44% 到 46%，2007 年 9 月是 51%（<a href="https://www.pewresearch.org/internet/fact-sheet/internet-broadband/" target="_blank" rel="noopener">Pew</a>）。Netflix 在 2007 年 1 月 16 日推出在线观看，当时的普及率是 44% 到 47%，符合“接近 50%”。YouTube 在 2005 年 4 月 23 日开放测试（<a href="https://en.wikipedia.org/wiki/History_of_YouTube" target="_blank" rel="noopener">Wikipedia</a>），当时的普及率接近 30%。更准确的说法是：两家公司都在宽带普及率从约 30% 升到约 55% 的两年里长大。</p>
+  <p>特斯拉的外部限制有一大半是它自己解决的。特斯拉在 2012 年 9 月 24 日开出第一批 6 座超级充电站，2013 年底有 63 座，2017 年底有 1,128 座（<a href="https://en.wikipedia.org/wiki/List_of_Tesla_superchargers" target="_blank" rel="noopener">Wikipedia</a>）。早期车厂不修路，特斯拉自己出钱建了充电网络。这需要大量资本，也挡住了对手。2025 年，比亚迪卖出 2,256,714 辆纯电动车，超过特斯拉的 1,636,129 辆（<a href="https://en.wikipedia.org/wiki/Tesla,_Inc." target="_blank" rel="noopener">Wikipedia</a>）。</p>
+  <p>汽车行业经历过一次大洗牌。经济学家 Klepper 统计，美国车厂在 1909 年达到 272 家的峰值，1941 年只剩 9 家（<a href="https://ftp.zew.de/pub/zew-docs/entrepreneurship/klepper.pdf" target="_blank" rel="noopener">Klepper 论文</a>），按峰值算幸存率约 3%。外部限制的放宽速度也不均匀。铺装道路的比例从 1904 年的约 7% 升到 1914 年的 10.5%，十年只涨了 3.5 个百分点（<a href="https://www.fhwa.dot.gov/ohim/1994/text/history.htm" target="_blank" rel="noopener">美国联邦公路管理局</a>）。加油站从 1920 年的约 15,000 座增加到 1929 年至 1930 年的 10 万到 14.3 万座，十年增长 6 到 9 倍（<a href="https://www.motorcities.org/story-of-the-week/2015/from-past-to-present-american-service-stations" target="_blank" rel="noopener">MotorCities</a>）。</p>
+  <p>太早进入的代价有记录。视频网站 Pseudo.com 花掉约 2,500 万美元后，在 2000 年 9 月 18 日关闭（<a href="https://www.pbs.org/newshour/nation/media-july-dec00-pseudo_09-19" target="_blank" rel="noopener">PBS NewsHour，2000-09-19</a>），当时美国宽带普及率在 1% 到 9% 之间。晚进入的代价也有记录：据《华尔街日报》报道，TikTok 在 2018 年投了近 10 亿美元广告（<a href="https://business-standard.com/article/international/tiktok-s-videos-are-goofy-its-strategy-to-dominate-social-media-is-serious-119063000009_1.html" target="_blank" rel="noopener">Business Standard 转载，2019-06-30</a>）。</p>
+  <h3 id="s3-3">反面证据</h3>
+  <p>先进入不等于赢。Golder 和 Tellis 在 1993 年研究了 50 个品类的约 500 个品牌：开创品类的公司有 47% 失败，稍晚进入的早期领先者只有 8% 失败（<a href="https://gtellis.net/wp-content/uploads/2020/09/pioneering-advantage-marketing-logic-or-marketing-legend.pdf" target="_blank" rel="noopener">Golder 和 Tellis</a>）。网上杂货店 Webvan 融资约 8 亿美元，在 2001 年 7 月破产（<a href="https://dfarq.homeip.net/webvan-the-too-much-too-early-dotcom/" target="_blank" rel="noopener">Silicon Underground</a>）。</p>
+  <p>后来者可以用资本换时间。据 Business Insider 估算，Temu 在 2023 年花了约 30 亿美元广告费，Temu 否认部分数字（<a href="https://www.businessinsider.in/retail/news/temu-spent-so-much-on-meta-ads-that-staffers-joked-they-should-thank-the-company-with-a-hefty-gift-card-report-says/articleshow/108301886.cms" target="_blank" rel="noopener">Business Insider</a>）。当外部限制掌握在大公司手里时，增长也归大公司。2026 年第三季度，Amazon、Microsoft 和 Google 合计占云基础设施市场的 61%（<a href="https://ieudora.com/2026/11/19/cloud-market-share-2026/" target="_blank" rel="noopener">ieudora 转述 Synergy，2026-11-19</a>）。</p>
+  <p>本次研究没有找到一项研究按“进入时关键配套的普及率”统计所有进入者的成败。这是对这个框架最直接的检验，目前缺失。</p>
+  <h3 id="s3-4">框架成立需要的条件</h3>
+  <p>综合上面的证据，这个框架在下面几个条件同时满足时才成立。外部限制有公开的数字可以跟踪，例如宽带家庭数，或法规覆盖的企业数。限制靠别人的钱放宽，例如电信公司修网、政府定日程。没有大公司控制这个限制。公司能靠受限的小市场的收入活到限制放宽。业务有后来者花钱买不到的学习积累，论文只在学习能累积的行业找到了持久优势。</p>
+  <p>还要加一条：外部限制会倒退。下文有十几个限制在 2025 年到 2026 年收紧或归零的案例。所以“限制按可预期的速度放宽”这一条，既是机会条件，也是风险条件。</p>
+  <p>Hobart 关于 AI 实验室的描述与 2026 年的事实一致。两家最大的实验室合计约有 800 名驻场工程师（<a href="https://wearemainstreet.org/world/2026/11/29/ai-labs-embed-engineers-enterprise-revenue" target="_blank" rel="noopener">wearemainstreet 转述 Barron&#x27;s，2026-11-29</a>）。Anthropic 在 2026 年 5 月 4 日成立了 15 亿美元的部署合资公司（<a href="https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/" target="_blank" rel="noopener">Forbes，2026-05-28</a>）。实验室在自己出钱，一个客户一个客户地放宽限制。这更像特斯拉自建充电站，和早期车厂使用公共道路不同。</p>
+  <h2 id="s4">通过检验的市场</h2>
+  <h3 id="s4-1">电子发票强制令</h3>
+  <p>电子发票强制令要求企业用规定格式开具和接收发票，并通过认证网络传送。新加坡的 InvoiceNow 是目前日程最清楚的例子。按新加坡税务局 IRAS 的时间表，2028 年 4 月 1 日覆盖新注册的消费税企业和年营业额 20 万新元以下的现有企业，2029 年 4 月 1 日扩到 100 万新元以下，2030 年 4 月 1 日扩到 400 万新元以下，2031 年 4 月 1 日覆盖全部（<a href="https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031" target="_blank" rel="noopener">IRAS，2026</a>）。网络上已有 63,000 多家企业，强制令再带来约 90,000 家。</p>
+  <p>四项条件都满足。产品已经能用；买家数量由法律决定；每年 4 月扩一档，速度已知；接入要通过认证，懂本地税务规则是门槛。欧盟各国也在 2027 年到 2030 年分批实施，例如希腊在 2027 年 2 月 1 日、法国在 2027 年 9 月 1 日、西班牙大企业在 2027 年 10 月 6 日进入下一阶段（<a href="https://www.vatupdate.com/2026/10/08/worldwide-upcoming-e-invoicing-mandates-implementations-and-changes-chronological-2-2-2-2-2/" target="_blank" rel="noopener">VATupdate</a>；<a href="https://sovos.com/taxapedia/?p=29" target="_blank" rel="noopener">Sovos</a>）。</p>
+  <p>弱点同样清楚。新加坡政府在 2031 年 3 月前提供免费方案，企业的接入补助只有 1,000 新元，每个客户能收的钱很少。针对小企业的日期也会推迟：马来西亚把豁免门槛从 50 万令吉提到 100 万，再提到 300 万（<a href="https://kpmg.com/us/en/taxnewsflash/news/2026/09/malaysia-e-invoicing-threshold-increased-rm3-million-effective-september-1-2026.html" target="_blank" rel="noopener">KPMG</a>）；拉脱维亚把企业间电子发票要求从 2026 年推到 2028 年 1 月 1 日（<a href="https://edicomgroup.com/blog/latvia-electronic-invoicing" target="_blank" rel="noopener">Edicom</a>）。</p>
+  <h3 id="s4-2">后量子密码迁移</h3>
+  <p>量子计算机成熟后，现在通用的公钥加密可以被破解。后量子密码迁移就是把系统里的加密算法换成抗量子的新算法。第一步是清点：一家机构往往不知道自己有多少系统在用哪种加密。</p>
+  <p>2026 年，迁移日期变得更硬。美国在 2026 年 6 月 22 日前后签署行政令，要求联邦高价值系统的密钥交换在 2030 年 12 月 31 日前、数字签名在 2031 年 12 月 31 日前完成迁移（<a href="https://postquantum.com/post-quantum/us-federal-pqc-mandate-2026/" target="_blank" rel="noopener">postquantum.com</a>；<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-compliance-mandate-convergence-2026071/" target="_blank" rel="noopener">云安全联盟</a>）。行政令编号有 14412 和 14409 两种说法，未核实。美国国家安全局的 CNSA 2.0 标准从 2027 年 1 月 1 日起适用于新的国家安全系统采购（<a href="https://thequantuminsider.com/2026/05/08/post-quantum-migration-timelines-government-industry-impact/" target="_blank" rel="noopener">The Quantum Insider，2026-05-08</a>）。法国网络安全局 ANSSI 计划在 2027 年停止认证非抗量子产品。</p>
+  <p>资金规模还小，也很集中。一份交易统计显示，2024 年 1 月到 2026 年 12 月全行业约 6.43 亿美元、27 笔融资，SandboxAQ 一家占约 70%，中位轮次 800 万美元（<a href="https://newmarketpitch.com/blogs/news/post-quantum-cryptography-list-deals" target="_blank" rel="noopener">New Market Pitch</a>）。新加坡的 pQCee 在 2026 年 7 月完成 390 万美元种子轮（<a href="https://quantumcomputingreport.com/singapores-pqcee-raises-3-9m-seed-round-to-accelerate-global-crypto-agility-deployment/amp/" target="_blank" rel="noopener">Quantum Computing Report</a>）。四项条件都满足，日期分布在 2027、2030、2031、2033 和 2035 年。</p>
+  <h3 id="s4-3">欧盟的产品准入法规</h3>
+  <p>欧盟有几部法规用“不合规不能进入市场”来执行，它们的日期比较可靠。网络韧性法案（Cyber Resilience Act，下称 CRA）要求在欧盟销售的联网产品管理软件漏洞。它的漏洞报告义务在 2026 年 9 月 11 日按期生效，主要义务在 2027 年 12 月 11 日生效，到时没有 CE 标志的产品不能销售（<a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener">欧盟委员会</a>）。</p>
+  <p>数字产品护照要求产品附带一份可扫码查阅的电子档案，记录材料和来源。注册库在 2026 年 7 月 20 日上线，电池护照在 2027 年 2 月 18 日强制执行，纺织品、轮胎、铝和电子产品预计在 2029 年前后跟进（<a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en" target="_blank" rel="noopener">欧盟委员会</a>）。海关检查进口商品，所以亚洲出口商也在范围内。</p>
+  <p>碳边境调节机制（CBAM）对钢铁、铝等进口商品按碳排放收费。正式制度在 2026 年 1 月 1 日开始，年进口 50 吨以上的企业需要授权（<a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en" target="_blank" rel="noopener">欧盟委员会</a>）。2027 年 2 月开始卖证书，2027 年 9 月 30 日首次年度申报（<a href="https://www.hsfkramer.com/fr/notes/crt/2026-01/operationalisation-and-simplification-of-the-eu-cbam-starting-the-year-with-a-cbam" target="_blank" rel="noopener">HSF Kramer</a>）。</p>
+  <p>这三项都满足前三项条件。第四项“外部环境构成壁垒”还没有证据：本次研究没有找到这三个领域任何工具厂商的融资或收入数据。买家是分散的中小出口商，适合自助式工具。</p>
+  <p>对照组是欧盟的“指令”。指令要各成员国先转成本国法律，日期常常落空。网络安全指令 NIS2 的转化期限是 2024 年 10 月 17 日，23 个成员国逾期（<a href="https://digital-strategy.ec.europa.eu/en/policies/nis-transposition" target="_blank" rel="noopener">欧盟委员会</a>）。</p>
+  <h3 id="s4-4">电网灵活性软件</h3>
+  <p>虚拟电厂把成千上万户家庭的电池、热水器和电动车充电桩组织起来，在用电高峰时统一调度，像一座电厂一样向电网卖电。外部限制是公用事业公司的项目、电力市场规则和家庭设备的存量。北美虚拟电厂容量达到 47.2 GW，一年增长 25.9%（<a href="https://www.woodmac.com/press-releases/virtual-power-plant-capacity-expands-25.9-year-over-year-to-reach-47.2-gw-according-to-wood-mackenzie" target="_blank" rel="noopener">Wood Mackenzie，2026</a>）。</p>
+  <p>四项条件都满足。设备存量每年增长，速度可以预期；懂每个电力市场的规则是门槛。软件公司不用自己买设备，资本需求低到中等。主要公司有 Voltus、Tesla 和 Sunrun。</p>
+  <h3 id="s4-5">住房审批软件</h3>
+  <p>美国很多城市的住房供给受分区和审批规则限制。2026 年，28 个州通过了 89 项放宽住房建设的法案（<a href="https://www.mercatus.org/research/policy-briefs/windows-opportunity" target="_blank" rel="noopener">Mercatus</a>）。每一项法案都改变一套审批流程，开发商和小业主需要工具来走完它。做审批自动化的 PermitFlow 完成了 5,400 万美元的 B 轮融资（<a href="https://www.permitflow.com/blog/permitflow-series-b" target="_blank" rel="noopener">PermitFlow</a>）。</p>
+  <p>限制按州议会的会期放宽，速度可以预期；懂每个辖区的规则是门槛。反面证据来自英格兰：法律放宽了，2024 年 7 月到 2026 年 9 月的净新增住房是 437,900 套，只完成 150 万套目标的约 29%（<a href="https://www.mpamag.com/uk/news/general/england-housing-starts-surge-despite-approvals-slump/591154" target="_blank" rel="noopener">MPA Mag</a>）。日本的分区规则宽松，2025 年住房开工数仍是 62 年来最低（<a href="https://www.nippon.com/en/news/yjj2026013001015" target="_blank" rel="noopener">Nippon.com，2026-01-30</a>）。放宽法律本身不会造出需求。</p>
+  <h3 id="s4-6">美国的择校资金和远程处方</h3>
+  <p>美国多个州给家庭发放教育储蓄账户，家长可以用这笔钱付私立学校、家庭教育和小型学校的费用。2025 年至 2026 学年，30 个州约 150 万学生参加，其中 19 个州对所有家庭开放（<a href="https://www.edchoice.org/funding-expands-access-grows-and-new-battles-emerge-in-2026/" target="_blank" rel="noopener">EdChoice</a>）。联邦奖学金税收抵免从 2027 年 1 月 1 日开始，截至 2026 年 11 月 13 日有 31 个州选择加入（<a href="https://www.irs.gov/government-entities/federal-state-local-governments/federal-scholarship-tax-credit-fstc-participating-states" target="_blank" rel="noopener">美国国税局</a>）。</p>
+  <p>远程处方的规则在 2026 年定型。美国缉毒局（DEA）在 2026 年 12 月 2 日公布远程医疗特殊注册规则，2027 年 1 月 1 日生效，结束了六年的临时安排（<a href="https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-state-telemedicine-registrations" target="_blank" rel="noopener">Federal Register</a>）。现行做法的过渡期在 2027 年 8 月 15 日结束（<a href="https://www.hklaw.com/en/insights/publications/2026/12/dea-finalizes-special-registration-for-telemedicine" target="_blank" rel="noopener">Holland &amp; Knight</a>）。</p>
+  <p>两个市场都满足四项条件。各州的支付平台合同是赢家通吃，已经由 ClassWallet 和 Odyssey 拿走；面向学校和家庭的服务、远程医疗的注册和合规工具投入轻。两个市场都只在美国，需要本地知识。</p>
+  <h3 id="s4-7">用户自己的智能体读自己的账户</h3>
+  <p>AI 智能体（agent）是能替人执行多步任务的 AI 程序，例如自己打开网页、读文件、写代码。2026 年，智能体在用户自己的账户和数据里干活，已经是能用的产品。OpenAI 的编程智能体 Codex 的周活跃用户从 2026 年 3 月初的约 160 万升到 6 月初的 500 万以上（<a href="https://fortune.com/2026/03/04/openai-codex-growth-enterprise-ai-agents/" target="_blank" rel="noopener">Fortune，2026-03-04</a>；<a href="https://axios.com/2026/06/02/openai-codex-knowledge-workers" target="_blank" rel="noopener">Axios，2026-06-02</a>）。阅读器 Readwise 提供官方的 MCP 服务，MCP 是让智能体调用外部数据的通用接口；用户的智能体可以搜索 Readwise 里的全部文章，并归档、打标签（<a href="https://docs.readwise.io/tools/mcp" target="_blank" rel="noopener">Readwise 文档</a>）。</p>
+  <p>外部限制是每天使用智能体的人数。这个人数由模型公司花钱推高，不需要阅读器或社群平台出钱。这个切口还绕开了智能体购物要面对的全部限制：商户、卡组织、法律责任。产品方拥有用户和收费关系。</p>
+  <p>这个市场只满足一部分条件。限制放宽的速度没有法规日程，取决于智能体普及多快。外部环境是否构成壁垒，取决于谁拥有内容和用户：在阅读器这一侧，智能体接口已经是标配。本次研究没有找到任何使用量数据，也没有证据显示用户愿意为智能体接口多付钱。</p>
+  <p>编程智能体同样满足前两项，但对新进入者已经很贵。Menlo Ventures 统计，2026 年企业在编程 AI 上的支出是 340 亿美元，一年增长到 7.7 倍，其中 240 亿美元即 70% 流向模型实验室自己的产品（<a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/" target="_blank" rel="noopener">Menlo Ventures，2026-11-03</a>）。Menlo 是 Anthropic 的投资方。</p>
+  <h3 id="s4-8">AI 落地实施服务</h3>
+  <p>企业买了 AI，还需要人把它接进工作流程。美国人口普查局的调查显示，2026 年 5 月有 19.8% 的美国企业在用 AI，20 人以下的企业没有明显上升（<a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">美国人口普查局，2026-05-26</a>）。企业消费数据公司 Ramp 的口径是 56.8% 的企业为 AI 付费，每名员工每月花费的中位数是 16.22 美元（<a href="https://ramp.com/data/ai-index" target="_blank" rel="noopener">Ramp，2026-10</a>）。McKinsey 的调查显示，营收 10 亿美元以上的企业有 40% 在至少一个部门规模化使用智能体，较小的企业停在 22%（<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey</a>）。</p>
+  <p>限制是能把 AI 接进流程的工程师数量。实验室在 2026 年直接下场：Anthropic 成立 15 亿美元的部署合资公司；OpenAI 的部署公司规模有 100 亿美元和 40 亿美元两种说法，来源冲突（<a href="https://www.pymnts.com/artificial-intelligence-2/2026/adoption-was-ais-problem-now-its-a-business-model/" target="_blank" rel="noopener">PYMNTS，2026-05-05</a>；<a href="https://www.activantcapital.com/research/forward-deployed-lock-in" target="_blank" rel="noopener">Activant，2026-06-16</a>）。四项条件都满足，但这门生意靠人力，一次服务一个客户，和 20 人以下的团队规模冲突。</p>
+  <h2 id="s5">部分通过的市场</h2>
+  <p>这一组市场的外部限制在按日程放宽，但外部环境保护的是已有的大公司或持牌机构，小型软件团队只能做工具或数据供应商。</p>
+  <h3 id="s5-1">企业稳定币支付</h3>
+  <p>稳定币是与美元等法币一比一挂钩的链上代币，企业可以用它做跨境付款。它的真实支付规模很小。McKinsey 和 Artemis 估算，2025 年稳定币的真实支付约 3,900 亿美元，只占链上原始成交量 35 万亿美元的约 1%，其中企业间支付约 2,260 亿美元（<a href="https://www.mckinsey.com/industries/financial-services/our-insights/stablecoins-in-payments-what-the-raw-transaction-numbers-miss" target="_blank" rel="noopener">McKinsey，2026-02-18</a>）。Allium 和 FXC Intelligence 估算，稳定币只占 2025 年企业跨境支付金额的约 0.19%（<a href="https://www.allium.so/reports/stablecoins-cross-border-payments-2026" target="_blank" rel="noopener">Allium</a>）。</p>
+  <p>外部限制是牌照，各地在有意控制发放速度。香港在 2026 年 4 月 10 日从 36 家首批申请者里只发出 2 张发行牌照（<a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/" target="_blank" rel="noopener">香港金管局</a>）。美国货币监理署落实 GENIUS 法案的最终规则在 2027 年 1 月 18 日生效（<a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html" target="_blank" rel="noopener">OCC Bulletin 2026-50</a>）。新加坡金管局在 2026 年 9 月 1 日就稳定币发行牌照立法征求意见，还没有颁布日期（<a href="https://www.mas.gov.sg/news/media-releases/2026/mas-consults-on-legislative-amendments-to-implement-stablecoin-regulatory-framework" target="_blank" rel="noopener">MAS</a>）。中国的限制在收紧：2026 年 2 月 6 日的八部门 42 号通知禁止未经批准的人民币挂钩稳定币，境内外都适用（<a href="https://www.loc.gov/item/global-legal-monitor/2026-05-21/china-cryptocurrency-ban-extended-to-stablecoins-and-rwa-tokenization" target="_blank" rel="noopener">美国国会图书馆，2026-05-21</a>）。</p>
+  <p>前三项条件满足，第四项保护的是大公司。Stripe 以 11 亿美元收购了稳定币支付公司 Bridge；Mastercard 在 2026 年 3 月 17 日同意以最高 18 亿美元收购 BVNK（<a href="https://www.cnbc.com/2026/03/17/mastercard-acquiring-stablecoin-startup-bvnk-in-crypto-bet.html" target="_blank" rel="noopener">CNBC</a>）。Visa 的稳定币结算年化规模从 2025 年 11 月的 35 亿美元升到 2026 年 9 月的 200 亿美元（<a href="https://stablecoininsider.org/visa-stablecoin-settlement-20b-onchain-lending/" target="_blank" rel="noopener">Stablecoin Insider</a>）。小型软件团队能做的是不经手客户资金的环节：发票、对账、会计和合规工具。这一判断是从牌照的适用范围推出来的，没有来源直接支持。</p>
+  <h3 id="s5-2">无人出租车和配套服务</h3>
+  <p>无人出租车的核心服务满足前三项条件，门槛是资本和安全记录。Waymo 在 2026 年 3 月 26 日宣布每周付费行程超过 50 万次，此后没有更新（<a href="https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/" target="_blank" rel="noopener">TechCrunch，2026-03-27</a>）。Waymo 在 2026 年 2 月以 1,260 亿美元估值融资 160 亿美元（<a href="https://www.cnbc.com/2026/10/28/as-waymo-expands-overseas-it-remains-a-niche-cash-burning-business.html" target="_blank" rel="noopener">CNBC，2026-10-28</a>）。外部限制是城市许可，美国每年新增约 5 到 10 个都市区。</p>
+  <p>这个限制也会倒退。百度萝卜快跑的全无人行程从 2025 年第三季度的 310 万次降到 2026 年第二季度的约 100 万次，百度提到部分城市的“监管考虑”（<a href="https://physicalailab.io/en/baidu-q3-2026-results-apollo-go-rides-km-cities-revenue/" target="_blank" rel="noopener">Physical AI Lab</a>）。</p>
+  <p>配套服务层更符合框架。每个城市开通后，车队需要场站、充电、清洁和远程协助。做无人出租车自动充电的 Rocsys 累计融资 5,600 万美元（<a href="https://tech.eu/2026/04/30/rocsys-launches-first-multi-bay-hands-free-robotaxi-charger-raises-13m-series-a-extension/" target="_blank" rel="noopener">Tech.eu，2026-04-30</a>）；做清洁和充电站点的 Aseon Labs 在 2026 年 6 月融资 1,000 万美元时，还没有运营方合同（<a href="https://techcrunch.com/2026/06/26/this-silicon-valley-startup-has-raised-10m-to-build-pitstops-to-clean-and-charge-robotaxis/" target="_blank" rel="noopener">TechCrunch，2026-06-26</a>）。这一层需要本地场地和人力，运营方也会考虑自己做。</p>
+  <h3 id="s5-3">无人机配送和卫星直连手机</h3>
+  <p>无人机配送卡在一条没有日期的规则上。美国联邦航空局的超视距飞行规则（Part 108）在 2026 年 7 月 10 日送交白宫审查，截至 11 月 25 日仍未定稿（<a href="https://sky.trade/articles/part-108-bvlos-final-rule-stuck" target="_blank" rel="noopener">Sky.trade</a>）。在此之前，每家公司都要单独申请豁免，已有豁免的 Zipline、Wing 和 Amazon 占着位置。Zipline 已完成 200 万次以上配送（<a href="https://www.cnbc.com/2026/08/19/amazon-plans-drone-expansion-as-top-exec-projects-1-million-deliveries.html" target="_blank" rel="noopener">CNBC，2026-08-19</a>）。Part 108 定稿的那一天，才是其他公司的进入点。</p>
+  <p>资本也推不动这个限制。Amazon 在 2026 年 8 月计划年底前覆盖近 500 个城镇，10 月的活跃站点只有 16 个（<a href="https://aviationweek.com/aerospace/advanced-air-mobility/amazon-crash-focuses-attention-drone-delivery-expansion-plans" target="_blank" rel="noopener">Aviation Week</a>）。爱尔兰的 Manna 在 2026 年 6 月因规划许可被拒，停止了配送（<a href="https://www.rte.ie/news/business/2026/0619/1579350-manna-drones-ireland/" target="_blank" rel="noopener">RTE，2026-06-19</a>）。</p>
+  <p>卫星直连手机让普通手机在没有基站的地方直接连卫星。外部限制是频谱、在轨卫星数和各国监管，都有日期：AST SpaceMobile 的目标是 2027 年年中约 45 颗卫星在轨，2026 年第三季度收入 4,230 万美元（<a href="https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_1.htm" target="_blank" rel="noopener">AST 8-K</a>）。网络层已经由大公司分完：Amazon 在 2026 年 4 月 14 日同意以约 115.7 亿美元收购 Globalstar（<a href="https://9to5mac.com/2026/04/14/amazon-buying-globalstar-apple-satellite-services-to-use-amazon-leo/" target="_blank" rel="noopener">9to5Mac</a>）。应用层有没有机会，本次研究没有找到任何数据。</p>
+  <h3 id="s5-4">医疗设备和药物周边</h3>
+  <p>医疗市场的外部限制常常是医保覆盖，按支付方定的台阶放宽，外部环境保护的是药厂和器械厂。连续血糖监测仪满足四项条件已有十几年，壁垒保护的是 Dexcom 和 Abbott。美国 Medicare 在 2026 年 12 月 3 日提议覆盖不用胰岛素的 2 型糖尿病患者，范围比两家公司希望的窄（<a href="https://www.medtechdive.com/news/abbott-dexcom-face-narrower-than-expected-medicare-coverage-expansion/876360/" target="_blank" rel="noopener">MedTech Dive，2026-12</a>）。</p>
+  <p>阿尔茨海默病新药的限制是诊断和输注能力。礼来的 Kisunla 在 2026 年第三季度销售 1.93 亿美元，一年前是 7,000 万美元（<a href="https://investor.lilly.com/node/55201/html" target="_blank" rel="noopener">礼来 2026 年第三季度财报</a>）。血液检测正在替代 PET 扫描，注射正在替代输注，两者都在放宽限制。</p>
+  <p>GLP-1 减重药的周边市场在前三项条件上最强。KFF 在 2025 年 11 月的调查显示，12% 的美国成年人正在使用 GLP-1 药物（<a href="https://www.kff.org/public-opinion/kff-health-tracking-poll-prescription-drug-costs-views-on-trump-administration-actions-and-glp-1-use/" target="_blank" rel="noopener">KFF</a>）。限制也在局部倒退：为肥胖症覆盖 GLP-1 的 Medicaid 州从 2025 年 10 月的 16 个降到 2026 年 1 月的 13 个（<a href="https://www.kff.org/medicaid/issue-brief/medicaid-coverage-of-and-spending-on-glp-1s/" target="_blank" rel="noopener">KFF</a>）。分销的利润在回到药厂：远程医疗公司 Hims &amp; Hers 在 2026 年第三季度收入增长 49% 到 8.904 亿美元，毛利率却从 74% 降到 57%，净亏损 3,300 万美元（<a href="https://www.fiercehealthcare.com/finance/hims-hers-reports-8904m-q3-revenue-tightens-2026-outlook" target="_blank" rel="noopener">Fierce Healthcare</a>）。</p>
+  <p>多癌种早筛血检在 2026 年 9 月 23 日获得 FDA 专家组 7 比 2 的支持（<a href="https://grail.com/press-releases/fda-advisory-committee-votes-in-favor-of-approval-of-grails-galleri-multi-cancer-early-detection-test/" target="_blank" rel="noopener">Grail</a>）。Medicare 最早从 2028 年还是 2029 年开始覆盖，来源冲突。</p>
+  <h3 id="s5-5">智能眼镜和健康可穿戴</h3>
+  <p>智能眼镜的装机量在按年增长，增长归 Meta。Omdia 统计 2025 年 AI 眼镜出货 870 万副，增长 322%，Meta 占 85.2%（<a href="https://heytalaya.com/2026/10/smart-glasses-market-2026/" target="_blank" rel="noopener">Talaya 转述 Omdia，2026-10</a>）。IDC 统计 2026 年第二季度头显和眼镜出货同比增长 35.3%，第一季度是 130.2%，Meta 占 68.7%（<a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/" target="_blank" rel="noopener">IDC，2026-09-16</a>）。本次研究没有发现开放的眼镜应用市场。</p>
+  <p>健康可穿戴是新平台里最接近文章描述的一个，赢家是“设备加订阅”的公司。智能戒指公司 Oura 的上市文件显示，截至 2026 年 6 月 30 日的九个月收入 12.1 亿美元，增长 74%，付费会员 500 万（<a href="https://the5krunner.com/2026/09/04/oura-ipo-s1-revenue/" target="_blank" rel="noopener">the5krunner，2026-09-04</a>），另有来源写 600 万。设备公司在收回应用层：Dexcom 在 2026 年给自己的消费级血糖仪 Stelo 加上了饮食记录和分析功能（<a href="https://investors.dexcom.com/news/news-details/2026/Stelo-Adds-Enhanced-Smart-Meal-Logging-Features-as-Dexcom-Continues-to-Transform-Personal-Glucose-Management/default.aspx" target="_blank" rel="noopener">Dexcom</a>）。</p>
+  <h3 id="s5-6">东亚的老龄护理</h3>
+  <p>中国长期护理保险的日程最完整。2026 年 3 月 25 日的中央文件提出，到 2028 年底建成覆盖全民的统一制度（<a href="https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260326/4b11be81f33b4b5988749f1b13620b67.html" target="_blank" rel="noopener">上海市政府转新华社，2026-03-26</a>）。试点自 2016 年起覆盖 49 个城市，基金累计支出超过 1,000 亿元（<a href="https://ningbo.chinadaily.com.cn/2026-01/09/c_1154008.htm" target="_blank" rel="noopener">China Daily，2026-01-09</a>）。中国约有 3,500 万失能老人（<a href="https://www.chinadaily.com.cn/a/202603/26/WS69c4a38ca310d6866eb40031.html" target="_blank" rel="noopener">China Daily，2026-03-26</a>）。四项条件都满足，但这是本地保险公司和服务机构的市场，外部小团队很难进入。</p>
+  <p>日本的介护保险是一个已经走完的案例。2025 财年支出约 12.2 万亿日元，每年增长 2% 到 3%（<a href="https://www.nippon.com/en/japan-data/h02918/" target="_blank" rel="noopener">Nippon.com</a>）；不同口径还有 11.9 万亿和 14.3 万亿日元两种数字。资金不再是限制，护理人力才是：2026 财年护理人员缺口约 25 万人（<a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2025/12/14/japan-looks-to-india-for-caregivers-as-domestic-labour-crunch-deepens" target="_blank" rel="noopener">The Star 转共同社，2025-12-14</a>）。</p>
+  <h3 id="s5-7">新兴市场的支付和光伏</h3>
+  <p>印度、巴西这类公共支付网络已经接近饱和，增长归最大的应用。印度 UPI 在 2026 年 11 月处理了 247.2 亿笔交易，同比增长约 21%，PhonePe 约占 45%（<a href="https://inc42.com/?p=582846" target="_blank" rel="noopener">Inc42，2026-12-01</a>；<a href="https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says" target="_blank" rel="noopener">The Star 转路透，2026-11-25</a>）。建在支付网络之上的第二层更符合框架。印度的账户聚合器让用户授权贷款方读取自己的金融数据，2026 财年促成约 3.82 万亿卢比贷款，占零售和小微企业贷款金额的 8.4%（<a href="https://ianslive.in/indias-account-aggregator-ecosystem-drives-rs-382-lakh-crore-loans-in-fy26--20260827133606" target="_blank" rel="noopener">IANS，2026-08-27</a>）。这一层需要印度牌照。</p>
+  <p>亚洲跨境即时支付互联的进度按外交日程走，会延期。国际清算银行发起的 Nexus 项目在 2026 年 2 月 9 日任命了技术运营方，上线目标从 2026 年推到 2027 年（<a href="https://www.nasdaq.com/press-release/nexus-global-payments-appoints-technical-operator-2026-02-09" target="_blank" rel="noopener">Nexus Global Payments 经 Nasdaq</a>）。印尼的二维码支付 QRIS 从 2022 年到 2026 年 7 月共处理入境跨境交易 2,100 万笔（<a href="https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2819126.aspx" target="_blank" rel="noopener">印尼央行，2026-09-22</a>），另一个来源写 1,780 万笔。</p>
+  <p>分布式光伏是实物市场里最强的案例，但本次研究没有找到靠纯软件胜出的公司。据 Ember 统计，中国对非洲的光伏组件出口在截至 2026 年 6 月的 12 个月达到 23 GW，增长 53%（<a href="https://ember-energy.org/latest-insights/the-take-off-in-african-solar-that-official-statistics-cant-yet-see/" target="_blank" rel="noopener">Ember，2026-08</a>）。巴基斯坦已部署约 51 GW（<a href="https://www.pv-magazine.com/2026/05/19/pakistans-operational-pv-capacity-estimated-a-51-gw/" target="_blank" rel="noopener">pv magazine，2026-05-19</a>）。钱流向中国制造商、本地分销商和有资产负债表的分期付款公司。</p>
+  <h3 id="s5-8">服务出海的中国企业</h3>
+  <p>中国企业在海外设立真实实体的数量在 2025 年跳升。2025 年，中国企业在新加坡承诺的固定资产投资是 29 亿新元，是 2024 年的 8 倍以上，份额从 2.5% 升到 20.6%（<a href="https://www.caixinglobal.com/2026-02-10/chinas-fixed-asset-investment-in-singapore-jumps-more-than-eightfold-102413373.html" target="_blank" rel="noopener">Caixin Global，2026-02-10</a>）。这些企业需要懂中文、懂两套会计和法律体系的服务。外部环境构成真实的壁垒。</p>
+  <p>支付这一层已经由持牌机构占住。跨境收款公司 XTransfer 的招股书显示，2025 年收入 2.48 亿美元，支付额 605 亿美元，毛利率 92%（<a href="https://news.qq.com/rain/a/20260426A03GR700" target="_blank" rel="noopener">腾讯新闻转述招股书，2026-04-26</a>）。非支付的服务层看起来还开放，但这个判断的依据只是没有看到领先者，不是需求的证明。放宽的速度取决于关税和政治，是跳跃式的。</p>
+  <p>出海短剧是一个反例。2026 年上半年海外应用内收入约 12.7 亿美元，部分平台的广告支出占收入的 70% 到 90%，80% 到 90% 的项目收不回成本（<a href="https://m.huxiu.com/article/4895398.html" target="_blank" rel="noopener">虎嗅，2026-10-05</a>）。</p>
+  <p>东南亚企业的 AI 使用还处在早期。东南亚有 2.43 亿生成式 AI 用户，但人均用量约为美国的 10%（<a href="https://technode.global/2026/10/21/southeast-asia-digital-economy-can-reach-368b-gmv-in-2026-ai-usage-to-surge/" target="_blank" rel="noopener">TechNode Global 转述 e-Conomy SEA，2026-10-21</a>）。限制是收入水平、数据中心、本地语言的模型质量和支付习惯，放宽速度主要由模型公司决定。</p>
+  <h2 id="s6">没有通过的市场</h2>
+  <h3 id="s6-1">四个常被看好的候选</h3>
+  <p>智能体替人购物和付款的需求还没有出现。机器流量很大：Cloudflare 在 2026 年 9 月 30 日称，非人类流量首次超过一半，智能体的日请求量一年增长超过 17 倍（<a href="https://blog.cloudflare.com/agentic-web/" target="_blank" rel="noopener">Cloudflare</a>）。成交很少：Quantum Metric 的 2026 年网购周样本里，AI 购物智能体在约 185 万次会话中下了 3,195 单，转化率约 0.17%；同样数量的会话里，由 AI 推荐过来的真人下了 55,694 单（<a href="https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/" target="_blank" rel="noopener">CMSWire，2026-11-28</a>）。区块链分析公司 TRM Labs 估算，链上可以归到智能体名下的支付每月只有 5,000 到 11,000 美元（<a href="https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain" target="_blank" rel="noopener">TRM Labs，2026-09-09</a>）。OpenAI 在 2026 年 3 月放弃了 ChatGPT 内的独立结账功能，购买按钮的点击率低于 1%（<a href="https://techcrunch.com/2026/03/24/openais-plans-to-make-chatgpt-more-like-amazon-arent-going-so-well" target="_blank" rel="noopener">TechCrunch，2026-03-24</a>）。</p>
+  <p>这个市场还缺少“外部环境构成壁垒”这一条。Stripe、Visa、Mastercard、Google、OpenAI、Coinbase 和 Cloudflare 都在需求出现之前发布了智能体支付协议。汽车和流媒体的历史里，大公司忽视了小市场；这一次，大公司提前占好了位置。Dealroom 统计到 112 家智能体支付创业公司，2026 年截至 10 月 19 日一共只融到 1.15 亿美元（<a href="https://dealroom.co/charts/startup-stack-ai-spending" target="_blank" rel="noopener">Dealroom，2026-10-19</a>）。</p>
+  <p>本地运行的 AI 在 2026 年到 2027 年不满足第三项条件，因为限制在收紧。数据中心抢购内存，内存涨价，电脑出货下滑：IDC 的初步统计显示，2026 年第三季度全球电脑出货下降 20.1%，降到 6,270 万台（<a href="https://idc.com/resource-center/press-releases/idc-pc-tracker-3q26" target="_blank" rel="noopener">IDC，2026-10-08</a>）。TrendForce 在 2026 年 11 月 27 日预计，内存合约价在 2027 年下半年走平，2028 年第一季度才开始下降（<a href="https://trendforce.com/presscenter/news/20261127-13327.html" target="_blank" rel="noopener">TrendForce</a>）。本次研究没有找到一家披露了可观收入的本地优先 AI 软件公司。</p>
+  <p>AI 病历记录在医生问诊时自动听录并生成病历。这个市场的关键是接入医院的电子病历系统，而这个系统由 Epic 和 Microsoft 控制。Menlo 的医疗报告称，Microsoft 的 Dragon Copilot 和 Epic 自己的产品拿走了 2026 年新增支出的 68%，而 2025 年创业公司还占这个 6 亿美元市场的 67%（<a href="https://www.healthcaredive.com/news/health-ai-spend-doubles-as-providers-invest-in-clinical-copilots-front-off/874752/" target="_blank" rel="noopener">Healthcare Dive</a>）。头部创业公司 Abridge 在 2026 年 4 月融资时估值 53 亿美元，与 2025 年 6 月持平（<a href="https://sacra.com/c/abridge/" target="_blank" rel="noopener">Sacra</a>）。</p>
+  <p>医疗 AI 里真正小而受限的是能拿到医保付费的临床软件。FDA 授权的 AI 医疗设备超过 1,600 个（<a href="https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">FDA</a>），截至 2026 年 1 月只有 3 个拿到了永久的医保付费代码（<a href="https://www.statnews.com/2026/07/16/cms-to-revamp-payments-for-clinical-software-ai/" target="_blank" rel="noopener">STAT，2026-07-16</a>）。Medicare 为医疗软件新设的临时付费政策在 2027 年 1 月 1 日生效（<a href="https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/" target="_blank" rel="noopener">Reed Smith</a>）。</p>
+  <p>AI 助手里的应用商店没有给开发者带来收入。OpenAI 的 GPT 商店有 300 多万个 GPT，没有给开发者分成，据报道在 2026 年 12 月 11 日下线（<a href="https://www.llms.blog/posts/nobody-got-paid-what-the-gpt-store-chatgpt-apps-and-claude-marketplace-actually-built" target="_blank" rel="noopener">llms.blog，2026-11-23</a>），这一条未经 OpenAI 确认。限制由平台的推荐和支付规则决定，不由外部因素决定。</p>
+  <h3 id="s6-2">六种落选方式</h3>
+  <div class="tbl"><table class="w3">
+    <thead><tr><th scope="col">落选方式</th><th scope="col">案例</th><th scope="col">证据</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">太早，产品还不能用</th><td>人形机器人、电动垂直起降飞行器、小型模块化核反应堆、基因疗法、车辆向电网送电</td><td>截至 2026 年 12 月 1 日没有一款电动垂直起降飞行器拿到 FAA 型号合格证（<a href="https://www.ainonline.com/aviation-news/futureflight/2026-12-01/year-evtols-2026-brought-real-routes-no-fares" target="_blank" rel="noopener">AIN</a>）；国际机器人联合会称 2025 年售出约 7,000 台人形机器人，多数是原型或试点（<a href="https://www.euronews.com/2026/09/29/five-million-robots-now-work-in-factories-as-humanoid-hype-faces-reality-check" target="_blank" rel="noopener">Euronews，2026-09-29</a>）；镰状细胞基因疗法 Casgevy 在 2025 年只给 64 名患者输注（<a href="https://www.biospace.com/drug-development/sickle-cell-gene-therapies-casgevy-and-lyfgenia-still-lacking-traction-2-years-in" target="_blank" rel="noopener">BioSpace</a>）；加州 PG&amp;E 的车网互动试点 1,000 个名额只接入 51 户（<a href="https://gcn.com/california-utility-bidirectional-charging-pilot-enrollment/22309/" target="_blank" rel="noopener">GCN</a>）</td></tr>
+      <tr><th scope="row">已经成熟，增长很贵</th><td>通用 AI 聊天、编程 AI（对新进入者）、大律所 AI 助手、美国体育博彩、中国外卖、东南亚电商</td><td>据《华尔街日报》报道，OpenAI 年化收入在 11 月底约 500 亿美元，连续两个月持平（<a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">TechCrunch，2026-12-04</a>）；美团预告 2025 年净亏损最高 243 亿元（<a href="https://www.caixinglobal.com/2026-02-14/meituan-warns-of-loss-as-high-as-35-billion-amid-subsidy-war-102414811.html" target="_blank" rel="noopener">Caixin，2026-02-14</a>）；Shopee、Lazada 和 TikTok Shop 合占东南亚电商平台成交额的 98.8%（<a href="https://technode.global/2026/04/14/southeast-asias-ecommerce-market-up-22-8-percent-year-on-year-to-157-6b-in-2025-momentum-works/" target="_blank" rel="noopener">TechNode Global，2026-04-14</a>）</td></tr>
+      <tr><th scope="row">限制倒退或归零</th><td>巴西网上博彩、泰国大麻、欧盟可持续报告、百度萝卜快跑、爱尔兰无人机配送、美国家用电池、廉价智能手机、细胞培养肉</td><td>巴西在 2026 年 9 月 25 日用临时措施禁止固定赔率投注，约 90 家机构各付的 3,000 万雷亚尔牌照费不退（<a href="https://igamingbusiness.com/legal-compliance/regulation/president-lula-bans-betting-companies-brazil/" target="_blank" rel="noopener">iGaming Business，2026-09-25</a>）；欧盟把可持续报告的适用范围缩到 1,000 名员工以上且营业额 4.5 亿欧元以上的公司（<a href="https://www.cliffordchance.com/insights/resources/blogs/business-and-human-rights-insights/2026/02/omnibus-i-the-european-union-concludes-csddd-and-csrd-reforms.html" target="_blank" rel="noopener">Clifford Chance</a>）；新加坡把 90% 以上上市公司的气候报告推迟（<a href="https://www.eco-business.com/news/singapores-climate-reporting-delay-is-fuel-for-the-sustainability-deprioritisation-fire-in-asia-say-experts/" target="_blank" rel="noopener">Eco-Business</a>）；美国住宅储能在 2026 年第二季度同比下降 27%，原因是税收抵免到期（<a href="https://www.seia.org/research-resources/solar-industry-research-data" target="_blank" rel="noopener">SEIA</a>）；GSMA 称内存价格在 2025 年第三季度到 2026 年第一季度涨了一倍以上，20 到 30 美元的智能手机已经买不到（<a href="https://www.gsma.com/newsroom/press-release/gsma-warns-of-emerging-global-ai-divide-as-three-billion-people-remain-offline-and-smartphone-component-costs-soar/" target="_blank" rel="noopener">GSMA，2026-09-15</a>）</td></tr>
+      <tr><th scope="row">放宽太快，变成抢地盘</th><td>美国预测市场、泰国大麻、Telegram 小程序、防务科技风投</td><td>Kalshi 的月度名义成交量从 2026 年 5 月的 168 亿美元升到 10 月的 981.5 亿美元（<a href="https://explodingtopics.com/blog/kalshi-polymarket" target="_blank" rel="noopener">Exploding Topics，2026-11-03</a>），另一来源写 43.9 亿美元，口径冲突；DraftKings 在 2026 财年为预测业务投入 6.5 亿到 7 亿美元，收入“不重大”（<a href="https://cdcgaming.com/draftkings-revenue-reaches-1-3-billion-in-third-quarter/" target="_blank" rel="noopener">CDC Gaming，2026-11-05</a>）；泰国在 2025 年 6 月 25 日改回处方制前，开出了 11,200 多家大麻店（<a href="https://en.wikipedia.org/wiki/Cannabis_in_Thailand" target="_blank" rel="noopener">Wikipedia</a>）；新防务公司只拿到五角大楼合同金额的 2.4%，同期风投却有 674 亿美元（<a href="https://www.investing.com/news/stock-market-news/analysisus-defense-tech-boom-heads-for-shakeout-as-startups-fight-for-pentagon-dollars-5071682" target="_blank" rel="noopener">Investing.com 转路透，2026-12-07</a>）</td></tr>
+      <tr><th scope="row">限制放开了，需求没来</th><td>非处方助听器、VR 头显、印度开放电商网络 ONDC、llms.txt、AI 电脑</td><td>美国在 2022 年允许不经处方购买助听器，需要助听器的人里使用率仍是 39%（<a href="https://www.thieme-connect.de/products/ejournals/abstract/10.1055/s-0045-1812034?lang=en" target="_blank" rel="noopener">Seminars in Hearing，2025</a>）；Meta Quest 出货在 2025 年下降 42.3%（<a href="https://www.theregister.com/2026/01/02/apple_vision_pro_meta_quest_sales_drop/" target="_blank" rel="noopener">The Register，2026-01-02</a>）；给 AI 读的 llms.txt 文件 12 个月增加到 8.8 倍，97% 在 2026 年 5 月一次请求都没收到（<a href="https://ppc.land/llms-txt-adoption-rises-8-8x-but-97-of-files-get-zero-ai-requests/" target="_blank" rel="noopener">PPC Land</a>）；IDC 称 AI 还不是用户买电脑的理由（<a href="https://www.theregister.com/2025/07/28/copilot_pc_sales_grow_slowly/" target="_blank" rel="noopener">The Register，2025-07-28</a>）</td></tr>
+      <tr><th scope="row">平台或大公司拿走价值</th><td>AI 病历记录、GPT 商店、Alexa 技能、智能眼镜、印度电动两轮车、云计算、微信小程序</td><td>Alexa 有 9 万多个技能和 1 亿多台设备，没有形成开发者收入（<a href="https://en.wikipedia.org/wiki/Amazon_Alexa" target="_blank" rel="noopener">Wikipedia</a>）；印度电动两轮车 2026 年上半年登记量增长 53.3%，TVS、Bajaj、Hero 和 Ather 拿走 95.6% 的增量，Ola 的份额从 18.6% 降到 6.8%（<a href="https://www.outlookbusiness.com/story/news/tvs-bajaj-hero-and-ather-power-ev-boom-ola-electric-loses-more-ground" target="_blank" rel="noopener">Outlook Business</a>）；微信在 2026 年 6 月规定，不接入微信 AI 的小程序不能被它调用（<a href="https://global.chinadaily.com.cn/a/202606/10/WS6a28c5c8a310d6866eb4d680.html" target="_blank" rel="noopener">China Daily，2026-06-10</a>）；Meta 在 2025 年 12 月收购 AI 录音设备公司 Limitless 后停售了它的产品（<a href="https://www.therundown.ai/tools/rewind" target="_blank" rel="noopener">The Rundown</a>）</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="s7">跨市场的规律</h2>
+  <p>下面的规律是本文从上述案例归纳出来的判断，来源没有直接给出这些结论。</p>
+  <p>赢家常常把轻量的记录软件卖给实物资产的运营方。软件记录一项由法规或安全要求强制的工作，收入随资产数量增长。车队管理软件 Samsara 在截至 2026 年 10 月 31 日的季度，年度经常性收入是 22.63 亿美元，增长 30%（<a href="https://www.sec.gov/Archives/edgar/data/1642896/000162828026077098/samsaraepr-q32027.htm" target="_blank" rel="noopener">美国证监会文件</a>）。建筑管理软件 Procore 的 2026 年收入指引增长约 17.8%（<a href="https://www.sec.gov/Archives/edgar/data/0001611052/000161105226000002/pcor-q326x8xkxexx991.htm" target="_blank" rel="noopener">美国证监会文件</a>）。自己承担重资产的一方，例如货运代理 Flexport，就拿不到软件的利润率。</p>
+  <p>在平台上，开发者能长期赚钱的前提是开发者拥有客户和收费关系。Shopify 在 2026 年 4 月 28 日称，上一年付给应用开发者超过 13 亿美元（<a href="https://weekonelabs.com/blog/shopify-app-revenue-benchmarks-2026" target="_blank" rel="noopener">Week One Labs</a>）。Alexa 技能和 GPT 商店是反面：平台控制推荐和收费，开发者没有收入。AI 助手里的目录只能当作获客渠道，收费要自己做。</p>
+  <p>带市场准入要求的法规会按期生效，要各国转化的指令和针对小企业的期限常常推迟。欧盟通用数据保护条例 GDPR、CRA 的报告义务、数字产品护照注册库、中国的 AI 内容标识办法都按期生效；NIS2 和欧盟可持续报告没有。美国萨班斯法案的内控审计要求对小公司延期三次，在 2010 年 9 月 15 日永久豁免（<a href="https://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act" target="_blank" rel="noopener">Wikipedia</a>）。面向中小企业的日期，应当按推迟 1 到 3 年估算，也要考虑被取消。这个规律来自本次研究的手工计数，样本小。</p>
+  <p>法规期限只有在义务年年重复时，才能养出一家公司。隐私合规公司 OneTrust 在 2016 年成立，GDPR 在 2018 年 5 月 25 日适用（<a href="https://en.wikipedia.org/wiki/OneTrust" target="_blank" rel="noopener">Wikipedia</a>）。千年虫这类一次性日期只养出服务公司，日期过后市场就消失。赢家大多在法规适用前 1 到 2 年成立。</p>
+  <p>消费者快速、显眼的涌入，常常出现在政策反转之前。巴西网上博彩、泰国大麻、各国对预测市场 Polymarket 的封禁，都跟在一轮快速增长之后。外部限制按小而平淡的台阶放宽时，小公司最安全；每一步都很大、很公开时，每一步都会变成一场烧钱竞赛。</p>
+  <p>补贴和医保覆盖是政治决定，随时可以撤走。欧洲热泵、美国家用电池、印尼电动摩托和美国 Medicaid 的 GLP-1 覆盖，都在激励撤走后下降。印尼的电动摩托约占两轮车销量的 1%，补贴停止后，2025 年初销量下降 40%（<a href="https://www.thejakartapost.com/business/2025/06/16/electric-motorcycle-sales-drop-40-amid-subsidy-uncertainty.html" target="_blank" rel="noopener">The Jakarta Post</a>）。靠实物建设或设备更新推动的放宽最稳，例如光纤入户、电动车保有量。</p>
+  <p>取消法律限制不会自动带来需求。非处方助听器的真正限制是羞耻感、验配和分销渠道。判断一个小市场值不值得进入，要看它小的原因是不是一个有名字、正在放宽的具体限制。</p>
+  <p>在 AI 领域，最紧的限制是能把 AI 接进企业流程的人。两家最大的实验室都在收购咨询公司、和私募基金合资，没有只卖接口。投资机构 Activant 列出的障碍是合规、数据存放位置、功能深度、流程不达标和人手不足（<a href="https://www.activantcapital.com/research/forward-deployed-lock-in" target="_blank" rel="noopener">Activant，2026-06-16</a>）。</p>
+  <p>外部环境保护谁，取决于这个环境归谁。在医疗领域，它常常保护药厂或两三家器械公司。小团队胜出的案例里，限制往往是大公司不愿服务的合规或信任问题。XTransfer 和 Airwallex 就是靠服务被银行拒绝的跨境中小企业起家，按交易收费，门槛是同时懂两套体系。</p>
+  <h2 id="s8">YC 的投资方向对照</h2>
+  <p>Y Combinator（YC）是美国最大的创业孵化器，每年分四批投资早期公司，每批约 150 到 230 家。它投什么、公开征集什么，反映硅谷早期资本往哪里挤。本节把 YC 的投资方向和本文的检验结果放在一起看。</p>
+  <h3 id="s8-1">数据和口径</h3>
+  <p>数据来自 YC 公开的公司目录，采集日是 2026 年 10 月 25 日，包含 2024 年到 2026 年的 11 个批次，共 2,004 家公司（<a href="https://www.ycombinator.com/companies" target="_blank" rel="noopener">YC 公司目录</a>）。2026 年秋季批次在采集时还在陆续公开。归类按每家公司的一句话介绍和标签做关键词匹配，再人工剔除明显误判，数量只能看趋势。</p>
+  <p>YC 另有一份创业征集（Requests for Startups），列出它想投的方向。2026 年 10 月底公布的 Winter 2027 征集有 11 条（<a href="https://www.ycombinator.com/rfs" target="_blank" rel="noopener">YC 创业征集</a>）。目录记录已经投了谁，征集记录想投什么，两者不能直接比较。</p>
+  <h3 id="s8-2">拥挤的方向</h3>
+  <p>最拥挤的是给 AI 智能体用的基础设施。一句话介绍把智能体当作客户的公司，2024 年有 5 家，2025 年有 22 家，2026 年有 29 家。产品覆盖沙盒、浏览器、身份、权限、支付、电话号码和托管云。仅 2026 年秋季一个批次，Maritime 做智能体的托管云（<a href="https://www.ycombinator.com/companies/maritime" target="_blank" rel="noopener">YC 公司页</a>），Orgo 做给智能体用的电脑（<a href="https://www.ycombinator.com/companies/orgo" target="_blank" rel="noopener">YC 公司页</a>），Terse 做智能体的持久状态（<a href="https://www.ycombinator.com/companies/terse" target="_blank" rel="noopener">YC 公司页</a>）。这一层没有外部限制挡住新进入者，和本文对“以智能体为用户的软件”整体不通过的判断一致。</p>
+  <p>AI 会计和审计也在变挤。2025 年到 2026 年，有 6 家 YC 公司直接自称会计或审计事务所。Rational 自称第一家零员工会计事务所（<a href="https://www.ycombinator.com/companies/rational" target="_blank" rel="noopener">YC 公司页</a>），Billow AI Labs 和 Last Accounting Company 也在 2026 年夏季批次（<a href="https://www.ycombinator.com/companies/billow-ai-labs" target="_blank" rel="noopener">YC 公司页</a>；<a href="https://www.ycombinator.com/companies/last-accounting-company" target="_blank" rel="noopener">YC 公司页</a>）。它们面向美国客户，卖的是替代人工的劳动，生意不靠法规期限。</p>
+  <p>机器人、无人机和航天相关的公司从 2024 年的 21 家增至 2026 年的 48 家。这类公司需要大量资本，不在小型软件团队的范围内。</p>
+  <h3 id="s8-3">YC 几乎没有投的方向</h3>
+  <p>本文通过检验的第一类市场是法规期限软件，YC 在这里几乎空白。2,004 家公司里，一句话介绍提到电子发票的是 0 家，提到后量子密码的是 0 家。和产品准入法规沾边的只有做关税合规的 Tarifflo（<a href="https://www.ycombinator.com/companies/tarifflo-inc" target="_blank" rel="noopener">YC 公司页</a>）。面向欧洲的软件只有 Munito AI，它为欧洲客户提供私有的开源模型推理（<a href="https://www.ycombinator.com/companies/munito-ai" target="_blank" rel="noopener">YC 公司页</a>）。</p>
+  <p>一个可能的原因是地理。美国没有全国性的电子发票强制令，本文日历里的期限大多在欧盟和亚洲。这是本文的推断。按这个推断，新加坡的小团队做这些市场，较少碰到拿了 YC 投资的美国对手。</p>
+  <p>一句话介绍提到中国、中文或亚洲的 YC 公司是 0 家。中英跨语言阅读、中文付费社群、服务出海中国企业，这三个方向 YC 都没有投。YC 的语言类公司集中在实时语音翻译和学外语。</p>
+  <h3 id="s8-4">和本文结论一致的方向</h3>
+  <p>YC 投了几家帮用户把个人上下文带进任何 AI 应用的公司。Epicenter（2025 年夏季批次）把 ChatGPT 的记忆做成开放、可携带的格式（<a href="https://www.ycombinator.com/companies/epicenter" target="_blank" rel="noopener">YC 公司页</a>）。Egoist Machines（2026 年夏季批次）让个人上下文在各个 AI 应用之间迁移（<a href="https://www.ycombinator.com/companies/egoist-machines" target="_blank" rel="noopener">YC 公司页</a>）。Oki（2025 年冬季批次）称自己是数字生活的记忆电脑（<a href="https://www.ycombinator.com/companies/oki" target="_blank" rel="noopener">YC 公司页</a>），Mem0（2024 年夏季批次）做智能体的记忆层（<a href="https://www.ycombinator.com/companies/mem0" target="_blank" rel="noopener">YC 公司页</a>）。</p>
+  <p>这些公司搬运上下文，自己没有内容。阅读库、笔记和付费社群的存档，正是这类上下文的来源。这支持本文给 Slax Reader 和知识星球的第一排序：做内容的来源，接入这些产品，不和它们竞争。这是本文的推断，YC 目录没有给出这些公司的用户数。</p>
+  <p>Winter 2027 的 11 条创业征集里，有 6 条点名了一个外部限制：资格证书、政府采购、物理隔离网络的安全认证、2027 年开始的 Medicaid 资格复核、大型变压器三年的交货周期、发射成本（<a href="https://www.ycombinator.com/rfs" target="_blank" rel="noopener">YC 创业征集</a>）。这和本文四项条件里的“外部限制”是同一个思路。另有一条要求写作更好的大模型，属于产品能力问题，不符合这个框架。</p>
+  <p>征集里的“AI for City Hall”针对建设审批，和本文通过检验的住房审批软件一致。YC 已投的 Permitify 做建筑图纸审查（<a href="https://www.ycombinator.com/companies/permitify" target="_blank" rel="noopener">YC 公司页</a>），Tire Swing 做保障房的合规（<a href="https://www.ycombinator.com/companies/tire-swing" target="_blank" rel="noopener">YC 公司页</a>）。这些买家都在美国，对新加坡团队较难。</p>
+  <p>征集里的“AI for the Air-Gapped Economy”和“Own Your Intelligence”指向同一群买家：受监管、不能把数据发给公共 AI 接口的机构。2026 年 YC 在这里只投了约 3 家，包括 RunAnywhere（<a href="https://www.ycombinator.com/companies/runanywhere" target="_blank" rel="noopener">YC 公司页</a>）和支持 30 多种语言、可本地部署的语音模型 KugelAudio（<a href="https://www.ycombinator.com/companies/kugelaudio" target="_blank" rel="noopener">YC 公司页</a>）。这群买家的限制是安全认证和本地算力，开源模型变强会放宽它。按 Menlo Ventures 的统计，开源模型占企业大模型支出的 4%，却占调用量的 19%（<a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/" target="_blank" rel="noopener">Menlo Ventures，2026-11-03</a>）。</p>
+  <h2 id="s9">对 Slax Reader 和知识星球的含义</h2>
+  <h3 id="s9-1">两款产品的起点</h3>
+  <p>本节评估两款在运营的产品，假设开发它们的团队不到 20 人。Slax Reader 是一款稍后读和 RSS 阅读器，团队在新加坡。它有免费版和每月 5.99 美元的 Pro 版，代码开源，可以自己部署（<a href="https://slax.com/reader" target="_blank" rel="noopener">slax.com/reader</a>），并发布了供智能体调用的命令行工具（<a href="https://hackernews-dynamic.seasondane.workers.dev/news/48204032" target="_blank" rel="noopener">Hacker News</a>）。</p>
+  <p>知识星球是中文付费社群平台，总部在深圳。它的首页写明服务 90 万以上创作者和上千万用户。个人星球每期收入 10 万元以内抽成 20%，超过部分抽成 10%；iPhone 上用星球币付款的订单还要再扣 Apple 的 27%，合计 47%（<a href="https://www.zsxq.com/" target="_blank" rel="noopener">zsxq.com</a>）。海外同类平台的抽成更低：Substack 是 10%，Skool 是 2.9% 到 10%（<a href="https://softailed.com/blog/skool-review" target="_blank" rel="noopener">Softailed，2026</a>）。知识星球能维持更高的抽成，原因是中国市场的外部环境：微信支付、实名制、内容审核和国内应用商店。这是本文的判断。</p>
+  <h3 id="s9-2">排序</h3>
+  <p>下表是本文的排序判断，没有任何来源给出这些方向的市场规模。</p>
+  <div class="tbl"><table class="w5">
+    <thead><tr><th scope="col">排名</th><th scope="col">方向</th><th scope="col">理由</th><th scope="col">主要风险</th><th scope="col">会改变排名的证据</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>把阅读库和付费社群内容开放给用户自己的智能体，由现有订阅收费</td><td>产品已经能用；限制是每天使用智能体的人数，由模型公司出钱推高；绕开了智能体购物的全部限制；产品方拥有用户和收费关系；本次研究没有发现任何付费社群平台向智能体开放社群存档</td><td>阅读器这一侧已经是标配，Readwise 同时提供 MCP 服务和命令行工具；没有证据显示用户愿意为此多付钱；模型公司在自己做记忆和个人上下文；智能体读取外部内容时可能被其中藏的指令劫持，这个问题没有完美解法；微信的 AI 规则可能拿走入口</td><td>Readwise MCP 的使用量或付费数据；每天使用智能体客户端的人数；社群创作者是否愿意开放存档</td></tr>
+      <tr><th scope="row">2</th><td>中英跨语言阅读，带阅读库、同步和智能体接口</td><td>网页翻译插件沉浸式翻译的用户数从 2025 年 2 月的 1,000 万升到 2026 年 9 月的 3,000 万“激活用户”，这个指标没有定义（<a href="https://immersivetranslate.com/blog/30-million-users/" target="_blank" rel="noopener">沉浸式翻译，2026-09-28</a>）；非英语用户占 ChatGPT 活跃用户一半以上（<a href="https://openai.com/index/how-chatgpt-adoption-has-expanded" target="_blank" rel="noopener">OpenAI，2026-06-30</a>）；同时懂中英两种读者的团队有单语团队没有的优势</td><td>浏览器自带翻译和模型公司把纯翻译的价格压向零，付费点必须在翻译之外；中国的 AI 内容标识规则给面向国内用户的 AI 摘要和翻译增加固定合规成本</td><td>沉浸式翻译的收入或付费用户数；中文读者为英文内容付费的数据</td></tr>
+      <tr><th scope="row">3</th><td>为出海的中国企业提供支付以外的知识和合规服务，可以用付费社群承载</td><td>限制是在海外设立真实实体的中国企业数量；门槛是中文、会计习惯、两套法律体系和信任关系；按企业或订阅收费</td><td>“开放”的依据只是没有看到领先者；放宽速度取决于关税和政治，是跳跃式的；代办市场拥挤、拼价格；中国管辖风险同时作用于客户和团队</td><td>在新加坡和东盟设立实体的中国企业数量的官方数据；非支付服务层的收入数据</td></tr>
+      <tr><th scope="row">4</th><td>应用商店支付规则放宽后留下的收入</td><td>适用于每个已有订阅产品；美国自 2025 年 4 月起，引导用户到外部网页购买不再付 Apple 佣金，欧盟和日本的外链费率约 15% 到 21%（<a href="https://www.neonpay.com/blog/apple-app-store-alternative-payment-fees-what-developers-pay-in-2026" target="_blank" rel="noopener">Neon，2026</a>）；不用开发新产品</td><td>Apple 在 2026 年 9 月 14 日请求美国最高法院撤销裁决；中国没有放开；费率数字来自支付服务商的博客</td><td>Apple 和 Google 政策页的核对；最高法院是否受理</td></tr>
+      <tr><th scope="row">5</th><td>东南亚和中文企业的 AI 工作流，借新加坡的中小企业补贴</td><td>东南亚人均 AI 用量约为美国的 10%；新加坡 2026 年预算对每年最高 5 万新元的 AI 支出给 400% 税收扣除，适用于 2027 和 2028 课税年度（<a href="https://www.cnbc.com/2026/02/12/singapore-2026-budget-ai-measures-ai-support-workers-companies.html" target="_blank" rel="noopener">CNBC，2026-02-12</a>）；新加坡计划三年内帮助 1 万家企业用上 AI</td><td>消费级阅读产品不算中小企业生产力工具，企业知识或合规工具才可能拿到补贴；付费意愿低；补贴的供应商资格要求没有核对；这门生意需要实施人力，与小团队规模冲突</td><td>新加坡生产力补贴的供应商资格和审批周期；东南亚企业订阅软件支出数据</td></tr>
+      <tr><th scope="row">6</th><td>法规期限工具：新加坡电子发票，或面向亚洲对欧出口商的 CRA 自助工具</td><td>电子发票是新加坡最符合框架的市场，2028 年到 2031 年每年 4 月接入一批已知企业；CRA 和数字产品护照覆盖欧盟以外的卖家，分散的买家适合自助工具</td><td>离阅读和社群产品很远；政府在 2031 年 3 月前提供免费方案；新加坡市场上限约 15 万家企业；小企业的期限会推迟；接入认证的要求和成本没有研究</td><td>电子发票网络接入点的认证成本；CRA 工具厂商的融资和收入数据</td></tr>
+    </tbody>
+  </table></div>
+  <p>几个方向排在表外。稳定币需要牌照：新加坡主要支付机构牌照的最低基础资本是 25 万新元（<a href="https://www.mas.gov.sg/regulation/payments/major-payment-institution-licence" target="_blank" rel="noopener">MAS</a>），约 300 份数字代币支付申请只批出 37 家（<a href="https://achivx.org/regulation/singapore/" target="_blank" rel="noopener">achivx 转述新加坡国会答复</a>）。智能体支付的通用设施由 Cloudflare 免费提供、由 Stripe 和 Visa 捆绑销售，成交量接近零。依赖本地 AI 的功能在 2028 年前要面对收紧的硬件条件。预测市场在新加坡不能用，新加坡在 2025 年 1 月屏蔽了 Polymarket（<a href="https://www.theblock.co/news/ecosystems/2025-01-12-singapore-bans-polymarket-amid-national-crackdown-on-online-gambling-sites-334175" target="_blank" rel="noopener">The Block</a>）。鸿蒙系统在 2026 年第三季度占中国智能手机销量的 22%（<a href="https://www.androidauthority.com/android-global-sales-share-q3-2026-counterpoint-3740661/" target="_blank" rel="noopener">Android Authority 转述 Counterpoint</a>），对面向中国用户的产品是必须适配的成本，不是新市场。</p>
+  <h3 id="s9-3">中国管辖风险</h3>
+  <p>AI 智能体公司 Manus 把总部迁到新加坡并在当地重新注册，关闭了武汉和北京的办公室（<a href="https://www.legalbusinessonline.com/features/regulatory-state-origin" target="_blank" rel="noopener">Legal Business Online</a>）。随后，中国主管部门审查它以约 20 亿美元出售给 Meta 的交易是否违反技术出口和对外投资规则；两位联合创始人被限制出境，Asia Times 把日期记为 2026 年 3 月 25 日（<a href="https://www.cnbc.com/2026/03/27/meta-manus-china-review-singapore-washing-model-regulation-.html" target="_blank" rel="noopener">CNBC，2026-03-27</a>；<a href="https://asiatimes.com/2026/04/manacled-manus-the-limits-of-singapore-washing-for-china-ai/" target="_blank" rel="noopener">Asia Times，2026-04</a>）。Medianama 报道，国家发改委在 2026 年 4 月 27 日要求 Meta 撤销收购，按技术来源地主张管辖（<a href="https://www.medianama.com/2026/04/223-china-blocks-meta-manus-deal-asserts-origin-country-jurisdiction-what-this-means-for-india/" target="_blank" rel="noopener">Medianama，2026-04</a>）。另一家媒体的标题写“中国放行了交易，留下了人”，交易的最终结果尚未确认。</p>
+  <p>本文判断，这起案件的摩擦来自两点：技术是在中国开发的前沿 AI，买家是美国公司。公开保留国内业务、另设新加坡业务的公司，和 Manus 的情况不同，但此案说明中国规则会跟随创始人和技术跨境。同时懂两套体系是外人没有的优势，也会限制退出、限制把技术和数据移出中国、限制和美国公司的交易。路透社的分析称，西方政府仍把中国创始人的公司当作中国公司，顾问认为新加坡路线对小而低调的公司更有效（<a href="https://finance.yahoo.com/news/analysis-global-scrutiny-grows-chinese-023349485.html" target="_blank" rel="noopener">Yahoo Finance 转路透，2025-12-19</a>）。</p>
+  <p>另外两条法规有日期。新加坡律政部和知识产权局关于 AI 与知识产权的公众咨询在 2026 年 10 月 22 日结束，议题包括版权法第 244 条的计算数据分析例外是否适用于生成式 AI 和商业用途，结果还没有公布（<a href="https://www.mlaw.gov.sg/public-consultation-on-artificial-intelligence-and-singapore-s-intellectual-property-regime/" target="_blank" rel="noopener">新加坡律政部</a>）。阅读产品的版权风险集中在保存和再利用第三方文章，例如网页快照、AI 摘要和提供给智能体的存档。中国的 AI 生成内容标识办法自 2025 年 9 月 1 日施行，网信办在 2026 年 4 月处罚了多个平台（<a href="https://technode.com/2026/04/29/china-penalizes-ai-platforms-over-failure-to-label-ai-generated-content/" target="_blank" rel="noopener">TechNode，2026-04-29</a>）。</p>
+  <h3 id="s9-4">会改变排序的证据</h3>
+  <p>排名第一和第二的方向，缺的是同一类证据：用户是否为智能体接口和跨语言阅读多付钱。只要出现一家阅读或社群产品公布智能体接口的使用量或付费数据，排序就可以重新评估。排名第三的方向，取决于中国 2025 年到 2026 年的数据出境规则，本次研究没有覆盖。排名第六的方向，取决于电子发票网络接入点的认证成本。</p>
+  <p>第一名和第六名代表两种相反的取舍。第一名离现有产品最近，但没有法规日程替它放宽限制，速度取决于智能体的普及。第六名有清楚的日程，但离现有产品最远。等智能体接口的使用和付费数据出现后，才能在两者之间做决定。</p>
+  <h2 id="s10">2027 年到 2030 年的放宽日历</h2>
+  <p>“状态”一栏的含义：固定指已通过的法律或已签的合同；改过指日期至少推迟过一次；软指路线图或指示性日期；有风险指存在诉讼或待决程序；目标指公司或机构自己定的目标。</p>
+  <div class="tbl"><table class="w5">
+    <thead><tr><th scope="col">日期</th><th scope="col">地区</th><th scope="col">事件</th><th scope="col">状态</th><th scope="col">来源</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2027-01-01</th><td>美国</td><td>国家安全局 CNSA 2.0 适用于新的国家安全系统采购</td><td>固定</td><td><a href="https://thequantuminsider.com/2026/05/08/post-quantum-migration-timelines-government-industry-impact/" target="_blank" rel="noopener">The Quantum Insider</a></td></tr>
+      <tr><th scope="row">2027-01-01</th><td>美国</td><td>Medicare 医疗软件临时付费政策生效</td><td>固定，临时政策</td><td><a href="https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/" target="_blank" rel="noopener">Reed Smith</a></td></tr>
+      <tr><th scope="row">2027-01-01</th><td>美国</td><td>缉毒局远程医疗注册规则生效；联邦奖学金税收抵免开始</td><td>固定</td><td><a href="https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-state-telemedicine-registrations" target="_blank" rel="noopener">Federal Register</a>；<a href="https://www.irs.gov/government-entities/federal-state-local-governments/federal-scholarship-tax-credit-fstc-participating-states" target="_blank" rel="noopener">美国国税局</a></td></tr>
+      <tr><th scope="row">2027-01-01</th><td>美国加州、科罗拉多州</td><td>加州自动化决策义务和操作系统年龄信号法；科罗拉多州 AI 法</td><td>加州固定；科罗拉多有风险，正被起诉</td><td><a href="https://www.dlapiper.com/en/insights/publications/2026/05/colorado-pulls-back-on-ai-regulation" target="_blank" rel="noopener">DLA Piper</a>；<a href="https://www.privacyworld.blog/2026/11/app-store-age-verification-laws-your-questions-answered-updated/" target="_blank" rel="noopener">Privacy World</a></td></tr>
+      <tr><th scope="row">2027-01-18</th><td>美国</td><td>GENIUS 稳定币法案生效，货币监理署最终规则施行</td><td>固定</td><td><a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html" target="_blank" rel="noopener">OCC Bulletin 2026-50</a></td></tr>
+      <tr><th scope="row">2027 年 2 月初</th><td>美国</td><td>商品期货交易委员会的事件合约规则生效</td><td>有风险</td><td><a href="https://www.thelines.com/prediction-markets/industry-news/cftc-issues-final-rule-on-prediction-markets-as-democrats-circle/" target="_blank" rel="noopener">The Lines</a></td></tr>
+      <tr><th scope="row">2027-02-01</th><td>希腊</td><td>电子发票强制使用</td><td>固定</td><td><a href="https://www.vatupdate.com/2026/10/08/worldwide-upcoming-e-invoicing-mandates-implementations-and-changes-chronological-2-2-2-2-2/" target="_blank" rel="noopener">VATupdate</a></td></tr>
+      <tr><th scope="row">2027 年 2 月</th><td>欧盟</td><td>碳边境调节机制开始卖证书</td><td>固定</td><td><a href="https://www.hsfkramer.com/fr/notes/crt/2026-01/operationalisation-and-simplification-of-the-eu-cbam-starting-the-year-with-a-cbam" target="_blank" rel="noopener">HSF Kramer</a></td></tr>
+      <tr><th scope="row">2027-02-18</th><td>欧盟</td><td>电池护照强制执行</td><td>固定</td><td><a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en" target="_blank" rel="noopener">欧盟委员会</a></td></tr>
+      <tr><th scope="row">2027-03-04</th><td>巴西</td><td>国会须把博彩禁令转成法律，否则禁令失效</td><td>有风险</td><td><a href="https://www.nakedcapitalism.com/2026/11/brazils-total-ban-on-online-gambling-is-already-having-big-consequences-including-on-household-income-and-spending.html" target="_blank" rel="noopener">Naked Capitalism</a></td></tr>
+      <tr><th scope="row">2027 年 3 月</th><td>日本</td><td>可持续披露准则适用于市值 3 万亿日元以上的上市公司</td><td>固定</td><td><a href="https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-profiles/japan-ifrs-profile.pdf" target="_blank" rel="noopener">IFRS 日本概况</a></td></tr>
+      <tr><th scope="row">2027-04-06</th><td>英国</td><td>所得税数字化申报适用于年收入 3 万英镑以上</td><td>固定</td><td><a href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax" target="_blank" rel="noopener">gov.uk</a></td></tr>
+      <tr><th scope="row">2027-05-06</th><td>美国犹他州</td><td>应用商店年龄验证法</td><td>固定</td><td><a href="https://www.privacyworld.blog/2026/11/app-store-age-verification-laws-your-questions-answered-updated/" target="_blank" rel="noopener">Privacy World</a></td></tr>
+      <tr><th scope="row">2027-05-13</th><td>印度</td><td>个人数据保护法主要规则适用</td><td>固定</td><td><a href="https://iapp.org/news/a/with-rules-finalized-india-s-dpdpa-takes-force" target="_blank" rel="noopener">IAPP</a></td></tr>
+      <tr><th scope="row">2027 年年中</th><td>全球</td><td>AST SpaceMobile 约 45 颗卫星在轨</td><td>目标</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_1.htm" target="_blank" rel="noopener">AST 8-K</a></td></tr>
+      <tr><th scope="row">2027 年 7 月</th><td>美国</td><td>小额进口免税的法定废除生效</td><td>固定</td><td><a href="https://www.axios.com/2026/08/13/trump-de-minimis-tariff-court" target="_blank" rel="noopener">Axios，2026-08-13</a></td></tr>
+      <tr><th scope="row">2027-08-15</th><td>美国</td><td>缉毒局对现行远程医疗做法的过渡期结束</td><td>固定</td><td><a href="https://www.hklaw.com/en/insights/publications/2026/12/dea-finalizes-special-registration-for-telemedicine" target="_blank" rel="noopener">Holland &amp; Knight</a></td></tr>
+      <tr><th scope="row">2027-09-01</th><td>法国</td><td>电子发票下一阶段</td><td>固定</td><td><a href="https://sovos.com/taxapedia/?p=29" target="_blank" rel="noopener">Sovos</a></td></tr>
+      <tr><th scope="row">2027-09-30</th><td>欧盟</td><td>碳边境调节机制首次年度申报</td><td>固定</td><td><a href="https://www.hsfkramer.com/fr/notes/crt/2026-01/operationalisation-and-simplification-of-the-eu-cbam-starting-the-year-with-a-cbam" target="_blank" rel="noopener">HSF Kramer</a></td></tr>
+      <tr><th scope="row">2027-10-06</th><td>西班牙</td><td>电子发票适用于大企业，其他企业 2028-10-06</td><td>固定</td><td><a href="https://www.vatupdate.com/2026/10/08/worldwide-upcoming-e-invoicing-mandates-implementations-and-changes-chronological-2-2-2-2-2/" target="_blank" rel="noopener">VATupdate</a></td></tr>
+      <tr><th scope="row">2027-10-25</th><td>英国</td><td>加密资产和稳定币监管制度开始</td><td>固定</td><td><a href="https://www.mayerbrown.com/en/insights/publications/2026/11/uk-cryptoasset-regime-the-fca-authorisation-gateway-is-now-open" target="_blank" rel="noopener">Mayer Brown</a></td></tr>
+      <tr><th scope="row">2027-12-02</th><td>欧盟</td><td>AI 法案对高风险用途的义务</td><td>改过，原定 2026-08-02</td><td><a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement" target="_blank" rel="noopener">Gibson Dunn</a></td></tr>
+      <tr><th scope="row">2027-12-11</th><td>欧盟</td><td>网络韧性法案主要义务</td><td>固定</td><td><a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener">欧盟委员会</a></td></tr>
+      <tr><th scope="row">2027 年底前后</th><td>欧盟</td><td>受监管的私营服务须接受欧盟数字身份钱包</td><td>软</td><td><a href="https://www.biometricupdate.com/202609/eudi-wallet-deadline-nears-as-europes-rollout-picture-remains-uneven" target="_blank" rel="noopener">Biometric Update</a></td></tr>
+      <tr><th scope="row">2027-12-31</th><td>美国</td><td>Medicare 的 GLP-1 过渡安排结束</td><td>固定</td><td><a href="https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge" target="_blank" rel="noopener">CMS</a></td></tr>
+      <tr><th scope="row">2027 年内</th><td>亚洲</td><td>Nexus 跨境即时支付上线，至少连接三个国家</td><td>目标，已从 2026 年推迟</td><td><a href="https://www.nasdaq.com/press-release/nexus-global-payments-appoints-technical-operator-2026-02-09" target="_blank" rel="noopener">Nexus Global Payments 经 Nasdaq</a></td></tr>
+      <tr><th scope="row">2027 年内</th><td>法国</td><td>网络安全局停止认证非抗量子产品</td><td>固定，机构政策</td><td><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-compliance-mandate-convergence-2026071/" target="_blank" rel="noopener">云安全联盟</a></td></tr>
+      <tr><th scope="row">2027 年下半年</th><td>全球</td><td>内存合约价走平</td><td>预测</td><td><a href="https://trendforce.com/presscenter/news/20261127-13327.html" target="_blank" rel="noopener">TrendForce</a></td></tr>
+      <tr><th scope="row">2028-01-01</th><td>拉脱维亚</td><td>企业间电子发票</td><td>改过，原定 2026 年</td><td><a href="https://edicomgroup.com/blog/latvia-electronic-invoicing" target="_blank" rel="noopener">Edicom</a></td></tr>
+      <tr><th scope="row">2028 年第一季度</th><td>全球</td><td>内存合约价开始下降</td><td>预测</td><td><a href="https://trendforce.com/presscenter/news/20261127-13327.html" target="_blank" rel="noopener">TrendForce</a></td></tr>
+      <tr><th scope="row">2028-03-31</th><td>印度</td><td>电动两轮车购车补贴结束</td><td>固定</td><td><a href="https://www.autocarpro.in/news/govt-extends-pm-e-drive-subsidy-for-e2ws-till-fy28-increases-allocation-134036" target="_blank" rel="noopener">Autocar Professional</a></td></tr>
+      <tr><th scope="row">2028-04-01</th><td>新加坡</td><td>电子发票覆盖年营业额 20 万新元以下的企业</td><td>固定</td><td><a href="https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031" target="_blank" rel="noopener">IRAS</a></td></tr>
+      <tr><th scope="row">2028-07-01</th><td>欧盟</td><td>数字时代增值税改革：平台视同供应商</td><td>固定，成员国可推迟到 2030 年</td><td><a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" target="_blank" rel="noopener">欧盟委员会</a></td></tr>
+      <tr><th scope="row">2028-08-02</th><td>欧盟</td><td>AI 法案对医疗器械等受监管产品中 AI 的义务</td><td>改过，原定 2027-08-02</td><td><a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement" target="_blank" rel="noopener">Gibson Dunn</a></td></tr>
+      <tr><th scope="row">2028 财年</th><td>新加坡</td><td>气候披露适用于市值 10 亿新元以上的上市公司</td><td>改过</td><td><a href="https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-profiles/singapore-ifrs-profile.pdf" target="_blank" rel="noopener">IFRS 新加坡概况</a></td></tr>
+      <tr><th scope="row">2028 年底</th><td>中国</td><td>长期护理保险覆盖全民</td><td>目标</td><td><a href="https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260326/4b11be81f33b4b5988749f1b13620b67.html" target="_blank" rel="noopener">上海市政府转新华社</a></td></tr>
+      <tr><th scope="row">2029-04-01</th><td>新加坡</td><td>电子发票覆盖年营业额 100 万新元以下的企业</td><td>固定</td><td><a href="https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031" target="_blank" rel="noopener">IRAS</a></td></tr>
+      <tr><th scope="row">2029-07-26</th><td>欧盟</td><td>企业可持续尽职调查指令适用于 5,000 名员工以上的公司</td><td>改过</td><td><a href="https://www.cliffordchance.com/insights/resources/blogs/business-and-human-rights-insights/2026/02/omnibus-i-the-european-union-concludes-csddd-and-csrd-reforms.html" target="_blank" rel="noopener">Clifford Chance</a></td></tr>
+      <tr><th scope="row">2029 年内</th><td>欧盟</td><td>数字产品护照扩到纺织品、轮胎、铝和电子产品</td><td>软</td><td><a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en" target="_blank" rel="noopener">欧盟委员会</a></td></tr>
+      <tr><th scope="row">2030-04-01</th><td>新加坡</td><td>电子发票覆盖年营业额 400 万新元以下的企业；2031-04-01 覆盖全部</td><td>固定</td><td><a href="https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031" target="_blank" rel="noopener">IRAS</a></td></tr>
+      <tr><th scope="row">2030-07-01</th><td>欧盟</td><td>跨境企业间电子发票和数字报告</td><td>固定</td><td><a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" target="_blank" rel="noopener">欧盟委员会</a></td></tr>
+      <tr><th scope="row">2030 年底</th><td>欧盟</td><td>高风险关键基础设施完成后量子密码迁移</td><td>软</td><td><a href="https://thequantuminsider.com/2026/05/08/post-quantum-migration-timelines-government-industry-impact/" target="_blank" rel="noopener">The Quantum Insider</a></td></tr>
+      <tr><th scope="row">2030-12-31</th><td>美国</td><td>联邦高价值系统完成抗量子密钥交换</td><td>固定</td><td><a href="https://postquantum.com/post-quantum/us-federal-pqc-mandate-2026/" target="_blank" rel="noopener">postquantum.com</a></td></tr>
+      <tr><th scope="row">没有日期</th><td>美国、新加坡</td><td>联邦航空局超视距飞行规则定稿；新加坡稳定币发行牌照立法；Medicare 血糖仪扩围最终规则</td><td>待决</td><td><a href="https://sky.trade/articles/part-108-bvlos-final-rule-stuck" target="_blank" rel="noopener">Sky.trade</a>；<a href="https://www.mas.gov.sg/news/media-releases/2026/mas-consults-on-legislative-amendments-to-implement-stablecoin-regulatory-framework" target="_blank" rel="noopener">MAS</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>2027 年 12 月 2 日的欧盟 AI 法案义务和 12 月 11 日的网络韧性法案只隔九天。日历里有历史记录的条目，约一半已经推迟过一次。日历里没有中国的监管条目，本次研究没有核实到 2027 年到 2030 年带日期的中国法规节点。</p>
+  <h2 id="s11">局限</h2>
+  <h3 id="s11-1">证据等级</h3>
+  <p>本文的数字来自 2026 年 12 月 8 日的网页检索。约 230 个带来源的数字里，约 90 个只核对到搜索结果摘要，原始页面没有打开；约 65 个来自官方或公司原始页面；约 60 个来自主流或行业媒体；约 25 个来自博客、聚合网站或第三方估算。部分领域的检索在完成前就停止了，包括法规期限、合法化市场、新平台和新兴市场。</p>
+  <p>文中的记分和排序是本文的判断，来源没有给出这些结论。本次研究没有找到失败小团队的系统名单，结论很可能偏向活下来的公司。Hobart 引用的论文只读了摘要和三页简报，没有读全文。</p>
+  <h3 id="s11-2">来源冲突</h3>
+  <div class="tbl"><table class="w2">
+    <thead><tr><th scope="col">事项</th><th scope="col">冲突内容</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">原文日期</th><td>The Diff 页面写 2026-12-07；Slax Reader 中英对照版写 2026-12-08</td></tr>
+      <tr><th scope="row">Kalshi 成交量</th><td>2026 年 10 月名义成交 981.5 亿美元，另一来源写 43.9 亿美元，口径可能不同</td></tr>
+      <tr><th scope="row">OpenAI 收入</th><td>约 500 亿美元是扣除合作方分成后的净额，约 700 亿美元含云合作方的销售（<a href="https://www.implicator.ai/openai-puts-revenue-run-rate-near-50-billion-sets-70-billion-year-end-target/" target="_blank" rel="noopener">Implicator，2026-10-09</a>）；《华尔街日报》原文没有打开</td></tr>
+      <tr><th scope="row">欧盟 AI 法案修订</th><td>临时协议日期有 5 月 6 日和 5 月 7 日两种，通过日期有 6 月 29 日和 7 月 8 日两种</td></tr>
+      <tr><th scope="row">美国后量子密码行政令编号</th><td>14412 和 14409</td></tr>
+      <tr><th scope="row">OpenAI 部署公司规模</th><td>100 亿美元和 40 亿美元</td></tr>
+      <tr><th scope="row">人形机器人 2026 年上半年出货</th><td>19,100 台、22,000 台以上、约 25,000 台</td></tr>
+      <tr><th scope="row">美国住宅储能 2026 年第一季度</th><td>Wood Mackenzie 写增长 86%，SEIA 写下降 28%</td></tr>
+      <tr><th scope="row">美国 AI 使用率</th><td>Stanford 写 28.3%，Pew 和路透研究所写 49%，统计方法不同</td></tr>
+      <tr><th scope="row">Medicare 覆盖多癌种早筛的起始年</th><td>2028 年和 2029 年</td></tr>
+      <tr><th scope="row">Manus 交易的结果</th><td>“撤销”和“放行”两种报道</td></tr>
+      <tr><th scope="row">其他</th><td>ChatGPT 周活跃用户有 8 亿、9 亿以上和 12 亿三种说法，没有 OpenAI 原始来源；Airwallex 估值有 110 亿和约 120 亿美元两种；限制 AI 心理治疗的美国州有 6 个和 8 个两种计数</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="s11-3">没有覆盖的内容</h3>
+  <p>没有任何来源给出“智能体可读的个人阅读库”或“向智能体开放的付费社群存档”的市场规模。没有 Readwise、Matter、Instapaper、Feedly、Inoreader 或 Slax Reader 的用户数和收入，也没有知识星球的官方成交额或收入。Slax Reader 的公开定价页没有提到双语翻译和 RSS。</p>
+  <p>中国 2025 年到 2026 年的数据出境规则、新加坡 AI 与知识产权咨询的结果、美国对中国来源供应商的审查，本次都没有覆盖。医疗 AI 没有亚洲的可比数据。稳定币没有 2026 年的真实支付数字，也没有新加坡相关通道的企业支付数据。网络韧性法案、数字产品护照和碳边境调节机制的工具厂商，没有融资或收入数据。出海服务没有整体市场规模的可靠数字。</p>
+  <p>下一轮核对应先做这几件事：打开 The Diff 原文逐字核对引文；在 Federal Register 核对后量子密码行政令编号；打开《华尔街日报》原文确认 OpenAI 的收入口径；为排名第一和第二的方向找到智能体接口的使用和付费数据；查中国数据出境规则；查新加坡电子发票接入点的认证要求；确认 Manus 交易的最终结果。</p>
+  <h2 id="s12">方法与来源</h2>
+  <p>本文按 Hobart 文章的四项条件，把候选市场分成 14 个方向检索：以智能体为用户的软件、企业稳定币支付、受监管行业的 AI 和本地 AI、无人出租车与无人机和卫星、能源与健康、框架的历史检验、新加坡小团队的适配、法规期限、合法化市场、新平台、新兴市场与出海服务、老龄与健康、国防与工业和 AI 基础设施、技术普及率筛查。每个数字都在文中以链接标出来源和日期，链接文字是站名或机构名。另外用 YC 公开公司目录在 2026 年 10 月 25 日的 2,004 条记录，对照 YC 的投资方向。</p>
+  <p>下面按正文出现的顺序列出全部来源链接，共 193 条，重复的链接只列一次。</p>
+  <ol class="sources">
+    <li>The Diff，<a href="https://www.thediff.co/archive/the-gift-of-a-small-but-growing-addressable-market" target="_blank" rel="noopener">thediff.co</a></li>
+    <li>Slax Reader 中英对照版，<a href="https://r.slax.com/b/0d9d5b73-f715-4d3a-a82d-e949d6b034f0" target="_blank" rel="noopener">r.slax.com</a></li>
+    <li>NBER，<a href="https://www.nber.org/papers/w34194" target="_blank" rel="noopener">nber.org</a></li>
+    <li>芝加哥大学 BFI 研究简报，2025-10，<a href="https://bfi.uchicago.edu/wp-content/uploads/2025/10/Superstar-Firms-Through-the-Generations.pdf" target="_blank" rel="noopener">bfi.uchicago.edu</a></li>
+    <li>Pew，<a href="https://www.pewresearch.org/internet/fact-sheet/internet-broadband/" target="_blank" rel="noopener">pewresearch.org</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/History_of_YouTube" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/List_of_Tesla_superchargers" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/Tesla,_Inc." target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>Klepper 论文，<a href="https://ftp.zew.de/pub/zew-docs/entrepreneurship/klepper.pdf" target="_blank" rel="noopener">ftp.zew.de</a></li>
+    <li>美国联邦公路管理局，<a href="https://www.fhwa.dot.gov/ohim/1994/text/history.htm" target="_blank" rel="noopener">fhwa.dot.gov</a></li>
+    <li>MotorCities，<a href="https://www.motorcities.org/story-of-the-week/2015/from-past-to-present-american-service-stations" target="_blank" rel="noopener">motorcities.org</a></li>
+    <li>PBS NewsHour，2000-09-19，<a href="https://www.pbs.org/newshour/nation/media-july-dec00-pseudo_09-19" target="_blank" rel="noopener">pbs.org</a></li>
+    <li>Business Standard 转载，2019-06-30，<a href="https://business-standard.com/article/international/tiktok-s-videos-are-goofy-its-strategy-to-dominate-social-media-is-serious-119063000009_1.html" target="_blank" rel="noopener">business-standard.com</a></li>
+    <li>Golder 和 Tellis，<a href="https://gtellis.net/wp-content/uploads/2020/09/pioneering-advantage-marketing-logic-or-marketing-legend.pdf" target="_blank" rel="noopener">gtellis.net</a></li>
+    <li>Silicon Underground，<a href="https://dfarq.homeip.net/webvan-the-too-much-too-early-dotcom/" target="_blank" rel="noopener">dfarq.homeip.net</a></li>
+    <li>Business Insider，<a href="https://www.businessinsider.in/retail/news/temu-spent-so-much-on-meta-ads-that-staffers-joked-they-should-thank-the-company-with-a-hefty-gift-card-report-says/articleshow/108301886.cms" target="_blank" rel="noopener">businessinsider.in</a></li>
+    <li>ieudora 转述 Synergy，2026-11-19，<a href="https://ieudora.com/2026/11/19/cloud-market-share-2026/" target="_blank" rel="noopener">ieudora.com</a></li>
+    <li>wearemainstreet 转述 Barron&#x27;s，2026-11-29，<a href="https://wearemainstreet.org/world/2026/11/29/ai-labs-embed-engineers-enterprise-revenue" target="_blank" rel="noopener">wearemainstreet.org</a></li>
+    <li>Forbes，2026-05-28，<a href="https://www.forbes.com/sites/janakirammsv/2026/05/28/ai-giants-bet-billions-on-the-most-expensive-job-in-enterprise/" target="_blank" rel="noopener">forbes.com</a></li>
+    <li>IRAS，2026，<a href="https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031" target="_blank" rel="noopener">iras.gov.sg</a></li>
+    <li>VATupdate，<a href="https://www.vatupdate.com/2026/10/08/worldwide-upcoming-e-invoicing-mandates-implementations-and-changes-chronological-2-2-2-2-2/" target="_blank" rel="noopener">vatupdate.com</a></li>
+    <li>Sovos，<a href="https://sovos.com/taxapedia/?p=29" target="_blank" rel="noopener">sovos.com</a></li>
+    <li>KPMG，<a href="https://kpmg.com/us/en/taxnewsflash/news/2026/09/malaysia-e-invoicing-threshold-increased-rm3-million-effective-september-1-2026.html" target="_blank" rel="noopener">kpmg.com</a></li>
+    <li>Edicom，<a href="https://edicomgroup.com/blog/latvia-electronic-invoicing" target="_blank" rel="noopener">edicomgroup.com</a></li>
+    <li>postquantum.com，<a href="https://postquantum.com/post-quantum/us-federal-pqc-mandate-2026/" target="_blank" rel="noopener">postquantum.com</a></li>
+    <li>云安全联盟，<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-compliance-mandate-convergence-2026071/" target="_blank" rel="noopener">labs.cloudsecurityalliance.org</a></li>
+    <li>The Quantum Insider，2026-05-08，<a href="https://thequantuminsider.com/2026/05/08/post-quantum-migration-timelines-government-industry-impact/" target="_blank" rel="noopener">thequantuminsider.com</a></li>
+    <li>New Market Pitch，<a href="https://newmarketpitch.com/blogs/news/post-quantum-cryptography-list-deals" target="_blank" rel="noopener">newmarketpitch.com</a></li>
+    <li>Quantum Computing Report，<a href="https://quantumcomputingreport.com/singapores-pqcee-raises-3-9m-seed-round-to-accelerate-global-crypto-agility-deployment/amp/" target="_blank" rel="noopener">quantumcomputingreport.com</a></li>
+    <li>欧盟委员会，<a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+    <li>欧盟委员会，<a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en" target="_blank" rel="noopener">single-market-economy.ec.europa.eu</a></li>
+    <li>欧盟委员会，<a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu</a></li>
+    <li>HSF Kramer，<a href="https://www.hsfkramer.com/fr/notes/crt/2026-01/operationalisation-and-simplification-of-the-eu-cbam-starting-the-year-with-a-cbam" target="_blank" rel="noopener">hsfkramer.com</a></li>
+    <li>欧盟委员会，<a href="https://digital-strategy.ec.europa.eu/en/policies/nis-transposition" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+    <li>Wood Mackenzie，2026，<a href="https://www.woodmac.com/press-releases/virtual-power-plant-capacity-expands-25.9-year-over-year-to-reach-47.2-gw-according-to-wood-mackenzie" target="_blank" rel="noopener">woodmac.com</a></li>
+    <li>Mercatus，<a href="https://www.mercatus.org/research/policy-briefs/windows-opportunity" target="_blank" rel="noopener">mercatus.org</a></li>
+    <li>PermitFlow，<a href="https://www.permitflow.com/blog/permitflow-series-b" target="_blank" rel="noopener">permitflow.com</a></li>
+    <li>MPA Mag，<a href="https://www.mpamag.com/uk/news/general/england-housing-starts-surge-despite-approvals-slump/591154" target="_blank" rel="noopener">mpamag.com</a></li>
+    <li>Nippon.com，2026-01-30，<a href="https://www.nippon.com/en/news/yjj2026013001015" target="_blank" rel="noopener">nippon.com</a></li>
+    <li>EdChoice，<a href="https://www.edchoice.org/funding-expands-access-grows-and-new-battles-emerge-in-2026/" target="_blank" rel="noopener">edchoice.org</a></li>
+    <li>美国国税局，<a href="https://www.irs.gov/government-entities/federal-state-local-governments/federal-scholarship-tax-credit-fstc-participating-states" target="_blank" rel="noopener">irs.gov</a></li>
+    <li>Federal Register，<a href="https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-state-telemedicine-registrations" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li>Holland &amp; Knight，<a href="https://www.hklaw.com/en/insights/publications/2026/12/dea-finalizes-special-registration-for-telemedicine" target="_blank" rel="noopener">hklaw.com</a></li>
+    <li>Fortune，2026-03-04，<a href="https://fortune.com/2026/03/04/openai-codex-growth-enterprise-ai-agents/" target="_blank" rel="noopener">fortune.com</a></li>
+    <li>Axios，2026-06-02，<a href="https://axios.com/2026/06/02/openai-codex-knowledge-workers" target="_blank" rel="noopener">axios.com</a></li>
+    <li>Readwise 文档，<a href="https://docs.readwise.io/tools/mcp" target="_blank" rel="noopener">docs.readwise.io</a></li>
+    <li>Menlo Ventures，2026-11-03，<a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/" target="_blank" rel="noopener">menlovc.com</a></li>
+    <li>美国人口普查局，2026-05-26，<a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">census.gov</a></li>
+    <li>Ramp，2026-10，<a href="https://ramp.com/data/ai-index" target="_blank" rel="noopener">ramp.com</a></li>
+    <li>McKinsey，<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">mckinsey.com</a></li>
+    <li>PYMNTS，2026-05-05，<a href="https://www.pymnts.com/artificial-intelligence-2/2026/adoption-was-ais-problem-now-its-a-business-model/" target="_blank" rel="noopener">pymnts.com</a></li>
+    <li>Activant，2026-06-16，<a href="https://www.activantcapital.com/research/forward-deployed-lock-in" target="_blank" rel="noopener">activantcapital.com</a></li>
+    <li>McKinsey，2026-02-18，<a href="https://www.mckinsey.com/industries/financial-services/our-insights/stablecoins-in-payments-what-the-raw-transaction-numbers-miss" target="_blank" rel="noopener">mckinsey.com</a></li>
+    <li>Allium，<a href="https://www.allium.so/reports/stablecoins-cross-border-payments-2026" target="_blank" rel="noopener">allium.so</a></li>
+    <li>香港金管局，<a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/" target="_blank" rel="noopener">hkma.gov.hk</a></li>
+    <li>OCC Bulletin 2026-50，<a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html" target="_blank" rel="noopener">occ.gov</a></li>
+    <li>MAS，<a href="https://www.mas.gov.sg/news/media-releases/2026/mas-consults-on-legislative-amendments-to-implement-stablecoin-regulatory-framework" target="_blank" rel="noopener">mas.gov.sg</a></li>
+    <li>美国国会图书馆，2026-05-21，<a href="https://www.loc.gov/item/global-legal-monitor/2026-05-21/china-cryptocurrency-ban-extended-to-stablecoins-and-rwa-tokenization" target="_blank" rel="noopener">loc.gov</a></li>
+    <li>CNBC，<a href="https://www.cnbc.com/2026/03/17/mastercard-acquiring-stablecoin-startup-bvnk-in-crypto-bet.html" target="_blank" rel="noopener">cnbc.com</a></li>
+    <li>Stablecoin Insider，<a href="https://stablecoininsider.org/visa-stablecoin-settlement-20b-onchain-lending/" target="_blank" rel="noopener">stablecoininsider.org</a></li>
+    <li>TechCrunch，2026-03-27，<a href="https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li>CNBC，2026-10-28，<a href="https://www.cnbc.com/2026/10/28/as-waymo-expands-overseas-it-remains-a-niche-cash-burning-business.html" target="_blank" rel="noopener">cnbc.com</a></li>
+    <li>Physical AI Lab，<a href="https://physicalailab.io/en/baidu-q3-2026-results-apollo-go-rides-km-cities-revenue/" target="_blank" rel="noopener">physicalailab.io</a></li>
+    <li>Tech.eu，2026-04-30，<a href="https://tech.eu/2026/04/30/rocsys-launches-first-multi-bay-hands-free-robotaxi-charger-raises-13m-series-a-extension/" target="_blank" rel="noopener">tech.eu</a></li>
+    <li>TechCrunch，2026-06-26，<a href="https://techcrunch.com/2026/06/26/this-silicon-valley-startup-has-raised-10m-to-build-pitstops-to-clean-and-charge-robotaxis/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li>Sky.trade，<a href="https://sky.trade/articles/part-108-bvlos-final-rule-stuck" target="_blank" rel="noopener">sky.trade</a></li>
+    <li>CNBC，2026-08-19，<a href="https://www.cnbc.com/2026/08/19/amazon-plans-drone-expansion-as-top-exec-projects-1-million-deliveries.html" target="_blank" rel="noopener">cnbc.com</a></li>
+    <li>Aviation Week，<a href="https://aviationweek.com/aerospace/advanced-air-mobility/amazon-crash-focuses-attention-drone-delivery-expansion-plans" target="_blank" rel="noopener">aviationweek.com</a></li>
+    <li>RTE，2026-06-19，<a href="https://www.rte.ie/news/business/2026/0619/1579350-manna-drones-ireland/" target="_blank" rel="noopener">rte.ie</a></li>
+    <li>AST 8-K，<a href="https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_1.htm" target="_blank" rel="noopener">sec.gov</a></li>
+    <li>9to5Mac，<a href="https://9to5mac.com/2026/04/14/amazon-buying-globalstar-apple-satellite-services-to-use-amazon-leo/" target="_blank" rel="noopener">9to5mac.com</a></li>
+    <li>MedTech Dive，2026-12，<a href="https://www.medtechdive.com/news/abbott-dexcom-face-narrower-than-expected-medicare-coverage-expansion/876360/" target="_blank" rel="noopener">medtechdive.com</a></li>
+    <li>礼来 2026 年第三季度财报，<a href="https://investor.lilly.com/node/55201/html" target="_blank" rel="noopener">investor.lilly.com</a></li>
+    <li>KFF，<a href="https://www.kff.org/public-opinion/kff-health-tracking-poll-prescription-drug-costs-views-on-trump-administration-actions-and-glp-1-use/" target="_blank" rel="noopener">kff.org</a></li>
+    <li>KFF，<a href="https://www.kff.org/medicaid/issue-brief/medicaid-coverage-of-and-spending-on-glp-1s/" target="_blank" rel="noopener">kff.org</a></li>
+    <li>Fierce Healthcare，<a href="https://www.fiercehealthcare.com/finance/hims-hers-reports-8904m-q3-revenue-tightens-2026-outlook" target="_blank" rel="noopener">fiercehealthcare.com</a></li>
+    <li>Grail，<a href="https://grail.com/press-releases/fda-advisory-committee-votes-in-favor-of-approval-of-grails-galleri-multi-cancer-early-detection-test/" target="_blank" rel="noopener">grail.com</a></li>
+    <li>Talaya 转述 Omdia，2026-10，<a href="https://heytalaya.com/2026/10/smart-glasses-market-2026/" target="_blank" rel="noopener">heytalaya.com</a></li>
+    <li>IDC，2026-09-16，<a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/" target="_blank" rel="noopener">idc.com</a></li>
+    <li>the5krunner，2026-09-04，<a href="https://the5krunner.com/2026/09/04/oura-ipo-s1-revenue/" target="_blank" rel="noopener">the5krunner.com</a></li>
+    <li>Dexcom，<a href="https://investors.dexcom.com/news/news-details/2026/Stelo-Adds-Enhanced-Smart-Meal-Logging-Features-as-Dexcom-Continues-to-Transform-Personal-Glucose-Management/default.aspx" target="_blank" rel="noopener">investors.dexcom.com</a></li>
+    <li>上海市政府转新华社，2026-03-26，<a href="https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260326/4b11be81f33b4b5988749f1b13620b67.html" target="_blank" rel="noopener">english.shanghai.gov.cn</a></li>
+    <li>China Daily，2026-01-09，<a href="https://ningbo.chinadaily.com.cn/2026-01/09/c_1154008.htm" target="_blank" rel="noopener">ningbo.chinadaily.com.cn</a></li>
+    <li>China Daily，2026-03-26，<a href="https://www.chinadaily.com.cn/a/202603/26/WS69c4a38ca310d6866eb40031.html" target="_blank" rel="noopener">chinadaily.com.cn</a></li>
+    <li>Nippon.com，<a href="https://www.nippon.com/en/japan-data/h02918/" target="_blank" rel="noopener">nippon.com</a></li>
+    <li>The Star 转共同社，2025-12-14，<a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2025/12/14/japan-looks-to-india-for-caregivers-as-domestic-labour-crunch-deepens" target="_blank" rel="noopener">thestar.com.my</a></li>
+    <li>Inc42，2026-12-01，<a href="https://inc42.com/?p=582846" target="_blank" rel="noopener">inc42.com</a></li>
+    <li>The Star 转路透，2026-11-25，<a href="https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says" target="_blank" rel="noopener">thestar.com.my</a></li>
+    <li>IANS，2026-08-27，<a href="https://ianslive.in/indias-account-aggregator-ecosystem-drives-rs-382-lakh-crore-loans-in-fy26--20260827133606" target="_blank" rel="noopener">ianslive.in</a></li>
+    <li>Nexus Global Payments 经 Nasdaq，<a href="https://www.nasdaq.com/press-release/nexus-global-payments-appoints-technical-operator-2026-02-09" target="_blank" rel="noopener">nasdaq.com</a></li>
+    <li>印尼央行，2026-09-22，<a href="https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2819126.aspx" target="_blank" rel="noopener">bi.go.id</a></li>
+    <li>Ember，2026-08，<a href="https://ember-energy.org/latest-insights/the-take-off-in-african-solar-that-official-statistics-cant-yet-see/" target="_blank" rel="noopener">ember-energy.org</a></li>
+    <li>pv magazine，2026-05-19，<a href="https://www.pv-magazine.com/2026/05/19/pakistans-operational-pv-capacity-estimated-a-51-gw/" target="_blank" rel="noopener">pv-magazine.com</a></li>
+    <li>Caixin Global，2026-02-10，<a href="https://www.caixinglobal.com/2026-02-10/chinas-fixed-asset-investment-in-singapore-jumps-more-than-eightfold-102413373.html" target="_blank" rel="noopener">caixinglobal.com</a></li>
+    <li>腾讯新闻转述招股书，2026-04-26，<a href="https://news.qq.com/rain/a/20260426A03GR700" target="_blank" rel="noopener">news.qq.com</a></li>
+    <li>虎嗅，2026-10-05，<a href="https://m.huxiu.com/article/4895398.html" target="_blank" rel="noopener">m.huxiu.com</a></li>
+    <li>TechNode Global 转述 e-Conomy SEA，2026-10-21，<a href="https://technode.global/2026/10/21/southeast-asia-digital-economy-can-reach-368b-gmv-in-2026-ai-usage-to-surge/" target="_blank" rel="noopener">technode.global</a></li>
+    <li>Cloudflare，<a href="https://blog.cloudflare.com/agentic-web/" target="_blank" rel="noopener">blog.cloudflare.com</a></li>
+    <li>CMSWire，2026-11-28，<a href="https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/" target="_blank" rel="noopener">cmswire.com</a></li>
+    <li>TRM Labs，2026-09-09，<a href="https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain" target="_blank" rel="noopener">trmlabs.com</a></li>
+    <li>TechCrunch，2026-03-24，<a href="https://techcrunch.com/2026/03/24/openais-plans-to-make-chatgpt-more-like-amazon-arent-going-so-well" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li>Dealroom，2026-10-19，<a href="https://dealroom.co/charts/startup-stack-ai-spending" target="_blank" rel="noopener">dealroom.co</a></li>
+    <li>IDC，2026-10-08，<a href="https://idc.com/resource-center/press-releases/idc-pc-tracker-3q26" target="_blank" rel="noopener">idc.com</a></li>
+    <li>TrendForce，<a href="https://trendforce.com/presscenter/news/20261127-13327.html" target="_blank" rel="noopener">trendforce.com</a></li>
+    <li>Healthcare Dive，<a href="https://www.healthcaredive.com/news/health-ai-spend-doubles-as-providers-invest-in-clinical-copilots-front-off/874752/" target="_blank" rel="noopener">healthcaredive.com</a></li>
+    <li>Sacra，<a href="https://sacra.com/c/abridge/" target="_blank" rel="noopener">sacra.com</a></li>
+    <li>FDA，<a href="https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">fda.gov</a></li>
+    <li>STAT，2026-07-16，<a href="https://www.statnews.com/2026/07/16/cms-to-revamp-payments-for-clinical-software-ai/" target="_blank" rel="noopener">statnews.com</a></li>
+    <li>Reed Smith，<a href="https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/" target="_blank" rel="noopener">reedsmith.com</a></li>
+    <li>llms.blog，2026-11-23，<a href="https://www.llms.blog/posts/nobody-got-paid-what-the-gpt-store-chatgpt-apps-and-claude-marketplace-actually-built" target="_blank" rel="noopener">llms.blog</a></li>
+    <li>AIN，<a href="https://www.ainonline.com/aviation-news/futureflight/2026-12-01/year-evtols-2026-brought-real-routes-no-fares" target="_blank" rel="noopener">ainonline.com</a></li>
+    <li>Euronews，2026-09-29，<a href="https://www.euronews.com/2026/09/29/five-million-robots-now-work-in-factories-as-humanoid-hype-faces-reality-check" target="_blank" rel="noopener">euronews.com</a></li>
+    <li>BioSpace，<a href="https://www.biospace.com/drug-development/sickle-cell-gene-therapies-casgevy-and-lyfgenia-still-lacking-traction-2-years-in" target="_blank" rel="noopener">biospace.com</a></li>
+    <li>GCN，<a href="https://gcn.com/california-utility-bidirectional-charging-pilot-enrollment/22309/" target="_blank" rel="noopener">gcn.com</a></li>
+    <li>TechCrunch，2026-12-04，<a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li>Caixin，2026-02-14，<a href="https://www.caixinglobal.com/2026-02-14/meituan-warns-of-loss-as-high-as-35-billion-amid-subsidy-war-102414811.html" target="_blank" rel="noopener">caixinglobal.com</a></li>
+    <li>TechNode Global，2026-04-14，<a href="https://technode.global/2026/04/14/southeast-asias-ecommerce-market-up-22-8-percent-year-on-year-to-157-6b-in-2025-momentum-works/" target="_blank" rel="noopener">technode.global</a></li>
+    <li>iGaming Business，2026-09-25，<a href="https://igamingbusiness.com/legal-compliance/regulation/president-lula-bans-betting-companies-brazil/" target="_blank" rel="noopener">igamingbusiness.com</a></li>
+    <li>Clifford Chance，<a href="https://www.cliffordchance.com/insights/resources/blogs/business-and-human-rights-insights/2026/02/omnibus-i-the-european-union-concludes-csddd-and-csrd-reforms.html" target="_blank" rel="noopener">cliffordchance.com</a></li>
+    <li>Eco-Business，<a href="https://www.eco-business.com/news/singapores-climate-reporting-delay-is-fuel-for-the-sustainability-deprioritisation-fire-in-asia-say-experts/" target="_blank" rel="noopener">eco-business.com</a></li>
+    <li>SEIA，<a href="https://www.seia.org/research-resources/solar-industry-research-data" target="_blank" rel="noopener">seia.org</a></li>
+    <li>GSMA，2026-09-15，<a href="https://www.gsma.com/newsroom/press-release/gsma-warns-of-emerging-global-ai-divide-as-three-billion-people-remain-offline-and-smartphone-component-costs-soar/" target="_blank" rel="noopener">gsma.com</a></li>
+    <li>Exploding Topics，2026-11-03，<a href="https://explodingtopics.com/blog/kalshi-polymarket" target="_blank" rel="noopener">explodingtopics.com</a></li>
+    <li>CDC Gaming，2026-11-05，<a href="https://cdcgaming.com/draftkings-revenue-reaches-1-3-billion-in-third-quarter/" target="_blank" rel="noopener">cdcgaming.com</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/Cannabis_in_Thailand" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>Investing.com 转路透，2026-12-07，<a href="https://www.investing.com/news/stock-market-news/analysisus-defense-tech-boom-heads-for-shakeout-as-startups-fight-for-pentagon-dollars-5071682" target="_blank" rel="noopener">investing.com</a></li>
+    <li>Seminars in Hearing，2025，<a href="https://www.thieme-connect.de/products/ejournals/abstract/10.1055/s-0045-1812034?lang=en" target="_blank" rel="noopener">thieme-connect.de</a></li>
+    <li>The Register，2026-01-02，<a href="https://www.theregister.com/2026/01/02/apple_vision_pro_meta_quest_sales_drop/" target="_blank" rel="noopener">theregister.com</a></li>
+    <li>PPC Land，<a href="https://ppc.land/llms-txt-adoption-rises-8-8x-but-97-of-files-get-zero-ai-requests/" target="_blank" rel="noopener">ppc.land</a></li>
+    <li>The Register，2025-07-28，<a href="https://www.theregister.com/2025/07/28/copilot_pc_sales_grow_slowly/" target="_blank" rel="noopener">theregister.com</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/Amazon_Alexa" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>Outlook Business，<a href="https://www.outlookbusiness.com/story/news/tvs-bajaj-hero-and-ather-power-ev-boom-ola-electric-loses-more-ground" target="_blank" rel="noopener">outlookbusiness.com</a></li>
+    <li>China Daily，2026-06-10，<a href="https://global.chinadaily.com.cn/a/202606/10/WS6a28c5c8a310d6866eb4d680.html" target="_blank" rel="noopener">global.chinadaily.com.cn</a></li>
+    <li>The Rundown，<a href="https://www.therundown.ai/tools/rewind" target="_blank" rel="noopener">therundown.ai</a></li>
+    <li>美国证监会文件，<a href="https://www.sec.gov/Archives/edgar/data/1642896/000162828026077098/samsaraepr-q32027.htm" target="_blank" rel="noopener">sec.gov</a></li>
+    <li>美国证监会文件，<a href="https://www.sec.gov/Archives/edgar/data/0001611052/000161105226000002/pcor-q326x8xkxexx991.htm" target="_blank" rel="noopener">sec.gov</a></li>
+    <li>Week One Labs，<a href="https://weekonelabs.com/blog/shopify-app-revenue-benchmarks-2026" target="_blank" rel="noopener">weekonelabs.com</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>Wikipedia，<a href="https://en.wikipedia.org/wiki/OneTrust" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    <li>The Jakarta Post，<a href="https://www.thejakartapost.com/business/2025/06/16/electric-motorcycle-sales-drop-40-amid-subsidy-uncertainty.html" target="_blank" rel="noopener">thejakartapost.com</a></li>
+    <li>slax.com/reader，<a href="https://slax.com/reader" target="_blank" rel="noopener">slax.com</a></li>
+    <li>Hacker News，<a href="https://hackernews-dynamic.seasondane.workers.dev/news/48204032" target="_blank" rel="noopener">hackernews-dynamic.seasondane.workers.dev</a></li>
+    <li>zsxq.com，<a href="https://www.zsxq.com/" target="_blank" rel="noopener">zsxq.com</a></li>
+    <li>Softailed，2026，<a href="https://softailed.com/blog/skool-review" target="_blank" rel="noopener">softailed.com</a></li>
+    <li>沉浸式翻译，2026-09-28，<a href="https://immersivetranslate.com/blog/30-million-users/" target="_blank" rel="noopener">immersivetranslate.com</a></li>
+    <li>OpenAI，2026-06-30，<a href="https://openai.com/index/how-chatgpt-adoption-has-expanded" target="_blank" rel="noopener">openai.com</a></li>
+    <li>Neon，2026，<a href="https://www.neonpay.com/blog/apple-app-store-alternative-payment-fees-what-developers-pay-in-2026" target="_blank" rel="noopener">neonpay.com</a></li>
+    <li>CNBC，2026-02-12，<a href="https://www.cnbc.com/2026/02/12/singapore-2026-budget-ai-measures-ai-support-workers-companies.html" target="_blank" rel="noopener">cnbc.com</a></li>
+    <li>MAS，<a href="https://www.mas.gov.sg/regulation/payments/major-payment-institution-licence" target="_blank" rel="noopener">mas.gov.sg</a></li>
+    <li>achivx 转述新加坡国会答复，<a href="https://achivx.org/regulation/singapore/" target="_blank" rel="noopener">achivx.org</a></li>
+    <li>The Block，<a href="https://www.theblock.co/news/ecosystems/2025-01-12-singapore-bans-polymarket-amid-national-crackdown-on-online-gambling-sites-334175" target="_blank" rel="noopener">theblock.co</a></li>
+    <li>Android Authority 转述 Counterpoint，<a href="https://www.androidauthority.com/android-global-sales-share-q3-2026-counterpoint-3740661/" target="_blank" rel="noopener">androidauthority.com</a></li>
+    <li>Legal Business Online，<a href="https://www.legalbusinessonline.com/features/regulatory-state-origin" target="_blank" rel="noopener">legalbusinessonline.com</a></li>
+    <li>CNBC，2026-03-27，<a href="https://www.cnbc.com/2026/03/27/meta-manus-china-review-singapore-washing-model-regulation-.html" target="_blank" rel="noopener">cnbc.com</a></li>
+    <li>Asia Times，2026-04，<a href="https://asiatimes.com/2026/04/manacled-manus-the-limits-of-singapore-washing-for-china-ai/" target="_blank" rel="noopener">asiatimes.com</a></li>
+    <li>Medianama，2026-04，<a href="https://www.medianama.com/2026/04/223-china-blocks-meta-manus-deal-asserts-origin-country-jurisdiction-what-this-means-for-india/" target="_blank" rel="noopener">medianama.com</a></li>
+    <li>Yahoo Finance 转路透，2025-12-19，<a href="https://finance.yahoo.com/news/analysis-global-scrutiny-grows-chinese-023349485.html" target="_blank" rel="noopener">finance.yahoo.com</a></li>
+    <li>新加坡律政部，<a href="https://www.mlaw.gov.sg/public-consultation-on-artificial-intelligence-and-singapore-s-intellectual-property-regime/" target="_blank" rel="noopener">mlaw.gov.sg</a></li>
+    <li>TechNode，2026-04-29，<a href="https://technode.com/2026/04/29/china-penalizes-ai-platforms-over-failure-to-label-ai-generated-content/" target="_blank" rel="noopener">technode.com</a></li>
+    <li>DLA Piper，<a href="https://www.dlapiper.com/en/insights/publications/2026/05/colorado-pulls-back-on-ai-regulation" target="_blank" rel="noopener">dlapiper.com</a></li>
+    <li>Privacy World，<a href="https://www.privacyworld.blog/2026/11/app-store-age-verification-laws-your-questions-answered-updated/" target="_blank" rel="noopener">privacyworld.blog</a></li>
+    <li>The Lines，<a href="https://www.thelines.com/prediction-markets/industry-news/cftc-issues-final-rule-on-prediction-markets-as-democrats-circle/" target="_blank" rel="noopener">thelines.com</a></li>
+    <li>Naked Capitalism，<a href="https://www.nakedcapitalism.com/2026/11/brazils-total-ban-on-online-gambling-is-already-having-big-consequences-including-on-household-income-and-spending.html" target="_blank" rel="noopener">nakedcapitalism.com</a></li>
+    <li>IFRS 日本概况，<a href="https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-profiles/japan-ifrs-profile.pdf" target="_blank" rel="noopener">ifrs.org</a></li>
+    <li>gov.uk，<a href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>IAPP，<a href="https://iapp.org/news/a/with-rules-finalized-india-s-dpdpa-takes-force" target="_blank" rel="noopener">iapp.org</a></li>
+    <li>Axios，2026-08-13，<a href="https://www.axios.com/2026/08/13/trump-de-minimis-tariff-court" target="_blank" rel="noopener">axios.com</a></li>
+    <li>Mayer Brown，<a href="https://www.mayerbrown.com/en/insights/publications/2026/11/uk-cryptoasset-regime-the-fca-authorisation-gateway-is-now-open" target="_blank" rel="noopener">mayerbrown.com</a></li>
+    <li>Gibson Dunn，<a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement" target="_blank" rel="noopener">gibsondunn.com</a></li>
+    <li>Biometric Update，<a href="https://www.biometricupdate.com/202609/eudi-wallet-deadline-nears-as-europes-rollout-picture-remains-uneven" target="_blank" rel="noopener">biometricupdate.com</a></li>
+    <li>CMS，<a href="https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge" target="_blank" rel="noopener">cms.gov</a></li>
+    <li>Autocar Professional，<a href="https://www.autocarpro.in/news/govt-extends-pm-e-drive-subsidy-for-e2ws-till-fy28-increases-allocation-134036" target="_blank" rel="noopener">autocarpro.in</a></li>
+    <li>欧盟委员会，<a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu</a></li>
+    <li>IFRS 新加坡概况，<a href="https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-profiles/singapore-ifrs-profile.pdf" target="_blank" rel="noopener">ifrs.org</a></li>
+    <li>Implicator，2026-10-09，<a href="https://www.implicator.ai/openai-puts-revenue-run-rate-near-50-billion-sets-70-billion-year-end-target/" target="_blank" rel="noopener">implicator.ai</a></li>
+    <li>YC 公司目录，2026-10-25 采集，<a href="https://www.ycombinator.com/companies" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC Requests for Startups，Winter 2027，<a href="https://www.ycombinator.com/rfs" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，maritime，<a href="https://www.ycombinator.com/companies/maritime" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，orgo，<a href="https://www.ycombinator.com/companies/orgo" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，terse，<a href="https://www.ycombinator.com/companies/terse" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，rational，<a href="https://www.ycombinator.com/companies/rational" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，billow-ai-labs，<a href="https://www.ycombinator.com/companies/billow-ai-labs" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，last-accounting-company，<a href="https://www.ycombinator.com/companies/last-accounting-company" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，tarifflo-inc，<a href="https://www.ycombinator.com/companies/tarifflo-inc" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，munito-ai，<a href="https://www.ycombinator.com/companies/munito-ai" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，epicenter，<a href="https://www.ycombinator.com/companies/epicenter" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，egoist-machines，<a href="https://www.ycombinator.com/companies/egoist-machines" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，oki，<a href="https://www.ycombinator.com/companies/oki" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，mem0，<a href="https://www.ycombinator.com/companies/mem0" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，permitify，<a href="https://www.ycombinator.com/companies/permitify" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，tire-swing，<a href="https://www.ycombinator.com/companies/tire-swing" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，runanywhere，<a href="https://www.ycombinator.com/companies/runanywhere" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+    <li>YC 公司页，kugelaudio，<a href="https://www.ycombinator.com/companies/kugelaudio" target="_blank" rel="noopener">www.ycombinator.com</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>
