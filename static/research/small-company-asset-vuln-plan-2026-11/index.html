@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小公司资产库与漏洞跟踪方案</title>
+<meta name="description" content="给 10 到 50 人公司的轻量方案：用一个私有 Git 仓库记录软硬件和云资产，每天自动比对 CVE、KEV、EPSS 和恶意包公告，并列出遗留风险。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/small-company-asset-vuln-plan-2026-11/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+      <li><a href="#s1">一、方案总览</a>
+        <ul>
+          <li><a href="#s1-1">1.1 组成部分</a></li>
+          <li><a href="#s1-2">1.2 每天的任务</a></li>
+          <li><a href="#s1-3">1.3 为什么这样选</a></li>
+        </ul>
+      </li>
+      <li><a href="#s2">二、资产库</a>
+        <ul>
+          <li><a href="#s2-1">2.1 资产分类与采集方式</a></li>
+          <li><a href="#s2-2">2.2 仓库结构</a></li>
+          <li><a href="#s2-3">2.3 手填表的字段</a></li>
+          <li><a href="#s2-4">2.4 服务器和容器的采集</a></li>
+          <li><a href="#s2-5">2.5 云资源的采集</a></li>
+          <li><a href="#s2-6">2.6 增减怎么识别</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">三、漏洞跟踪</a>
+        <ul>
+          <li><a href="#s3-1">3.1 比对引擎和数据源</a></li>
+          <li><a href="#s3-2">3.2 告警规则</a></li>
+          <li><a href="#s3-3">3.3 误报和忽略</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">四、出事时怎么查</a>
+        <ul>
+          <li><a href="#s4-1">4.1 查询步骤</a></li>
+          <li><a href="#s4-2">4.2 演练目标</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">五、工具选型</a>
+        <ul>
+          <li><a href="#s5-1">5.1 选用的工具</a></li>
+          <li><a href="#s5-2">5.2 没选的工具</a></li>
+          <li><a href="#s5-3">5.3 什么时候升级</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">六、执行计划</a>
+        <ul>
+          <li><a href="#s6-1">6.1 第一阶段：服务器、容器、云和设备</a></li>
+          <li><a href="#s6-2">6.2 第二阶段：办公电脑</a></li>
+          <li><a href="#s6-3">6.3 工作量和机器</a></li>
+        </ul>
+      </li>
+      <li><a href="#s7">七、遗留风险</a></li>
+      <li><a href="#s8">八、待确认</a></li>
+      <li><a href="#s9">九、方法与来源</a></li>
+    </ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+  <header>
+    <h1>小公司资产库与漏洞跟踪方案</h1>
+    <p class="lede">给 10 到 50 人、分办公网、生产环境和云服务的公司。目标有两个：记录每台设备和每个容器装了什么软件、什么版本；每天把这份清单和新漏洞、威胁情报比对一次。</p>
+    <p class="meta">方案 · 2026-11-20 · 工具数据取自 GitHub API · 工作量为估算</p>
+  </header>
+
+  <section class="summary" aria-label="摘要">
+    <p>方案由一个私有 Git 仓库和一台小机器组成。小机器每天凌晨跑一次任务：收集各处的软件清单，用 Grype 和 OSV-Scanner 比对漏洞、KEV 和恶意包公告，只把新增的重要问题推到群里。</p>
+    <p>第一阶段覆盖服务器、容器、云和网络设备，不用装数据库，搭建约 4 到 6 人日。第二阶段用 Fleet 覆盖办公电脑，约 1 到 2 人日。之后每周约 30 到 60 分钟处理告警。</p>
+    <p>主要遗留风险有四项：网络设备只比对 KEV，云托管服务只查停止支持日期，开发电脑项目目录里的依赖不在清单里，配置错误和入侵痕迹不在范围内。</p>
+  </section>
+
+  <h2 id="s1">一、方案总览</h2>
+
+  <h3 id="s1-1">1.1 组成部分</h3>
+  <div class="tbl">
+    <table>
+      <caption>方案里的每个部件</caption>
+      <thead><tr><th scope="col">部件</th><th scope="col">作用</th><th scope="col">放在哪里</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">资产仓库</th><td>存全部清单、手填表、每日结果。Git 历史就是资产的变更记录。</td><td>私有 Git 仓库，只给 2 到 3 人权限</td></tr>
+        <tr><th scope="row">资产机</th><td>每天拉取清单、比对漏洞、推送告警、提交到仓库</td><td>生产网里一台 2 核 4GB 的小虚机</td></tr>
+        <tr><th scope="row">Syft</th><td>在每台服务器上生成软件清单（SBOM），包括主机和正在运行的容器镜像</td><td>每台服务器，一个可执行文件加一条定时任务</td></tr>
+        <tr><th scope="row">Grype</th><td>比对系统包和语言包的漏洞，结果带 KEV 和 EPSS</td><td>资产机</td></tr>
+        <tr><th scope="row">OSV-Scanner</th><td>补充比对语言依赖，重点是恶意包公告（MAL- 编号）</td><td>资产机</td></tr>
+        <tr><th scope="row">Steampipe 或云厂商命令行</th><td>导出云资源清单</td><td>资产机，用只读凭证</td></tr>
+        <tr><th scope="row">Fleet</th><td>第二阶段：采集办公电脑的应用、扩展、全局 npm 和 Python 包，并匹配漏洞</td><td>资产机上加一组容器</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s1-2">1.2 每天的任务</h3>
+  <ol>
+    <li>02:00，每台服务器用 Syft 扫描主机和运行中的镜像，结果写到本机 <code>/var/lib/asset/</code>。</li>
+    <li>03:00，资产机通过只读的 SSH 密钥把各服务器的清单拉回仓库。</li>
+    <li>资产机导出云资源，拉取代码仓库的锁文件，读取手填表。</li>
+    <li>更新 Grype 漏洞库，扫描全部清单；OSV-Scanner 扫描语言依赖和锁文件。</li>
+    <li>下载 CISA KEV 目录，和网络设备表按厂商、产品名匹配；查询 endoflife.date，检查系统和数据库版本是否已停止支持。</li>
+    <li>和昨天的结果比较，按告警规则推送新增问题，然后提交到仓库。</li>
+  </ol>
+
+  <h3 id="s1-3">1.3 为什么这样选</h3>
+  <p>资产不变时，漏洞库每天都在变。所以关键动作是“用新的漏洞数据重新比对旧清单”。Grype 可以离线扫描已经保存的 SBOM 文件，每天跑一次就能完成这件事，不需要一直在线的服务和数据库。</p>
+  <p>Dependency-Track 能做同样的事，还有界面和处理状态，代价是多一个服务和一个 PostgreSQL。50 人以内、一两个人处理漏洞的团队，用文件加群通知够用。两者都用 CycloneDX 格式，以后迁移只需要把同样的文件上传过去。</p>
+  <p>Git 仓库同时解决了“有增有减”和“出事回溯”。每天一次提交，<code>git log</code> 可以查到某个版本哪天出现在哪台机器上。</p>
+
+  <h2 id="s2">二、资产库</h2>
+
+  <h3 id="s2-1">2.1 资产分类与采集方式</h3>
+  <div class="tbl">
+    <table>
+      <caption>四类资产，自动采集优先</caption>
+      <thead><tr><th scope="col">类别</th><th scope="col">包含什么</th><th scope="col">采集方式</th><th scope="col">阶段</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">生产</th><td>服务器的系统包、语言包、运行中的容器镜像</td><td>Syft，每天自动</td><td><span class="pill good">第一阶段</span></td></tr>
+        <tr><th scope="row">云</th><td>账号、实例、公网 IP、负载均衡、托管数据库和缓存及其版本、对象存储桶、域名解析、证书、访问密钥</td><td>Steampipe 或云厂商命令行，每天自动</td><td><span class="pill good">第一阶段</span></td></tr>
+        <tr><th scope="row">网络设备和硬件</th><td>防火墙、VPN、路由器、交换机、NAS、打印机；型号和固件版本</td><td>手填 <code>hardware.csv</code>，固件升级时更新</td><td><span class="pill good">第一阶段</span></td></tr>
+        <tr><th scope="row">供应链</th><td>代码仓库的锁文件；SaaS（GitHub、npm、飞书、Google 等）及管理员</td><td>锁文件每天自动拉取；SaaS 手填 <code>saas.csv</code></td><td><span class="pill good">第一阶段</span></td></tr>
+        <tr><th scope="row">办公电脑</th><td>系统版本、应用、浏览器扩展、VS Code 扩展、全局 npm 包、Python 包</td><td>Fleet，每小时自动</td><td><span class="pill warn">第二阶段</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">2.2 仓库结构</h3>
+<pre><code>assets/
+  inventory/
+    servers.csv          # manual: one row per server
+    hardware.csv         # manual: network devices, NAS, laptops (ownership)
+    saas.csv             # manual: SaaS accounts and admins
+  sbom/
+    servers/web-01/host.cdx.json
+    servers/web-01/images/nginx_1.27.cdx.json
+  lockfiles/             # pulled from code repos every day
+  cloud/aliyun/ecs.json  # one file per resource type
+  laptops/               # phase 2: Fleet export
+  findings/
+    today.json
+    ignore.yaml          # accepted risks, each with reason and expiry
+  scripts/               # daily job, KEV match, EOL check, diff and notify
+</code></pre>
+
+  <h3 id="s2-3">2.3 手填表的字段</h3>
+  <p>手填表只记机器采集不到的信息：谁负责、是否暴露在公网、有多重要。字段尽量少，填不全的表没人维护。</p>
+  <div class="tbl">
+    <table>
+      <caption>三张手填表</caption>
+      <thead><tr><th scope="col">文件</th><th scope="col">字段</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>servers.csv</code></th><td>主机名、SSH 地址、环境（生产 / 测试 / 办公）、负责人、是否公网、重要程度（高 / 中 / 低）</td></tr>
+        <tr><th scope="row"><code>hardware.csv</code></th><td>编号、类型、厂商、产品、型号、固件版本、负责人或使用人、位置、是否公网、最后核对日期</td></tr>
+        <tr><th scope="row"><code>saas.csv</code></th><td>名称、用途、管理员、登录方式（SSO / 密码）、是否存放代码或客户数据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><code>hardware.csv</code> 里的“厂商”和“产品”按 CISA KEV 目录的写法填，例如 <code>Fortinet</code> 和 <code>FortiOS</code>。每天的 KEV 匹配就是按这两列做的。</p>
+<pre><code>id,type,vendor,product,model,firmware,owner,location,internet_facing,last_checked
+NET-001,firewall,Fortinet,FortiOS,FortiGate 60F,7.2.8,IT,SZ office,yes,2026-11-20
+NET-002,nas,Synology,DiskStation Manager,DS923+,7.2.2,IT,SZ office,no,2026-11-20
+</code></pre>
+
+  <h3 id="s2-4">2.4 服务器和容器的采集</h3>
+  <p>每台服务器装 Syft，以 root 身份每天跑下面的脚本。容器镜像单独扫描，所以主机扫描时排除 Docker 的存储目录。</p>
+<pre lang="en"><code>#!/bin/sh
+# /usr/local/bin/asset-scan, run by root cron at 02:00
+set -e
+out=/var/lib/asset
+rm -rf "$out/images"; mkdir -p "$out/images"
+syft scan dir:/ \
+  --exclude './proc/**' --exclude './sys/**' --exclude './dev/**' \
+  --exclude './var/lib/docker/**' --exclude './var/lib/asset/**' \
+  -o cyclonedx-json="$out/host.cdx.json"
+docker ps --format '{{.Image}}' | sort -u | while read -r img; do
+  name=$(echo "$img" | tr '/:' '__')
+  syft scan "docker:$img" -o cyclonedx-json="$out/images/$name.cdx.json"
+done
+chgrp -R asset "$out"; chmod -R g+rX "$out"
+</code></pre>
+  <p>资产机用一把专用 SSH 密钥拉取结果。服务器上给这把密钥加强制命令，它只能把清单目录打包输出，不能登录，也不能执行别的命令：</p>
+<pre lang="en"><code># ~asset/.ssh/authorized_keys on each server
+command="tar -C /var/lib/asset -czf - .",no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... asset-runner
+</code></pre>
+  <p>如果用 Kubernetes，资产机用只读权限列出所有 Pod 的镜像，再从镜像仓库拉取镜像并用 Syft 扫描，替代上面的 <code>docker ps</code> 部分。</p>
+
+  <h3 id="s2-5">2.5 云资源的采集</h3>
+  <p>每个云账号建一个只读子账号，只给资产机用。每天导出以下资源，一种资源一个 JSON 文件：</p>
+  <ul>
+    <li>实例：ID、镜像、系统版本、公网 IP、标签</li>
+    <li>公网入口：弹性 IP、负载均衡、对 0.0.0.0/0 开放的安全组规则</li>
+    <li>托管服务：数据库、缓存、消息队列的引擎和版本</li>
+    <li>存储桶：名称、是否公开读</li>
+    <li>域名解析记录和证书到期日。很多被遗忘的机器是从解析记录里找回来的。</li>
+    <li>访问账号和访问密钥：创建时间、最后使用时间</li>
+  </ul>
+  <p>AWS 和阿里云有 Steampipe 官方插件，可以直接用 SQL 导出。腾讯云的插件由腾讯云自己的 GitHub 组织维护，Star 很少，建议直接用官方命令行 <code>tccli</code> 导出 JSON。</p>
+<pre lang="en"><code>steampipe query "select instance_id, image_id, public_ip_address, tags from aws_ec2_instance" \
+  --output json &gt; cloud/aws/ec2.json
+</code></pre>
+
+  <h3 id="s2-6">2.6 增减怎么识别</h3>
+  <ul>
+    <li>新增：清单里出现 <code>servers.csv</code> 没登记的主机，或云上出现没登记的公网 IP，进周报，由负责人补登记。</li>
+    <li>减少：一台服务器连续 3 天没有新清单，标为“失联”并告警。它要么已下线，要么采集坏了，两种情况都要有人确认。</li>
+    <li>变化：软件版本的变化由 Git 记录，不单独告警。</li>
+  </ul>
+
+  <h2 id="s3">三、漏洞跟踪</h2>
+
+  <h3 id="s3-1">3.1 比对引擎和数据源</h3>
+  <div class="tbl">
+    <table>
+      <caption>每类资产用什么比对</caption>
+      <thead><tr><th scope="col">资产</th><th scope="col">比对方式</th><th scope="col">数据源</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">服务器系统包、镜像</th><td>Grype 扫描 SBOM</td><td>各发行版安全公告、GitHub Advisories、NVD；结果自带 KEV 和 EPSS 字段</td></tr>
+        <tr><th scope="row">语言依赖、代码锁文件</th><td>Grype 加 OSV-Scanner</td><td>OSV 数据库，含 OpenSSF 恶意包库</td></tr>
+        <tr><th scope="row">网络设备、NAS</th><td>按厂商和产品匹配 KEV</td><td>CISA KEV 目录，2026-11-18 版共 1,786 条</td></tr>
+        <tr><th scope="row">系统版本、托管数据库</th><td>查停止支持日期</td><td>endoflife.date</td></tr>
+        <tr><th scope="row">办公电脑（第二阶段）</th><td>Fleet 自带的漏洞匹配</td><td>Fleet 的漏洞数据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>系统包用发行版的安全公告比对，误报比只看 NVD 少得多。Debian、Ubuntu、RHEL 经常把补丁移植到旧版本号上，只按版本号查 NVD，会报出大量其实已修复的漏洞。</p>
+  <p>网络设备只比对 KEV，理由是边界设备的高风险漏洞大多会进入这个目录。在 2026-11-18 版的 KEV 里，Cisco 有 103 条，Ivanti 38 条，Fortinet 32 条，Citrix 27 条，D-Link 26 条，SonicWall 20 条。</p>
+
+  <h3 id="s3-2">3.2 告警规则</h3>
+  <div class="tbl">
+    <table>
+      <caption>只推送新增的问题，旧问题不重复推送</caption>
+      <thead><tr><th scope="col">级别</th><th scope="col">条件</th><th scope="col">处理</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="pill bad">P1</span></th><td>命中 KEV；命中恶意包公告；公网资产上的严重或高危漏洞，且 EPSS ≥ 10%</td><td>立即推群，负责人 24 小时内回复处理方式</td></tr>
+        <tr><th scope="row"><span class="pill warn">P2</span></th><td>其余有修复版本的严重或高危漏洞；系统或数据库已停止支持；新出现未登记的资产；资产失联</td><td>每周一汇总，安排进当周工作</td></tr>
+        <tr><th scope="row"><span class="pill">记录</span></th><td>中低危；没有修复版本</td><td>不推送，留在仓库里，出事时可查</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>下面是推送消息的样例，编号和包名为虚构。EPSS 10% 是起步值。跑一个月后，按每周的告警量调整：P1 每周超过 5 条就调高。</p>
+<pre><code>[P1] KEV  CVE-2024-3094  xz-utils 5.6.0  web-01（生产，公网）负责人：后端
+[P1] MAL  MAL-2025-0000  npm: example-pkg 1.2.3  lockfiles/web-app  负责人：前端
+[P2] EOL  Ubuntu 20.04 标准支持已结束  db-02（生产）负责人：运维
+</code></pre>
+
+  <h3 id="s3-3">3.3 误报和忽略</h3>
+  <p>第一次全量扫描会出几百条结果，这是正常的。先人工过一遍 P1 和 P2，确认不受影响的写进 <code>findings/ignore.yaml</code>。每条要写原因、负责人和到期日，到期后重新评估。没有到期日的忽略规则不接受。</p>
+
+  <h2 id="s4">四、出事时怎么查</h2>
+
+  <h3 id="s4-1">4.1 查询步骤</h3>
+  <p>出现新漏洞或供应链事件时，通常已经知道包名和受影响版本。查询顺序：</p>
+  <ol>
+    <li>在资产仓库运行查找脚本，例如 <code>./scripts/find.sh xz-utils 5.6</code>。脚本搜索全部 SBOM、锁文件和办公电脑导出，再关联手填表，输出主机、环境、负责人、是否公网。</li>
+    <li>如果是厂商设备漏洞，在 <code>hardware.csv</code> 里搜厂商和型号。</li>
+    <li>如果是 SaaS 被攻破，在 <code>saas.csv</code> 里找管理员和存放的数据，轮换相关令牌。</li>
+    <li>用 <code>git log -S "包名"</code> 查这个版本最早出现的日期，判断暴露了多久。</li>
+    <li>如果需要实时信息，例如进程或文件，在 Fleet 里对办公电脑下发一条实时查询；服务器直接登录查看。</li>
+  </ol>
+
+  <h3 id="s4-2">4.2 演练目标</h3>
+  <p>第一阶段完成后做一次演练，题目用 2024 年的 xz 后门（CVE-2024-3094，影响 xz 5.6.0 和 5.6.1）。15 分钟内答出三个问题就算通过：哪些资产装了受影响版本，谁负责，是否暴露在公网。之后每季度换一个真实事件再演练一次。</p>
+
+  <h2 id="s5">五、工具选型</h2>
+
+  <h3 id="s5-1">5.1 选用的工具</h3>
+  <div class="tbl">
+    <table>
+      <caption>GitHub 数据，取于 2026-11-20</caption>
+      <thead><tr><th scope="col">工具</th><th scope="col" class="num">Star</th><th scope="col">最新版本</th><th scope="col">形态</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Syft</th><td class="num">9,939</td><td>v1.57.2，2026-11-16</td><td>单个可执行文件</td></tr>
+        <tr><th scope="row">Grype</th><td class="num">13,296</td><td>v0.122.1，2026-11-18</td><td>单个可执行文件，带离线漏洞库</td></tr>
+        <tr><th scope="row">OSV-Scanner</th><td class="num">11,572</td><td>v2.7.1，2026-11-09</td><td>单个可执行文件</td></tr>
+        <tr><th scope="row">Steampipe</th><td class="num">8,017</td><td>2026-11-17 有提交</td><td>单个可执行文件加云插件</td></tr>
+        <tr><th scope="row">Fleet</th><td class="num">7,235</td><td>v4.95.0，2026-11-17</td><td>服务端加 MySQL 加 Redis，开源核心模式，部分功能收费</td></tr>
+        <tr><th scope="row">endoflife.date</th><td class="num">3,449</td><td>2026-11-20 有提交</td><td>公开接口，不用部署</td></tr>
+        <tr><th scope="row">OpenSSF 恶意包库</th><td class="num">642</td><td>2026-11-20 有提交</td><td>数据，经由 OSV 使用</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Syft 和 Grype 是同一家公司（Anchore）的工具，格式和版本识别规则一致。两者都在每周发版。</p>
+
+  <h3 id="s5-2">5.2 没选的工具</h3>
+  <div class="tbl">
+    <table>
+      <caption>都是活跃项目，没选的原因是重量或范围</caption>
+      <thead><tr><th scope="col">工具</th><th scope="col" class="num">Star</th><th scope="col">没选的原因</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dependency-Track</th><td class="num">4,479</td><td>能力合适，但多一个服务和 PostgreSQL。留作升级路线。</td></tr>
+        <tr><th scope="row">Vuls</th><td class="num">12,358</td><td>只管服务器，覆盖不了镜像和依赖。服务器误报多时可以替换 Grype 的这一部分。</td></tr>
+        <tr><th scope="row">Wazuh</th><td class="num">17,819</td><td>完整的安全平台，索引集群要 8GB 以上内存，大部分功能用不上</td></tr>
+        <tr><th scope="row">GLPI、Snipe-IT</th><td class="num">6,639 / 15,201</td><td>台账系统。50 人以内用 CSV 文件够了</td></tr>
+        <tr><th scope="row">Velociraptor</th><td class="num">4,489</td><td>应急取证工具，擅长实时搜索，不擅长长期清单</td></tr>
+        <tr><th scope="row">蓝鲸 CMDB、维易 CMDB、iTop、Ralph</th><td class="num">5,770 / 2,282 / 1,221 / 2,533</td><td>为专职运维团队设计，模型和维护成本高</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-3">5.3 什么时候升级</h3>
+  <ul>
+    <li>SBOM 超过 200 份，或者多人分工处理漏洞、需要跟踪状态：加 Dependency-Track，把同样的 SBOM 上传进去，告警规则迁过去。</li>
+    <li>服务器用的发行版不是主流版本，误报持续很多：服务器部分换 Vuls。</li>
+    <li>出事时经常要在全部电脑上实时搜文件或进程：加 Velociraptor。</li>
+  </ul>
+
+  <h2 id="s6">六、执行计划</h2>
+
+  <h3 id="s6-1">6.1 第一阶段：服务器、容器、云和设备</h3>
+  <div class="tbl">
+    <table>
+      <caption>每一步都有完成标准，没达到就不进下一步</caption>
+      <thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">完成标准</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">第 1 周</th><td>建私有仓库，填 <code>servers.csv</code>、<code>hardware.csv</code>、<code>saas.csv</code></td><td>每台服务器、每台网络设备、每个 SaaS 都有负责人</td></tr>
+        <tr><th scope="row">第 1 周</th><td>在 2 台服务器上装 Syft 和定时任务</td><td>清单里能搜到 openssl、内核包和运行中的镜像</td></tr>
+        <tr><th scope="row">第 2 周</th><td>推到全部服务器；资产机拉取清单，首次全量比对</td><td>人工过完 P1 和 P2，误报写进忽略文件</td></tr>
+        <tr><th scope="row">第 2 周</th><td>接上群通知和失联检测</td><td>停掉一台服务器的定时任务，3 天后收到失联告警</td></tr>
+        <tr><th scope="row">第 3 周</th><td>云资源导出、停止支持检查、设备 KEV 匹配、代码锁文件扫描</td><td>云上每个公网 IP 都能对应到一条登记的资产</td></tr>
+        <tr><th scope="row">第 4 周</th><td>用 xz 后门做演练</td><td>15 分钟内答出受影响资产、负责人、是否公网</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">6.2 第二阶段：办公电脑</h3>
+  <div class="tbl">
+    <table>
+      <caption>第 2 个月</caption>
+      <thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">完成标准</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">第 5 周</th><td>在资产机上部署 Fleet；先给 IT 和开发人员装代理</td><td>能列出这些人的 VS Code 扩展和全局 npm 包</td></tr>
+        <tr><th scope="row">第 6 周</th><td>书面告知员工采集范围，然后全员安装；每天把 Fleet 的软件清单导出到仓库；漏洞告警接同一个群</td><td>Fleet 里的电脑数量等于 <code>hardware.csv</code> 里的电脑数量</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Fleet 服务要让在外办公的笔记本也能连上。只对外开放代理用的接口，管理界面放在 VPN 后面。告知员工时写明只采集软件清单和配置，不采集文件内容和浏览记录。团队在新加坡适用 PDPA，在中国大陆适用《个人信息保护法》。</p>
+  <p>如果公司已经在用 MDM，例如 Jamf、Kandji、Intune，先看它的软件清单能不能导出。能导出就不用部署 Fleet。</p>
+
+  <h3 id="s6-3">6.3 工作量和机器</h3>
+  <div class="tbl">
+    <table>
+      <caption>估算值，按一名熟悉 Linux 的工程师计算</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">估算</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">第一阶段搭建</th><td>4 到 6 人日。自己写的脚本约 200 到 300 行 Python：每日任务、KEV 匹配、停止支持检查、比较和推送、查找脚本</td></tr>
+        <tr><th scope="row">第二阶段搭建</th><td>1 到 2 人日，加上全员安装代理的时间</td></tr>
+        <tr><th scope="row">日常维护</th><td>每周 30 到 60 分钟处理告警；每季度 1 小时演练和核对手填表</td></tr>
+        <tr><th scope="row">资产机</th><td>第一阶段 2 核 4GB、50GB 磁盘；加 Fleet 后 4 核 8GB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s7">七、遗留风险</h2>
+  <p>这些是为了保持轻量而接受的缺口。每一项都写了现有的缓解方法。</p>
+  <div class="tbl">
+    <table>
+      <caption>按影响从大到小排列</caption>
+      <thead><tr><th scope="col">缺口</th><th scope="col">后果</th><th scope="col">缓解</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">配置错误、弱口令、已被入侵</th><td>版本比对完全看不到这三类问题</td><td>可选：每月在服务器上跑一次 Lynis，每周用 Prowler 检查云配置，只看新增问题</td></tr>
+        <tr><th scope="row">第二阶段前办公电脑不在库里</th><td>开发电脑上的恶意扩展、全局 npm 包查不到</td><td>系统和浏览器开启自动更新；尽早进入第二阶段</td></tr>
+        <tr><th scope="row">开发电脑项目目录里的依赖</th><td>Fleet 不收集项目里的 <code>node_modules</code> 和 <code>.venv</code></td><td>扫描代码仓库的锁文件。锁文件和本地实际安装的版本可能不一致</td></tr>
+        <tr><th scope="row">网络设备只比对 KEV</th><td>没进 KEV 的固件漏洞会漏掉</td><td>订阅厂商安全公告；能开自动更新的设备都开</td></tr>
+        <tr><th scope="row">零日漏洞和公告延迟</th><td>漏洞公开前查不到；每日比对最多晚 24 小时；恶意包公告一般在事发后才收录</td><td>资产库仍能在事发时 15 分钟内定位受影响范围</td></tr>
+        <tr><th scope="row">非包管理器安装的软件</th><td>手动拷贝的程序、安装脚本装的软件、自己编译的程序，Syft 只能识别一部分</td><td>约定生产软件只通过包管理器或镜像部署</td></tr>
+        <tr><th scope="row">云托管服务只查停止支持日期</th><td>托管数据库的具体漏洞不跟踪</td><td>补丁由云厂商负责；开启小版本自动升级</td></tr>
+        <tr><th scope="row">SaaS 只有清单</th><td>SaaS 厂商被攻破时不能自动发现</td><td>订阅厂商安全公告；全部开启 SSO 和多因素认证</td></tr>
+        <tr><th scope="row">资产库本身是敏感目标</th><td>它汇总了全公司的软件版本和弱点</td><td>私有仓库最小权限；资产机的 SSH 密钥加强制命令；云凭证只读</td></tr>
+        <tr><th scope="row">采集断了没人发现</th><td>清单过期，比对结果失真</td><td>失联检测：3 天没有新清单就告警</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s8">八、待确认</h2>
+  <div class="todo"><b>待确认</b>下面几项会影响具体做法，开始第一周之前定下来。</div>
+  <ul>
+    <li>用哪些云：AWS、阿里云、腾讯云或其他。这决定用 Steampipe 插件还是云厂商命令行。</li>
+    <li>办公电脑是否已有 MDM。如果有，第二阶段可能不用部署 Fleet。</li>
+    <li>告警发到飞书群还是 Slack 频道。</li>
+    <li>生产环境是否用 Kubernetes。</li>
+    <li>代码是否都在 GitHub。如果是，打开 Dependabot，作为锁文件扫描的补充。</li>
+    <li>Fleet 免费版是否在漏洞结果里显示 KEV 和 EPSS。这些字段可能只在付费版里有，部署时核对。</li>
+    <li>谁是资产库的负责人。没有负责人，手填表三个月后就会过期。</li>
+  </ul>
+
+  <h2 id="s9">九、方法与来源</h2>
+  <p>工具的 Star 数、最新版本和提交日期在 2026-11-20 通过 GitHub API 读取。Grype 的 KEV 和 EPSS 字段、OSV-Scanner 的 SBOM 扫描方式、Fleet 的采集范围，都核对了各自仓库里的源码或文档。KEV 条数和厂商分布来自 2026-11-18 发布的 CISA KEV JSON 文件。</p>
+  <p>工作量、资产机配置、EPSS 10% 阈值和 15 分钟演练目标都是估算或建议值，没有实测。腾讯云 Steampipe 插件的状态只看了 GitHub 数据，没有试用。Fleet 免费版和付费版的功能差异没有核实。</p>
+  <ol class="sources">
+    <li id="src-1">Anchore，Syft，<a href="https://github.com/anchore/syft" target="_blank" rel="noopener">github.com/anchore/syft</a></li>
+    <li id="src-2">Anchore，Grype（KEV 和 EPSS 字段见 grype/presenter/models/vulnerability_metadata.go），<a href="https://github.com/anchore/grype" target="_blank" rel="noopener">github.com/anchore/grype</a></li>
+    <li id="src-3">Google，OSV-Scanner（SBOM 扫描见 docs/scan-source.md），<a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">github.com/google/osv-scanner</a></li>
+    <li id="src-4">OpenSSF，Malicious Packages，<a href="https://github.com/ossf/malicious-packages" target="_blank" rel="noopener">github.com/ossf/malicious-packages</a></li>
+    <li id="src-5">CISA，Known Exploited Vulnerabilities Catalog（JSON），<a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" target="_blank" rel="noopener">cisa.gov</a></li>
+    <li id="src-6">endoflife.date 接口，<a href="https://endoflife.date/docs/api/" target="_blank" rel="noopener">endoflife.date/docs/api</a></li>
+    <li id="src-7">Turbot，Steampipe，<a href="https://github.com/turbot/steampipe" target="_blank" rel="noopener">github.com/turbot/steampipe</a>；阿里云插件 <a href="https://github.com/turbot/steampipe-plugin-alicloud" target="_blank" rel="noopener">github.com/turbot/steampipe-plugin-alicloud</a></li>
+    <li id="src-8">Fleet，Software inventory reference（articles/software-inventory-reference.md），<a href="https://github.com/fleetdm/fleet" target="_blank" rel="noopener">github.com/fleetdm/fleet</a></li>
+    <li id="src-9">OWASP，Dependency-Track，<a href="https://github.com/DependencyTrack/dependency-track" target="_blank" rel="noopener">github.com/DependencyTrack/dependency-track</a></li>
+    <li id="src-10">Vuls，<a href="https://github.com/future-architect/vuls" target="_blank" rel="noopener">github.com/future-architect/vuls</a></li>
+    <li id="src-11">NVD，CVE-2024-3094，<a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" target="_blank" rel="noopener">nvd.nist.gov</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>
