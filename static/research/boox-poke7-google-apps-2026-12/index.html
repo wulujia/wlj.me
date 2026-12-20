@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boox Poke 7 / 7 Pro 国行版安装 Google 应用和第三方应用</title>
+<meta name="description" content="国行 Poke7 Pro 不 root，用 ADB 和 Aurora Store 装上 Google Keep、微信输入法并更新 Google Play 服务：Play 商店为什么打不开，Keep 为什么提示设备不兼容，以及具体步骤。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/boox-poke7-google-apps-2026-12/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+<li><a href="#cause">原因</a>
+<ul>
+<li><a href="#cause-play">Play 商店为什么打不开</a></li>
+<li><a href="#cause-keep">Keep 为什么提示“设备不兼容”</a></li>
+</ul>
+</li>
+<li><a href="#steps">操作步骤</a>
+<ul>
+<li><a href="#step-adb">1. 准备 ADB</a></li>
+<li><a href="#step-vending">2. 安装 Play 商店</a></li>
+<li><a href="#step-aurora">3. 安装 Aurora Store</a></li>
+<li><a href="#step-gms">4. 更新 Google Play 服务</a></li>
+<li><a href="#step-google">5. 安装 Google 应用（以 Keep 为例）</a></li>
+<li><a href="#step-thirdparty">6. 安装第三方应用（以微信输入法为例）</a></li>
+</ul>
+</li>
+<li><a href="#result">本次结果</a></li>
+<li><a href="#kindle">同一台设备上的 Kindle 问题</a>
+<ul>
+<li><a href="#kindle-dict">字典下载失败</a></li>
+<li><a href="#kindle-font">自定义字体</a></li>
+</ul>
+</li>
+<li><a href="#risk">风险</a></li>
+<li><a href="#sources">方法与来源</a></li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<p class="eyebrow">Android 11 · ADB · 实测记录</p>
+<h1>Boox Poke 7 / 7 Pro 国行版安装 Google 应用和第三方应用</h1>
+<p class="lede">国行 Poke7 Pro 不 root，用 ADB 和 Aurora Store 装上 Google Keep、微信输入法，并更新 Google Play 服务。本文记录原因、步骤和要避开的坑。</p>
+<p class="meta"><span>实测日期 2026-12-20</span><span>BOOX Poke7 Pro 国行版，Android 11，固件 4.2.3-rel（2026-11-05）</span></p>
+</header>
+<section class="summary" aria-label="先说结论">
+<p class="label">先说结论</p>
+<p>国行版上的 Google Play 商店打不开：固件拦截它，放行与否由 Boox 中国服务器决定，2026-12-20 查询结果是不允许。用 Aurora Store 代替 Play 商店安装应用，不需要 Google 账号。Google 应用（例如 Keep）还要更新 Google Play 服务，保留 Play 商店，并把 Play 商店登记为应用的安装来源。第三方应用（例如微信输入法）用 Aurora 直接安装即可。</p>
+</section>
+
+<h2 id="cause">原因</h2>
+
+<h3 id="cause-play">Play 商店为什么打不开</h3>
+<p>打开 Play 商店时，系统报错：</p>
+<pre><code>SecurityException: This app is not allowed to start because Google Play is disabled.</code></pre>
+<p>这个拦截写在固件的 <code>services.jar</code> 里（<code>ActivityStarter</code>）。拦截名单只有 <code>com.android.vending</code> 一个包。放行条件有两个，满足一个即可：</p>
+<ol>
+<li>Boox 系统设置里的 <code>gms_enable</code> 为 true。</li>
+<li>Play 商店是系统应用。</li>
+</ol>
+<p><code>gms_enable</code> 只由 Boox 桌面程序写入。桌面每次启动时，向 Boox 服务器查询 <code>apps/googleplay/check</code>，请求头带设备型号 <code>Poke7Pro</code>，服务器回答是否允许。</p>
+<div class="tbl"><table>
+<caption>Boox 服务器的回答（2026-12-20 查询）</caption>
+<thead><tr><th scope="col">服务器</th><th scope="col">地区</th><th scope="col">回答</th></tr></thead>
+<tbody>
+<tr><td><code>send2boox.com</code></td><td>中国</td><td><span class="pill bad">allowed: false</span></td></tr>
+<tr><td><code>push.boox.com</code></td><td>海外</td><td><span class="pill good">allowed: true</span></td></tr>
+<tr><td><code>eur.boox.com</code></td><td>欧洲</td><td><span class="pill good">allowed: true</span></td></tr>
+</tbody>
+</table></div>
+<p>国行版设置里的“服务器地区”只有 CN 一个选项，换不到海外服务器。第 2 个条件要把 Play 商店放进系统分区，需要 root。</p>
+
+<h3 id="cause-keep">Keep 为什么提示“设备不兼容”</h3>
+<p>第一次打开 Keep，提示 “Keep Notes can't run because your device doesn't support Google Play services”。日志里先后出现两个原因：</p>
+<ol>
+<li>系统自带的 Google Play 服务是 22.02.21（2022 年版），太旧。</li>
+<li>更新 Google Play 服务后，日志改报 “requires the Google Play Store, but it is missing”。</li>
+</ol>
+<p>第 2 个原因来自 Android 11 的应用可见性规则：应用默认看不到其他应用。正常手机上 Play 商店是系统应用，所有应用都能看到它。这台设备上 Play 商店是普通应用，用 <code>dumpsys package queries</code> 查看，它不在 “forceQueryable” 名单里，Keep 看不到它。</p>
+<p>规则有一条例外：应用能看到安装自己的那个应用。所以把 Keep 的安装来源登记为 Play 商店，Keep 就能看到 Play 商店。</p>
+
+<h2 id="steps">操作步骤</h2>
+
+<h3 id="step-adb">1. 准备 ADB</h3>
+<ol>
+<li>在设备上打开 USB 调试，用数据线连接电脑。</li>
+<li>从 Google 下载 platform-tools，运行 <code>adb devices</code>，确认设备在线。</li>
+</ol>
+
+<h3 id="step-vending">2. 安装 Play 商店</h3>
+<p>Play 商店打不开，但 Keep 等应用要求它存在。安装正版 Play 商店 APK：</p>
+<pre><code>adb install -r com.android.vending.apk</code></pre>
+<p>安装前检查签名证书，SHA-1 应为 <code>38:91:8A:45:3D:07:19:93:54:F8:B1:9A:F0:5E:C6:56:2C:ED:57:88</code>（Google 的证书）。装好后不要卸载。</p>
+
+<h3 id="step-aurora">3. 安装 Aurora Store</h3>
+<ol>
+<li>从 F-Droid 下载 Aurora Store 和对应的 <code>.asc</code> 签名文件，地址格式为 <code>https://f-droid.org/repo/com.aurora.store_&lt;版本号&gt;.apk</code>。本次是 4.8.4（版本号 76）。</li>
+<li>用 F-Droid 的公钥检查签名，公钥指纹 <code>37D2 C987 89D8 3119 4839 4E3E 41E7 044E 1DBA 2E89</code>，结果应为 “Good signature”。</li>
+<li>安装，并允许它安装应用：</li>
+</ol>
+<pre><code>adb install aurora.apk
+adb shell appops set com.aurora.store REQUEST_INSTALL_PACKAGES allow</code></pre>
+<ol start="4">
+<li>在设备上打开 Aurora，走完引导页，登录方式选 “Anonymous”（匿名）。匿名登录服务器偶尔返回错误 500，重试一两次即可。</li>
+</ol>
+<div class="note"><p><b>提示</b>Boox 会自动冻结新装的应用，图标右下角带雪花。从桌面图标打开应用，Boox 会自动解冻。</p></div>
+
+<h3 id="step-gms">4. 更新 Google Play 服务</h3>
+<p>在 Aurora 里打开 Google Play 服务页面，点 “Update”。也可以用 ADB 直接打开这个页面：</p>
+<pre><code>adb shell am start -a android.intent.action.VIEW \
+  -d "market://details?id=com.google.android.gms" com.aurora.store</code></pre>
+<p>本次从 22.02.21 更新到 26.49.34。</p>
+<div class="warn"><p><b>注意</b>不要用 Aptoide 等网站的 Google Play 服务 APK。系统自带版本的签名带有轮换后的新密钥，网站下载的版本缺这部分，安装报 <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>。Aurora 下载的是 Google 原版，可以正常更新。</p></div>
+
+<h3 id="step-google">5. 安装 Google 应用（以 Keep 为例）</h3>
+<ol>
+<li>在 Aurora 里安装 Keep（<code>market://details?id=com.google.android.keep</code>）。</li>
+<li>从设备上拉取装好的全部 APK 文件，再以 Play 商店的名义重新安装：</li>
+</ol>
+<pre><code>mkdir keep &amp;&amp; cd keep
+for p in $(adb shell pm path com.google.android.keep | sed 's/package://' | tr -d '\r'); do
+  adb exec-out cat "$p" &gt; "$(basename "$p")"
+done
+adb install-multiple -r -i com.android.vending *.apk</code></pre>
+<ol start="3">
+<li>检查安装来源，结果应为 <code>installerPackageName=com.android.vending</code>：</li>
+</ol>
+<pre><code>adb shell dumpsys package com.google.android.keep | grep installerPackageName</code></pre>
+<ol start="4">
+<li>打开 Keep，在设备上登录 Google 账号。</li>
+</ol>
+<div class="warn"><p><b>注意</b>Aurora 更新 Keep 后，安装来源会变回 Aurora，Keep 又会提示“设备不兼容”。可以在 Aurora 设置里关闭自动更新，或者每次更新后重做第 2 步。</p></div>
+<ul>
+<li>不要从 Aptoide 下载 Keep。Aptoide 上的 5.26.042 是手表（Wear OS）版，打开即崩溃。</li>
+<li>其他需要 Google 服务的应用（Gmail、Google 日历等）按同样方法处理，这几个应用本次没有测试。</li>
+<li>如果登录时 Google 提示设备未认证，需要在 Google 的未认证设备页面登记设备的 GSF ID。本次登录没有遇到这个提示。</li>
+</ul>
+
+<h3 id="step-thirdparty">6. 安装第三方应用（以微信输入法为例）</h3>
+<ol>
+<li>在 Aurora 里安装（<code>market://details?id=com.tencent.wetype</code>）。微信输入法官网只提供 Mac 和 Windows 安装包，Android 版要从应用商店下载。</li>
+<li>设为默认输入法：</li>
+</ol>
+<pre><code>adb shell ime enable com.tencent.wetype/.plugin.hld.WxHldService
+adb shell ime set com.tencent.wetype/.plugin.hld.WxHldService</code></pre>
+<ol start="3">
+<li>如果键盘有时不弹出，在 Boox 应用管理里关闭微信输入法的自动冻结。本次检查时，Keep 和微信输入法的自动冻结都是关闭的。</li>
+</ol>
+
+<h2 id="result">本次结果</h2>
+<div class="tbl"><table>
+<caption>2026-12-20 检查</caption>
+<thead><tr><th scope="col">应用</th><th scope="col">版本</th><th scope="col">安装来源</th><th scope="col">状态</th></tr></thead>
+<tbody>
+<tr><th scope="row">Google Keep</th><td class="mono">5.26.501.02.90</td><td><code>com.android.vending</code></td><td>已登录，同步成功</td></tr>
+<tr><th scope="row">微信输入法</th><td class="mono">3.5.2</td><td>Aurora</td><td>默认输入法</td></tr>
+<tr><th scope="row">Google Play 服务</th><td class="mono">26.49.34</td><td>Aurora</td><td>正常</td></tr>
+<tr><th scope="row">Play 商店</th><td class="mono">52.9.21-24</td><td>ADB</td><td>打不开，保留</td></tr>
+<tr><th scope="row">Aurora Store</th><td class="mono">4.8.4</td><td>ADB</td><td>正常</td></tr>
+</tbody>
+</table></div>
+<p>日志中没有崩溃，也没有 Google Play 服务错误。</p>
+
+<h2 id="kindle">同一台设备上的 Kindle 问题</h2>
+<h3 id="kindle-dict">字典下载失败</h3>
+<p>Kindle 应用 8.161 下载字典一直失败，Amazon 返回 403 <code>NoViableDeliveryOption</code>。原因：系统语言为简体中文时，Kindle 向 <code>amazon.cn</code> 请求配置。Amazon 中国 Kindle 商店已关闭，这个地址返回网页而不是配置，Kindle 就把设备当作旧版应用处理，Amazon 拒绝下载。</p>
+<p>处理方法：把系统语言改成英文，强行停止 Kindle 后重新打开。之后字典正常下载，长按单词默认使用“英语 - 中文”字典。系统语言改用繁體中文，Kindle 也会使用 <code>amazon.com</code>。</p>
+<h3 id="kindle-font">自定义字体</h3>
+<p>Kindle Android 应用不支持导入字体。替换它下载的字体文件没有效果：西文字体打包在应用内部，中文回退字体无法更换。自己的文档可以把字体嵌进 EPUB，通过 Send to Kindle 发送，阅读时选“出版商字体”。这个方法还没有测试。</p>
+
+<h2 id="risk">风险</h2>
+<ul>
+<li>Boox 固件更新可能改变上面的拦截逻辑。</li>
+<li>本文只用 ADB 和普通应用安装，没有 root，也没有改系统文件。恢复原状只需卸载这些应用。</li>
+</ul>
+
+<h2 id="sources">方法与来源</h2>
+<p>所有结论来自 2026-12-20 在一台 Poke7 Pro 国行版上的实测：ADB 日志（<code>logcat</code>）、<code>dumpsys</code> 输出、设备截图，以及对固件 <code>services.jar</code>、<code>framework.jar</code> 和 Boox 桌面程序的反编译阅读。Boox 服务器的回答用 <code>curl</code> 直接请求得到，只代表查询当天的结果。Poke 7（非 Pro）没有实测。</p>
+<ol class="sources">
+<li><a href="https://developer.android.com/training/package-visibility">Android Developers：Package visibility filtering on Android</a></li>
+<li><a href="https://f-droid.org/packages/com.aurora.store/">F-Droid：Aurora Store</a></li>
+<li><a href="https://blog.the-ebook-reader.com/2025/05/05/amazon-closing-android-loophole-that-allows-backing-up-kindle-ebooks/">The eBook Reader：Amazon closing Android loophole（2025-05）</a></li>
+</ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

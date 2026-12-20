@@ -1528,3 +1528,16 @@ year = "2026"
 description = "Reddit CEO 说 Google AI Mode 不带流量。梳理背景、他此前的说法、点击实验和同类公司的财报，判断这句话对不对。"
 original_url = ""
 research_url = "/research/reddit-google-ai-search-traffic/"
+
+[[materials]]
+slug = "boox-poke7-google-apps-2026-12"
+title = "Boox Poke 7 / 7 Pro 国行版安装 Google 应用和第三方应用"
+subtitle = ""
+author = "实测记录"
+category = "misc"
+tags = ["Tech", "Tools"]
+date = "2026-12-20T17:05:36+08:00"
+year = "2026"
+description = "国行 Poke7 Pro 不 root，用 ADB 和 Aurora Store 装上 Google Keep、微信输入法并更新 Google Play 服务：Play 商店为什么打不开，Keep 为什么提示设备不兼容，以及具体步骤。"
+original_url = ""
+research_url = "/research/boox-poke7-google-apps-2026-12/"

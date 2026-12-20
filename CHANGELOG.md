@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- 新增资料页《Boox Poke 7 / 7 Pro 国行版安装 Google 应用和第三方应用》，`static/research/boox-poke7-google-apps-2026-12/index.html`。国行 Poke7 Pro 不 root，用 ADB 和 Aurora Store 装上 Google Keep、微信输入法并更新 Google Play 服务：Play 商店为什么打不开，Keep 为什么提示设备不兼容，以及具体步骤。
 - 清单栏目新增《安全日清单》`content/checklists/security-day.md`，`/checklists/security-day/`。小团队安全日的操作清单，分所有人、文员财务、产品设计运营、研发四部分，共 67 项，附 16 条安全提醒。
 - 新增资料页《Reddit 与 Google AI 搜索：流量去了哪里》，`static/research/reddit-google-ai-search-traffic/index.html`。Reddit CEO 说 Google AI Mode 不带流量。梳理背景、他此前的说法、点击实验和同类公司的财报，判断这句话对不对。
 - 新增资料页《Lissy93 个人安全清单中文版：12 部分 258 条》，`static/research/lissy93-personal-security-checklist/index.html`。Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。
