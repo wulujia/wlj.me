@@ -1476,3 +1476,16 @@ year = "2026"
 description = "新加坡网络安全局 Cyber Essentials 标志第二版的全部 75 条条款中文版，标出 46 条要求和 29 条建议，附云、OT、AI 补充条款、认证范围、流程和资助。"
 original_url = "https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/cyber-essentials/"
 research_url = "/research/csa-cyber-essentials-2025/"
+
+[[materials]]
+slug = "ncsc-small-org-phishing-2026"
+title = "NCSC 小组织网络安全指南和防钓鱼四层防御：中文全文整理"
+subtitle = ""
+author = "英国国家网络安全中心（NCSC）"
+category = "report"
+tags = ["Security", "Startup"]
+date = "2026-12-20T11:43:13+08:00"
+year = "2026"
+description = "英国 NCSC 小组织网络安全指南（2026-04-09）六页和防钓鱼指南四层防御的中文全文整理，动作项做成可勾选清单。"
+original_url = "https://www.ncsc.gov.uk/guidance/phishing"
+research_url = "/research/ncsc-small-org-phishing-2026/"

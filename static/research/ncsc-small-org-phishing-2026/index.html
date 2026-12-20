@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCSC 小组织网络安全指南和防钓鱼四层防御：中文全文整理</title>
+<meta name="description" content="英国 NCSC 小组织网络安全指南（2026-04-09）六页和防钓鱼指南四层防御的中文全文整理，动作项做成可勾选清单。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/ncsc-small-org-phishing-2026/">
+<style id="page-components">
+.check { list-style: none; padding: 0; margin: 0 0 1.6em; border-top: 1px solid var(--rule); }
+.check li { margin: 0; border-bottom: 1px solid var(--rule); }
+.check label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 10px 0; cursor: pointer; align-items: start; }
+.check input { width: 18px; height: 18px; margin: 5px 0 0 1px; accent-color: var(--acc); flex: none; }
+.check .t { display: block; }
+.check .how { display: block; font-size: 13.5px; color: var(--ink-3); line-height: 1.6; margin-top: 2px; }
+.check .how code { font-size: 12.5px; }
+.check input:checked + .t > span:first-child { text-decoration: line-through; text-decoration-color: var(--ink-3); color: var(--ink-3); }
+@media print {
+  .check li { border-bottom-width: .25pt; }
+  .check input { -webkit-appearance: none; appearance: none; width: 12pt; height: 12pt; border: .6pt solid #000; margin-top: 3pt; }
+  table, .note, .warn, .decision, .todo, .summary, .check li { break-inside: avoid; }
+}
+sup + sup { margin-left: 3px; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+  <p class="label">Outline</p>
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#s1">一、小组织指南总览</a></li>
+      <li><a href="#s2">二、保护邮箱</a>
+        <ul>
+          <li><a href="#s2-1">2.1 能用 passkey 就用 passkey</a></li>
+          <li><a href="#s2-2">2.2 强密码和两步验证</a></li>
+          <li><a href="#s2-3">2.3 用密码管理器</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">三、保护重要的在线账号</a>
+        <ul>
+          <li><a href="#s3-1">3.1 重要账号用 passkey（推荐）</a></li>
+          <li><a href="#s3-2">3.2 强密码和两步验证</a></li>
+          <li><a href="#s3-3">3.3 删掉不用的账号</a></li>
+          <li><a href="#s3-4">3.4 电脑分开标准账号和管理员账号</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">四、保护设备</a>
+        <ul>
+          <li><a href="#s4-1">4.1 控制谁能用设备</a></li>
+          <li><a href="#s4-2">4.2 PIN 和密码怎么选</a></li>
+          <li><a href="#s4-3">4.3 系统保持更新</a></li>
+          <li><a href="#s4-4">4.4 App 保持更新</a></li>
+          <li><a href="#s4-5">4.5 删掉不用的 App</a></li>
+          <li><a href="#s4-6">4.6 浏览器保持更新</a></li>
+          <li><a href="#s4-7">4.7 检查防病毒和防火墙</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">五、备份数据</a>
+        <ul>
+          <li><a href="#s5-1">5.1 为什么会失去数据</a></li>
+          <li><a href="#s5-2">5.2 备份到网上</a></li>
+          <li><a href="#s5-3">5.3 备份到存储设备</a></li>
+          <li><a href="#s5-4">5.4 恢复备份</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">六、识别网络攻击</a>
+        <ul>
+          <li><a href="#s6-1">6.1 攻击的早期迹象</a></li>
+          <li><a href="#s6-2">6.2 识别钓鱼</a></li>
+          <li><a href="#s6-3">6.3 想好在网上公开什么</a></li>
+          <li><a href="#s6-4">6.4 准备应对攻击的计划</a></li>
+        </ul>
+      </li>
+      <li><a href="#s7">七、防钓鱼指南：背景</a>
+        <ul>
+          <li><a href="#s7-1">7.1 写给谁</a></li>
+          <li><a href="#s7-2">7.2 什么是钓鱼</a></li>
+          <li><a href="#s7-3">7.3 为什么要多层防御</a></li>
+          <li><a href="#s7-4">7.4 钓鱼模拟的问题</a></li>
+        </ul>
+      </li>
+      <li><a href="#s8">八、第一层：让攻击者难以接触员工</a>
+        <ul>
+          <li><a href="#s8-1">8.1 别让你的邮箱地址被攻击者利用</a></li>
+          <li><a href="#s8-2">8.2 减少攻击者能拿到的信息</a></li>
+          <li><a href="#s8-3">8.3 过滤或拦截钓鱼邮件</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">九、第二层：帮员工识别和上报</a>
+        <ul>
+          <li><a href="#s9-1">9.1 谨慎设计钓鱼培训</a></li>
+          <li><a href="#s9-2">9.2 让欺诈请求更容易被认出</a></li>
+          <li><a href="#s9-3">9.3 营造鼓励上报的环境</a></li>
+        </ul>
+      </li>
+      <li><a href="#s10">十、第三层：减少漏网钓鱼邮件的影响</a>
+        <ul>
+          <li><a href="#s10-1">10.1 防止设备中恶意软件</a></li>
+          <li><a href="#s10-2">10.2 不让员工进入恶意网站</a></li>
+          <li><a href="#s10-3">10.3 用有效的认证和授权保护账号</a></li>
+        </ul>
+      </li>
+      <li><a href="#s11">十一、第四层：快速响应事件</a>
+        <ul>
+          <li><a href="#s11-1">11.1 尽快发现事件</a></li>
+          <li><a href="#s11-2">11.2 准备事件响应计划</a></li>
+        </ul>
+      </li>
+      <li><a href="#s12">十二、案例：一家金融公司的多层防御</a></li>
+      <li><a href="#s13">十三、两份指南指向的其他 NCSC 页面</a></li>
+      <li><a href="#s15">十四、方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <p class="eyebrow">Guide notes · 2026 年 12 月 20 日</p>
+    <h1>NCSC 小组织网络安全指南和防钓鱼四层防御：中文全文整理</h1>
+    <p class="lede">英国国家网络安全中心（National Cyber Security Centre，NCSC）的两份文件，按原文顺序译成中文。前半部分是小组织指南，面向 0 到 49 人的组织。后半部分是防钓鱼指南，分四层防御。动作项做成可勾选的清单。</p>
+    <p class="meta"><span>资料截至 2026-12-20</span><span>小组织指南：2026-04-09 发布，2026-07-21 复审</span><span>防钓鱼指南：2.0 版，2024-02-13 复审</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>小组织指南共 6 页：总览、保护邮箱、保护重要账号、保护设备、备份数据、识别网络攻击。本页从中整理出 54 个动作；原文说其中很多条 5 分钟就能做完。<sup><a href="#src-1">1</a></sup></p>
+    <p>登录方式的顺序是：能用 passkey 就用 passkey；不支持时，用强且唯一的密码加两步验证（2SV）。先做邮箱，再做其他重要账号。<sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup></p>
+    <p>防钓鱼指南写给中大型组织的技术和安全人员，四层共 11 组措施。本页整理出 50 个动作。原文说小组织员工也能用，但应先看 Cyber Action Toolkit；做不全时，每层至少做一部分。<sup><a href="#src-7">7</a></sup></p>
+    <p>小组织指南首页要求不把安全责任交给一个人。防钓鱼指南要求不惩罚点了链接的员工，并让上报清楚、简单、快。<sup><a href="#src-1">1</a></sup><sup><a href="#src-7">7</a></sup></p>
+  </div>
+
+  <h2 id="s1">一、小组织指南总览</h2>
+  <p>英国有 550 万个小组织，员工 0 到 49 人。原文提到 M&amp;S 和 Jaguar Land Rover 两起大案。原文说，小企业和大企业一样容易遭遇网络犯罪。<sup><a href="#src-1">1</a></sup></p>
+  <p>原文的意思是：觉得自己太小、不会被盯上，这个想法要改。原文给的数字是：每年一半的小企业遭遇网络安全事件。原文没有写这个数字的出处。</p>
+  <p>按指南的建议逐条做，遭遇网络攻击的可能会小很多。很多条 5 分钟就能做完，不需要技术专家。这样做可以省时间、省钱，甚至保住组织的名声。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>不把网络安全的责任只交给一个人。团队每个人都要明白，网络安全是每个人的事。</span><span class="how">这是指南首页的最后一句。</span></span></label></li>
+  </ul>
+  <div class="note"><p><b>原文提示</b>怀疑已经被黑，先读 NCSC 的<a href="https://www.ncsc.gov.uk/section/respond-recover/sole-small" target="_blank" rel="noopener">应对和恢复指南（Response and Recover）</a>。</p></div>
+  <div class="tbl">
+    <table>
+      <caption>指南的 6 页，按原文顺序</caption>
+      <thead><tr><th scope="col" class="num">页</th><th scope="col">原文标题</th><th scope="col">本页章节</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Small organisations guide to cyber security（总览）</td><td>一、小组织指南总览</td></tr>
+        <tr><td class="num">2</td><td>Secure your email</td><td>二、保护邮箱</td></tr>
+        <tr><td class="num">3</td><td>Secure your important online accounts</td><td>三、保护重要的在线账号</td></tr>
+        <tr><td class="num">4</td><td>Protecting your devices</td><td>四、保护设备</td></tr>
+        <tr><td class="num">5</td><td>Backing up your data</td><td>五、备份数据</td></tr>
+        <tr><td class="num">6</td><td>Spotting cyber attacks</td><td>六、识别网络攻击</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s2">二、保护邮箱</h2>
+  <p>业务邮箱被攻破后，犯罪分子可以：<sup><a href="#src-2">2</a></sup></p>
+  <ul>
+    <li>看到你的隐私信息，包括银行信息；</li>
+    <li>冒充你发邮件和消息，用来骗别人；</li>
+    <li>进入你的其他账号，例如通过重置密码。</li>
+  </ul>
+  <p>业务邮件也属于数据。按 <a href="https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/assessment-for-small-business-owners-and-sole-traders/" target="_blank" rel="noopener">GDPR 的义务</a>，你必须保护邮箱账号。邮箱常被攻击，因为拿下一个收件箱，往往就能进其他系统、拿到敏感信息。保护员工的登录方式，是降低被攻破风险最有效的办法之一。</p>
+
+  <h3 id="s2-1">2.1 能用 passkey 就用 passkey</h3>
+  <p>passkey（通行密钥）是比密码更安全的替代方式。它由你设备上的服务生成和管理，你不需要记。原文列了三个好处：</p>
+  <ul>
+    <li>更安全。passkey 不会像密码那样被截获、重复使用或偷走。账号被攻破最常见的一条路就此去掉。</li>
+    <li>快、方便。用 passkey 登录，比“用户名加密码加 2SV 验证码”快得多，什么都不用记。</li>
+    <li>韧性更强。passkey 加上设备和 App 保持更新，能大幅降低钓鱼攻击得手的可能。英国用 passkey 的组织越多，全国抵御钓鱼的能力越强。</li>
+  </ul>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>邮箱服务支持 passkey 的，优先给员工账号开启。</span><span class="how">说明：<a href="https://support.microsoft.com/en-gb/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d" target="_blank" rel="noopener">Outlook</a>、<a href="https://support.google.com/accounts/answer/13548313?hl=en" target="_blank" rel="noopener">Gmail</a>、<a href="https://help.yahoo.com/kb/SLN35635.html" target="_blank" rel="noopener">Yahoo Mail</a>。</span></span></label></li>
+  </ul>
+
+  <h3 id="s2-2">2.2 强密码和两步验证</h3>
+  <p>邮箱服务还不支持 passkey 时，用强且唯一的密码加两步验证（2-step verification，2SV）保护账号。已经用了 passkey，但账号上还留着密码时，这个密码也要强、唯一，并配 2SV。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>不用 passkey 的邮箱，用一个强且单独的密码。家里和工作的其他账号都不用这个密码。</span><span class="how">多个账号共用一个密码，犯罪分子拿到一个，就能进全部账号。造密码的方法见 4.2 节。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>邮箱密码在其他账号上用过的，尽快改掉。</span><span class="how">说明：<a href="https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4" target="_blank" rel="noopener">Outlook</a>、<a href="https://support.google.com/accounts/answer/41078" target="_blank" rel="noopener">Google</a>、<a href="https://support.apple.com/en-gb/101567" target="_blank" rel="noopener">Apple Account</a>、<a href="https://help.yahoo.com/kb/account/enable-disable-two-step-verification-sln5013.html" target="_blank" rel="noopener">Yahoo</a>、<a href="https://www.bt.com/help/email/manage-email-account/i-need-to-change-or-reset-my-bt-email-password" target="_blank" rel="noopener">BT Email</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>邮箱打开 2SV。</span><span class="how">2SV 也叫双因素认证（two-factor authentication），犯罪分子知道密码也进不来。开启后，登录时通常会收到短信或邮件里的 PIN 或验证码，输入后才能登录。原理是一般只有你本人能拿到自己的手机或邮箱。说明：<a href="https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4" target="_blank" rel="noopener">Outlook</a>、<a href="https://support.google.com/accounts/answer/185839?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener">Gmail</a>、<a href="https://support.apple.com/en-il/102660" target="_blank" rel="noopener">iCloud</a>、<a href="https://help.yahoo.com/kb/account/enable-disable-two-step-verification-sln5013.html" target="_blank" rel="noopener">Yahoo</a>、<a href="https://www.bt.com/help/security/two-step-authentication" target="_blank" rel="noopener">BT</a>。</span></span></label></li>
+  </ul>
+  <div class="note"><p><b>原文注</b>2SV 有多种方式，包括验证器 App 和备份码。可以考虑这些方式，例如手机丢了的时候用。任何一种 2SV 都比没有好。NCSC 另有<a href="https://www.ncsc.gov.uk/guidance/setting-2-step-verification-2sv" target="_blank" rel="noopener">设置 2SV 的指南</a>。</p></div>
+
+  <h3 id="s2-3">2.3 用密码管理器</h3>
+  <p>给每个重要账号设不同的密码，还要记住，很难。所以 NCSC 建议把密码存在设备或浏览器里，或者用密码管理器。密码管理器还能生成新密码，也能生成和保存 passkey。任何账号用了 passkey，都需要密码管理器（也叫凭据管理器，credential manager）。</p>
+  <div class="tbl">
+    <table>
+      <caption>三种保存密码的方式，按团队情况选</caption>
+      <thead><tr><th scope="col">团队情况</th><th scope="col">原文建议</th><th scope="col">说明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">全队用同一类设备，例如都是 iPhone，或都是 Android</th><td>用设备自带的密码管理器</td><td>主密码要唯一、要强，不基于个人信息。<a href="https://support.apple.com/en-gb/120758" target="_blank" rel="noopener">Apple</a>、<a href="https://passwords.google.com/intro" target="_blank" rel="noopener">Android 或 Chrome</a></td></tr>
+        <tr><th scope="row">用不同浏览器，甚至不同类型的设备（笔记本和手机）登录工作账号</th><td>用密码管理器 App</td><td>能在设备之间同步密码，很多还能生成强密码。可以在可信网站上比较后挑选。只从官方应用商店下载</td></tr>
+        <tr><th scope="row">大部分工作账号在浏览器里登录</th><td>用浏览器自带的密码管理器</td><td>Chrome、Safari、Edge 等主流浏览器都自带，会记住并自动填充密码，一键登录。<a href="https://support.google.com/chrome/answer/95606" target="_blank" rel="noopener">Chrome</a>、<a href="https://support.apple.com/en-gb/guide/iphone/iphccfb450b7/ios" target="_blank" rel="noopener">Safari</a>、<a href="https://support.microsoft.com/en-gb/microsoft-edge/save-or-forget-passwords-in-microsoft-edge-b4beecb0-f2a8-1ca0-f26f-9ec247a3f336" target="_blank" rel="noopener">Edge</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>按上表选一种方式保存密码，不再靠脑子记。</span><span class="how">用 passkey 的账号，必须配密码管理器。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>密码管理器的主密码唯一、强，不基于个人信息。</span></span></label></li>
+  </ul>
+
+  <h2 id="s3">三、保护重要的在线账号</h2>
+  <p>邮箱保护好之后，检查组织依赖的其他在线账号。重点是存有客户或员工信息的账号，以及被盗后会造成严重中断的账号。可能包括：<sup><a href="#src-3">3</a></sup></p>
+  <ul>
+    <li>银行和财务账号；</li>
+    <li>人事和工资系统；</li>
+    <li>社交媒体（Instagram、Facebook、X、LinkedIn）；</li>
+    <li>网盘（Google Drive、OneDrive、iCloud）；</li>
+    <li>公司网站，域名托管是单独账号的也算；</li>
+    <li>收银（POS）软件。</li>
+  </ul>
+  <p>和邮箱一样，保护这些账号的登录方式，是降低被攻破风险最有效的办法之一。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>按上面六类，列出并检查组织依赖的其他在线账号。</span></span></label></li>
+  </ul>
+
+  <h3 id="s3-1">3.1 重要账号用 passkey（推荐）</h3>
+  <p><a href="https://www.ncsc.gov.uk/information/passkeys-what-you-need-to-know" target="_blank" rel="noopener">passkey</a> 还比较新，但很多常用网站、App 和机构一直在加，例如 <a href="https://www.ebay.co.uk/help/account/protecting-account/tips-keeping-ebay-account-secure?id=4872#section2" target="_blank" rel="noopener">eBay</a>、<a href="https://www.linkedin.com/help/linkedin/answer/a1621596" target="_blank" rel="noopener">LinkedIn</a>、<a href="https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=TPphmhSWBgcI9Ak87p" target="_blank" rel="noopener">Amazon</a>、<a href="https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997" target="_blank" rel="noopener">PayPal</a>、<a href="https://faq.whatsapp.com/1850567238795036/?cms_platform=android" target="_blank" rel="noopener">WhatsApp</a>。</p>
+  <p>passkey 比密码和 2SV 都更简单、更安全。它能防钓鱼这类常见攻击，因为人没法被骗着把 passkey 交给犯罪分子。用了 passkey，常用账号就不用记密码，设备会安全地保存它。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>支持 passkey 的业务关键账号，优先开启。</span><span class="how">哪些服务支持，可以在 <a href="https://www.passkeys.io/who-supports-passkeys" target="_blank" rel="noopener">WhoSupportsPasskeys</a> 网站查。</span></span></label></li>
+  </ul>
+
+  <h3 id="s3-2">3.2 强密码和两步验证</h3>
+  <p>服务还不支持 passkey 时，用强密码加 2SV。用了 passkey，但账号上还留着密码时，这个密码也要强、只用于这个账号，并配 2SV。密码还在用时，开 2SV 是保护在线账号最有效的办法之一：犯罪分子知道密码也进不来。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>所有在线账号都用强密码，并且不和其他账号共用。</span><span class="how">造密码的方法见 4.2 节，保存密码的方法见 2.3 节。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>业务关键账号之间重复用过的密码，尽快改掉。</span><span class="how">网盘：<a href="https://support.google.com/accounts/answer/41078?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener">Google</a>、<a href="https://support.microsoft.com/en-gb/account-billing/change-your-microsoft-account-password-fdde885b-86da-2965-69fd-4871309ef1f1" target="_blank" rel="noopener">OneDrive</a>、<a href="https://support.apple.com/en-us/101567" target="_blank" rel="noopener">iCloud</a>。社交媒体：<a href="https://help.instagram.com/129844100551729" target="_blank" rel="noopener">Instagram</a>、<a href="https://www.facebook.com/help/213395615347144" target="_blank" rel="noopener">Facebook</a>、<a href="https://help.x.com/en/managing-your-account/forgotten-or-lost-password-reset" target="_blank" rel="noopener">X</a>、<a href="https://www.linkedin.com/help/linkedin/answer/a1379143" target="_blank" rel="noopener">LinkedIn</a>、<a href="https://support.tiktok.com/en/log-in-troubleshoot/log-in/reset-password" target="_blank" rel="noopener">TikTok</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>重要账号打开 2SV。</span><span class="how">社交媒体：<a href="https://help.instagram.com/1124604297705184" target="_blank" rel="noopener">Instagram</a>、<a href="https://www.facebook.com/help/148233965247823" target="_blank" rel="noopener">Facebook</a>、<a href="https://help.twitter.com/en/managing-your-account/two-factor-authentication" target="_blank" rel="noopener">X</a>、<a href="https://www.linkedin.com/help/linkedin/answer/544/turn-two-step-verification-on-and-off?lang=en" target="_blank" rel="noopener">LinkedIn</a>、<a href="https://www.tiktok.com/safety/youth-portal/keep-your-account-secure?lang=en" target="_blank" rel="noopener">TikTok</a>。其他账号：<a href="https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4" target="_blank" rel="noopener">Microsoft</a>、<a href="https://support.google.com/accounts/topic/7189195" target="_blank" rel="noopener">Google</a>、<a href="https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=G3PWZPU52FKN7PW4" target="_blank" rel="noopener">Amazon</a>、<a href="https://support.apple.com/en-gb/HT204915" target="_blank" rel="noopener">Apple ID</a>、<a href="https://faq.whatsapp.com/269945317385609/?helpref=faq_content" target="_blank" rel="noopener">WhatsApp</a>、<a href="https://www.paypal.com/uk/smarthelp/article/what-is-2-step-verification-faq4057" target="_blank" rel="noopener">PayPal</a>、<a href="https://support.ring.com/hc/en-gb/articles/360024511592-Two-factor-security-authentication-with-Ring-products" target="_blank" rel="noopener">Ring</a>。其他产品到官方支持网站找说明。</span></span></label></li>
+  </ul>
+  <div class="note"><p><b>原文注</b>2SV 有多种方式，包括验证器 App 和备份码，可以考虑，例如手机丢了的时候用。任何一种 2SV 都比没有好。</p></div>
+
+  <h3 id="s3-3">3.3 删掉不用的账号</h3>
+  <p>组织这些年可能给员工、供应商、外包人员开过很多账号。这些账号分布在邮箱、网盘、社交媒体、财务系统里。人走了或不再需要访问，账号常常没人注意，一直开着。这类账号的密码和安全设置往往过时，更容易出事。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>删除或停用不再使用的账号。</span><span class="how">网盘：<a href="https://support.google.com/a/answer/33314?hl=en&amp;co=DASHER._Family%3DDomain-verified" target="_blank" rel="noopener">Google</a>、<a href="https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee?view=o365-worldwide" target="_blank" rel="noopener">OneDrive</a>、<a href="https://support.apple.com/en-gb/guide/apple-business-manager/axm0b917bf68/web" target="_blank" rel="noopener">iCloud</a>。社交媒体：<a href="https://www.facebook.com/help/187316341316631" target="_blank" rel="noopener">Facebook</a>、<a href="https://create.twitter.com/en/articles/how-to/2022/media-studio-how-to-guide/fragments/user-roles-parent/user-roles/jcr:content/par" target="_blank" rel="noopener">X</a>、<a href="https://www.linkedin.com/help/linkedin/answer/a1481267" target="_blank" rel="noopener">LinkedIn</a>。网站、银行和财务、人事和工资、收银、支付相关的服务，到各自官网找删除或停用用户的说明。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>每隔几个月查一次谁能访问重要账号，移除不再需要的人。</span><span class="how">原文提示：员工有进有出，岗位也会变，把这件事做成习惯。</span></span></label></li>
+  </ul>
+
+  <h3 id="s3-4">3.4 电脑分开标准账号和管理员账号</h3>
+  <p>大多数笔记本、PC 和 Mac 自带一个主账号，通常是管理员。这个账号能装 App、改设置、控制整台设备。用管理员账号时遭到攻击，犯罪分子可以完全控制设备和账号，甚至把你锁在外面。日常用标准账号，只在需要时用管理员权限，能降低造成严重损害的风险。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>笔记本和台式机上另建一个标准用户账号，日常工作都用它。</span><span class="how">新建账号要先用管理员登录。说明：<a href="https://support.microsoft.com/en-gb/windows/manage-user-accounts-in-windows-104dc19f-6430-4b49-6a2b-e4dbd1dcdf32" target="_blank" rel="noopener">Windows</a>、<a href="https://support.apple.com/en-gb/guide/mac-help/mchl3e281fc9/mac" target="_blank" rel="noopener">Mac</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>管理员账号只在需要时用。</span></span></label></li>
+  </ul>
+
+  <h2 id="s4">四、保护设备</h2>
+  <p>手机、笔记本和平板里存着重要的业务信息。共用设备也算，例如用来预约或开会的平板。犯罪分子拿到这些设备，可以：<sup><a href="#src-4">4</a></sup></p>
+  <ul>
+    <li>看你或客户的隐私信息；</li>
+    <li>改密码，接管关键账号；</li>
+    <li>给组织造成经济或名誉损失；</li>
+    <li>用你的在线账号买东西。</li>
+  </ul>
+  <p>所以要锁住所有设备，包括员工用来工作的个人设备。原文的比方是锁前门：挡不住所有威胁，但让大部分攻击难很多。手机和平板常被带出办公室，更容易丢或被偷，更要锁好。</p>
+
+  <h3 id="s4-1">4.1 控制谁能用设备</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>设备开机和解锁要求 6 位 PIN 或强密码。</span><span class="how">说明：<a href="https://support.google.com/accounts/answer/41078?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener">Google</a>、<a href="https://support.apple.com/en-gb/guide/iphone/iph14a867ae/ios" target="_blank" rel="noopener">iPhone</a>、<a href="https://support.apple.com/en-gb/guide/mac-help/mchlp1550/mac" target="_blank" rel="noopener">Mac</a>、<a href="https://support.microsoft.com/en-gb/windows/change-or-reset-your-password-in-windows-8271d17c-9f9e-443f-835a-8318c8f68b9c" target="_blank" rel="noopener">Windows</a>。设备不在列表里，到厂商官网的支持页找。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>更好的做法：用指纹或面部识别。共用设备还要另设 PIN 或密码，让其他人也能解锁。</span><span class="how">说明：<a href="https://support.google.com/pixelphone/answer/9517039?hl=en-GB" target="_blank" rel="noopener">Google 面部解锁</a>、<a href="https://support.google.com/pixelphone/answer/6285273?hl=en-GB" target="_blank" rel="noopener">Google 指纹</a>、<a href="https://support.microsoft.com/en-gb/windows/configure-windows-hello-dae28983-8242-bb2a-d3d1-87c9d265a5f0" target="_blank" rel="noopener">Windows Hello</a>。</span></span></label></li>
+  </ul>
+
+  <h3 id="s4-2">4.2 PIN 和密码怎么选</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>每台设备用不同的 6 位 PIN 或密码，不共用一个。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>不用 123456、000000 这类好猜的 PIN。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>设备带默认密码的，改掉。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>不用犯罪分子会先试的常见密码，例如 password、abcd1234。正在用的，尽快改。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>PIN 和密码不基于个人信息，例如生日、宠物名、家人名字。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>PIN 或密码可以写下来，前提是放在安全、别人看不到的地方。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>用<a href="https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words" target="_blank" rel="noopener">三个随机词</a>拼成密码，让它难以破解，例如 fishapplesing。</span></span></label></li>
+  </ul>
+
+  <h3 id="s4-3">4.3 系统保持更新</h3>
+  <p>病毒和其他恶意软件（例如勒索软件）会损害组织的设备和里面的数据。防病毒最好的办法，是让所有设备及其软件和 App 保持更新。更新能提升性能、加新功能，最重要的是修复漏洞。这些漏洞犯罪分子能用来入侵你的设备。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>所有设备装上系统更新。</span><span class="how">说明：<a href="https://support.google.com/android/answer/7680439?hl=en" target="_blank" rel="noopener">Android</a>、<a href="https://support.apple.com/en-gb/108382" target="_blank" rel="noopener">macOS</a>、<a href="https://support.apple.com/en-gb/118575" target="_blank" rel="noopener">iPhone 和 iPad</a>、<a href="https://support.microsoft.com/en-gb/windows/install-windows-updates-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a" target="_blank" rel="noopener">Windows</a>。更新要花时间，也要稳定的网络，最好在有 Wi-Fi 的地方做，设备插着电。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>不再获得更新的手机、笔记本或电脑，换成仍有更新的型号。</span><span class="how">原文注：不必买最新款，能收到更新就行。换设备时，参考 NCSC 的<a href="https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices" target="_blank" rel="noopener">二手设备买卖指南</a>。</span></span></label></li>
+  </ul>
+
+  <h3 id="s4-4">4.4 App 保持更新</h3>
+  <p>过期的 App，也就是厂商不再支持的 App，可能有犯罪分子能利用的漏洞。把设备设成自动更新 App 很简单，设好就不用自己去查。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>设备设成自动更新 App。</span><span class="how">说明：<a href="https://support.google.com/googleplay/answer/113412?hl=en" target="_blank" rel="noopener">Google Play</a>、<a href="https://support.apple.com/en-us/102629" target="_blank" rel="noopener">Apple</a>、<a href="https://support.microsoft.com/en-us/windows/turn-on-automatic-app-updates-70634d32-4657-dc76-632b-66048978e51b" target="_blank" rel="noopener">Microsoft Store</a>。</span></span></label></li>
+  </ul>
+
+  <h3 id="s4-5">4.5 删掉不用的 App</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>删掉设备上不再使用的 App 和软件。</span><span class="how">这样还能省空间，可能让设备更快。说明：<a href="https://support.google.com/android/answer/13627402?hl=en" target="_blank" rel="noopener">Android</a>、<a href="https://support.apple.com/en-us/102629" target="_blank" rel="noopener">Mac</a>、<a href="https://support.apple.com/en-gb/guide/ipad/ipad0aed1df8/ipados" target="_blank" rel="noopener">iPad</a>、<a href="https://support.apple.com/en-gb/guide/iphone/iph248b543ca/ios" target="_blank" rel="noopener">iPhone</a>、<a href="https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98" target="_blank" rel="noopener">Windows</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>不再获得更新的 App 或软件，换成仍有支持的替代品。</span><span class="how">用不受支持的 App 会带来风险。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>只从官方商店或官网下载 App。</span><span class="how">原文警告：设备自带商店里的 App 上架前经过审核，会查安全问题。</span></span></label></li>
+  </ul>
+
+  <h3 id="s4-6">4.6 浏览器保持更新</h3>
+  <p>和 App 一样，过期的浏览器可能有犯罪分子能利用的漏洞。大多数浏览器默认自动更新，但有的要重新打开才生效。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>用 NCSC 的 <a href="https://checkcybersecurity.service.ncsc.gov.uk/browser-check/form" target="_blank" rel="noopener">Check your web browser</a> 工具，确认浏览器是最新版本。</span><span class="how">支持 Chrome、Edge、Safari、Firefox 等主流浏览器。用要检查的那个浏览器打开链接。</span></span></label></li>
+  </ul>
+
+  <h3 id="s4-7">4.7 检查防病毒和防火墙</h3>
+  <p>防病毒软件阻止病毒损害设备。防火墙挡住不需要的连接，这些连接通常来自互联网。现代设备都内置这两样，并且默认打开。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>确认防病毒和防火墙都开着，以防之前的用户关掉过。</span><span class="how">说明：<a href="https://support.apple.com/en-gb/guide/mac-help/mh34041/mac" target="_blank" rel="noopener">Mac 防火墙</a>、<a href="https://support.microsoft.com/en-gb/windows/firewall-and-network-protection-in-the-windows-security-app-ec0844f7-aebd-0583-67fe-601ecf5d774f" target="_blank" rel="noopener">Windows 防火墙</a>、<a href="https://support.microsoft.com/en-us/windows/stay-protected-with-the-windows-security-app-2ae0363d-0ada-c064-8b56-6a39afb6a963" target="_blank" rel="noopener">Windows 安全中心（防病毒）</a>。</span></span></label></li>
+  </ul>
+  <div class="note"><p><b>原文注</b>Apple 设备内置防病毒，默认已经打开。手机只装官方 App（来自 Google Play 和 Apple App Store）时，不需要防病毒软件。</p></div>
+
+  <h2 id="s5">五、备份数据</h2>
+  <p>英国大多数组织靠数字技术运转。所以要把组织运转需要的全部数据复制一份，这份副本就是备份。数据可能包括网站、邮件、开票、文档、演示文稿、通讯录和客户信息。<sup><a href="#src-5">5</a></sup></p>
+  <p>失去数据时，可以从备份恢复。备份可以存在网上，例如 iCloud、Google Drive、OneDrive；也可以存在 U 盘或移动硬盘这类外部设备上。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>备份组织运转需要的全部数据。</span></span></label></li>
+  </ul>
+
+  <h3 id="s5-1">5.1 为什么会失去数据</h3>
+  <ul>
+    <li>勒索软件或其他病毒把数据“锁”住，你打不开；</li>
+    <li>设备丢了、被偷了，或者坏了；</li>
+    <li>换了新设备，需要把已有数据拷过去。</li>
+  </ul>
+
+  <h3 id="s5-2">5.2 备份到网上</h3>
+  <p>网络稳定时，可以把数据备份到互联网，也就是“云”。大多数服务商有少量免费空间，大容量空间也不贵。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>网络稳定的，用云服务备份。</span><span class="how">iCloud：<a href="https://support.apple.com/en-gb/HT204025" target="_blank" rel="noopener">备份文件</a>、<a href="https://support.apple.com/en-gb/guide/iphone/iph3ecf67d29/ios" target="_blank" rel="noopener">备份 iPhone</a>、<a href="https://support.apple.com/en-gb/HT201391" target="_blank" rel="noopener">备份 Windows 文件</a>。Google：<a href="https://support.google.com/android/answer/2819582?hl=en" target="_blank" rel="noopener">备份 Android 设备</a>、<a href="https://support.google.com/a/users/answer/9965580?hl=en" target="_blank" rel="noopener">用 Google Drive 备份电脑文件</a>、<a href="https://support.google.com/drive/answer/6305834?co=GENIE.Platform%3DiOS&amp;oco=1" target="_blank" rel="noopener">用 Google Drive 备份 iPhone</a>。OneDrive：<a href="https://support.microsoft.com/en-GB/office/back-up-your-documents-pictures-and-desktop-folders-with-onedrive-d61a7930-a6fb-4b95-b28a-6552e77c3057" target="_blank" rel="noopener">备份 Windows 重要文件</a>、<a href="https://support.microsoft.com/en-us/office/automatically-save-photos-and-videos-with-onedrive-for-android-66605e54-48b8-4f55-bcff-34159702e344" target="_blank" rel="noopener">Android 自动保存照片和视频</a>、<a href="https://support.microsoft.com/en-us/office/automatically-save-photos-and-videos-with-onedrive-on-ios-74d406bb-71d0-47c0-8ab8-98679fa1b72e" target="_blank" rel="noopener">iOS 自动保存照片和视频</a>。</span></span></label></li>
+  </ul>
+
+  <h3 id="s5-3">5.3 备份到存储设备</h3>
+  <p>没有稳定网络时，用外部存储设备备份，例如 U 盘或移动硬盘。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>没有稳定网络的，用 U 盘或移动硬盘备份。</span><span class="how">说明：<a href="https://support.google.com/android/answer/9064445" target="_blank" rel="noopener">Google：电脑和 Android 之间传文件</a>、<a href="https://support.apple.com/en-gb/guide/mac-help/mchla3c8ed03/mac" target="_blank" rel="noopener">Apple：备份 macOS</a>、<a href="https://support.apple.com/en-gb/guide/mac-help/mh35860/mac" target="_blank" rel="noopener">Apple：Time Machine</a>、<a href="https://support.microsoft.com/en-gb/windows/back-up-and-restore-your-pc-ac359b36-7015-4694-de9a-c5eac1ce9d9c" target="_blank" rel="noopener">Windows：备份和恢复</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>存储设备放在安全的地方。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>存储设备不用时，不连在电脑上。</span><span class="how">有些病毒会感染连在中毒电脑上的设备。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可以考虑网上和存储设备各备一份。</span><span class="how">原文提示：一份丢了、被偷了，或存储设备坏了，还有另一份。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>网上备份的账号打开 2SV。</span><span class="how">方法见第二节。</span></span></label></li>
+  </ul>
+
+  <h3 id="s5-4">5.4 恢复备份</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>备份做好后，学会怎么恢复。</span><span class="how">说明：<a href="https://support.google.com/android/answer/2819582" target="_blank" rel="noopener">Android</a>、<a href="https://support.apple.com/en-gb/HT204184" target="_blank" rel="noopener">iPhone、iPad、iPod touch</a>、<a href="https://support.microsoft.com/en-us/windows/backup-and-restore-in-windows-352091d2-bb9d-3ea3-ed18-52ef2b88cbef" target="_blank" rel="noopener">Windows</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>检查备份里有全部重要数据。</span></span></label></li>
+  </ul>
+
+  <h2 id="s6">六、识别网络攻击</h2>
+  <h3 id="s6-1">6.1 攻击的早期迹象</h3>
+  <p>网络攻击开始时常常没有动静，迹象可能是：<sup><a href="#src-6">6</a></sup></p>
+  <ul>
+    <li>收件箱里有不寻常的邮件；</li>
+    <li>客户收到你没发过的邮件；</li>
+    <li>收到你不认识的登录提醒；</li>
+    <li>设备变慢，或者行为异常；</li>
+    <li>账户里有未经授权的付款。</li>
+  </ul>
+
+  <h3 id="s6-2">6.2 识别钓鱼</h3>
+  <p>原文给的数字：针对企业的网络攻击，85% 从一封诈骗邮件开始。原文没有写出处。</p>
+  <p>钓鱼（phishing）是骗子用假邮件、短信或电话，骗人交出敏感信息或转钱。犯罪分子常靠钓鱼进入你的账号或设备，想拿到的东西可能是：</p>
+  <ul>
+    <li>登录信息或银行信息；</li>
+    <li>敏感业务信息，或客户信息；</li>
+    <li>你的邮箱。拿下邮箱，就能控制你的其他所有账号。</li>
+  </ul>
+  <p>很多钓鱼消息看起来很真。它们冒充你认识或信任的人，例如银行或政府部门，并催你快点行动。它们常带链接，指向犯罪分子控制的网站。这些网站可能给电脑装病毒，或偷登录和银行信息。</p>
+  <p>原文配了一封钓鱼邮件示例，标出六个可疑迹象：</p>
+  <ul>
+    <li>拼错的邮箱地址；</li>
+    <li>意想不到的附件；</li>
+    <li>“Dear valued customer”这类泛泛的称呼；</li>
+    <li>指向陌生网站的链接；</li>
+    <li>拼写和语法错误；</li>
+    <li>质量差或样子奇怪的 logo。</li>
+  </ul>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>对一条消息有疑问，直接联系那家机构。</span><span class="how">不用消息里的电话和链接，用对方官网上的联系方式。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>点了可疑消息，或被骗交出密码等个人信息：别慌，按 NCSC 的<a href="https://www.ncsc.gov.uk/section/respond-recover/phishing" target="_blank" rel="noopener">钓鱼应对建议</a>做。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可疑消息<a href="https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email" target="_blank" rel="noopener">举报给 NCSC</a>。</span><span class="how">举报页给的地址：把可疑邮件转发到 report@phishing.gov.uk。</span></span></label></li>
+  </ul>
+
+  <h3 id="s6-3">6.3 想好在网上公开什么</h3>
+  <p>看看组织的网站和社交媒体页面上有什么。网站访客需要知道什么？哪些细节没必要，却对犯罪分子有用？删掉对业务不必要的内容，能减少收到诈骗消息的可能。可以删的包括：</p>
+  <ul>
+    <li>员工介绍或简历；</li>
+    <li>透露个人信息的博客；</li>
+    <li>财务内容，或你用的第三方的细节；</li>
+    <li>社交媒体帖子，或 LinkedIn 等平台上过时的关系链接。</li>
+  </ul>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>删掉网站和社交媒体上对业务不必要的内容。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>你和员工都明白，分享个人信息会怎样影响组织。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>需要时，检查社交媒体账号的<a href="https://www.ncsc.gov.uk/guidance/social-media-how-to-use-it-safely" target="_blank" rel="noopener">隐私设置</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>能分开时，业务和个人用不同的社交媒体账号。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>个人社交账号用于业务的，检查它公开了什么。</span><span class="how">原文：个人账号用于业务，就按业务账号对待。下面三条同理。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>个人社交账号用于业务的，和业务渠道一样谨慎。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>个人社交账号用于业务的，控制谁能代表你发帖。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>个人社交账号用于业务的，员工离职或换岗后，不再有访问权限。</span></span></label></li>
+  </ul>
+
+  <h3 id="s6-4">6.4 准备应对攻击的计划</h3>
+  <p>早认出攻击迹象，并且知道怎么应对，能防止小问题变成大问题。攻击真的突破进来时，有计划就能快速行动、掌控局面、更快恢复。原文的比方：像知道着火时该做什么一样。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>组织有一份<a href="https://www.ncsc.gov.uk/section/advice-guidance/small-medium-sized-organisations" target="_blank" rel="noopener">网络攻击应对计划</a>，写明出事时谁在什么时候做什么。</span></span></label></li>
+  </ul>
+
+  <h2 id="s7">七、防钓鱼指南：背景</h2>
+  <h3 id="s7-1">7.1 写给谁</h3>
+  <p>这份指南给出提升组织抵御钓鱼能力的措施，同时尽量少影响员工工作。这些防御对其他类型的网络攻击也有用，能让组织整体更有韧性。<sup><a href="#src-7">7</a></sup></p>
+  <p>读者是中大型组织里负责设计和部署防御的技术、运维或安全人员，也包括负责钓鱼培训的人。指南 2018 年 2 月 5 日发布，2024 年 2 月 13 日复审，当前是 2.0 版。</p>
+  <div class="note"><p><b>原文注</b>小组织的员工也会觉得这份指南有用，但应先看 NCSC 的 <a href="https://www.ncsc.gov.uk/cyber-action-toolkit" target="_blank" rel="noopener">Cyber Action Toolkit</a>。</p></div>
+
+  <h3 id="s7-2">7.2 什么是钓鱼</h3>
+  <p>钓鱼是攻击者发诈骗邮件或短信，里面有指向恶意网站的链接。网站可能带恶意软件，例如勒索软件，能破坏系统和组织。网站也可能骗员工交出密码等敏感信息，或者转钱。</p>
+  <p>任何规模、任何类型的组织都会收到钓鱼邮件。可能是群发活动，一次发给几百万个收件箱。也可能是针对你公司或某个员工的定向攻击的第一步。定向攻击里，攻击者用员工或公司的信息，让消息更可信。这叫鱼叉式钓鱼（spear phishing）。</p>
+  <p>指南的措施主要是防止钓鱼在本组织造成影响。原文说，做到这些措施，也是在保护整个英国。例如设置 <a href="https://www.gov.uk/government/publications/email-security-standards/domain-based-message-authentication-reporting-and-conformance-dmarc" target="_blank" rel="noopener">DMARC</a>，能阻止钓鱼者冒用你的域名，也就是让他们的邮件看起来像你组织发的。原文列了三个好处：</p>
+  <ul>
+    <li>你公司的真邮件更容易进对方收件箱，不被当成垃圾邮件过滤掉；</li>
+    <li>从名声看，没有组织希望自己的名字和诈骗挂钩；</li>
+    <li>设置 DMARC 的组织越多，钓鱼者越难得手。</li>
+  </ul>
+
+  <h3 id="s7-3">7.3 为什么要多层防御</h3>
+  <p>很多防钓鱼做法太依赖员工识别钓鱼邮件。原文说，这样做可能既费时间又费钱，安全却没提高。应当把防御扩展到技术措施，员工教育只是其中一部分。</p>
+  <p>多层防御给你多次机会发现钓鱼，并在它造成损害前拦住。总有一些钓鱼会漏过去，所以要为事件做计划，把损害降到最小。措施要把技术、流程和人结合起来，每一类都要考虑到，防御才真正有效。</p>
+  <div class="tbl">
+    <table>
+      <caption>四层防御：原文标题和信息图上的概括</caption>
+      <thead><tr><th scope="col" class="num">层</th><th scope="col">原文标题</th><th scope="col">本页章节</th><th scope="col">信息图上的概括</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Make it difficult for attackers to reach your users</td><td>八、让攻击者难以接触员工</td><td>部署防伪造措施，不让你的邮箱地址被攻击者利用；看看网站和社交媒体上有哪些信息能被攻击者拿到，并帮员工也这样做；过滤或拦截钓鱼邮件</td></tr>
+        <tr><td class="num">2</td><td>Help users identify and report suspected phishing messages</td><td>九、帮员工识别和上报</td><td>合适的培训能帮员工认出钓鱼邮件，但再多培训也不能让人认出每一封；审视可能被模仿的流程，帮员工认出欺诈请求；有清楚的上报方式、有用的反馈和不追责的文化，让员工能求助</td></tr>
+        <tr><td class="num">3</td><td>Protect your organisation from the effects of undetected phishing emails</td><td>十、减少漏网钓鱼邮件的影响</td><td>账号认证更难被钓鱼（例如设置 MFA），授权只给需要的人；用代理服务和最新的浏览器挡住恶意网站；保护设备不中恶意软件</td></tr>
+        <tr><td class="num">4</td><td>Respond quickly to incidents</td><td>十一、快速响应事件</td><td>鼓励员工上报任何可疑活动，尽快发现事件；为不同类型的事件制定并演练响应计划，包括法律和监管责任</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><p><b>原文不一致</b>网页正文的四层列表写“undetected”（未被发现的）钓鱼邮件和“messages”（消息）。网页折叠标题和 PDF 写的是“'successful' phishing emails”（“得手的”钓鱼邮件）和“phishing emails”。意思相同，本页按“漏网”译。信息图第四层的“法律和监管责任”在网页正文里没有。<sup><a href="#src-8">8</a></sup><sup><a href="#src-9">9</a></sup></p></div>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>做不到全部措施时，四层里每一层至少做一部分。</span></span></label></li>
+  </ul>
+
+  <h3 id="s7-4">7.4 钓鱼模拟的问题</h3>
+  <p>任何培训，包括钓鱼模拟（phishing simulation），都教不会员工认出每一次钓鱼。让员工仔细检查每封邮件，一天的工时就不够干活了。回邮件、点链接本来就是工作的一部分，所以这个目标不现实，还起反作用。</p>
+  <p>钓鱼模拟还有法律风险。没人能认出所有钓鱼邮件。所以员工点了你自己发的模拟邮件就受罚，开始像“诱捕”（entrapment）。做钓鱼模拟前，一定先问人事部门。英国国家防护安全局（NPSA）有一套<a href="https://www.npsa.gov.uk/security-campaigns/dont-take-bait-0" target="_blank" rel="noopener">免费资料</a>，可以帮你设计培训。</p>
+  <p>原文还说，<a href="https://www.sciencedirect.com/science/article/pii/S0747563217301504" target="_blank" rel="noopener">责怪点链接的员工没有用</a>。人点链接的原因很多，可能是性格，也可能是处境，例如忙或压力大。用惩罚威胁，改变不了这些。</p>
+  <p>钓鱼模拟还会损害员工和安全团队之间的信任。担心丢工作的员工不会上报错误。应当营造<a href="https://www.ncsc.gov.uk/collection/board-toolkit/developing-a-positive-cyber-security-culture" target="_blank" rel="noopener">积极的网络安全文化</a>，让员工愿意上报钓鱼事件。这样员工就是一套有用的预警系统。</p>
+  <p>钓鱼模拟为什么流行？原因之一是它据称能给出清楚的量化指标，显示进展。但指标反映组织看重什么。如果你看重“没有问题报上来”，就是在鼓励员工对问题不出声。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>做钓鱼模拟前，先和人事部门确认。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>安全指标也计算成功：除了数多少人点了钓鱼邮件，重点看多少人上报了。</span></span></label></li>
+  </ul>
+
+  <h2 id="s8">八、第一层：让攻击者难以接触员工</h2>
+  <p>这一层的防御，让攻击者很难接触到你的员工。<sup><a href="#src-7">7</a></sup></p>
+  <h3 id="s8-1">8.1 别让你的邮箱地址被攻击者利用</h3>
+  <p>攻击者会伪造（spoof）可信的邮件，让邮件看起来来自有信誉的组织，例如你的组织。伪造邮件可以用来攻击你的客户，或者你组织里的人。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>部署防伪造措施 <a href="https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing" target="_blank" rel="noopener">DMARC、SPF 和 DKIM</a>，让你域名的邮件更难被伪造。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>鼓励往来的单位也部署这些措施。</span></span></label></li>
+  </ul>
+
+  <h3 id="s8-2">8.2 减少攻击者能拿到的信息</h3>
+  <p>攻击者会用你网站和社交媒体账号上公开的信息，让鱼叉式钓鱼更可信。这些信息叫“数字足迹”（digital footprint）。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>想清楚网站访客需要知道什么，哪些细节没必要，却对攻击者有用。</span><span class="how">对组织里的知名人物尤其重要。这些信息能用来定制捕鲸攻击（whaling）。捕鲸攻击是一种鱼叉式钓鱼，目标是“大鱼”，例如能接触贵重资产的董事。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>帮员工明白，分享个人信息会怎样影响他们自己和组织。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>把这些形成一份清楚的“数字足迹政策”，适用于所有员工。</span><span class="how">NPSA 的 <a href="https://www.npsa.gov.uk/security-campaigns/my-digital-footprint" target="_blank" rel="noopener">Digital Footprint Campaign</a> 有很多可用的材料。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>留意合作方、外包商和供应商在网上透露了你组织的哪些信息。</span></span></label></li>
+  </ul>
+
+  <h3 id="s8-3">8.3 过滤或拦截钓鱼邮件</h3>
+  <p>垃圾邮件、钓鱼邮件和带恶意软件的邮件，应当在到达员工前被过滤或拦截。最好在服务器上做，也可以在设备上，也就是邮件客户端里做。过滤服务通常把邮件放进垃圾邮件文件夹，拦截服务让邮件根本到不了员工。拦截和过滤的规则，需要按组织的需要细调。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>收邮件时，遵守发件方域名的防伪造策略。</span><span class="how">发件方的 DMARC 策略是 quarantine（隔离）或 reject（拒收）时，验证失败就照它的要求处理。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>用云邮箱服务的，确认它的过滤或拦截服务够用，并对所有员工默认打开。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>自建邮件服务器的，确认有一套成熟的过滤或拦截服务，并对所有员工默认打开。</span><span class="how">可以本地部署，也可以买云服务，或两者都用。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>在“全部过滤”和“全部拦截”之间找平衡，并随时间调整规则。</span><span class="how">可疑邮件全放进垃圾邮件文件夹，员工要处理大量邮件，工作量变大，也可能点到坏链接。可疑邮件全部拦截，又会丢掉一些正常邮件。规则可能要随业务需要和工作方式的变化调整。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>设备上的邮件过滤可以多加一层防御，但不能用来弥补服务器端措施的不足。</span><span class="how">服务器端措施能把大量钓鱼邮件整个挡掉。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>按多种依据过滤或拦截邮件。</span><span class="how">依据包括：IP 地址、域名、邮箱地址允许和拒绝名单、公共垃圾邮件和开放中继拒绝名单、附件类型、恶意软件检测。</span></span></label></li>
+  </ul>
+
+  <h2 id="s9">九、第二层：帮员工识别和上报</h2>
+  <p>这一层讲怎么帮员工认出钓鱼邮件，以及怎么改善上报文化。<sup><a href="#src-7">7</a></sup></p>
+  <h3 id="s9-1">9.1 谨慎设计钓鱼培训</h3>
+  <p>培训员工，尤其是用钓鱼模拟的方式，常是防钓鱼里被过度强调的一层。认出所有钓鱼邮件很难，鱼叉式钓鱼更难。很多培训教的是标准警示和迹象。这能帮员工认出一部分钓鱼邮件，但不能让所有人认出所有钓鱼邮件。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>让员工明白钓鱼威胁的性质，尤其是更容易被盯上的部门。</span><span class="how">面向客户的部门可能收到大量不请自来的邮件。能接触敏感信息、管理财务资产、管理 IT 系统的员工更受攻击者关注。他们可能是精心策划的鱼叉式钓鱼的目标。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>让这些更容易被盯上的员工了解风险，并给他们额外支持。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>帮员工认识钓鱼消息的常见特征。</span><span class="how">NCSC 有一份<a href="https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams" target="_blank" rel="noopener">识别诈骗消息的指南</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>不训斥难以认出钓鱼邮件的员工。</span><span class="how">怕被惩罚的员工不会及时上报错误，甚至根本不报。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>培训要让员工放心：上报钓鱼事件不会惹麻烦。</span><span class="how">这一点要所有部门认同，包括人事、支持部门和高层管理者。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可以让员工自己写钓鱼邮件，代替钓鱼模拟。</span><span class="how">原文说有些公司这样做，参与者能更深入地看到钓鱼用的影响手法。同事之间友好的比赛，能避免钓鱼模拟带来的“我们和他们”对立，员工不会觉得在被安全团队考。</span></span></label></li>
+  </ul>
+
+  <h3 id="s9-2">9.2 让欺诈请求更容易被认出</h3>
+  <p>攻击者会利用组织的“工作方式”，骗员工交出密码等信息，或者做未经授权的付款。想想哪些流程可能被攻击者模仿，再审视和改进这些流程，让钓鱼更容易被发现。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>让员工熟悉关键任务的正常做法，例如怎么付款，这样更容易认出不寻常的请求。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>所有重要的邮件请求，都用第二种通信方式核实。</span><span class="how">例如短信、电话、登录账号查看、邮寄或当面确认。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>改进流程，让它更难被钓鱼利用。</span><span class="how">原文举的例子：换一种登录方式；用有访问控制的云账号共享文件，不用邮件附件发文件。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>想想你发出的邮件，在供应商和客户眼里是什么样。</span><span class="how">收件人能轻松分清你的真邮件和钓鱼吗？对方在等这封邮件吗？认得你的邮箱地址吗？有办法知道链接是真的吗？</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可以考虑告诉供应商和客户要留意什么。</span><span class="how">例如“我们绝不会向你要密码”“我们的银行账户不会变”。这让收件人多一次发现钓鱼的机会。</span></span></label></li>
+  </ul>
+
+  <h3 id="s9-3">9.3 营造鼓励上报的环境</h3>
+  <p>建立一种<a href="https://www.ncsc.gov.uk/collection/board-toolkit/developing-a-positive-cyber-security-culture" target="_blank" rel="noopener">文化</a>，让员工能上报钓鱼邮件，包括已经点了的。这样你能知道攻击者在用哪类钓鱼。你也能知道哪些邮件被误当成钓鱼，以及这对组织有什么影响。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>有一套有效的钓鱼上报流程。</span><span class="how">检查流程是否清楚、简单、快。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>尽快把处理结果反馈给上报的员工，让他们知道上报有用。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>用非正式渠道营造环境，让员工遇到疑似钓鱼时能方便地“大声求助”。</span><span class="how">例如同事之间、团队里、内部留言板。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>不围绕钓鱼形成惩罚或追责的文化。</span><span class="how">员工点了链接、事后觉得可疑，也要觉得能站出来，并会得到支持。</span></span></label></li>
+  </ul>
+
+  <h2 id="s10">十、第三层：减少漏网钓鱼邮件的影响</h2>
+  <p>攻击不可能全部挡住。这一层讲怎么把到达员工、并被点开的钓鱼邮件的影响降到最小。<sup><a href="#src-7">7</a></sup></p>
+  <h3 id="s10-1">10.1 防止设备中恶意软件</h3>
+  <p>恶意软件常藏在钓鱼邮件里，或藏在邮件链接的网站里。<a href="https://www.ncsc.gov.uk/collection/device-security-guidance" target="_blank" rel="noopener">配置得当的设备</a>加上好的终端防御，即使邮件被点开，也能阻止恶意软件安装。有些防御针对特定威胁，例如<a href="https://www.ncsc.gov.uk/guidance/macro-security-microsoft-office" target="_blank" rel="noopener">禁用宏</a>。有些不适合所有设备，例如有的设备预装了防恶意软件，不需要再装。恶意软件对整个系统的影响，还取决于系统怎么搭建。详情见 NCSC 安全设计原则里<a href="https://www.ncsc.gov.uk/collection/cyber-security-design-principles/reducing-the-impact-of-compromise" target="_blank" rel="noopener">减少被攻破的影响</a>一节。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>只用仍有支持的软件和设备，并<a href="https://www.ncsc.gov.uk/collection/device-security-guidance/managing-deployed-devices/keeping-devices-and-software-up-to-date" target="_blank" rel="noopener">一直装最新补丁</a>，让攻击者没法利用已知漏洞。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>管理员账号<a href="https://www.ncsc.gov.uk/collection/device-security-guidance/security-principles/minimise-the-privilege-and-reach-of-applications" target="_blank" rel="noopener">只给需要的人</a>，防止员工从钓鱼邮件里误装恶意软件。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>有管理员账号的人，不用它查邮件或上网。</span></span></label></li>
+  </ul>
+
+  <h3 id="s10-2">10.2 不让员工进入恶意网站</h3>
+  <p>指向恶意网站的链接，常是钓鱼邮件的关键部分。链接打不开网站，攻击就没法继续。原文说，大多数现代浏览器会拦截已知的钓鱼和恶意软件网站，但手机上不一定如此。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>用最新的浏览器。</span><span class="how">这一条来自四层信息图：“用代理服务和最新的浏览器挡住恶意网站”。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>运行代理服务（自建或云端），拦截对已知托管恶意软件或钓鱼的网站的访问。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>英国公共部门组织用 <a href="https://www.ncsc.gov.uk/information/pdns" target="_blank" rel="noopener">Public Sector DNS</a> 服务，阻止解析已知的恶意域名。</span><span class="how">只适用于英国公共部门。</span></span></label></li>
+  </ul>
+
+  <h3 id="s10-3">10.3 用有效的认证和授权保护账号</h3>
+  <p>密码是攻击者的主要目标，特别是有特权的账号的密码。特权账号例如能接触敏感信息、处理财务资产、管理 IT 系统的账号。应当让所有账号的登录更难被钓鱼，并把有特权的账号数减到最少。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>登录加上<a href="https://www.ncsc.gov.uk/guidance/multi-factor-authentication-online-services" target="_blank" rel="noopener">多因素认证</a>（multi-factor authentication，MFA）。有些网站把它叫作两步验证（2SV）。</span><span class="how">有了第二个因素，攻击者只靠偷来的密码进不了账号。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可以考虑用<a href="https://www.ncsc.gov.uk/collection/passwords/password-manager-buyers-guide" target="_blank" rel="noopener">密码管理器</a>。</span><span class="how">有些密码管理器能认出真网站，在假网站上不自动填充。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>也可以用单点登录（single sign-on，SSO）。</span><span class="how">设备认出真网站，自动登录。用了密码管理器或 SSO，手动输入密码就成了少见的事，员工更容易认出可疑的请求。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可以考虑用<a href="https://www.ncsc.gov.uk/guidance/multi-factor-authentication-online-services" target="_blank" rel="noopener">其他认证方式</a>，例如生物识别或智能卡，它们比密码更难偷。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>只给岗位需要的人特权访问。</span><span class="how">攻击者能造成的损害，和被偷凭据的权限大小成正比。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>定期审查特权，不再需要的就收回。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>删除或暂停不再使用的账号，例如员工离职或换岗时。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>可以考虑审查<a href="https://www.ncsc.gov.uk/collection/passwords/updating-your-approach" target="_blank" rel="noopener">密码政策</a>。</span><span class="how">例如，这样可能减少员工在家里和工作账号上重复用密码。</span></span></label></li>
+  </ul>
+
+  <h2 id="s11">十一、第四层：快速响应事件</h2>
+  <p>所有组织迟早都会遇到安全事件。要能快速发现，并按计划应对。<sup><a href="#src-7">7</a></sup></p>
+  <h3 id="s11-1">11.1 尽快发现事件</h3>
+  <p>越早知道事件，越能限制它造成的损害。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>提前让员工知道怎么上报事件。</span><span class="how">设备被攻破时，员工可能用不了平常的通信方式。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>用<a href="https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes" target="_blank" rel="noopener">安全日志系统</a>发现员工察觉不到的事件。</span><span class="how">可以用现成服务自带的监控工具，例如云邮箱的安全面板；也可以自建团队，或外包给托管安全监控服务。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>缺少专门日志资源的小组织，可以试试 CISA 的开源项目 <a href="https://www.cisa.gov/resources-tools/services/logging-made-easy" target="_blank" rel="noopener">Logging Made Easy</a>。</span><span class="how">它用比较实用的方式，对 IT 资产做基本的端到端 Windows 监控。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>监控能力建好后，持续更新，让它保持有效。</span></span></label></li>
+  </ul>
+
+  <h3 id="s11-2">11.2 准备事件响应计划</h3>
+  <p>发现事件后，要知道怎么尽快阻止进一步的损害。</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span class="t"><span>组织知道不同类型的事件分别怎么处理。</span><span class="how">例如：密码泄露时，怎么强制重置密码？谁负责清除设备上的恶意软件，怎么清？NCSC 另有<a href="https://www.ncsc.gov.uk/collection/incident-management" target="_blank" rel="noopener">事件管理指南</a>。</span></span></label></li>
+    <li><label><input type="checkbox"><span class="t"><span>事件发生前，用演习的方式练习响应计划。</span><span class="how">原文说演习是最好的方式。没经验的，可以用 NCSC 的 <a href="https://www.ncsc.gov.uk/information/exercise-in-a-box" target="_blank" rel="noopener">Exercise in a Box</a>。它是免费的在线工具，帮你了解自己抵御网络攻击的能力，并在安全的环境里练习。</span></span></label></li>
+  </ul>
+
+  <h2 id="s12">十二、案例：一家金融公司的多层防御</h2>
+  <p>原文的真实案例：一家金融业公司，约 4,000 名员工，收到 1,800 封邮件，带多种 Dridex 恶意软件变种。邮件自称是急需处理的发票，和部分收件人的岗位相关。邮件没有用个人信息针对具体员工，但写得好，拼写和语法都没错。<sup><a href="#src-7">7</a></sup><sup><a href="#src-10">10</a></sup></p>
+  <p>原文说，只靠任何一层，都会漏掉一部分攻击，清理起来又贵又费时。</p>
+  <div class="tbl">
+    <table>
+      <caption>1,800 封钓鱼邮件一路被挡下的过程</caption>
+      <thead><tr><th scope="col">环节</th><th scope="col" class="num">邮件数</th><th scope="col">发生了什么</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">发到公司</th><td class="num">1,800</td><td>这次活动发给公司的邮件</td></tr>
+        <tr><th scope="row">被邮件过滤拦下</th><td class="num">1,750</td><td>过滤服务识别出邮件带恶意软件</td></tr>
+        <tr><th scope="row">进了收件箱</th><td class="num">50</td><td>剩下的邮件到达员工收件箱</td></tr>
+        <tr><th scope="row">被忽略或上报</th><td class="num">36</td><td>员工忽略，或用邮件客户端里的按钮上报。共有 25 封被上报，包括一些点开后才报的。上报是攻击突破第一道防线的第一个信号</td></tr>
+        <tr><th scope="row">被点开</th><td class="num">14</td><td>点开后启动了恶意软件</td></tr>
+        <tr><th scope="row">安装失败</th><td class="num">13</td><td>设备已经更新，恶意软件没能按预期运行。信息图说是打补丁的制度让几乎所有设备保持最新</td></tr>
+        <tr><th scope="row">安装成功</th><td class="num">1</td><td>恶意软件连回控制者的通信被发现、上报并拦截。1 台设备被收走、调查，几小时内清理完</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s13">十三、两份指南指向的其他 NCSC 页面</h2>
+  <p>每个页面一行，只写用途，不展开。<sup><a href="#src-11">11</a></sup><sup><a href="#src-12">12</a></sup><sup><a href="#src-13">13</a></sup><sup><a href="#src-14">14</a></sup><sup><a href="#src-15">15</a></sup><sup><a href="#src-16">16</a></sup></p>
+  <div class="tbl">
+    <table>
+      <caption>小组织会被指向的 NCSC 页面</caption>
+      <thead><tr><th scope="col">页面</th><th scope="col">在哪里被提到</th><th scope="col">一句话</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/section/respond-recover/sole-small" target="_blank" rel="noopener">Advice for sole traders and small organisations to respond to cyber attacks</a></th><td>小组织指南总览</td><td>怀疑已被黑时看；按钓鱼、业务付款欺诈、账号被盗、勒索软件、设备中毒、拒绝服务六类给应对步骤</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/section/respond-recover/phishing" target="_blank" rel="noopener">Phishing（应对页）</a></th><td>识别网络攻击</td><td>点了可疑消息后按情况处理，例如交了银行信息就马上联系银行，工作设备上收到就告诉 IT 部门</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email" target="_blank" rel="noopener">Report a scam email</a></th><td>识别网络攻击</td><td>把可疑邮件转发到 report@phishing.gov.uk</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/guidance/setting-2-step-verification-2sv" target="_blank" rel="noopener">Setting up 2-Step Verification (2SV)</a></th><td>保护邮箱、保护重要账号</td><td>2SV 的几种方式和设置方法</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/passkeys" target="_blank" rel="noopener">Passkeys: what you need to know</a></th><td>保护邮箱、保护重要账号</td><td>passkey 是什么、怎么用</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words" target="_blank" rel="noopener">Three random words</a></th><td>保护设备</td><td>用三个随机词造密码；该地址现在跳转到一篇同名博客</td></tr>
+        <tr><th scope="row"><a href="https://checkcybersecurity.service.ncsc.gov.uk/browser-check/form" target="_blank" rel="noopener">Check your web browser</a></th><td>保护设备</td><td>在线检查浏览器是否最新</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices" target="_blank" rel="noopener">Buying &amp; selling second-hand devices</a></th><td>保护设备</td><td>换掉不再更新的设备时参考</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/guidance/social-media-how-to-use-it-safely" target="_blank" rel="noopener">Social Media: how to use it safely</a></th><td>识别网络攻击</td><td>社交媒体隐私设置和安全使用</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/section/advice-guidance/small-medium-sized-organisations" target="_blank" rel="noopener">Cyber security advice for small to medium sized organisations</a></th><td>识别网络攻击（应对计划链接）</td><td>中小组织三步：先用 Cyber Action Toolkit，再用免费工具 Check your cyber security 和 Early Warning，最后拿 Cyber Essentials 认证</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/cyber-action-toolkit" target="_blank" rel="noopener">Cyber Action Toolkit</a></th><td>防钓鱼指南引言</td><td>免费、按组织情况定制的分步动作清单，给刚起步的企业；页面说它能帮你为 Cyber Essentials 认证做准备</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/information/exercise-in-a-box" target="_blank" rel="noopener">Exercise in a Box</a></th><td>防钓鱼指南第四层</td><td>免费在线演习资源，20 个演习，覆盖 12 个主题，包括勒索软件、钓鱼、密码</td></tr>
+        <tr><th scope="row"><a href="https://www.ncsc.gov.uk/cyberessentials/overview" target="_blank" rel="noopener">Cyber Essentials</a></th><td>两份指南正文都没有提到；出现在上面中小组织页和 Cyber Action Toolkit 页</td><td>英国政府支持的认证计划，帮任何规模的组织防住常见网络攻击</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s15">十四、方法与来源</h2>
+  <p>2026 年 12 月 20 日用 curl 下载 NCSC 网页的原始 HTML，取页面 main 区域的正文。小组织指南的旧地址 /collection/small-business-guide 现在跳转到新地址。旧版子页地址都跳回总览页。改用各页的翻页链接后，拿到 5 个子页的新地址。6 页全部拿到。</p>
+  <p>防钓鱼指南下载了网页和三份 PDF：网页打印版（8 页）、四层信息图、案例信息图。PDF 用 pdftotext 提取文字。打印版 PDF 和网页正文一致。第十三节表里的 13 个页面，11 个打开过，只读了写一句话说明需要的部分。Check your web browser 工具和 Cyber Essentials 介绍页没打开，说明取自指向它们的页面。</p>
+  <p>翻译按原文顺序。原文的“should”译成祈使句或“应当”，“consider”译成“可以考虑”。条件照原文写，没有增删。“本页整理出的动作”按勾选项计数：小组织指南 54 个（总览 1、邮箱 6、重要账号 9、设备 17、备份 9、识别攻击 12），防钓鱼指南 50 个（背景 3、第一层 12、第二层 15、第三层 14、第四层 6）。一条原文措施含两个动作时拆成两项。</p>
+  <p>没拿到或没核对的：</p>
+  <ul>
+    <li>小组织指南没有官方 PDF 版本，页面上没有 PDF 下载链接；</li>
+    <li>550 万个小组织、每年 50% 的小企业遭遇事件、85% 的攻击从诈骗邮件开始，三个数字的原始出处：待确认，原文没写；</li>
+    <li>“识别网络攻击”页的钓鱼邮件示例图，只拿到页面文字里的六个迹象，图本身没核对；</li>
+    <li>厂商帮助页链接照原文保留，没有逐个打开。原文“改邮箱密码”一项里，Outlook 和 Yahoo 两个链接指向的是两步验证帮助页。</li>
+  </ul>
+  <ol class="sources">
+    <li id="src-1">NCSC，《Small organisations guide to cyber security》总览（第 1 页），2026-04-09 发布，2026-07-21 复审，<a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security" target="_blank" rel="noopener">ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security</a>；旧地址 <a href="https://www.ncsc.gov.uk/collection/small-business-guide" target="_blank" rel="noopener">ncsc.gov.uk/collection/small-business-guide</a> 跳转至此</li>
+    <li id="src-2">同上，第 2 页《Secure your email》，<a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/secure-your-email" target="_blank" rel="noopener">ncsc.gov.uk/…/secure-your-email</a></li>
+    <li id="src-3">同上，第 3 页《Secure your important online accounts》，<a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/secure-your-important-online-accounts" target="_blank" rel="noopener">ncsc.gov.uk/…/secure-your-important-online-accounts</a></li>
+    <li id="src-4">同上，第 4 页《Protecting your devices》，<a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/protecting-your-devices" target="_blank" rel="noopener">ncsc.gov.uk/…/protecting-your-devices</a></li>
+    <li id="src-5">同上，第 5 页《Backing up your data》，<a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/backing-up-your-data" target="_blank" rel="noopener">ncsc.gov.uk/…/backing-up-your-data</a></li>
+    <li id="src-6">同上，第 6 页《Spotting cyber attacks》，<a href="https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/spotting-cyber-attacks" target="_blank" rel="noopener">ncsc.gov.uk/…/spotting-cyber-attacks</a></li>
+    <li id="src-7">NCSC，《Phishing attacks: defending your organisation》2.0 版，2018-02-05 发布，2024-02-13 复审，<a href="https://www.ncsc.gov.uk/guidance/phishing" target="_blank" rel="noopener">ncsc.gov.uk/guidance/phishing</a></li>
+    <li id="src-8">同上，网页打印版 PDF，8 页，<a href="https://www.ncsc.gov.uk/sites/default/files/2026-11/Phishing-attacks-defending-your-organisation.pdf" target="_blank" rel="noopener">Phishing-attacks-defending-your-organisation.pdf</a></li>
+    <li id="src-9">同上，四层信息图 PDF，1 页，<a href="https://www.ncsc.gov.uk/sites/default/files/documents/Phishing-attacks-defending-your-organisation-infographic.pdf" target="_blank" rel="noopener">Phishing-attacks-defending-your-organisation-infographic.pdf</a></li>
+    <li id="src-10">同上，案例信息图 PDF，1 页，<a href="https://www.ncsc.gov.uk/sites/default/files/documents/multi-layered-phishing-mitigations-infographic.pdf" target="_blank" rel="noopener">multi-layered-phishing-mitigations-infographic.pdf</a></li>
+    <li id="src-11">NCSC，《Cyber security advice for small to medium sized organisations》，<a href="https://www.ncsc.gov.uk/section/advice-guidance/small-medium-sized-organisations" target="_blank" rel="noopener">ncsc.gov.uk/section/advice-guidance/small-medium-sized-organisations</a></li>
+    <li id="src-12">NCSC，《Cyber Action Toolkit》，<a href="https://www.ncsc.gov.uk/cyber-action-toolkit" target="_blank" rel="noopener">ncsc.gov.uk/cyber-action-toolkit</a></li>
+    <li id="src-13">NCSC，《Exercise in a Box》，<a href="https://www.ncsc.gov.uk/section/exercise-in-a-box/overview" target="_blank" rel="noopener">ncsc.gov.uk/section/exercise-in-a-box/overview</a></li>
+    <li id="src-14">NCSC，《Advice for sole traders and small organisations to respond to cyber attacks》，<a href="https://www.ncsc.gov.uk/section/respond-recover/sole-small" target="_blank" rel="noopener">ncsc.gov.uk/section/respond-recover/sole-small</a></li>
+    <li id="src-15">NCSC，《Phishing》应对页，<a href="https://www.ncsc.gov.uk/section/respond-recover/phishing" target="_blank" rel="noopener">ncsc.gov.uk/section/respond-recover/phishing</a></li>
+    <li id="src-16">NCSC，《Report a scam email》，<a href="https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email" target="_blank" rel="noopener">ncsc.gov.uk/collection/phishing-scams/report-scam-email</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>
