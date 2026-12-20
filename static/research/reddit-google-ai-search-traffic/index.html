@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit 与 Google AI 搜索：流量去了哪里</title>
+<meta name="description" content="Reddit CEO 说 Google AI Mode 不带流量。梳理背景、他此前的说法、点击实验和同类公司的财报，判断这句话对不对。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/reddit-google-ai-search-traffic/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+<li><a href="#s1">这句话出现在什么时候</a></li>
+<li><a href="#s2">Reddit 的四个特性</a>
+<ul>
+<li><a href="#s2-1">内容靠搜索被发现</a></li>
+<li><a href="#s2-2">用户分两层</a></li>
+<li><a href="#s2-3">收入靠登录用户</a></li>
+<li><a href="#s2-4">内容是 AI 的原料</a></li>
+</ul>
+</li>
+<li><a href="#s3">Reddit 这几年的变化</a></li>
+<li><a href="#s4">Huffman 的说法怎么变的</a></li>
+<li><a href="#s5">AI Mode 带不带点击</a>
+<ul>
+<li><a href="#s5-1">支持他的证据</a></li>
+<li><a href="#s5-2">“对谁都不带” 说过头了</a></li>
+<li><a href="#s5-3">“需求没变” 没有证据</a></li>
+</ul>
+</li>
+<li><a href="#s6">下跌里有一部分来自排名</a></li>
+<li><a href="#s7">入口是 Reddit 自己收窄的</a></li>
+<li><a href="#s8">用户数受压，收入还在涨</a>
+<ul>
+<li><a href="#s8-1">指引</a></li>
+<li><a href="#s8-2">登录提示</a></li>
+<li><a href="#s8-3">投资人的反应</a></li>
+</ul>
+</li>
+<li><a href="#s9">Google 数据协议</a></li>
+<li><a href="#s10">同类公司</a>
+<ul>
+<li><a href="#s10-1">谁改了口</a></li>
+<li><a href="#s10-2">谁没事</a></li>
+<li><a href="#s10-3">规律</a></li>
+<li><a href="#s10-4">各家的对策</a></li>
+</ul>
+</li>
+<li><a href="#s11">现有证据说明不了的三件事</a></li>
+<li><a href="#s12">接下来看什么</a></li>
+<li><a href="#s13">方法与来源</a></li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<h1>Reddit 与 Google AI 搜索：流量去了哪里</h1>
+<p class="lede">Reddit 的 CEO Steve Huffman 在 2026 年 10 月说，Google 的 AI Mode 不带流量。这篇文章梳理这句话的背景、Reddit 这几年的变化和他此前的说法，再用点击实验、同类公司的财报和投资人的反应，判断他说得对不对。</p>
+<p class="meta">公开资料整理 · 2026-12-20 · 数据截至 2026-12-19</p>
+</header>
+<blockquote>
+<p lang="en">The reality is the AI Mode does not drive traffic. Not for us, and not to anybody as far as I know. That's just a fundamental shift in how Google works. It used to be a traffic driver, now it's not.</p>
+<p>译文：现实是，AI Mode 不带流量。对我们不带，据我所知对谁都不带。这是 Google 运作方式的根本转变。它过去是流量来源，现在不是了。</p>
+<cite>Steve Huffman，Reddit CEO，Q3 2026 财报电话会，2026-10-29（<a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/reddit-rddt-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">Motley Fool 电话会记录</a>）</cite>
+</blockquote>
+<section class="summary" aria-label="摘要">
+<p>Huffman 的判断方向正确，话说得过满。AI 回答会送出一些点击，数量远小于它拿走的；一项 1100 人的随机实验里，Reddit 是被点名网站中损失最大的。“对谁都不带” 与 Google 自 2026-12-01 起公布的点击数据不符，“Reddit 的需求没变” 也没有数据支持。受损的是从搜索来、不登录的访客，而 Reddit 八成以上的变现来自登录用户，所以日活受压，四季度收入指引仍是增长约 40%。下一个硬数据是 2027 年 2 月初（预计）的四季报。</p>
+</section>
+<h2 id="s1">这句话出现在什么时候</h2>
+<p>这句话出自 2026-10-29 的 Reddit 三季度财报电话会。AI Mode 是 Google 搜索里的对话式回答界面，用户提问后直接得到一段生成的答案。AI Overviews 是普通搜索结果页顶部的生成式摘要。两者都把答案放在链接之前。</p>
+<p>那个季度 Reddit 的收入是 8.95 亿美元，同比增长 53%。用户数是另一番景象。全球日活（DAUq，每日活跃独立用户）1.303 亿，和二季度持平。美国日活从 5320 万降到 5070 万，其中未登录用户从 3010 万降到 2730 万，登录用户从 2310 万升到 2340 万（<a href="https://www.searchenginejournal.com/reddit-to-test-login-only-mode-as-google-search-traffic-drops/595270/" target="_blank" rel="noopener">Search Engine Journal</a>）。</p>
+<p>股东信里写了两件事：10 月来自搜索的引荐平均每周减少 100 多万次；如果这个趋势持续，四季度日活将下降 10% 以上，原话是 “低两位数百分比”。Reddit 没有给出每周引荐的基数，这 100 万换算不成百分比。</p>
+<p>Huffman 给了两个原因，并承认 Reddit 看不清 Google 内部的情况。第一个是 AI Overviews 和 AI Mode，第二个是 Reddit 的机器翻译页面排名下降。他说这次不像以往来了又走的算法调整。</p>
+<p>第二天股价大跌。各来源的跌幅不一致：CNBC 写盘中跌超 22%，The Decoder 写跌超 25%，TIKR 写 29%（<a href="https://www.cnbc.com/2026/10/29/reddit-rddt-q3-2026.html" target="_blank" rel="noopener">CNBC</a>；<a href="https://the-decoder.com/googles-ai-mode-doesnt-drive-traffic-for-anybody-reddit-ceo-huffman-warns-the-entire-web/" target="_blank" rel="noopener">The Decoder</a>；<a href="https://finance.yahoo.com/markets/stocks/articles/reddit-ceo-wants-highest-arpu-125649290.html" target="_blank" rel="noopener">Yahoo Finance / TIKR</a>）。22% 是盘中数，29% 最接近收盘数，当日收盘价未核实。</p>
+<h2 id="s2">Reddit 的四个特性</h2>
+<h3 id="s2-1">内容靠搜索被发现</h3>
+<p>很多人搜索时会在问题后面加上 “reddit”，想看真人的回答。Huffman 在 2024 年 10 月的电话会上说，“Reddit” 是当年美国第 6 大 Google 搜索词（<a href="https://www.marketbeat.com/earnings/reports/2024-10-29-reddit-stock/" target="_blank" rel="noopener">MarketBeat 电话会记录</a>）。2025 年 10 月，有分析师说 Reddit 的流量大约一半来自 Google、一半来自直接访问，Huffman 回答 “大致接近”（<a href="https://techcrunch.com/2025/10/31/reddit-ceo-says-chatbots-are-not-a-traffic-driver/" target="_blank" rel="noopener">TechCrunch</a>）。</p>
+<h3 id="s2-2">用户分两层</h3>
+<p>2026 年三季度的 1.303 亿日活里，未登录用户 7680 万，登录用户 5350 万。未登录用户多数从搜索来，看完一个帖子就走。登录用户有自己的订阅和信息流，多数用 App。</p>
+<h3 id="s2-3">收入靠登录用户</h3>
+<p>COO Jen Wong 在电话会上说，登录和 App 用户承担 80% 以上的变现（<a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/reddit-rddt-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">Motley Fool 电话会记录</a>）。未登录用户占日活的多数，只贡献不到两成的收入。</p>
+<h3 id="s2-4">内容是 AI 的原料</h3>
+<p>真人的经验帖适合被总结成答案。Reddit 在 2024 年 2 月与 Google 签了数据协议，报道金额约每年 6000 万美元，同年 5 月与 OpenAI 签约。它同时起诉未付费的抓取方，2025 年 10 月起诉了 SerpApi、Oxylabs、AWMProxy 和 Perplexity。Reddit 的一个季度里，数据授权收入是 3600 万美元，广告收入是 5.49 亿美元，前者约为后者的 6.6%（<a href="https://ppc.land/stack-overflow-drops-to-1-442-questions-in-july-down-99-from-2014-peak/" target="_blank" rel="noopener">PPC Land</a>，来源没有注明是哪个季度）。</p>
+<h2 id="s3">Reddit 这几年的变化</h2>
+<ul>
+<li>2023 年：Reddit 对 API 收费，多个社区关闭抗议。</li>
+<li>2024 年 2 月：与 Google 签数据协议。3 月上市。</li>
+<li>2024 年：Google 调整排名后，Reddit 在搜索结果中的位置上升，未登录流量大涨。</li>
+<li>2024 年 7 月：Reddit 修改 robots.txt，Google 成为唯一能显示 Reddit 新帖的主要搜索引擎（<a href="https://404media.co/google-is-the-only-search-engine-that-works-on-reddit-now-thanks-to-ai-deal" target="_blank" rel="noopener">404 Media</a>）。</li>
+<li>2024 至 2025 年：Reddit 用机器翻译把帖子译成多种语言，在多个国家生成数千万个页面，扩大国际搜索流量。</li>
+<li>2025 年：推出自己的 AI 搜索 Reddit Answers。</li>
+<li>2026 年 7 月：《华尔街日报》报道 Reddit 考虑切断 Google 对其数据的访问（<a href="https://www.niemanlab.org/2026/07/search-traffic-has-declined-so-much-that-some-publishers-are-considering-opting-out-of-google-entirely/" target="_blank" rel="noopener">Nieman Lab</a>）。</li>
+<li>2026 年 10 月 31 日：停止受理新的公共 API 申请。11 月 13 日关闭 RSS。公共 Data API 在 2027 年 3 月前关闭（<a href="https://startupfortune.com/reddit-is-cutting-off-free-api-and-rss-access-while-keeping-google-and-openai-paying/" target="_blank" rel="noopener">Startup Fortune</a>）。</li>
+<li>2026 年 12 月：在澳大利亚和美国测试登录提示。12 月 17 日宣布 Google 数据协议进入最后 120 天。</li>
+</ul>
+<p>2023 年的 API 抗议、2024 年的上市和排名上升来自此前的公开报道，这次没有重新核对。</p>
+<h2 id="s4">Huffman 的说法怎么变的</h2>
+<div class="tbl"><table>
+<thead><tr>
+<th scope="col">时间</th>
+<th scope="col">他的说法</th>
+<th scope="col">来源</th>
+</tr></thead><tbody>
+<tr><th scope="row">2024 年 5 月</th><td>把用户增长归功于 Google 搜索流量（转述）</td><td><a href="https://www.adexchanger.com/publishers/reddits-first-ever-earnings-call-centers-on-success-in-search/" target="_blank" rel="noopener">AdExchanger</a></td></tr>
+<tr><th scope="row">2024 年 10 月</th><td>“Reddit” 是美国第 6 大 Google 搜索词</td><td><a href="https://www.marketbeat.com/earnings/reports/2024-10-29-reddit-stock/" target="_blank" rel="noopener">MarketBeat 电话会记录</a></td></tr>
+<tr><th scope="row">2025 年 2 月</th><td>Google 算法调整造成四季度波动，一季度已恢复</td><td><a href="https://www.seroundtable.com/reddit-blames-google-algorithm-38903.html" target="_blank" rel="noopener">Search Engine Roundtable</a></td></tr>
+<tr><th scope="row">2025 年 10 月</th><td>Google 搜索和直接访问是两大流量来源；聊天机器人 “今天不带流量”；与合作方关系 “健康”</td><td><a href="https://techcrunch.com/2025/10/31/reddit-ceo-says-chatbots-are-not-a-traffic-driver/" target="_blank" rel="noopener">TechCrunch</a></td></tr>
+<tr><th scope="row">2026 年 7 月</th><td>“搜索有波动，我们经历过很多次”；AI Overviews 没有带来十条蓝色链接那样的价值；仍在找 “双赢”</td><td><a href="https://www.cnbc.com/2026/07/30/reddit-ceo-says-googles-ai-overviews-cant-replace-10-blue-links-.html" target="_blank" rel="noopener">CNBC</a></td></tr>
+<tr><th scope="row">2026 年 10 月</th><td>AI Mode 不带流量，这是 Google 产品的 “根本转变”</td><td><a href="https://www.cnbc.com/2026/10/29/reddit-rddt-q3-2026.html" target="_blank" rel="noopener">CNBC</a></td></tr>
+</tbody></table></div>
+<p>两年半里，他的说法从 “Google 是增长来源” 走到 “波动正常”，再到 “结构性变化”。</p>
+<p>同样的判断，别人说得更早。The Verge 的 Nilay Patel 在 2024 年提出 “Google Zero”，指 Google 不再向第三方网站送流量的那一天。The Atlantic 的 Nicholas Thompson 在 2025 年年中让员工按 Google 流量接近零做计划，这条只见于《华尔街日报》报道的转载摘要，未核实（<a href="https://www.yahoo.com/news/news-outlets-crisis-mode-google-171127893.html" target="_blank" rel="noopener">Yahoo</a>）。People Inc. 的 Neil Vogel 和 Cloudflare 的 Matthew Prince 也在 2025 年公开表态。Huffman 比他们晚 12 至 18 个月。</p>
+<p>他晚的原因有一个合理的推断：Google 每年付给 Reddit 约 6000 万美元，2025 年底还送来约一半流量。公开批评 Google，Reddit 付出的代价比没有协议的出版商高。等到 10 月的数字出来，他才改口。</p>
+<h2 id="s5">AI Mode 带不带点击</h2>
+<h3 id="s5-1">支持他的证据</h3>
+<p>宾夕法尼亚大学和东北大学做了一项预注册实验，1100 名美国用户，2026 年 3 月。实验强制一组用户使用 AI Mode，这组人的点击率下降 18.8 个百分点。流向 Reddit 的点击下降 21.2 个百分点，是所有被点名域名中最大的（<a href="https://arxiv.org/html/2608.18352" target="_blank" rel="noopener">arXiv 2608.18352</a>）。</p>
+<p>另一项实验针对 AI Overviews。Agarwal 和 Sen 找了 1065 名美国桌面用户，AI Overviews 让每次搜索的外链点击从 0.62 降到 0.37，零点击搜索从 54% 升到 73%（<a href="https://www.techpolicy.press/no-cure-without-evidence-ai-overviews-cut-clicks-40-and-give-users-nothing/" target="_blank" rel="noopener">Tech Policy Press</a>）。</p>
+<p>AI Mode 的使用量在快速上升。Nectiv 对 Similarweb 数据的分析里，AI Mode 占 Google 搜索的比例从 2025 年 10 月的 1.2% 升到 2026 年 8 月的 3.3%，再到 10 月的 6.8%（<a href="https://ppc.land/google-ai-mode-use-climbs-478-as-ai-overviews-funnel-users-in-nectiv-finds/" target="_blank" rel="noopener">PPC Land</a>）。8 月到 10 月翻倍，时间上和 Reddit 所说 “季度后期加速下滑” 吻合。这是相关关系，证明不了因果。</p>
+<p>出版商一侧的数字方向相同。Chartbeat 网络里，Google 搜索引荐在截至 2026 年 7 月的一年里下降 40.2%，前一年下降 21.9%。Ziff Davis 的 CEO Vivek Shah 在 2026-11-06 说，公司内容在 AI Overviews 和 AI Mode 中被引用约 27 亿次，接近同期 Google 搜索点击的 10 倍，Google 自然引荐同比降约 37%（<a href="https://ppc.land/ziff-davis-loses-37-of-its-google-search-traffic-in-a-year/" target="_blank" rel="noopener">PPC Land</a>）。这个 “10 倍” 是拿展示次数比点击次数，只能当量级参考。</p>
+<p>Alphabet 在 2026-10-29 的电话会上说，AI Mode 查询的增长拖累了搜索的变现（<a href="https://www.fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">Motley Fool 电话会记录</a>）。Google 至今没有直接回应 Huffman。</p>
+<h3 id="s5-2">“对谁都不带” 说过头了</h3>
+<p>Google 从 2026-12-01 起在 Search Console 里显示 AI 功能带来的点击（<a href="https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/" target="_blank" rel="noopener">PPC Land</a>）。Siege Media 统计了 143 个网站：9 月至 11 月 AI 功能带来 1590 万次点击，占网站 Google 点击中位数的 13.6%。同一批网站的 AI 点击比夏季增加 1%，普通 Google 点击减少 14%（<a href="https://www.promptmarketing.com/blog/ai-search-week-50-2026/" target="_blank" rel="noopener">PromptMarketing</a>，二手摘要，未核对原文）。</p>
+<p>AI 点击存在，补不上丢掉的点击。SEO 分析师 Lily Ray 看了 30 多个网站，结论是：用户必须到站才能完成任务的页面，比如登录、工具、下载，AI 点击率高；定义、清单、引语类页面接近零。Reddit 的讨论帖属于后一类。</p>
+<h3 id="s5-3">“需求没变” 没有证据</h3>
+<p>Huffman 说用户要的是 Reddit 本身，一份摘要替代不了，Reddit 的需求没有变。Reddit 没有拿出数据。12 月 7 日他在 Wells Fargo 的会议上只给了一个新说法：每天有 “几十万次无法归因的下载”，没有趋势（<a href="https://www.investing.com/news/transcripts/reddit-at-wells-fargo-tmt-summit-push-to-log-in-users-93CH-5072101" target="_blank" rel="noopener">Investing.com</a>）。</p>
+<p>反过来的说法同样没有证据。点击变少，并不等于用户对摘要满意。上面两项实验都测了满意度：强制使用 AI Mode 的用户满意度下降 0.73 个标准差，改用 Bing、DuckDuckGo、Yahoo 的比例上升 11.2 个百分点；另一项实验里，用户对搜索质量的评价没有可测量的改善。</p>
+<h2 id="s6">下跌里有一部分来自排名</h2>
+<p>Reddit 的损失有两个来源，AI 功能是其一，排名是其二。SEO 分析师 Glenn Gabe 在 11 月两次指出，Reddit 的机器翻译页面在 2026 年 5 月核心更新、6 月垃圾内容更新和 11 月核心更新中连续被压低。Sistrix 的图表里，Reddit 在德国、意大利、西班牙的可见度在 11 月再次下降（<a href="https://www.seroundtable.com/-stock-drops-declining-google-search-traffic-42432.html" target="_blank" rel="noopener">Search Engine Roundtable, 11-02</a>；<a href="https://seroundtable.com/reddit-continues-to-decline-42637.html" target="_blank" rel="noopener">Search Engine Roundtable, 11-30</a>）。这些来源只有图表，没有数值。</p>
+<p>Google 收回的是 Reddit 靠机器翻译拿到的国际排名。英文页面是另一回事：有一项分析称 2026 年 5 月更新后，Reddit 在前三自然排名中的占比从 8.56% 升到 10.24%（<a href="https://searchenginejournal.com/reddit-gained-top-positions-in-every-niche-after-may-core-update/578502/" target="_blank" rel="noopener">Search Engine Journal</a>，仅见搜索摘要，未核实）。</p>
+<p>美国的下跌不能用翻译页面解释。翻译页面不服务美国用户，而美国未登录日活一个季度少了 280 万。美国也是 AI Mode 用得最多的市场。</p>
+<p>两个原因还连在一起。Google 在 11 月 24 日的文件里写明，AI 功能直接接入核心排名系统（<a href="https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/" target="_blank" rel="noopener">PPC Land</a>）。排名下降，Reddit 在 AI 回答里出现的次数也会减少。</p>
+<p>10 月 29 日之后，第三方数据指向继续下滑。Similarweb 估计 reddit.com 在 11 月有 37 亿次访问，环比降 3.26%（<a href="https://www.similarweb.com/blog/research/market-research/most-visited-websites/" target="_blank" rel="noopener">Similarweb</a>，仅见搜索摘要，未核实）。Google 预告了 2026 年 12 月的核心更新，截至 12 月 11 日前后尚未启动。</p>
+<h2 id="s7">入口是 Reddit 自己收窄的</h2>
+<p>Reddit 对 Google 的依赖，有一部分是自己选的。2024 年 7 月它修改 robots.txt 之后，其他主要搜索引擎显示不了 Reddit 的新帖，只有付了钱的 Google 可以。2026 年 10 月之后，它沿同一方向继续收紧，停掉了新的公共 API 申请，关闭了 RSS。</p>
+<p>Reddit 把其他入口都关了，剩下的那一个入口正在减少送客。</p>
+<h2 id="s8">用户数受压，收入还在涨</h2>
+<h3 id="s8-1">指引</h3>
+<p>管理层在同一封股东信里给了两个数字：四季度日活下降 10% 以上，四季度收入 10.0 亿至 10.3 亿美元，同比增长 38% 至 42%。12 月 7 日没有修改指引。这符合 Reddit 的收入结构：流失的是未登录用户，他们只贡献不到两成的变现。</p>
+<p>这个判断目前只有指引支持，没有实际业绩。</p>
+<h3 id="s8-2">登录提示</h3>
+<p>Reddit 的对策是把访客变成登录用户。Huffman 在 10 月说：“这是一次测试，但我们会完成这个转变。” 12 月 7 日他给了细节：澳大利亚测试了几周，美国测试也已开始，结果只有一句 “有些页面转化很好，有些不行”。</p>
+<p>产品比 “只限登录” 软。他说从搜索来的人要看答案，Reddit 会保证他们看得到；什么时候弹出登录提示，由模型按页面和用户行为决定；App 用户必须登录。首页和分享链接保持开放（<a href="https://www.androidauthority.com/reddit-logged-out-browsing-restrictions-3729803/" target="_blank" rel="noopener">Android Authority</a>）。</p>
+<p>这个设计自带矛盾。Huffman 说过，绝大多数抓取发生在未登录流量上。答案页开放，抓取就挡不住。</p>
+<h3 id="s8-3">投资人的反应</h3>
+<p>股价在 10 月 30 日大跌后，跌到 52 周低点约 84.60 美元，12 月 18 日收 107.84 美元，年内跌约 53%（<a href="https://www.gurufocus.com/news/9264855/too-late-to-buy-reddit-rddt-after-73-rally" target="_blank" rel="noopener">GuruFocus</a>，仅见搜索摘要，未核实）。一致目标价约 141 美元，一年前约 243 美元（<a href="https://theinference.org/article/reddit-puts-its-60-million-google-deal-on-a-120-day-clock" target="_blank" rel="noopener">The Inference</a>）。</p>
+<p>下调评级的有 Oppenheimer、KeyBanc、Citizens、Loop Capital、Evercore 和 Phillip Securities。Oppenheimer 的新评级在两个来源里不一致，一处写 Perform，一处写 Sell，未核实。约十家机构把目标价下调了 25% 至 50%，多数保留买入评级。</p>
+<p>空方的理由来自 Evercore：搜索压力是结构性的，登录转型不确定，变现的增长未必补得上用户的减少（<a href="https://www.investing.com/news/analyst-ratings/evercore-isi-cuts-reddit-stock-rating-on-user-growth-concerns-93CH-4988694" target="_blank" rel="noopener">Investing.com</a>，仅见搜索摘要）。多方的理由来自 Citi，它保留买入和 186 美元目标价：流量走弱集中在价值较低的未登录用户（<a href="https://finance.yahoo.com/markets/stocks/articles/rddt-stock-track-worst-single-133209984.html" target="_blank" rel="noopener">Stocktwits via Yahoo</a>）。</p>
+<p>多空双方认同同一组事实，分歧在一个数字：登录提示出现后，多少未登录访客会注册。Reddit 没有公布这个数字。没有找到哪位投资人认为登录提示让 Reddit 现在更强。</p>
+<h2 id="s9">Google 数据协议</h2>
+<p>12 月 17 日 Reddit 宣布，Google 数据协议进入最后 120 天，条款不变，Google 继续付款，双方仍在谈（<a href="https://theinference.org/article/reddit-puts-its-60-million-google-deal-on-a-120-day-clock" target="_blank" rel="noopener">The Inference</a>）。120 天的截止日在各来源里不一致，The Inference 写约 2027 年 4 月 30 日，Investing.com 写约 4 月中旬，Seeking Alpha 的标题把它写成 “延长 120 天”（<a href="https://www.investing.com/news/stock-market-news/reddits-google-risk-explained-as-data-deal-enters-final-120day-stage-93CH-5094051" target="_blank" rel="noopener">Investing.com</a>；<a href="https://seekingalpha.com/news/4684488-reddit-extends-google-data-licensing-agreement-by-120-days-as-talks-continue" target="_blank" rel="noopener">Seeking Alpha</a>）。OpenAI 的协议也在 2027 年 4 月到期。</p>
+<p>这份协议的钱不多。Citi 估算它每年带来约 6000 万美元收入、约 5000 万美元调整后 EBITDA，约占 2027 年预期调整后 EBITDA 的 2%。Citi 预期 2027 年上半年签下更长的协议，对训练、引用、检索分别计价，再加上署名和流量保护条款（<a href="https://blockonomi.com/reddit-rddt-stock-google-data-deal-gets-120-day-extension-while-talks-continue/" target="_blank" rel="noopener">Blockonomi</a>）。</p>
+<p>消息公布的次日，股价涨了 7% 至 8%。一份只占 EBITDA 2% 的协议带来这样的涨幅，投资人看的是 Reddit 与 Google 的整体关系，搜索流量也算在内。</p>
+<p>Huffman 在 12 月 7 日给续约加了两个条件：协议要把用户带回 Reddit，价格要与 Reddit 出售的价值相称。他在 10 月说过 “Google 抓取我们的力度和以前一样大”，也说过谈不成是一种结果。谈判的标的已经从钱变成流量和署名。没有来源报道 Reddit 屏蔽了 Google 的爬虫。</p>
+<h2 id="s10">同类公司</h2>
+<p>2026 年三季报里，多家依赖搜索来客的公司在同一个季度承认受损。</p>
+<div class="tbl"><table>
+<thead><tr>
+<th scope="col">公司</th>
+<th scope="col">流量信号</th>
+<th scope="col">收入</th>
+</tr></thead><tbody>
+<tr><th scope="row">People Inc.</th><td>核心访问量降 26%</td><td>按访问计的收入降 6%</td></tr>
+<tr><th scope="row">Ziff Davis</th><td>Google 自然引荐降约 37%</td><td>降 5.6%</td></tr>
+<tr><th scope="row">Tripadvisor 酒店业务</th><td>未披露</td><td>降 23%，计提 3.695 亿美元商誉减值</td></tr>
+<tr><th scope="row">Chegg</th><td>未披露</td><td>降 40%</td></tr>
+<tr><th scope="row">Angi</th><td>非品牌搜索流量自 2023 年以来降约三分之二</td><td>降 9%</td></tr>
+<tr><th scope="row">Yelp</th><td>广告点击降 8%</td><td>广告收入降 6%</td></tr>
+<tr><th scope="row">Stack Overflow</th><td>月新增提问从 20.7 万降到约 1400</td><td>1.29 亿美元，历史新高</td></tr>
+<tr><th scope="row">Pinterest</th><td>月活 6.61 亿，增 10%</td><td>增 12%</td></tr>
+<tr><th scope="row">Nextdoor</th><td>未受影响</td><td>增 14%</td></tr>
+<tr><th scope="row">Reddit</th><td>10 月搜索引荐每周少 100 多万次</td><td>四季度指引增 38% 至 42%</td></tr>
+</tbody></table></div>
+<p>表中数字来自各公司 2026 年三季度的电话会和报道（<a href="https://ppc.land/people-inc-loses-26-of-core-web-sessions-as-google-ai-overviews-spread/" target="_blank" rel="noopener">PPC Land：People Inc.</a>；<a href="https://www.securities.io/tripadvisor-goodwill-charge-drives-316-9-million-q3-loss/" target="_blank" rel="noopener">Securities.io：Tripadvisor</a>；<a href="https://www.morningstar.com/news/globe-newswire/9868915/chegg-reports-third-quarter-2026-earnings" target="_blank" rel="noopener">Morningstar：Chegg</a>；<a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/angi-inc-angi-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">Motley Fool：Angi</a>；<a href="https://ppc.land/yelp-ad-revenue-drops-6-as-clicks-fall-8-in-third-quarter/" target="_blank" rel="noopener">PPC Land：Yelp</a>；<a href="https://ppc.land/stack-overflow-drops-to-1-442-questions-in-july-down-99-from-2014-peak/" target="_blank" rel="noopener">PPC Land：Stack Overflow</a>）。Stack Overflow 的收入截至 2026-03-31 财年，仅见搜索摘要（<a href="https://officechai.com/ai/stack-overflow-revenue-hits-record-high-of-129-million-even-as-ai-causes-usage-to-crater/" target="_blank" rel="noopener">OfficeChai</a>）。</p>
+<h3 id="s10-1">谁改了口</h3>
+<p>Ziff Davis 的 Vivek Shah 在 2025 年 11 月还说 AI Overviews 的说法 “和我们的业务不相关”，一年后披露了 37% 的降幅（<a href="https://digiday.com/media/publishers-swap-traffic-angst-for-strategy-in-q3-earnings" target="_blank" rel="noopener">Digiday</a>）。Yelp 的 Jeremy Stoppelman 在二季度说没受影响，三季度改为 “有一些影响，总体不大”。People Inc. 的 Neil Vogel 在 2026-11-03 说，过去几年公司失去了近 70% 的 Google 搜索流量。Chegg 的 10-Q 写明，AI Overviews 把用户留在 Google 结果页（<a href="https://fourweekmba.com/ai-chegg-sales-fell-78-from-peak-filing-cites-chatgpt-google/" target="_blank" rel="noopener">FourWeekMBA</a>）。</p>
+<h3 id="s10-2">谁没事</h3>
+<p>Pinterest 的 Bill Ready 说北美用户参与度没有受消费级 AI 产品影响。Nextdoor 的 Nirav Tolia 说：“我们不依赖 Google 搜索，所以没受影响。” Etsy 说自然流量健康（<a href="https://www.mitrade.com/insights/news/live-news/article-8-2223583-20261103" target="_blank" rel="noopener">Mitrade</a>；<a href="https://www.tradingkey.com/news/transcripts/262283651-" target="_blank" rel="noopener">TradingKey</a>；<a href="https://www.fool.com/earnings/call-transcripts/2026/10/28/etsy-etsy-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">Motley Fool：Etsy</a>）。这三家从来不靠 Google 拉新。Trustpilot 称来自 AI 搜索的点击同比增长 1490%，这主要来自 ChatGPT 等聊天产品，和 Google AI Mode 是两个渠道（<a href="https://businesscloud.co.uk/news/trustpilot-shares-rocket-amid-dramatic-rise-in-ai-visibility/" target="_blank" rel="noopener">BusinessCloud</a>）。</p>
+<p>没有一家社区或上市同行说 Google AI Mode 给自己带来了可观流量。</p>
+<h3 id="s10-3">规律</h3>
+<p>损失的大小取决于两件事：内容有多像 “答案”，读者有多少是未登录的。Stack Overflow 两项都占满，提问量跌了 99%，下滑始于 ChatGPT 之前，AI 加快了它。Reddit 丢掉未登录这一层，登录用户还在涨。Wikimedia 报告人类页面浏览量同比降约 8%，这是 2025 年的数字（<a href="https://techcrunch.com/2025/10/18/wikipedia-says-traffic-is-falling-due-to-ai-search-summaries-and-social-video" target="_blank" rel="noopener">TechCrunch</a>）。</p>
+<p>被 AI 回答引用和获得访问已经分开。Reddit 和 Quora 都是被引用最多的来源，也都在丢访问。能留住的是用户必须到站才能完成的事：发帖、回复、登录后的信息流。</p>
+<h3 id="s10-4">各家的对策</h3>
+<p>诊断一致，对策各不相同。上市同行里没有一家照搬 Reddit 的登录提示。Yelp 走了相反的路，把点评数据授权给 OpenAI 和 Meta，把预订功能放进 ChatGPT。Stack Overflow 转做企业产品和数据授权。</p>
+<p>屏蔽 Google 这条路没人走通。Vogel 在 7 月说屏蔽 Google “百分之百在考虑范围内”，8 月改口：“关掉 AI 就等于关掉搜索，现在不会关”（<a href="https://digiday.com/media/people-inc-ceo-were-not-turning-off-google-crawlers-yet/" target="_blank" rel="noopener">Digiday</a>）。Google 用同一个爬虫做搜索和 AI，网站没法只退出其中一个。USA Today Co. 的 Mike Reed 在 7 月说 “是时候表明立场了”，没有授权协议就屏蔽。</p>
+<p>法律和监管有两条新消息。Penske Media 和 Chegg 起诉 Google 的案子在 2026-09-30 被驳回（<a href="https://searchengineland.com/penske-media-lawsuit-over-google-ai-overviews-dismissed-493022" target="_blank" rel="noopener">Search Engine Land</a>）。英国 CMA 的要求在 2026-12-03 生效，出版商可以退出 AI 功能而保留普通搜索排名，执行效果还没有报告（<a href="https://ppc.land/uk-regulator-forces-google-to-give-publishers-ai-opt-out-rights-today/" target="_blank" rel="noopener">PPC Land</a>）。</p>
+<p>Reddit 能选登录提示，是因为它有一批承担八成以上变现的登录用户。多数出版商没有这样一批用户。</p>
+<h2 id="s11">现有证据说明不了的三件事</h2>
+<p>10 月 29 日之后没有第一方数据。Reddit 没有公布 11 月或 12 月的引荐数，也没有公布季度中的日活。“继续下滑” 来自管理层口径、第三方估算和股价。</p>
+<p>AI 功能和翻译页面降权各占多少，没有人量过。Reddit 自己说看不清。Search Console 把 AI Overviews 和 AI Mode 的点击合并上报，Huffman 关于 AI Mode 的那句话无法用第一方数据单独核对。现有的 Search Console 样本来自品牌、软件、电商类网站，没有论坛。</p>
+<p>登录测试没有结果。转化率、留存、对日活的影响、版主的反应都没有数据。唯一的用户反馈是 Android Authority 的读者投票，992 票里 82% 反对，样本是自选的科技读者。</p>
+<h2 id="s12">接下来看什么</h2>
+<p>按管理层的口径推算，Reddit 四季度日活会落在 1.13 亿至 1.17 亿之间，下降几乎全部来自未登录用户；收入落在指引区间内。这个区间是本文按 1.303 亿下降 10% 至 13% 算的，不是披露数字。登录提示会在 2027 年逐步铺开。Google 协议更接近以新条款续约，新条款里有流量或署名安排。AI Mode 在 Google 搜索中的占比继续上升，Nectiv 预测 2027 年 2 月超过 10%。</p>
+<p>下面五个检查点会检验这些判断。</p>
+<div class="tbl"><table>
+<thead><tr>
+<th scope="col">检查点</th>
+<th scope="col">时间</th>
+<th scope="col">什么结果说明本文判断错了</th>
+</tr></thead><tbody>
+<tr><th scope="row">Reddit 四季报</th><td>2027 年 2 月初（预计，日期未公布）</td><td>日活降幅小于 5%，或美国未登录日活回升；收入低于 10.0 亿美元，或美国登录日活下降</td></tr>
+<tr><th scope="row">登录测试数据</th><td>同四季报，或 2027 年内</td><td>测试市场的日活没有下降</td></tr>
+<tr><th scope="row">Google 12 月核心更新后的可见度</th><td>更新完成后两到四周</td><td>Reddit 在美国和欧洲的可见度及引荐明显回升</td></tr>
+<tr><th scope="row">Google 协议 120 天期满</th><td>2027 年 4 月中旬至 4 月底</td><td>协议终止且 Reddit 屏蔽 Google 的爬虫；或按原价原条款续约，没有流量条款</td></tr>
+<tr><th scope="row">Search Console 的 AI 点击数据</th><td>2027 年一季度起</td><td>论坛类网站的样本里，AI 点击的增量接近或超过普通点击的减量</td></tr>
+</tbody></table></div>
+<p>Reddit 和 Google 的这场谈判会给真人讨论内容定一个市场价。条款里有没有流量和署名安排，比金额更值得看。</p>
+<h2 id="s13">方法与来源</h2>
+<p>取样日是 2026-12-19。调研分五条线：Reddit 在 2026-10-29 之后的进展、问答与知识社区、上市的内容与点评平台、创始人和投资人的表态、AI 搜索点击的实测数据。事实来自公开报道、财报电话会记录和第三方数据。</p>
+<p>标注 “仅见搜索摘要” 或 “未核实” 的数字没有打开原始页面核对。Reddit 12 月 17 日的博客原文、各公司 10-Q、Chartbeat 报告原文、分析师完整报告均未直接读到。分析师的理由只有一句话摘录。</p>
+<p>开头引文的前两句见于多份电话会转述，后两句据一张流传的引文图片，未逐字核对电话会记录。</p>
+<p>约一半想查的人没有找到公开表态，包括 Reddit 的大股东 Advance、Tencent、Fidelity，以及 Ben Thompson、Benedict Evans、a16z。</p>
+<ol class="sources">
+<li>Search Engine Journal，<a href="https://www.searchenginejournal.com/reddit-to-test-login-only-mode-as-google-search-traffic-drops/595270/" target="_blank" rel="noopener">searchenginejournal.com/reddit-to-test-login-only-mode-as-google-se…</a></li>
+<li>CNBC，<a href="https://www.cnbc.com/2026/10/29/reddit-rddt-q3-2026.html" target="_blank" rel="noopener">cnbc.com/2026/10/29/reddit-rddt-q3-2026.html</a></li>
+<li>The Decoder，<a href="https://the-decoder.com/googles-ai-mode-doesnt-drive-traffic-for-anybody-reddit-ceo-huffman-warns-the-entire-web/" target="_blank" rel="noopener">the-decoder.com/googles-ai-mode-doesnt-drive-traffic-for-anybody-re…</a></li>
+<li>Yahoo Finance / TIKR，<a href="https://finance.yahoo.com/markets/stocks/articles/reddit-ceo-wants-highest-arpu-125649290.html" target="_blank" rel="noopener">finance.yahoo.com/markets/stocks/articles/reddit-ceo-wants-highest-…</a></li>
+<li>MarketBeat 电话会记录，<a href="https://www.marketbeat.com/earnings/reports/2024-10-29-reddit-stock/" target="_blank" rel="noopener">marketbeat.com/earnings/reports/2024-10-29-reddit-stock</a></li>
+<li>TechCrunch，<a href="https://techcrunch.com/2025/10/31/reddit-ceo-says-chatbots-are-not-a-traffic-driver/" target="_blank" rel="noopener">techcrunch.com/2025/10/31/reddit-ceo-says-chatbots-are-not-a-traffi…</a></li>
+<li>Motley Fool 电话会记录，<a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/reddit-rddt-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">fool.com/earnings/call-transcripts/2026/10/30/reddit-rddt-q3-2026-e…</a></li>
+<li>PPC Land，<a href="https://ppc.land/stack-overflow-drops-to-1-442-questions-in-july-down-99-from-2014-peak/" target="_blank" rel="noopener">ppc.land/stack-overflow-drops-to-1-442-questions-in-july-down-99-fr…</a></li>
+<li>404 Media，<a href="https://404media.co/google-is-the-only-search-engine-that-works-on-reddit-now-thanks-to-ai-deal" target="_blank" rel="noopener">404media.co/google-is-the-only-search-engine-that-works-on-reddit-n…</a></li>
+<li>Nieman Lab，<a href="https://www.niemanlab.org/2026/07/search-traffic-has-declined-so-much-that-some-publishers-are-considering-opting-out-of-google-entirely/" target="_blank" rel="noopener">niemanlab.org/2026/07/search-traffic-has-declined-so-much-that-some…</a></li>
+<li>Startup Fortune，<a href="https://startupfortune.com/reddit-is-cutting-off-free-api-and-rss-access-while-keeping-google-and-openai-paying/" target="_blank" rel="noopener">startupfortune.com/reddit-is-cutting-off-free-api-and-rss-access-wh…</a></li>
+<li>AdExchanger，<a href="https://www.adexchanger.com/publishers/reddits-first-ever-earnings-call-centers-on-success-in-search/" target="_blank" rel="noopener">adexchanger.com/publishers/reddits-first-ever-earnings-call-centers…</a></li>
+<li>Search Engine Roundtable，<a href="https://www.seroundtable.com/reddit-blames-google-algorithm-38903.html" target="_blank" rel="noopener">seroundtable.com/reddit-blames-google-algorithm-38903.html</a></li>
+<li>CNBC，<a href="https://www.cnbc.com/2026/07/30/reddit-ceo-says-googles-ai-overviews-cant-replace-10-blue-links-.html" target="_blank" rel="noopener">cnbc.com/2026/07/30/reddit-ceo-says-googles-ai-overviews-cant-repla…</a></li>
+<li>Yahoo，<a href="https://www.yahoo.com/news/news-outlets-crisis-mode-google-171127893.html" target="_blank" rel="noopener">yahoo.com/news/news-outlets-crisis-mode-google-171127893.html</a></li>
+<li>arXiv 2608.18352，<a href="https://arxiv.org/html/2608.18352" target="_blank" rel="noopener">arxiv.org/html/2608.18352</a></li>
+<li>Tech Policy Press，<a href="https://www.techpolicy.press/no-cure-without-evidence-ai-overviews-cut-clicks-40-and-give-users-nothing/" target="_blank" rel="noopener">techpolicy.press/no-cure-without-evidence-ai-overviews-cut-clicks-4…</a></li>
+<li>PPC Land，<a href="https://ppc.land/google-ai-mode-use-climbs-478-as-ai-overviews-funnel-users-in-nectiv-finds/" target="_blank" rel="noopener">ppc.land/google-ai-mode-use-climbs-478-as-ai-overviews-funnel-users…</a></li>
+<li>PPC Land，<a href="https://ppc.land/ziff-davis-loses-37-of-its-google-search-traffic-in-a-year/" target="_blank" rel="noopener">ppc.land/ziff-davis-loses-37-of-its-google-search-traffic-in-a-year</a></li>
+<li>Motley Fool 电话会记录，<a href="https://www.fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-202…</a></li>
+<li>PPC Land，<a href="https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/" target="_blank" rel="noopener">ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send</a></li>
+<li>PromptMarketing，<a href="https://www.promptmarketing.com/blog/ai-search-week-50-2026/" target="_blank" rel="noopener">promptmarketing.com/blog/ai-search-week-50-2026</a></li>
+<li>Investing.com，<a href="https://www.investing.com/news/transcripts/reddit-at-wells-fargo-tmt-summit-push-to-log-in-users-93CH-5072101" target="_blank" rel="noopener">investing.com/news/transcripts/reddit-at-wells-fargo-tmt-summit-pus…</a></li>
+<li>Search Engine Roundtable, 11-02，<a href="https://www.seroundtable.com/-stock-drops-declining-google-search-traffic-42432.html" target="_blank" rel="noopener">seroundtable.com/-stock-drops-declining-google-search-traffic-42432…</a></li>
+<li>Search Engine Roundtable, 11-30，<a href="https://seroundtable.com/reddit-continues-to-decline-42637.html" target="_blank" rel="noopener">seroundtable.com/reddit-continues-to-decline-42637.html</a></li>
+<li>Search Engine Journal，<a href="https://searchenginejournal.com/reddit-gained-top-positions-in-every-niche-after-may-core-update/578502/" target="_blank" rel="noopener">searchenginejournal.com/reddit-gained-top-positions-in-every-niche-…</a></li>
+<li>PPC Land，<a href="https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/" target="_blank" rel="noopener">ppc.land/google-preannounces-a-december-core-update-as-ai-overview-…</a></li>
+<li>Similarweb，<a href="https://www.similarweb.com/blog/research/market-research/most-visited-websites/" target="_blank" rel="noopener">similarweb.com/blog/research/market-research/most-visited-websites</a></li>
+<li>Android Authority，<a href="https://www.androidauthority.com/reddit-logged-out-browsing-restrictions-3729803/" target="_blank" rel="noopener">androidauthority.com/reddit-logged-out-browsing-restrictions-3729803</a></li>
+<li>GuruFocus，<a href="https://www.gurufocus.com/news/9264855/too-late-to-buy-reddit-rddt-after-73-rally" target="_blank" rel="noopener">gurufocus.com/news/9264855/too-late-to-buy-reddit-rddt-after-73-rally</a></li>
+<li>The Inference，<a href="https://theinference.org/article/reddit-puts-its-60-million-google-deal-on-a-120-day-clock" target="_blank" rel="noopener">theinference.org/article/reddit-puts-its-60-million-google-deal-on-…</a></li>
+<li>Investing.com，<a href="https://www.investing.com/news/analyst-ratings/evercore-isi-cuts-reddit-stock-rating-on-user-growth-concerns-93CH-4988694" target="_blank" rel="noopener">investing.com/news/analyst-ratings/evercore-isi-cuts-reddit-stock-r…</a></li>
+<li>Stocktwits via Yahoo，<a href="https://finance.yahoo.com/markets/stocks/articles/rddt-stock-track-worst-single-133209984.html" target="_blank" rel="noopener">finance.yahoo.com/markets/stocks/articles/rddt-stock-track-worst-si…</a></li>
+<li>Investing.com，<a href="https://www.investing.com/news/stock-market-news/reddits-google-risk-explained-as-data-deal-enters-final-120day-stage-93CH-5094051" target="_blank" rel="noopener">investing.com/news/stock-market-news/reddits-google-risk-explained-…</a></li>
+<li>Seeking Alpha，<a href="https://seekingalpha.com/news/4684488-reddit-extends-google-data-licensing-agreement-by-120-days-as-talks-continue" target="_blank" rel="noopener">seekingalpha.com/news/4684488-reddit-extends-google-data-licensing-…</a></li>
+<li>Blockonomi，<a href="https://blockonomi.com/reddit-rddt-stock-google-data-deal-gets-120-day-extension-while-talks-continue/" target="_blank" rel="noopener">blockonomi.com/reddit-rddt-stock-google-data-deal-gets-120-day-exte…</a></li>
+<li>PPC Land：People Inc.，<a href="https://ppc.land/people-inc-loses-26-of-core-web-sessions-as-google-ai-overviews-spread/" target="_blank" rel="noopener">ppc.land/people-inc-loses-26-of-core-web-sessions-as-google-ai-over…</a></li>
+<li>Securities.io：Tripadvisor，<a href="https://www.securities.io/tripadvisor-goodwill-charge-drives-316-9-million-q3-loss/" target="_blank" rel="noopener">securities.io/tripadvisor-goodwill-charge-drives-316-9-million-q3-loss</a></li>
+<li>Morningstar：Chegg，<a href="https://www.morningstar.com/news/globe-newswire/9868915/chegg-reports-third-quarter-2026-earnings" target="_blank" rel="noopener">morningstar.com/news/globe-newswire/9868915/chegg-reports-third-qua…</a></li>
+<li>Motley Fool：Angi，<a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/angi-inc-angi-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">fool.com/earnings/call-transcripts/2026/11/04/angi-inc-angi-q3-2026…</a></li>
+<li>PPC Land：Yelp，<a href="https://ppc.land/yelp-ad-revenue-drops-6-as-clicks-fall-8-in-third-quarter/" target="_blank" rel="noopener">ppc.land/yelp-ad-revenue-drops-6-as-clicks-fall-8-in-third-quarter</a></li>
+<li>OfficeChai，<a href="https://officechai.com/ai/stack-overflow-revenue-hits-record-high-of-129-million-even-as-ai-causes-usage-to-crater/" target="_blank" rel="noopener">officechai.com/ai/stack-overflow-revenue-hits-record-high-of-129-mi…</a></li>
+<li>Digiday，<a href="https://digiday.com/media/publishers-swap-traffic-angst-for-strategy-in-q3-earnings" target="_blank" rel="noopener">digiday.com/media/publishers-swap-traffic-angst-for-strategy-in-q3-…</a></li>
+<li>FourWeekMBA，<a href="https://fourweekmba.com/ai-chegg-sales-fell-78-from-peak-filing-cites-chatgpt-google/" target="_blank" rel="noopener">fourweekmba.com/ai-chegg-sales-fell-78-from-peak-filing-cites-chatg…</a></li>
+<li>Mitrade，<a href="https://www.mitrade.com/insights/news/live-news/article-8-2223583-20261103" target="_blank" rel="noopener">mitrade.com/insights/news/live-news/article-8-2223583-20261103</a></li>
+<li>TradingKey，<a href="https://www.tradingkey.com/news/transcripts/262283651-" target="_blank" rel="noopener">tradingkey.com/news/transcripts/262283651-</a></li>
+<li>Motley Fool：Etsy，<a href="https://www.fool.com/earnings/call-transcripts/2026/10/28/etsy-etsy-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">fool.com/earnings/call-transcripts/2026/10/28/etsy-etsy-q3-2026-ear…</a></li>
+<li>BusinessCloud，<a href="https://businesscloud.co.uk/news/trustpilot-shares-rocket-amid-dramatic-rise-in-ai-visibility/" target="_blank" rel="noopener">businesscloud.co.uk/news/trustpilot-shares-rocket-amid-dramatic-ris…</a></li>
+<li>TechCrunch，<a href="https://techcrunch.com/2025/10/18/wikipedia-says-traffic-is-falling-due-to-ai-search-summaries-and-social-video" target="_blank" rel="noopener">techcrunch.com/2025/10/18/wikipedia-says-traffic-is-falling-due-to-…</a></li>
+<li>Digiday，<a href="https://digiday.com/media/people-inc-ceo-were-not-turning-off-google-crawlers-yet/" target="_blank" rel="noopener">digiday.com/media/people-inc-ceo-were-not-turning-off-google-crawle…</a></li>
+<li>Search Engine Land，<a href="https://searchengineland.com/penske-media-lawsuit-over-google-ai-overviews-dismissed-493022" target="_blank" rel="noopener">searchengineland.com/penske-media-lawsuit-over-google-ai-overviews-…</a></li>
+<li>PPC Land，<a href="https://ppc.land/uk-regulator-forces-google-to-give-publishers-ai-opt-out-rights-today/" target="_blank" rel="noopener">ppc.land/uk-regulator-forces-google-to-give-publishers-ai-opt-out-r…</a></li>
+</ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

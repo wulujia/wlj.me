@@ -1515,3 +1515,16 @@ year = "2026"
 description = "Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。"
 original_url = "https://github.com/Lissy93/personal-security-checklist"
 research_url = "/research/lissy93-personal-security-checklist/"
+
+[[materials]]
+slug = "reddit-google-ai-search-traffic"
+title = "Reddit 与 Google AI 搜索：流量去了哪里"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["AI", "Community", "Business"]
+date = "2026-12-20T11:44:40+08:00"
+year = "2026"
+description = "Reddit CEO 说 Google AI Mode 不带流量。梳理背景、他此前的说法、点击实验和同类公司的财报，判断这句话对不对。"
+original_url = ""
+research_url = "/research/reddit-google-ai-search-traffic/"

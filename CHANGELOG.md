@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- 新增资料页《Reddit 与 Google AI 搜索：流量去了哪里》，`static/research/reddit-google-ai-search-traffic/index.html`。Reddit CEO 说 Google AI Mode 不带流量。梳理背景、他此前的说法、点击实验和同类公司的财报，判断这句话对不对。
 - 新增资料页《Lissy93 个人安全清单中文版：12 部分 258 条》，`static/research/lissy93-personal-security-checklist/index.html`。Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。
 - 新增资料页《FallibleInc 开发者安全清单：60 条中文版》，`static/research/fallibleinc-developer-security-checklist/index.html`。FallibleInc Security Guide for Developers 安全清单全部 60 条的中文版，按原分组排成上线前核对表，过时条目附现状注和出处。
 - 新增资料页《NCSC 小组织网络安全指南和防钓鱼四层防御：中文全文整理》，`static/research/ncsc-small-org-phishing-2026/index.html`。英国 NCSC 小组织网络安全指南（2026-04-09）六页和防钓鱼指南四层防御的中文全文整理，动作项做成可勾选清单。
