@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lissy93 个人安全清单中文版：12 部分 258 条</title>
+<meta name="description" content="Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/lissy93-personal-security-checklist/">
+<style id="page-components">
+.tbl.items td:first-child { width: 4.2em; }
+.tbl.items td:nth-child(2) { width: 52%; }
+.en { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; margin-top: 2px; }
+.dead { display: block; font-size: 13px; color: var(--warn); line-height: 1.55; margin-top: 4px; }
+.swl { font-size: 14px; color: var(--ink-2); }
+sup + sup { margin-left: 3px; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+  <p class="label">Outline</p>
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#counts">各部分条目数</a></li>
+      <li><a href="#authentication">一、账号认证</a></li>
+      <li><a href="#web-browsing">二、上网浏览</a></li>
+      <li><a href="#email">三、电子邮件</a></li>
+      <li><a href="#messaging">四、即时通信</a></li>
+      <li><a href="#social-media">五、社交媒体</a></li>
+      <li><a href="#networks">六、网络</a></li>
+      <li><a href="#mobile-devices">七、手机和平板</a></li>
+      <li><a href="#personal-computers">八、个人电脑</a></li>
+      <li><a href="#smart-home">九、智能家居</a></li>
+      <li><a href="#personal-finance">十、个人财务</a></li>
+      <li><a href="#human-aspect">十一、人的因素</a></li>
+      <li><a href="#physical-security">十二、实体安全</a></li>
+      <li><a href="#method">方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <p class="eyebrow">Checklist · 2026 年 12 月 20 日</p>
+    <h1>Lissy93 个人安全清单中文版</h1>
+    <p class="lede">Lissy93 维护的 Personal Security Checklist，12 个部分、258 条建议全部收录。顺序和等级照原文，每条写成两句中文：做什么，为什么。网站 digital-defense.io 用的是同一份数据。</p>
+    <p class="meta"><span>源文件 personal-security-checklist.yml</span><span>提交 cf8cc89（2026-12-01）</span><span>取样 2026-12-20</span><span>许可 CC BY 4.0</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>清单共 12 部分 258 条：必做 94 条，可选 102 条，进阶 62 条。常见的“300 多条”说法和这次按源文件数出的结果不符。</p>
+    <p>必做最多的是“上网浏览”，15 条；最少的是“个人财务”，2 条。</p>
+    <p>最短的起步组合是“账号认证”的 6 条必做：强密码、不重复、密码管理器、不共享、两步验证、保管备份码。电子邮件、社交媒体、人的因素三部分的必做项，又重复要求了强密码和两步验证。</p>
+    <p>4 个被推荐的对象已停用或停止维护：uMatrix、CSS Exfil Protection、IE 的 ActiveX、Windows 版 Cortana。对应条目下有注。</p>
+  </div>
+
+  <h2 id="counts">各部分条目数</h2>
+  <p>等级照原文的三档：<span class="pill bad">必做</span> 即 Essential，<span class="pill warn">可选</span> 即 Optional，<span class="pill">进阶</span> 即 Advanced。CHECKLIST.md 没有另外定义这三档。</p>
+  <p>各部分表格的“做什么”一栏下方保留原文标题和序号，方便和英文版对照。产品名照原文写英文。</p>
+  <div class="tbl">
+    <table>
+      <caption>12 部分的等级分布（条）</caption>
+      <thead><tr><th scope="col">部分</th><th scope="col" class="num">必做</th><th scope="col" class="num">可选</th><th scope="col" class="num">进阶</th><th scope="col" class="num">合计</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#authentication">一、账号认证</a> <span class="muted">Authentication</span></th><td class="num">6</td><td class="num">10</td><td class="num">6</td><td class="num">22</td></tr>
+        <tr><th scope="row"><a href="#web-browsing">二、上网浏览</a> <span class="muted">Web Browsing</span></th><td class="num">15</td><td class="num">20</td><td class="num">4</td><td class="num">39</td></tr>
+        <tr><th scope="row"><a href="#email">三、电子邮件</a> <span class="muted">Email</span></th><td class="num">4</td><td class="num">5</td><td class="num">12</td><td class="num">21</td></tr>
+        <tr><th scope="row"><a href="#messaging">四、即时通信</a> <span class="muted">Messaging</span></th><td class="num">8</td><td class="num">7</td><td class="num">4</td><td class="num">19</td></tr>
+        <tr><th scope="row"><a href="#social-media">五、社交媒体</a> <span class="muted">Social Media</span></th><td class="num">10</td><td class="num">1</td><td class="num">3</td><td class="num">14</td></tr>
+        <tr><th scope="row"><a href="#networks">六、网络</a> <span class="muted">Networks</span></th><td class="num">4</td><td class="num">17</td><td class="num">2</td><td class="num">23</td></tr>
+        <tr><th scope="row"><a href="#mobile-devices">七、手机和平板</a> <span class="muted">Mobile Devices</span></th><td class="num">6</td><td class="num">15</td><td class="num">2</td><td class="num">23</td></tr>
+        <tr><th scope="row"><a href="#personal-computers">八、个人电脑</a> <span class="muted">Personal Computers</span></th><td class="num">11</td><td class="num">13</td><td class="num">11</td><td class="num">35</td></tr>
+        <tr><th scope="row"><a href="#smart-home">九、智能家居</a> <span class="muted">Smart Home</span></th><td class="num">7</td><td class="num">4</td><td class="num">3</td><td class="num">14</td></tr>
+        <tr><th scope="row"><a href="#personal-finance">十、个人财务</a> <span class="muted">Personal Finance</span></th><td class="num">2</td><td class="num">2</td><td class="num">6</td><td class="num">10</td></tr>
+        <tr><th scope="row"><a href="#human-aspect">十一、人的因素</a> <span class="muted">Human Aspect</span></th><td class="num">11</td><td class="num">6</td><td class="num">4</td><td class="num">21</td></tr>
+        <tr><th scope="row"><a href="#physical-security">十二、实体安全</a> <span class="muted">Physical Security</span></th><td class="num">10</td><td class="num">2</td><td class="num">5</td><td class="num">17</td></tr>
+      </tbody>
+      <tfoot><tr><td>合计</td><td class="num">94</td><td class="num">102</td><td class="num">62</td><td class="num">258</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2 id="authentication">一、账号认证</h2>
+  <p>保护网上账号的登录凭证。原文部分名 Authentication，共 22 条：必做 6，可选 10，进阶 6。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://awesome-privacy.xyz/essentials/password-managers" target="_blank" rel="noopener">Password Managers</a>、<a href="https://awesome-privacy.xyz/essentials/2-factor-authentication" target="_blank" rel="noopener">2-Factor Authentication</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>账号认证：22 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>用强密码：12 位以上，或用多个单词组成的口令短语。<span class="en" lang="en">#1 Use a Strong Password</span></td><td>短密码或含字典词、地名、人名的密码，容易被暴力破解或猜中。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不重复使用密码，每个账号一个密码。<span class="en" lang="en">#2 Don&#x27;t Reuse Passwords</span></td><td>一个网站泄露后，攻击者会拿同一密码批量登录别的网站。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>用安全的密码管理器，例如 Bitwarden。<span class="en" lang="en">#3 Use a Secure Password Manager</span></td><td>几百个强密码记不住，密码管理器负责生成、加密保存和自动填写。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不和别人共享密码；必须共享时，用密码管理器的共享功能。<span class="en" lang="en">#4 Avoid Sharing Passwords</span></td><td>共享密码让账号更容易被盗。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>打开两步验证（2FA），用验证器 App。<span class="en" lang="en">#5 Enable 2-Factor Authentication</span></td><td>密码被钓鱼、恶意软件或泄露拿走后，没有第二因素仍然登不上。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>保管好两步验证的备份码：写在纸上或存进加密的离线存储，不放进密码管理器。<span class="en" lang="en">#6 Keep Backup Codes Safe</span></td><td>2FA 设备丢失时靠备份码登录，它应和密码分开保存。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>订阅泄露提醒：Mozilla Monitor、Have I Been Pwned、DeHashed。<span class="en" lang="en">#7 Sign Up for Breach Alerts</span></td><td>邮箱出现在新的泄露数据里时，能尽早收到通知并改密码。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>在公共场所输入密码或 PIN 时遮挡。<span class="en" lang="en">#8 Shield your Password/PIN</span></td><td>防止监控摄像头或身后的人看到。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>定期更换关键账号的密码，每年一次即可。<span class="en" lang="en">#9 Update Critical Passwords Periodically</span></td><td>部分密码可能已在泄露数据里；密码足够强且不重复时，不必频繁更换。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不让浏览器保存密码，改用密码管理器。<span class="en" lang="en">#10 Don’t Save your Password in Browsers</span></td><td>浏览器保存的密码不一定加密，别人可能借此登录你的账号。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不在别人的设备上登录；必须登录时用隐私模式。<span class="en" lang="en">#11 Avoid Logging In on Someone Else’s Device</span></td><td>别人的设备，尤其是公共电脑，可能有恶意软件或追踪。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不设密码提示；网站强制要求时，填随机内容并存进密码管理器。<span class="en" lang="en">#12 Avoid Password Hints</span></td><td>密码提示的答案往往很容易猜到。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>安全问题不填真实答案，编一个答案存进密码管理器。<span class="en" lang="en">#13 Never Answer Online Security Questions Truthfully</span></td><td>出生地、母亲姓氏这类信息很容易在网上查到或套出来。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>手机和电脑不用 4 位数字 PIN，改用更长的 PIN 或文字密码。<span class="en" lang="en">#14 Don’t Use a 4-digit PIN</span></td><td>4 位数字 PIN 只有 10,000 种组合，很容易试出来。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>两步验证不用短信，改用验证器 App 或硬件密钥。<span class="en" lang="en">#15 Avoid Using SMS for 2FA</span></td><td>短信可能被补卡劫持或拦截，没信号时也收不到。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>不用主密码管理器生成两步验证码（OTP），改用单独的验证器 App。<span class="en" lang="en">#16 Avoid Using your PM to Generate OTPs</span></td><td>密码和验证码放在一处，它被攻破时两样一起丢。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>不用人脸解锁。<span class="en" lang="en">#17 Avoid Face Unlock</span></td><td>网上的照片和监控录像可以用来骗过人脸识别。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>留意硬件键盘记录器：电脑无人看管后，检查 USB 接口和键盘外壳。<span class="en" lang="en">#18 Watch Out for Keyloggers</span></td><td>夹在键盘和 USB 口之间的小设备能记下所有按键，包括密码。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>考虑用 U2F/FIDO2 硬件密钥，例如 SoloKey、NitroKey。<span class="en" lang="en">#19 Consider a Hardware Token</span></td><td>浏览器直接和密钥通信并核对网站证书，钓鱼网站骗不过它。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>网站支持时，启用通行密钥（passkey）。<span class="en" lang="en">#20 Use Passkeys Where Available</span></td><td>passkey 用设备的指纹、面容或 PIN 登录，能防钓鱼。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>考虑用离线密码管理器 KeePass，客户端有 KeePassXC、KeePassDX、StrongBox。<span class="en" lang="en">#21 Consider Offline Password Manager</span></td><td>数据完全由自己掌控，代价是要自己备份。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>每个账号用不同的用户名或邮箱，例如邮件别名。<span class="en" lang="en">#22 Consider Unique Usernames</span></td><td>攻击者连用户名都不知道，就更难登录你的账号。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="web-browsing">二、上网浏览</h2>
+  <p>避开网上的追踪、审查和数据收集。原文部分名 Web Browsing，共 39 条：必做 15，可选 20，进阶 4。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#browsers" target="_blank" rel="noopener">Privacy Browsers</a>、<a href="https://github.com/Lissy93/awesome-privacy#search-engines" target="_blank" rel="noopener">Search Engines</a>、<a href="https://github.com/Lissy93/awesome-privacy#browser-extensions" target="_blank" rel="noopener">Browser Extensions</a>、<a href="https://github.com/Lissy93/awesome-privacy#browser-sync" target="_blank" rel="noopener">Browser &amp; Bookmark Sync</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>上网浏览：39 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>装广告拦截扩展，例如 uBlock Origin。<span class="en" lang="en">#1 Block Ads</span></td><td>第三方广告会追踪你的习惯，有的广告本身就是恶意或虚假的。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>登录前核对网址，常用网站存成书签；拿不准时用 Virus Total、IsLegitSite、Google Safe Browsing 查。<span class="en" lang="en">#2 Ensure Website is Legitimate</span></td><td>浏览器警告、跳转、弹窗都是网站不安全的信号。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>留意浏览器恶意软件：不点弹窗，浏览器报警时不继续访问。<span class="en" lang="en">#3 Watch out for Browser Malware</span></td><td>默认搜索或主页被改、多出陌生扩展、广告变多，都是中招的迹象。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>用尊重隐私的浏览器：Firefox 或 Brave。Firefox 需调整设置，可用 arkenfox 或 12byte 的 user.js 配置。<span class="en" lang="en">#4 Use a Privacy-Respecting Browser</span></td><td>未经设置的 Chrome、Edge、Safari 会收集使用数据并允许追踪。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>默认搜索引擎换成不追踪的，例如 DuckDuckGo、Qwant。<span class="en" lang="en">#5 Use a Private Search Engine</span></td><td>Google、Bing、Baidu、Yahoo、Yandex 会记录和利用你的搜索内容。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>删掉不需要的浏览器扩展；安装前查看权限和评价。<span class="en" lang="en">#6 Remove Unnecessary Browser Addons</span></td><td>扩展能看到和修改你在浏览器里的一切，网站还能用它识别你。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>浏览器保持最新版本。<span class="en" lang="en">#7 Keep Browser Up-to-date</span></td><td>浏览器漏洞不断被发现和修补，旧版本容易被零日漏洞利用。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>只在 HTTPS 网站输入信息。<span class="en" lang="en">#8 Check for HTTPS</span></td><td>非 HTTPS 的数据明文传输；有锁形图标也不代表网站可信。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>打开 DNS-over-HTTPS 或 DNS-over-TLS，例如 Cloudflare 1.1.1.1、Quad9、AdGuard DNS。<span class="en" lang="en">#9 Use DNS-over-HTTPS</span></td><td>传统 DNS 明文查询，可能被窃听或篡改；代价是网页过滤会失效。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>分隔浏览：工作、社交、购物用不同的配置文件、Firefox Containers 或不同浏览器。<span class="en" lang="en">#10 Compartmentalise Your Browsing</span></td><td>数据商能把你关联起来的线索更少。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>在别人的电脑上用隐私模式（无痕模式）。<span class="en" lang="en">#11 Use Incognito</span></td><td>不留浏览记录和 Cookie，但仍可能被追踪。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>了解自己的浏览器指纹，可在 amiunique.org 查看。<span class="en" lang="en">#12 Understand Your Browser Fingerprint</span></td><td>网站能根据设备信息精确识别你，指纹越普通越好。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>定期清除 Cookie。<span class="en" lang="en">#13 Manage Cookies</span></td><td>Cookie 用于追踪，也保存登录令牌，被盗后别人不用密码就能进账号。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>阻止第三方 Cookie：Firefox、Safari、Brave 默认已阻止，Chrome 和 Edge 在隐私设置里关闭。<span class="en" lang="en">#14 Block Third-Party Cookies</span></td><td>第三方 Cookie 让你没访问的公司也能收集当前会话的数据。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>拦截第三方追踪器，例如 Privacy Badger、DuckDuckGo Privacy Essentials、uBlock Origin，进阶用户可用 uMatrix。<span class="en" lang="en">#15 Block Third-Party Trackers</span><span class="dead">注：uMatrix 的 GitHub 仓库已归档，不再更新。<sup><a href="#src-5">5</a></sup></span></td><td>网站、广告商和统计服务会在后台追踪你。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>小心跳转链接，可用 RedirectDetective 查目标地址。<span class="en" lang="en">#16 Beware of Redirects</span></td><td>钓鱼攻击借未校验的跳转，让恶意链接看起来可信。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不登录浏览器账号，不开同步。<span class="en" lang="en">#17 Do Not Sign Into Your Browser</span></td><td>同步让厂商收集更多数据，也多了一条泄露个人信息的途径。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭搜索联想和网址预测服务。<span class="en" lang="en">#18 Disallow Prediction Services</span></td><td>打开时，每按一个键都会把内容发给搜索引擎。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用 Google 翻译扩展翻网页，改用和浏览器无关的翻译服务。<span class="en" lang="en">#19 Avoid G Translate for Webpages</span></td><td>Google 会收集网页上的全部数据，包括输入框内容。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭网页推送通知，或只允许信任的网站。<span class="en" lang="en">#20 Disable Web Notifications</span></td><td>推送通知的来源容易伪造，是诱导点击的常用手段。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭自动下载。<span class="en" lang="en">#21 Disable Automatic Downloads</span></td><td>网页静默下载是把恶意文件放到设备上的常见方法。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>禁止网站使用设备传感器。<span class="en" lang="en">#22 Disallow Access to Sensors</span></td><td>给浏览器授权一次后，所有网站都能用传感器，不再询问。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>禁止网站获取位置。<span class="en" lang="en">#23 Disallow Location</span></td><td>网站可以借定位服务拿到你的实际位置。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>禁止网站使用摄像头和麦克风；可加摄像头遮挡和麦克风阻断器。<span class="en" lang="en">#24 Disallow Camera/ Microphone access</span></td><td>确保没有网站在你不知情时录像录音。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭浏览器的密码保存，改用密码管理器。<span class="en" lang="en">#25 Disable Browser Password Saves</span></td><td>浏览器存的用户名和密码很容易被查看。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭浏览器自动填写个人信息，可用密码管理器的笔记功能代替。<span class="en" lang="en">#26 Disable Browser Autofill</span></td><td>浏览器被攻破时，自动填写的资料会一起泄露。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>防 CSS 窃取攻击：装 CSS Exfil Protection 扩展。<span class="en" lang="en">#27 Protect from Exfil Attack</span><span class="dead">注：CSS Exfil Protection 的 GitHub 仓库已归档，不再更新。<sup><a href="#src-6">6</a></sup></span></td><td>只用 CSS 就能窃取页面上的账号和其他敏感信息。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>停用 ActiveX。<span class="en" lang="en">#28 Deactivate ActiveX</span><span class="dead">注：ActiveX 只在 Internet Explorer 里有；IE 11 桌面版 2022-06-15 起停止支持。<sup><a href="#src-7">7</a></sup></span></td><td>ActiveX 给插件很高的权限，有安全风险。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭 WebRTC，或测试它是否泄露 IP。<span class="en" lang="en">#29 Disable WebRTC</span></td><td>用代理或部分 VPN 时，WebRTC 可能暴露你的真实 IP。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>伪装 HTML5 Canvas 指纹：用 Canvas-Fingerprint-Blocker 扩展或 Tor。<span class="en" lang="en">#30 Spoof HTML5 Canvas Sig</span></td><td>网站能用 Canvas 指纹准确识别和追踪你。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>定期更换 User Agent。<span class="en" lang="en">#31 Spoof User Agent</span></td><td>User Agent 告诉网站你的设备和浏览器版本，换着用能降低唯一性。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不必打开“请勿追踪”（DNT）。<span class="en" lang="en">#32 Disregard DNT</span></td><td>多数网站不理会 DNT，开了反而让你的指纹更独特。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>防 HSTS 追踪：Chromium 内核浏览器可在 chrome://net-internals/#hsts 关闭。<span class="en" lang="en">#33 Prevent HSTS Tracking</span></td><td>网站运营方可以用 HSTS 植入“超级 Cookie”。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>在设置里关闭浏览器的后台上报，例如使用统计和诊断。<span class="en" lang="en">#34 Prevent Automatic Browser Connections</span></td><td>不用浏览器时，它也可能向厂商回传使用数据。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>打开第一方隔离（First Party Isolation）。<span class="en" lang="en">#35 Enable 1st-Party Isolation</span></td><td>所有标识和浏览器状态按地址栏域名隔开，能大幅减少追踪。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>去掉网址里的追踪参数，可用 ClearURLs 扩展自动处理。<span class="en" lang="en">#36 Strip Tracking Params from URLs</span></td><td>网站在链接里加参数，记录你从哪里来。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>新装浏览器先断网，改好隐私设置再联网。<span class="en" lang="en">#37 First Launch Security</span></td><td>多数浏览器第一次启动时会向厂商回传数据。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用 Tor Browser。<span class="en" lang="en">#38 Use The Tor Browser</span></td><td>流量加密后经过多个节点转发，防窃听和追踪；代价是慢。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>关闭 JavaScript。<span class="en" lang="en">#39 Disable JavaScript</span></td><td>能大幅缩小攻击面，但很多网站会无法正常使用。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="email">三、电子邮件</h2>
+  <p>保护通往各个网上账号的入口。原文部分名 Email，共 21 条：必做 4，可选 5，进阶 12。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#encrypted-email" target="_blank" rel="noopener">Secure Email Providers</a>、<a href="https://github.com/Lissy93/awesome-privacy#anonymous-mail-forwarding" target="_blank" rel="noopener">Mail Forwarding</a>、<a href="https://github.com/Lissy93/awesome-privacy#pre-configured-mail-servers" target="_blank" rel="noopener">Pre-Configured Mail Servers</a>、<a href="https://github.com/Lissy93/awesome-privacy#email-clients" target="_blank" rel="noopener">Email Clients</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>电子邮件：21 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>准备多个邮箱：重要通信和订阅邮件分开。<span class="en" lang="en">#1 Have more than one email address</span></td><td>一个邮箱泄露时损失更小，被盗账号也更容易找回。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不公开主邮箱地址。<span class="en" lang="en">#2 Keep Email Address Private</span></td><td>邮箱地址是多数钓鱼攻击的起点。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>保护邮箱账号：长且不重复的密码，打开两步验证，登录时小心。<span class="en" lang="en">#3 Keep your Account Secure</span></td><td>攻击者拿下邮箱，就能进入你的其他网上账号。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>关闭邮件远程内容（图片、样式表）的自动加载。<span class="en" lang="en">#4 Disable Automatic Loading of Remote Content</span></td><td>远程内容会暴露你的 IP 和设备信息，常被用来追踪。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用纯文本邮件，设置方法见 UsePlaintext.email。<span class="en" lang="en">#5 Use Plaintext</span></td><td>HTML 邮件常带追踪链接和图片，还可能被利用执行恶意代码。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不把第三方 App 或插件连到邮箱账号。<span class="en" lang="en">#6 Don’t connect third-party apps to your email account</span></td><td>拿到收件箱完全权限的 App 能读你的全部邮件。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用邮件发送敏感信息，除非加密。<span class="en" lang="en">#7 Don&#x27;t Share Sensitive Data via Email</span></td><td>邮件容易被拦截，你也不知道收件人那边是否安全。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>考虑换安全邮箱：Forward Email、ProtonMail、Tutanota。<span class="en" lang="en">#8 Consider Switching to a Secure Mail Provider</span></td><td>这些服务支持端到端加密，邮件只有你自己能读。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用 USB 智能卡（Smart Key）保存 OpenPGP 私钥，签名和解密都在卡内完成。<span class="en" lang="en">#9 Use Smart Key</span></td><td>OpenPGP 没有前向保密，私钥被盗后，以前的加密邮件全部暴露。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用邮件别名（匿名转发），每个服务一个地址。<span class="en" lang="en">#10 Use Aliasing / Anonymous Forwarding</span></td><td>收到垃圾邮件时可以停掉该别名，并知道是哪家泄露的。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用子地址，即“+”号后加任意内容的地址。<span class="en" lang="en">#11 Subaddressing</span></td><td>能追查谁泄露了地址，但真实地址仍会暴露。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用自己的域名收发邮件。<span class="en" lang="en">#12 Use a Custom Domain</span></td><td>换邮件服务商时地址不变，也不怕服务关停。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用 Thunderbird 等客户端通过 IMAP 同步邮件，在本机备份。<span class="en" lang="en">#13 Sync with a client for backup</span></td><td>服务中断或账号被锁时，你仍然能看到邮件。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>邮件签名少写个人信息。<span class="en" lang="en">#14 Be Careful with Mail Signatures</span></td><td>有扩展会自动抓取邮件签名，建立详细的联系人数据库。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>自动回复（例如休假回复）少透露信息。<span class="en" lang="en">#15 Be Careful with Auto-Replies</span></td><td>自动回复里的细节可能被用于社会工程和定向攻击。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>不用过时的邮件协议（低于 IMAPv4 或 POPv3）。<span class="en" lang="en">#16 Choose the Right Mail Protocol</span></td><td>旧协议有已知漏洞。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>非专业用户不自建邮件服务器。<span class="en" lang="en">#17 Self-Hosting</span></td><td>自建邮件服务器的安全配置需要扎实的网络知识。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>始终用 POP3、IMAP、SMTP 的 TLS 加密端口。<span class="en" lang="en">#18 Always use TLS Ports</span></td><td>加密端口通用、好用，没有理由用明文端口。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>自建邮件服务器至少配 2 条 MX 记录。<span class="en" lang="en">#19 DNS Availability</span></td><td>主 MX 记录出问题时，备用记录保证还能收信。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>自建 SMTP 服务器限制同时连接数和连接速率。<span class="en" lang="en">#20 Prevent DDoS and Brute Force Attacks</span></td><td>减少 DDoS 和暴力破解这类机器人攻击的影响。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>自建邮件服务器维护本地 IP 黑名单和垃圾链接实时拦截列表。<span class="en" lang="en">#21 Maintain IP Blacklist</span></td><td>改善垃圾邮件过滤，拦掉恶意链接。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="messaging">四、即时通信</h2>
+  <p>让通信内容保持私密和安全。原文部分名 Messaging，共 19 条：必做 8，可选 7，进阶 4。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#encrypted-messaging" target="_blank" rel="noopener">Secure Messaging Apps</a>、<a href="https://github.com/Lissy93/awesome-privacy#p2p-messaging" target="_blank" rel="noopener">P2P Messaging Platforms</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>即时通信：19 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>只用全程端到端加密的通信工具。<span class="en" lang="en">#1 Only Use Fully End-to-End Encrypted Messengers</span></td><td>消息在你的设备上加密，到对方那里才解密，中间的人和服务器都读不到。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>只用开源的通信平台。<span class="en" lang="en">#2 Use only Open Source Messaging Platforms</span></td><td>开源代码可以被独立审查，查有没有后门和漏洞。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>选可信的通信平台：完全开源、稳定、持续维护，开发者有信誉。<span class="en" lang="en">#3 Use a &quot;Trustworthy&quot; Messaging Platform</span></td><td>加密通信 App 是否安全，取决于背后的人和维护状况。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>检查安全设置：打开联系人验证、安全通知和加密；关闭已读回执、上次在线时间和“正在输入”提示。<span class="en" lang="en">#4 Check Security Settings</span></td><td>非安全功能会额外透露你的状态。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>确保对方的设备环境也安全。<span class="en" lang="en">#5 Ensure your Recipients Environment is Secure</span></td><td>对话的安全取决于最薄弱的一方，攻击者常从防护最差的人下手。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>尽量不用网页版和电脑版客户端（关闭云服务）。<span class="en" lang="en">#6 Disable Cloud Services</span></td><td>附加客户端扩大了攻击面，曾出过多个严重安全问题。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>保护群聊安全，定期核对成员。<span class="en" lang="en">#7 Secure Group Chats</span></td><td>群里人越多，被攻破的风险越大。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>为通信创造安全环境，留意每一个环节。<span class="en" lang="en">#8 Create a Safe Environment for Communication</span></td><td>你和对方的设备、运营商、国家网关、服务商、服务器都可能被监控。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>和联系人约定通信方案：主要渠道和备用渠道。<span class="en" lang="en">#9 Agree on a Communication Plan</span></td><td>出事时，双方知道该用哪种安全方式联系。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>发送前清除照片、录音、视频和文档里的元数据。<span class="en" lang="en">#10 Strip Meta-Data from Media</span></td><td>文件附带的元数据可能透露比你想的更多。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>发送链接前给网址“去活化”（defang），避免生成预览。<span class="en" lang="en">#11 Defang URLs</span></td><td>生成缩略图或预览在客户端完成，可能暴露个人信息。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>核实对方身份，可用支持联系人验证的 App。<span class="en" lang="en">#12 Verify your Recipient</span></td><td>确保你在和本人对话，且对方账号没有被盗。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>打开阅后即焚（定时删除消息）。<span class="en" lang="en">#13 Enable Ephemeral Messages</span></td><td>设备丢失、被盗或被扣押时，别人只能看到最近的消息。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用短信通信。<span class="en" lang="en">#14 Avoid SMS</span></td><td>短信可能被拦截、补卡劫持、篡改或被恶意软件读取。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>避开带追踪器的通信 App。<span class="en" lang="en">#15 Watch out for Trackers</span></td><td>追踪器收集的使用数据很详细，可能暴露你的身份和个人信息。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>考虑服务商注册地和数据存放地的法律管辖。<span class="en" lang="en">#16 Consider Jurisdiction</span></td><td>这两处的法律会影响你的数据。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>可能被针对时，用不需要手机号等身份信息就能注册的匿名平台。<span class="en" lang="en">#17 Use an Anonymous Platform</span></td><td>注册时不留身份信息，账号就不会关联到你本人。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>选支持前向保密的平台。<span class="en" lang="en">#18 Ensure Forward Secrecy is Supported</span></td><td>每条消息用新密钥加密，一把密钥泄露不会牵连其他消息。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>考虑去中心化平台。<span class="en" lang="en">#19 Consider a Decentralized Platform</span></td><td>数据都经过一个中心服务商时，你只能信任它，无法验证系统没有后门。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="social-media">五、社交媒体</h2>
+  <p>减少使用网上社区带来的风险。原文部分名 Social Media，共 14 条：必做 10，可选 1，进阶 3。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#social-networks" target="_blank" rel="noopener">Alternative Social Media</a>、<a href="https://github.com/Lissy93/awesome-privacy#video-platforms" target="_blank" rel="noopener">Alternative Video Platforms</a>、<a href="https://github.com/Lissy93/awesome-privacy#blogging-platforms" target="_blank" rel="noopener">Alternative Blogging Platforms</a>、<a href="https://github.com/Lissy93/awesome-privacy#news-readers-and-aggregation" target="_blank" rel="noopener">News Readers and Aggregation</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>社交媒体：14 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>保护账号：强且不重复的密码，打开两步验证。<span class="en" lang="en">#1 Secure your Account</span></td><td>社交账号被盗和被接管的情况很常见。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>检查隐私设置。<span class="en" lang="en">#2 Check Privacy Settings</span></td><td>确认自己公开了哪些数据、给了谁看。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>把所有互动当作公开的。<span class="en" lang="en">#3 Think of All Interactions as Public</span></td><td>很多平台的“私密”内容仍有办法被看到。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>把所有互动当作永久的。<span class="en" lang="en">#4 Think of All Interactions as Permanent</span></td><td>帖子、评论和照片会被第三方服务存档，几乎永久可查。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>资料里少写个人信息，例如生日、家乡、学校。<span class="en" lang="en">#5 Don&#x27;t Reveal too Much</span></td><td>这些信息帮黑客定制钓鱼骗局。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>上传前想清楚内容会透露什么，尤其是照片和视频的背景。<span class="en" lang="en">#6 Be Careful what you Upload</span></td><td>动态、评论、签到和媒体文件可能透露超出预期的信息。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不公开真实邮箱和手机号。<span class="en" lang="en">#7 Don&#x27;t Share Email or Phone Number</span></td><td>黑客和垃圾信息发送者会利用它们，也能借此把你的不同账号关联起来。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不给不必要的权限，例如通讯录、通话记录、位置、短信记录。<span class="en" lang="en">#8 Don&#x27;t Grant Unnecessary Permissions</span></td><td>很多社交 App 默认索要这些权限，实际用不到。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>小心第三方集成：不用社交账号登录别的服务，撤销不用的授权。<span class="en" lang="en">#9 Be Careful of 3rd-Party Integrations</span></td><td>关联的第三方应用越多，泄露数据的途径越多。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>离开某地之后再发带位置的内容。<span class="en" lang="en">#10 Avoid Publishing Geo Data while still Onsite</span></td><td>在旅途、餐厅、酒店、机场实时公开位置，别人就知道你在哪里。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>上传前删除照片的元数据（EXIF）。<span class="en" lang="en">#11 Remove metadata before uploading media</span></td><td>手机和相机会给每张照片附上一整套额外数据。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用 Fawkes 等工具给照片做“隐身”处理。<span class="en" lang="en">#12 Implement Image Cloaking</span></td><td>人眼看不出变化，但人脸识别系统认不出你。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>只看不发时，考虑用化名和虚假联系方式。<span class="en" lang="en">#13 Consider False Information</span></td><td>平台上不留真实身份信息。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>不用任何主流社交媒体账号。<span class="en" lang="en">#14 Don’t have any social media accounts</span></td><td>社交媒体本身没有隐私，这是最彻底的做法。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="networks">六、网络</h2>
+  <p>保护你的网络流量。原文部分名 Networks，共 23 条：必做 4，可选 17，进阶 2。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#virtual-private-networks" target="_blank" rel="noopener">Virtual Private Networks</a>、<a href="https://github.com/Lissy93/awesome-privacy#mix-networks" target="_blank" rel="noopener">Mix Networks</a>、<a href="https://github.com/Lissy93/awesome-privacy#router-firmware" target="_blank" rel="noopener">Router Firmware</a>、<a href="https://github.com/Lissy93/awesome-privacy#proxies" target="_blank" rel="noopener">Open Source Proxies</a>、<a href="https://github.com/Lissy93/awesome-privacy#dns" target="_blank" rel="noopener">DNS Providers</a>、<a href="https://github.com/Lissy93/awesome-privacy#firewalls" target="_blank" rel="noopener">Firewalls</a>、<a href="https://github.com/Lissy93/awesome-privacy#network-analysis" target="_blank" rel="noopener">Network Analysis Tools</a>、<a href="https://github.com/Lissy93/awesome-privacy#self-hosted-network-security" target="_blank" rel="noopener">Self-Hosted Network Security Tools</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>网络：23 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>用信誉好的付费 VPN。<span class="en" lang="en">#1 Use a VPN</span></td><td>网站记不到你的真实 IP，运营商收集的数据更少，公共 Wi-Fi 下更安全。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>新路由器到手先改密码。<span class="en" lang="en">#2 Change your Router Password</span></td><td>默认密码是公开的，附近的人都能连上。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>Wi-Fi 用 WPA2 或 WPA3 加密，并设强密码。<span class="en" lang="en">#3 Use WPA2, and a strong password</span></td><td>WPA2 和 WPA3 是目前最安全的 Wi-Fi 认证方式。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>路由器固件保持最新。<span class="en" lang="en">#4 Keep router firmware up-to-date</span></td><td>厂商用固件更新修补安全漏洞。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>在路由器、防火墙或家用服务器上配置全网 VPN。<span class="en" lang="en">#5 Implement a Network-Wide VPN</span></td><td>所有设备的流量都走 VPN，不用每台设备装 App。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>防 DNS 泄露：确认 DNS 请求走 VPN，可做 DNS 泄露测试。<span class="en" lang="en">#6 Protect against DNS leaks</span></td><td>DNS 请求走运营商时，运营商能看到你访问了哪些网站。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用安全的 VPN 协议：OpenVPN 或 WireGuard，不用 PPTP 和 SSTP。<span class="en" lang="en">#7 Use a secure VPN Protocol</span></td><td>OpenVPN 和 WireGuard 开源、轻量、安全。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>在设备或路由器上设置加密 DNS。<span class="en" lang="en">#8 Secure DNS</span></td><td>这样所有 App 都受保护，不只是浏览器。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用运营商送的免费路由器。<span class="en" lang="en">#9 Avoid the free router from your ISP</span></td><td>原文说这类路由器多在中国廉价批量生产，私有固件不安全，很少更新。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>在路由器里设 MAC 地址白名单。<span class="en" lang="en">#10 Whitelist MAC Addresses</span></td><td>陌生设备即使知道 Wi-Fi 密码也连不上。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>改掉路由器的默认局域网 IP 地址。<span class="en" lang="en">#11 Change the Router’s Local IP Address</span></td><td>浏览器里的恶意脚本可以按默认地址攻击有漏洞的路由器。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>Wi-Fi 名称（SSID）不含个人信息、门牌号和设备品牌型号。<span class="en" lang="en">#12 Don&#x27;t Reveal Personal Info in SSID</span></td><td>SSID 会暴露你是谁、住哪里、用什么设备。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>让自己的 Wi-Fi 退出公开的 Wi-Fi 列表网站。<span class="en" lang="en">#13 Opt-Out Router Listings</span></td><td>Wi-Fi 名称会被扫描、记录并公布在一些网站上。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭 WPS。<span class="en" lang="en">#14 Disable WPS</span></td><td>WPS 让连接更方便，但带来一系列严重安全问题。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭 UPnP。<span class="en" lang="en">#15 Disable UPnP</span></td><td>UPnP 让 App 自动在路由器上开端口，长期有严重安全问题。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>访客用访客网络。<span class="en" lang="en">#16 Use a Guest Network for Guests</span></td><td>连上主网络的访客能接触网内其他设备。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关掉路由器上不用的服务，例如 Telnet 和 SSH。<span class="en" lang="en">#17 Kill unused processes and services on your router</span></td><td>命令行服务绝不能暴露在公网，局域网里不用也应关闭。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭不需要的开放端口。<span class="en" lang="en">#18 Don&#x27;t have Open Ports</span></td><td>开放端口是黑客进入的捷径。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭不用的远程访问协议，例如 PING、Telnet、SSH、UPnP、HNAP。<span class="en" lang="en">#19 Disable Unused Remote Access Protocols</span></td><td>这些协议开着，全世界都能探测你的路由器。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭路由器的云端管理。<span class="en" lang="en">#20 Disable Cloud-Based Management</span></td><td>攻击者进入管理后台会造成严重破坏。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>合理设置 Wi-Fi 覆盖范围，小户型不必开到最大。<span class="en" lang="en">#21 Manage Range Correctly</span></td><td>信号传到街对面时，攻击面也随之扩大。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>让全部流量经过 Tor。<span class="en" lang="en">#22 Route all traffic through Tor</span></td><td>VPN 有弱点，Tor 的安全性更高。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>所有设备关闭 Wi-Fi，改用网线。<span class="en" lang="en">#23 Disable WiFi on all Devices</span></td><td>连接任何 Wi-Fi，哪怕是安全的，都会增加攻击面。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="mobile-devices">七、手机和平板</h2>
+  <p>减少手机和平板上的侵入式追踪。原文部分名 Mobile Devices，共 23 条：必做 6，可选 15，进阶 2。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#mobile-apps" target="_blank" rel="noopener">Mobile Apps, for Security + Privacy</a>、<a href="https://github.com/Lissy93/awesome-privacy#encrypted-messaging" target="_blank" rel="noopener">Encrypted Messaging</a>、<a href="https://github.com/Lissy93/awesome-privacy#mobile-operating-systems" target="_blank" rel="noopener">Mobile Operation Systems</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>手机和平板：23 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>加密设备。<span class="en" lang="en">#1 Encrypt your Device</span></td><td>设备丢失或被盗时，别人读不到数据。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>关掉不用的连接功能，例如 Wi-Fi、蓝牙、NFC。<span class="en" lang="en">#2 Turn off connectivity features that aren’t being used</span></td><td>有几类常见攻击就利用这些功能。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>App 越少越好，卸载不需要的。<span class="en" lang="en">#3 Keep app count to a minimum</span></td><td>App 常在后台运行，拖慢设备并收集数据。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不给 App 不需要的权限；Android 可用 Bouncer 授予临时权限。<span class="en" lang="en">#4 App Permissions</span></td><td>权限越少，App 能拿到的数据越少。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>只从官方商店安装 App。<span class="en" lang="en">#5 Only install Apps from official source</span></td><td>App Store 和 Google Play 上的 App 经过扫描和签名，是恶意软件的可能更低。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>小心公共充电桩（Juice Jacking）。<span class="en" lang="en">#6 Be Careful of Phone Charging Threats</span></td><td>黑客可以通过被改装的 USB 口给手机装恶意软件。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>在手机运营商那里设置账户 PIN。<span class="en" lang="en">#7 Set up a mobile carrier PIN</span></td><td>防止别人把你的号码转到他的 SIM 卡上。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>从来电显示 App（TrueCaller、CallApp、SyncMe、Hiya）中删除你的号码。<span class="en" lang="en">#8 Opt-out of Caller ID Listings</span></td><td>你的号码和姓名不会在这些 App 里公开。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用离线地图，例如 OsmAnd、Organic Maps。<span class="en" lang="en">#9 Use Offline Maps</span></td><td>减少地图 App 泄露的数据。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>关闭个性化广告。<span class="en" lang="en">#10 Opt-out of personalized ads</span></td><td>能少量减少被收集的数据。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>设置多次输错密码后自动抹掉数据。<span class="en" lang="en">#11 Erase after too many login attempts</span></td><td>防止攻击者暴力猜出 PIN。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用 εxodus 查 App 里嵌了哪些追踪器。<span class="en" lang="en">#12 Monitor Trackers</span></td><td>装之前就知道 App 会追踪什么。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>装手机防火墙 App。<span class="en" lang="en">#13 Use a Mobile Firewall</span></td><td>防止 App 泄露隐私数据。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>减少后台活动；Android 可用 SuperFreeze 按 App 冻结后台。<span class="en" lang="en">#14 Reduce Background Activity</span></td><td>被冻结的 App 在后台什么都做不了。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用 Island 沙箱隔离索取大量权限的 App。<span class="en" lang="en">#15 Sandbox Mobile Apps</span></td><td>这类 App 拿不到你的私人数据。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用 Orbot 让全系统流量走 Tor。<span class="en" lang="en">#16 Tor Traffic</span></td><td>防监控和公共 Wi-Fi 风险。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用系统自带键盘；第三方键盘 App 只选有信誉的。<span class="en" lang="en">#17 Avoid Custom Virtual Keyboards</span></td><td>键盘 App 能看到你输入的每一个字。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>每周至少重启一次手机。<span class="en" lang="en">#18 Restart Device Regularly</span></td><td>清除内存里缓存的 App 状态，重启后也更流畅。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用短信收两步验证码或通信，改用 Signal 等加密通信 App。<span class="en" lang="en">#19 Avoid SMS</span></td><td>短信不加密，容易被拦截。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>号码保密，可用 MySudo 给不同的人或群体用不同的虚拟号码。<span class="en" lang="en">#20 Keep your Number Private</span></td><td>号码分开用，各个生活圈互相隔离。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>留意跟踪软件（stalkerware），最好的清除办法是恢复出厂设置。<span class="en" lang="en">#21 Watch out for Stalkerware</span></td><td>跟踪软件由你认识的人直接装进你的设备。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>能用浏览器访问的，就不装专用 App。<span class="en" lang="en">#22 Favor the Browser, over Dedicated App</span></td><td>安全的浏览器给网站的权限和数据比 App 少。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>Android 可考虑刷注重隐私的第三方 ROM。<span class="en" lang="en">#23 Consider running a custom ROM (Android)</span></td><td>担心手机厂商收集过多个人信息时，这是一个办法。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="personal-computers">八、个人电脑</h2>
+  <p>保护电脑的操作系统、数据和活动。原文部分名 Personal Computers，共 35 条：必做 11，可选 13，进阶 11。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#desktop-operating-systems" target="_blank" rel="noopener">Secure Operating Systems</a>、<a href="https://github.com/Lissy93/awesome-privacy#linux-defences" target="_blank" rel="noopener">Linux Defenses</a>、<a href="https://github.com/Lissy93/awesome-privacy#windows-defences" target="_blank" rel="noopener">Windows Defenses</a>、<a href="https://github.com/Lissy93/awesome-privacy#mac-os-defences" target="_blank" rel="noopener">Mac OS Defenses</a>、<a href="https://github.com/Lissy93/awesome-privacy#anti-malware" target="_blank" rel="noopener">Anti-Malware</a>、<a href="https://github.com/Lissy93/awesome-privacy#firewalls-1" target="_blank" rel="noopener">Firewalls</a>、<a href="https://github.com/Lissy93/awesome-privacy#file-encryption" target="_blank" rel="noopener">File Encryption</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>个人电脑：35 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>系统保持最新，有更新就装。<span class="en" lang="en">#1 Keep your System up-to-date</span></td><td>系统更新包含安全补丁。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>加密硬盘：Windows 用 BitLocker，macOS 用 FileVault，Linux 用 LUKS。<span class="en" lang="en">#2 Encrypt your Device</span></td><td>电脑丢失或被盗时，别人读不到数据。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>备份重要数据并加密；云端文件可用 Cryptomator，U 盘可用 VeraCrypt。<span class="en" lang="en">#3 Backup Important Data</span></td><td>防止勒索软件、被盗或损坏导致数据丢失。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>小心插入 USB 设备，可用 CIRCLean 做一个 USB 消毒器。<span class="en" lang="en">#4 Be Careful Plugging USB Devices into your Computer</span></td><td>USB 设备可能带有严重威胁。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>设置闲置自动锁屏，唤醒时需要密码。<span class="en" lang="en">#5 Activate Screen-Lock when Idle</span></td><td>防止你离开时别人动你的电脑。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>关闭 Cortana 或 Siri，或限制它们的监听。<span class="en" lang="en">#6 Disable Cortana or Siri</span><span class="dead">注：Windows 上独立的 Cortana App 已于 2023 年春停用。<sup><a href="#src-8">8</a></sup></span></td><td>语音助手会把数据发回厂商处理。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>检查已装软件，只留需要的，定期清理缓存。<span class="en" lang="en">#7 Review your Installed Apps</span></td><td>软件越少，可被利用的漏洞越少。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>管理权限：控制哪些 App 能用位置、摄像头、麦克风、通讯录等。<span class="en" lang="en">#8 Manage Permissions</span></td><td>敏感信息只给真正需要的 App。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不让系统把使用数据发到云端。<span class="en" lang="en">#9 Disallow Usage Data from being sent to the Cloud</span></td><td>少发使用数据和反馈，保护隐私。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不用快速解锁，用强密码代替生物识别和短 PIN。<span class="en" lang="en">#10 Avoid Quick Unlock</span></td><td>强密码比生物识别和短 PIN 更难绕过。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不用时关机，不用待机。<span class="en" lang="en">#11 Power Off Computer, instead of Standby</span></td><td>硬盘加密时，关机状态下的数据最安全。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>电脑不绑定 Microsoft 或 Apple 账号，只用本地账号。<span class="en" lang="en">#12 Don&#x27;t link your PC with your Microsoft or Apple Account</span></td><td>避免数据同步到云端而暴露。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>检查哪些共享服务开着，关掉不用的。<span class="en" lang="en">#13 Check which Sharing Services are Enabled</span></td><td>网络共享功能是常见威胁的入口。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>日常用普通账号，不用 root 或管理员账号。<span class="en" lang="en">#14 Don&#x27;t use Root/Admin Account for Non-Admin Tasks</span></td><td>只在需要时提升权限，能减轻漏洞造成的损害。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用时遮挡摄像头，并防止未经授权的录音。<span class="en" lang="en">#15 Block Webcam + Microphone</span></td><td>防止被偷拍和偷录。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>在公共场所用防窥膜。<span class="en" lang="en">#16 Use a Privacy Filter</span></td><td>防止旁人偷看屏幕上的敏感信息。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>物理保护设备：公共场所用 Kensington 锁，可加端口锁。<span class="en" lang="en">#17 Physically Secure Device</span></td><td>防止设备被拿走，或接口被别人接触。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用电脑给其他设备充电，改用充电宝或墙插充电器。<span class="en" lang="en">#18 Don&#x27;t Charge Devices from your PC</span></td><td>避免 USB 连接带来的安全风险。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>Wi-Fi 使用随机 MAC 地址。<span class="en" lang="en">#19 Randomize your hardware address on Wi-Fi</span></td><td>防止你在不同 Wi-Fi 网络之间被追踪。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>装防火墙 App，拦截特定程序联网。<span class="en" lang="en">#20 Use a Firewall</span></td><td>防远程访问攻击和隐私泄露。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用按键加密工具防软件键盘记录器。<span class="en" lang="en">#21 Protect Against Software Keyloggers</span></td><td>软件键盘记录器会记下你的每次按键。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>用公共或陌生电脑时，检查键盘连接。<span class="en" lang="en">#22 Check Keyboard Connection</span></td><td>接口处可能接了硬件键盘记录器。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>离开时锁屏，可用 USBGuard 等工具防按键注入攻击。<span class="en" lang="en">#23 Prevent Keystroke Injection Attacks</span></td><td>恶意 USB 设备能冒充键盘自动输入命令。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不用商业“免费”杀毒软件，用系统自带的安全工具。<span class="en" lang="en">#24 Don&#x27;t use commercial &quot;Free&quot; Anti-Virus</span></td><td>免费杀毒软件可能侵犯隐私、收集数据。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>定期用 chkrootkit 等工具查 rootkit。<span class="en" lang="en">#25 Periodically check for Rootkits</span></td><td>rootkit 能完全控制系统。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>设置 BIOS 或 UEFI 开机密码。<span class="en" lang="en">#26 BIOS Boot Password</span></td><td>开机时多一层保护，但有局限。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>考虑换 Linux，或 QubeOS（即 Qubes OS）、Tails 等注重安全的系统。<span class="en" lang="en">#27 Use a Security-Focused Operating System</span></td><td>这类系统以隐私和安全为设计重点。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用虚拟机做有风险的事、测试可疑软件。<span class="en" lang="en">#28 Make Use of VMs</span></td><td>威胁被隔离在虚拟机里，不影响主系统。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>把不同程序和数据尽量相互隔离。<span class="en" lang="en">#29 Compartmentalize</span></td><td>一处被攻破时，波及范围更小。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>（Windows）关闭不需要的“功能”和后台服务。<span class="en" lang="en">#30 Disable Undesired Features (Windows)</span></td><td>减少数据收集和资源占用。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>打开安全启动（Secure Boot）。<span class="en" lang="en">#31 Secure Boot</span></td><td>防止恶意软件替换启动程序等关键软件。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>加固 SSH：改默认端口，用 SSH 密钥，配置防火墙。<span class="en" lang="en">#32 Secure SSH Access</span></td><td>SSH 访问是常见的攻击目标。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>关闭对外监听但不需要的服务端口。<span class="en" lang="en">#33 Close Un-used Open Ports</span></td><td>防远程攻击。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>启用强制访问控制（MAC）。<span class="en" lang="en">#34 Implement Mandatory Access Control</span></td><td>系统被攻破时，受限的权限能减少损害。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>部署 Canary Token（诱饵文件或邮件）。<span class="en" lang="en">#35 Use Canary Tokens</span></td><td>有人碰你的文件或邮件时能更快发现，并拿到入侵者的信息。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="smart-home">九、智能家居</h2>
+  <p>用物联网设备，又不牺牲隐私。原文部分名 Smart Home，共 14 条：必做 7，可选 4，进阶 3。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#home-automation" target="_blank" rel="noopener">Home Automation</a>、<a href="https://github.com/Lissy93/awesome-privacy#ai-voice-assistants" target="_blank" rel="noopener">AI Voice Assistants</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>智能家居：14 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>设备改名，名称不带品牌和型号。<span class="en" lang="en">#1 Rename devices to not specify brand/model</span></td><td>防止攻击者按型号定向攻击。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不用时，用硬件开关关掉智能设备的麦克风和摄像头。<span class="en" lang="en">#2 Disable microphone and camera when not in use</span></td><td>防意外录音和定向访问。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>买之前弄清设备收集、存储和传输哪些数据。<span class="en" lang="en">#3 Understand what data is collected, stored and transmitted</span></td><td>避开和第三方共享数据的设备。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>App 里设最严格的隐私选项，退出第三方数据共享。<span class="en" lang="en">#4 Set privacy settings, and opt out of sharing data with third parties</span></td><td>能退出的共享都退出，数据外流更少。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>智能家居账号不关联真实身份，不用社交账号登录。<span class="en" lang="en">#5 Don&#x27;t link your smart home devices to your real identity</span></td><td>设备数据不会和你本人挂钩。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>固件保持最新。<span class="en" lang="en">#6 Keep firmware up-to-date</span></td><td>固件更新带来安全补丁。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>保护家庭网络。<span class="en" lang="en">#7 Protect your Network</span></td><td>防止别人借网络接触智能设备。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>小心可穿戴设备。<span class="en" lang="en">#8 Be wary of wearables</span></td><td>可穿戴设备收集的数据范围很广。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>不把家里的关键设施（温控器、报警器、探测器）接入互联网。<span class="en" lang="en">#9 Don&#x27;t connect your home&#x27;s critical infrastructure to the Internet</span></td><td>黑客可能远程控制它们。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>降低 Alexa 和 Google Home 的风险，可考虑 Project Alias。<span class="en" lang="en">#10 Mitigate Alexa/ Google Home Risks</span></td><td>防止语音助手在闲置时监听。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>密切监控家庭网络，可用 FingBox 或路由器自带功能。<span class="en" lang="en">#11 Monitor your home network closely</span></td><td>能发现异常网络活动。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用防火墙禁止不需要联网的设备上网，只在局域网用。<span class="en" lang="en">#12 Deny Internet access where possible</span></td><td>设备不联网，就不会把数据发出去。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>评估风险，考虑家里每个人的隐私，例如某些时段关掉设备。<span class="en" lang="en">#13 Assess risks</span></td><td>智能设备影响的是全家人。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>不需要“智能”的设备，就买普通版本。<span class="en" lang="en">#14 Avoid smart devices you don&#x27;t need</span></td><td>每多一台联网设备就多一份风险。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="personal-finance">十、个人财务</h2>
+  <p>保护资金、金融账户和交易。原文部分名 Personal Finance，共 10 条：必做 2，可选 2，进阶 6。</p>
+  <p class="swl">原文在本部分附的软件清单：<a href="https://github.com/Lissy93/awesome-privacy#virtual-credit-cards" target="_blank" rel="noopener">Virtual Credit Cards</a>、<a href="https://github.com/Lissy93/awesome-privacy#cryptocurrencies" target="_blank" rel="noopener">Cryptocurrencies</a>、<a href="https://github.com/Lissy93/awesome-privacy#crypto-wallets" target="_blank" rel="noopener">Crypto Wallets</a>、<a href="https://github.com/Lissy93/awesome-privacy#crypto-exchanges" target="_blank" rel="noopener">Crypto Exchanges</a>、<a href="https://github.com/Lissy93/awesome-privacy#other-payment-methods" target="_blank" rel="noopener">Other Payment Methods</a>、<a href="https://github.com/Lissy93/awesome-privacy#budgeting-tools" target="_blank" rel="noopener">Budgeting Tools</a>。</p>
+  <div class="tbl items">
+    <table>
+      <caption>个人财务：10 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>通过 Experian、TransUnion 或 Equifax 开通欺诈提醒和信用监控。<span class="en" lang="en">#1 Sign up for Fraud Alerts and Credit Monitoring</span></td><td>有可疑活动时能收到通知。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>在 Experian、TransUnion 和 Equifax 冻结信用。<span class="en" lang="en">#2 Apply a Credit Freeze</span></td><td>防止别人未经授权查询你的信用记录。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>网购用虚拟卡，例如 Privacy.com、MySudo。<span class="en" lang="en">#3 Use Virtual Cards</span></td><td>不暴露真实的银行卡信息。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>本地日常消费用现金。<span class="en" lang="en">#4 Use Cash for Local Transactions</span></td><td>避免金融机构给你画像。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>网上交易考虑用加密货币；注重隐私的有 Monero。<span class="en" lang="en">#5 Use Cryptocurrency for Online Transactions</span></td><td>比特币的每笔交易公开可查，Monero 更隐私但更难上手。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>安全存放加密货币：离线生成钱包，用 Trezor、ColdCard 等硬件钱包，长期存放可考虑 CryptoSteel。<span class="en" lang="en">#6 Store Crypto Securely</span></td><td>私钥不联网，被盗风险更低。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>匿名购买加密货币，例如通过 Bisq 或比特币 ATM。<span class="en" lang="en">#7 Buy Crypto Anonymously</span></td><td>购买记录不关联你的身份。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>比特币换成法币前，用混币服务或 CoinJoin。<span class="en" lang="en">#8 Tumble/ Mix Coins</span></td><td>让交易路径难以追查。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>网购用化名资料、转发邮箱、VOIP 号码和安全的收货方式。<span class="en" lang="en">#9 Use an Alias Details for Online Shopping</span></td><td>保护你的身份。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用别的收货地址：邮政信箱、转运地址或自提点。<span class="en" lang="en">#10 Use alternate delivery address</span></td><td>购物记录不直接关联到你本人。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="human-aspect">十一、人的因素</h2>
+  <p>防社会工程攻击。原文部分名 Human Aspect，共 21 条：必做 11，可选 6，进阶 4。</p>
+  <div class="tbl items">
+    <table>
+      <caption>人的因素：21 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>核实发件人，敏感操作尤其要核实；手动输入网址，不点邮件里的链接。<span class="en" lang="en">#1 Verify Recipients</span></td><td>邮件发件人很容易伪造。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不信弹窗，输入信息前先看网址。<span class="en" lang="en">#2 Don&#x27;t Trust Your Popup Notifications</span></td><td>攻击者会放出假弹窗。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不让设备离开视线；用加密和“查找我的手机”类功能远程抹掉丢失的设备。<span class="en" lang="en">#3 Never Leave Device Unattended</span></td><td>无人看管的设备，即使有强密码也可能被攻破。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>防摄像头劫持：用摄像头遮挡和麦克风阻断器，谈敏感话题时把智能音箱静音。<span class="en" lang="en">#4 Prevent Camfecting</span></td><td>摄像头和麦克风可能被远程打开。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>防旁人偷看：笔记本和手机贴防窥膜。<span class="en" lang="en">#5 Stay protected from shoulder surfers</span></td><td>公共场所别人能看到你的屏幕。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>学会识别钓鱼：核对网址和消息上下文，用两步验证，不重复用密码。<span class="en" lang="en">#6 Educate yourself about phishing attacks</span></td><td>钓鱼消息会诱导你交出账号或点恶意链接。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>留意跟踪软件：电量消耗异常等迹象，怀疑时恢复出厂设置。<span class="en" lang="en">#7 Watch out for Stalkerware</span></td><td>熟人可能在你的设备上装跟踪软件监视你。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>只从正规来源下载软件，安装前用 Virus Total 等工具检查文件。<span class="en" lang="en">#8 Install Reputable Software from Trusted Sources</span></td><td>非正规来源的软件可能带恶意代码。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>安全存放个人数据：设备上和云端的数据都要加密。<span class="en" lang="en">#9 Store personal data securely</span></td><td>防止未经授权的访问。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>分享文件前，用不透明的方块遮住个人信息。<span class="en" lang="en">#10 Obscure Personal Details from Documents</span></td><td>防止信息泄露。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>不要因为网站是 HTTPS 就认为它安全。<span class="en" lang="en">#11 Do not assume a site is secure, just because it is `HTTPS`</span></td><td>HTTPS 不保证网站是真的。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>网上付款用虚拟卡。<span class="en" lang="en">#12 Use Virtual Cards when paying online</span></td><td>保护银行卡信息，限制交易风险。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>定期检查 App 权限。<span class="en" lang="en">#13 Review application permissions</span></td><td>确保没有 App 不必要地使用敏感功能。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>退出公开数据库和营销名单。<span class="en" lang="en">#14 Opt-out of public lists</span></td><td>减少骚扰联系和潜在风险。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>退出数据服务时，不提供额外的个人信息。<span class="en" lang="en">#15 Never Provide Additional PII When Opting-Out</span></td><td>避免对方借机收集更多数据。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>退出数据共享：很多 App 和服务默认开启，手动关掉。<span class="en" lang="en">#16 Opt-out of data sharing</span></td><td>防止数据被共享给第三方。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>定期检查社交媒体的隐私设置。<span class="en" lang="en">#17 Review and update social media privacy</span></td><td>平台常改条款，可能改动你的隐私设置。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>分隔不同领域的网上活动。<span class="en" lang="en">#18 Compartmentalize</span></td><td>一处泄露时，暴露的数据更少。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>注册域名时用 WHOIS 隐私保护。<span class="en" lang="en">#19 WhoIs Privacy Guard</span></td><td>防止个人信息被公开查到。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>收信用邮政信箱或转发地址。<span class="en" lang="en">#20 Use a forwarding address</span></td><td>公司不会知道你的真实住址。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用匿名支付方式，例如加密货币。<span class="en" lang="en">#21 Use anonymous payment methods</span></td><td>网上不用填写能识别身份的信息。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="physical-security">十二、实体安全</h2>
+  <p>防范现实生活中的安全事件。原文部分名 Physical Security，共 17 条：必做 10，可选 2，进阶 5。</p>
+  <div class="tbl items">
+    <table>
+      <caption>实体安全：17 条</caption>
+      <thead><tr><th scope="col">等级</th><th scope="col">做什么</th><th scope="col">为什么</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">必做</span></td><td>敏感文件扔掉前先碎掉或涂黑。<span class="en" lang="en">#1 Destroy Sensitive Documents</span></td><td>防身份盗用，保护机密。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>联系人员搜索网站，退出个人信息列表；可参考 Michael Bazzell 的 Personal Data Removal Workbook。<span class="en" lang="en">#2 Opt-Out of Public Records</span></td><td>这些网站会公开展示你的个人信息。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>个人证件的电子副本加水印，写上收件人名字和日期。<span class="en" lang="en">#3 Watermark Documents</span></td><td>泄露后能追查是从谁那里流出的。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>接来电时不透露个人资料，只在自己拨出的电话里提供，并核实号码。<span class="en" lang="en">#4 Don&#x27;t Reveal Info on Inbound Calls</span></td><td>来电方的身份无法确认。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>保持警觉，到新环境先评估风险。<span class="en" lang="en">#5 Stay Alert</span></td><td>了解周围环境，才能发现潜在风险。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>保护存放个人信息和设备的地方：减少外人进入，装入侵检测系统。<span class="en" lang="en">#6 Secure Perimeter</span></td><td>防止有人进入存放设备和资料的地方。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>用 Kensington 锁、摄像头遮挡和防窥膜等物理措施保护设备。<span class="en" lang="en">#7 Physically Secure Devices</span></td><td>防止设备被拿走或被偷看。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>设备不放在从屋外看得到的位置。<span class="en" lang="en">#8 Keep Devices Out of Direct Sight</span></td><td>降低激光窃听和被盗的风险。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>输入 PIN 时遮挡，用完擦干净触摸屏。<span class="en" lang="en">#9 Protect your PIN</span></td><td>防止旁人、摄像头或屏幕上的指印泄露 PIN。</td></tr>
+        <tr><td><span class="pill bad">必做</span></td><td>用 ATM 和公共设备前，检查有没有读卡器（skimmer）和被改装的痕迹。<span class="en" lang="en">#10 Check for Skimmers</span></td><td>读卡器会偷录你的卡片信息。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>保护家庭住址：用其他地点、转发地址和匿名支付方式。<span class="en" lang="en">#11 Protect your Home Address</span></td><td>住址不会出现在购物和注册记录里。</td></tr>
+        <tr><td><span class="pill warn">可选</span></td><td>出门住宿时带便携门锁或门报警器。<span class="en" lang="en">#12 Use a Portable Door Lock When Travelling</span></td><td>别人可能有你酒店或出租房的钥匙，这类设备便宜，能防有人悄悄进门。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用 PIN，不用生物识别。<span class="en" lang="en">#13 Use a PIN, Not Biometrics</span></td><td>在可能被依法强制解锁设备的场合，PIN 更难被强制取得。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>减少暴露在监控摄像头下：伪装，选摄像头少的路线。<span class="en" lang="en">#14 Reduce exposure to CCTV</span></td><td>避开监控。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>穿能干扰人脸识别的图案服装。<span class="en" lang="en">#15 Anti-Facial Recognition Clothing</span></td><td>这类图案能骗过人脸识别技术。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>用红外光源或反光眼镜干扰夜视摄像头。<span class="en" lang="en">#16 Reduce Night Vision Exposure</span></td><td>让夜视摄像头拍不清你。</td></tr>
+        <tr><td><span class="pill">进阶</span></td><td>保护 DNA：不把 DNA 交给寻根网站，留意留下的 DNA 痕迹。<span class="en" lang="en">#17 Protect your DNA</span></td><td>DNA 数据泄露后无法更换。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="method">方法与来源</h2>
+  <p>2026 年 12 月 20 日用 GitHub API 列出仓库根目录，发现清单的数据源已改为 personal-security-checklist.yml。CHECKLIST.md 由仓库里的 lib/generate.py 从这份 YAML 生成，网站 digital-defense.io 也读它。<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></p>
+  <p>两份文件都按提交 cf8cc8979c93c28b3c6b6950072b154dde78bcc9（2026-12-01）下载。YAML 的 blob 为 bf86317d，最近一次内容修改是 2026-10-29 的提交 51e203c。条目数和等级用脚本从 YAML 计数；CHECKLIST.md 的表格行按等级计数，结果相同：94、102、62。</p>
+  <p>中文是按每条的原文说明整理的摘要，不是逐句翻译。每条的“为什么”只取原文说明里的理由，压成一句；原文链接里的工具名保留在“做什么”里。原文许可为 CC BY 4.0，作者 Alicia Sykes（Lissy93）。<sup><a href="#src-3">3</a></sup></p>
+  <p>停用的产品只标了能查到明确证据的 4 个。其余推荐对象没有逐个打开官网核对，状态待确认。</p>
+  <ol class="sources">
+    <li id="src-1">Lissy93，personal-security-checklist.yml，提交 cf8cc89，<a href="https://github.com/Lissy93/personal-security-checklist/blob/cf8cc8979c93c28b3c6b6950072b154dde78bcc9/personal-security-checklist.yml" target="_blank" rel="noopener">github.com/Lissy93/personal-security-checklist</a></li>
+    <li id="src-2">Lissy93，CHECKLIST.md 和 Makefile（“generate: Rebuild CHECKLIST.md from the checklist YAML”），提交 cf8cc89，<a href="https://github.com/Lissy93/personal-security-checklist/blob/cf8cc8979c93c28b3c6b6950072b154dde78bcc9/CHECKLIST.md" target="_blank" rel="noopener">github.com/Lissy93/personal-security-checklist</a>；网站 <a href="https://digital-defense.io" target="_blank" rel="noopener">digital-defense.io</a></li>
+    <li id="src-3">Lissy93，LICENSE（Creative Commons Attribution 4.0），<a href="https://github.com/Lissy93/personal-security-checklist/blob/cf8cc8979c93c28b3c6b6950072b154dde78bcc9/LICENSE" target="_blank" rel="noopener">github.com/Lissy93/personal-security-checklist</a>；<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a></li>
+    <li id="src-4">Lissy93，提交 51e203c“Content fixes for DNS, networking, missing links and typos (#352)”，2026-10-29，<a href="https://github.com/Lissy93/personal-security-checklist/commit/51e203c31245008588a323d21de2a977f4fe83db" target="_blank" rel="noopener">github.com/Lissy93/personal-security-checklist</a></li>
+    <li id="src-5">gorhill/uMatrix，GitHub 仓库标记为 archived，2026-12-20 查询，<a href="https://github.com/gorhill/uMatrix" target="_blank" rel="noopener">github.com/gorhill/uMatrix</a></li>
+    <li id="src-6">mlgualtieri/CSS-Exfil-Protection，GitHub 仓库标记为 archived，2026-12-20 查询，<a href="https://github.com/mlgualtieri/CSS-Exfil-Protection" target="_blank" rel="noopener">github.com/mlgualtieri/CSS-Exfil-Protection</a></li>
+    <li id="src-7">Microsoft Learn，Internet Explorer and Microsoft Edge FAQ（“As of June 15, 2022, the IE11 desktop application is no longer supported”），<a href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge" target="_blank" rel="noopener">learn.microsoft.com</a></li>
+    <li id="src-8">Microsoft Support，End of support for Cortana，<a href="https://support.microsoft.com/en-us/topic/end-of-support-for-cortana-d025b39f-ee5b-4836-a954-0ab646ee1efa" target="_blank" rel="noopener">support.microsoft.com</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

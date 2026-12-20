@@ -1502,3 +1502,16 @@ year = "2026"
 description = "FallibleInc Security Guide for Developers 安全清单全部 60 条的中文版，按原分组排成上线前核对表，过时条目附现状注和出处。"
 original_url = "https://github.com/FallibleInc/security-guide-for-developers/blob/master/security-checklist.md"
 research_url = "/research/fallibleinc-developer-security-checklist/"
+
+[[materials]]
+slug = "lissy93-personal-security-checklist"
+title = "Lissy93 个人安全清单中文版：12 部分 258 条"
+subtitle = ""
+author = "Alicia Sykes（Lissy93）"
+category = "report"
+tags = ["Security", "Tools"]
+date = "2026-12-20T11:43:23+08:00"
+year = "2026"
+description = "Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。"
+original_url = "https://github.com/Lissy93/personal-security-checklist"
+research_url = "/research/lissy93-personal-security-checklist/"

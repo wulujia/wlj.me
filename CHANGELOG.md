@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- 新增资料页《Lissy93 个人安全清单中文版：12 部分 258 条》，`static/research/lissy93-personal-security-checklist/index.html`。Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。
 - 新增资料页《FallibleInc 开发者安全清单：60 条中文版》，`static/research/fallibleinc-developer-security-checklist/index.html`。FallibleInc Security Guide for Developers 安全清单全部 60 条的中文版，按原分组排成上线前核对表，过时条目附现状注和出处。
 - 新增资料页《NCSC 小组织网络安全指南和防钓鱼四层防御：中文全文整理》，`static/research/ncsc-small-org-phishing-2026/index.html`。英国 NCSC 小组织网络安全指南（2026-04-09）六页和防钓鱼指南四层防御的中文全文整理，动作项做成可勾选清单。
 - 新增资料页《CSA Cyber Essentials 标志（2025 年 4 月第二版）全部条款中文版》，`static/research/csa-cyber-essentials-2025/index.html`。新加坡网络安全局 Cyber Essentials 标志第二版的全部 75 条条款中文版，标出 46 条要求和 29 条建议，附云、OT、AI 补充条款、认证范围、流程和资助。
