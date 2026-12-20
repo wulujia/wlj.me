@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSA Cyber Essentials 标志（2025 年 4 月第二版）全部条款中文版</title>
+<meta name="description" content="新加坡网络安全局 Cyber Essentials 标志第二版的全部 75 条条款中文版，标出 46 条要求和 29 条建议，附云、OT、AI 补充条款、认证范围、流程和资助。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/csa-cyber-essentials-2025/">
+<style id="page-components">
+td.cid { white-space: nowrap; font-family: var(--font-mono); font-size: 13px; }
+td.typ { white-space: nowrap; }
+td .ev { display: block; margin-top: .35em; font-size: 13px; color: var(--ink-3); }
+.pill.soft { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule-2); font-weight: 500; }
+.dom { font-size: 14.5px; color: var(--ink-2); }
+.dom dt { font-weight: 600; color: var(--ink); }
+.dom dd { margin: 0 0 .6em; }
+ol.refs { font-size: 14px; color: var(--ink-2); }
+ol.refs li { margin: 0 0 .25em; }
+.steps li { margin: 0 0 .6em; }
+table.cmp th[scope="row"] { white-space: nowrap; }
+sup + sup { margin-left: 3px; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+  <p class="label">Outline</p>
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#s1">一、认证是什么</a>
+      <ul>
+      <li><a href="#s1-1">1.1 定位和适用对象</a></li>
+      <li><a href="#s1-2">1.2 和 Cyber Trust 的关系</a></li>
+      <li><a href="#s1-3">1.3 五类九项措施</a></li>
+      </ul></li>
+      <li><a href="#s2">二、术语</a>
+      </li>
+      <li><a href="#s3">三、认证范围</a>
+      <ul>
+      <li><a href="#s3-1">3.1 范围边界</a></li>
+      <li><a href="#s3-2">3.2 范围声明和提交文件</a></li>
+      <li><a href="#s3-3">3.3 四个支柱和“#”号</a></li>
+      </ul></li>
+      <li><a href="#s4">四、认证流程、有效期和资助</a>
+      <ul>
+      <li><a href="#s4-1">4.1 步骤</a></li>
+      <li><a href="#s4-2">4.2 自评表</a></li>
+      <li><a href="#s4-3">4.3 资助</a></li>
+      <li><a href="#s4-4">4.4 认证机构</a></li>
+      </ul></li>
+      <li><a href="#s5">五、附录 A：九个领域的条款</a>
+      <ul>
+      <li><a href="#a1">A.1 人员</a></li>
+      <li><a href="#a2">A.2 硬件和软件</a></li>
+      <li><a href="#a3">A.3 数据</a></li>
+      <li><a href="#a4">A.4 病毒和恶意软件防护</a></li>
+      <li><a href="#a5">A.5 访问控制</a></li>
+      <li><a href="#a6">A.6 安全配置</a></li>
+      <li><a href="#a7">A.7 软件更新</a></li>
+      <li><a href="#a8">A.8 备份</a></li>
+      <li><a href="#a9">A.9 事件响应</a></li>
+      </ul></li>
+      <li><a href="#s6">六、编写时参考的标准</a>
+      </li>
+      <li><a href="#s8">七、方法与来源</a>
+      </li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <p class="eyebrow">标准整理 · 2026-12-20</p>
+    <h1>CSA Cyber Essentials 标志（2025 年 4 月第二版）全部条款中文版</h1>
+    <p class="lede">新加坡网络安全局（CSA）入门级网络安全认证的全部条款。附录 A 的 75 条逐条译成中文，每条标出是“要求”还是“建议”，并附云、OT、AI 三个领域的补充条款，以及认证范围、流程和资助。</p>
+    <p class="meta"><span>原文：cyber-essentials-v202504.pdf，48 页</span><span>自评表：cyber-essentials-self-assessment-v202504.xlsx</span><span>资料截至 2026-12-20</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>附录 A 共 75 条：46 条 “shall” 要求，29 条 “should” 建议。获证必须满足全部 46 条要求，建议不强制。<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></p>
+    <p>第二版在经典网络安全之外加了云、OT、AI 三个支柱。范围声明至少写一个支柱；选了云、OT 或 AI，还要满足附录 A 中该栏的补充条款。<sup><a href="#src-1">1</a></sup></p>
+    <p>认证方式是认证机构对自评表做桌面审核（desktop review），证书有效 2 年。CSA 网页列出 14 家指定认证机构。<sup><a href="#src-1">1</a></sup><sup><a href="#src-4">4</a></sup><sup><a href="#src-5">5</a></sup></p>
+    <p>新加坡注册的中小企业和非营利组织，首次获证可得 CSA 资助，期限到 2028 年 2 月 6 日。经典支柱按端点数资助 $250 到 $650，每加一个云、OT 或 AI 支柱再加 $50 到 $100。<sup><a href="#src-4">4</a></sup></p>
+  </div>
+
+  <h2 id="s1">一、认证是什么</h2>
+
+  <h3 id="s1-1">1.1 定位和适用对象</h3>
+  <p>CSA 的组织网络安全认证分两级。Cyber Essentials 标志（mark）管基础控制，防最常见的网络攻击。Cyber Trust 标志按风险管理，让组织按自己的风险状况选择措施。两者合起来，是一套网络安全风险管理框架。<sup><a href="#src-1">1</a></sup>（第 3 页）</p>
+  <p>原文自称新加坡标准（Singapore Standard）。CSA 的认证机构名单页把它标为 SS 712:2025。<sup><a href="#src-1">1</a></sup><sup><a href="#src-5">5</a></sup></p>
+  <p>Cyber Essentials 面向 IT 或网络安全专业能力和资源有限的组织。设计原则是帕累托原则（80/20 法则）：先做最基础的措施，防范常见的、非针对性的攻击。获证也是网络卫生良好的认可标志。<sup><a href="#src-1">1</a></sup>（第 5 页）</p>
+  <p>按原文 4.2 节，这类组织用云时通常订阅 SaaS。用 AI 时，一般不自己开发或训练模型，只使用提供方的 AI 服务或工具。IT、云、OT、AI 产品或服务的提供方，也可以按合适的认证范围申请。<sup><a href="#src-1">1</a></sup>（第 6 页）</p>
+  <p>本标志不是产品认证。产品或服务提供方申请时，宜把产品开发全生命周期、运营和维护支持纳入认证范围。<sup><a href="#src-1">1</a></sup>（第 8 页）</p>
+
+  <h3 id="s1-2">1.2 和 Cyber Trust 的关系</h3>
+  <div class="tbl">
+    <table class="cmp">
+      <caption>两级标志的对象和做法（原文 2 节、4.2 节、4.7 节）</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Cyber Essentials</th><th scope="col">Cyber Trust</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">对象</th><td>资源有限、IT 或网络安全能力有限的组织</td><td>风险较高或网络安全资源较多的组织，原文说这类组织宜考虑申请</td></tr>
+        <tr><th scope="row">做法</th><td>基础控制，防最常见的攻击</td><td>按风险选择措施</td></tr>
+        <tr><th scope="row">用云</th><td>通常订阅 SaaS</td><td>可能用 SaaS、PaaS、IaaS 多种模式</td></tr>
+        <tr><th scope="row">用 AI</th><td>一般只使用 AI 服务或工具，不开发、不训练模型</td><td>可能开发或训练自己的 AI 模型</td></tr>
+        <tr><th scope="row">衔接</th><td>2 年到期后可重新申请</td><td>风险状况变化时，可考虑从 Cyber Essentials 转申请 Cyber Trust</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>CSA 网页另列三个子计划，都基于 Cyber Essentials（2025）：面向 SMEs Go Digital 预先批准供应商的 ICT Vendors 子计划（IMDA 和 CSA 共同制定）；面向《健康信息法》（HIA）实体的子计划；面向健康信息管理系统（HIMS）供应商的子计划（后两个由 MOH 和 CSA 共同制定，HIMS 子计划取代原来的 CMS 供应商子计划）。本页只整理通用版。<sup><a href="#src-4">4</a></sup></p>
+
+  <h3 id="s1-3">1.3 五类九项措施</h3>
+  <div class="tbl">
+    <table>
+      <caption>原文表 1：Cyber Essentials 的安全措施（第 5 页）</caption>
+      <thead><tr><th scope="col">类别</th><th scope="col">措施</th><th scope="col">内容</th><th scope="col">附录条款</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" rowspan="3">资产（Assets）</th><td>人员</td><td>让员工掌握必要知识，成为第一道防线</td><td><a href="#a1">A.1</a></td></tr>
+        <tr><td>硬件和软件</td><td>知道组织有哪些硬件和软件，并保护它们</td><td><a href="#a2">A.2</a></td></tr>
+        <tr><td>数据</td><td>知道组织有哪些数据、存在哪里，并保护数据</td><td><a href="#a3">A.3</a></td></tr>
+        <tr><th scope="row" rowspan="3">防护（Secure/Protect）</th><td>病毒和恶意软件防护</td><td>防范病毒、恶意软件等恶意程序</td><td><a href="#a4">A.4</a></td></tr>
+        <tr><td>访问控制</td><td>控制对组织数据和服务的访问</td><td><a href="#a5">A.5</a></td></tr>
+        <tr><td>安全配置</td><td>对组织的硬件和软件使用安全设置</td><td><a href="#a6">A.6</a></td></tr>
+        <tr><th scope="row">更新（Update）</th><td>软件更新</td><td>更新设备和系统上的软件</td><td><a href="#a7">A.7</a></td></tr>
+        <tr><th scope="row">备份（Backup）</th><td>备份重要数据</td><td>备份组织的重要数据，并分开、安全地存放（原文脚注 5：不连接运行网络）</td><td><a href="#a8">A.8</a></td></tr>
+        <tr><th scope="row">响应（Respond）</th><td>事件响应</td><td>准备好发现、应对网络安全事件，并从中恢复</td><td><a href="#a9">A.9</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A.8 的措施说明在不同文件里措辞不同。标准正文写“分开、安全地存放”，自评表的 A.8 标题和 CSA 信息图写“离线存放”（store them offline）。<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup><sup><a href="#src-6">6</a></sup></p>
+
+  <h2 id="s2">二、术语</h2>
+  <div class="tbl">
+    <table>
+      <caption>原文第 3 节的术语和定义（第 3–5 页）</caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">术语</th><th scope="col">定义</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">3.1</td><th scope="row">业务关键数据（business-critical data）</th><td>组织内对运营十分重要的数据，例如产品、员工和财务信息。丢失或暴露会造成重大不利影响，包括潜在的财务损失和法律问题。</td></tr>
+        <tr><td class="cid">3.2</td><th scope="row">认证机构（certification body）</th><td>经认可、能做合格评定并签发受主管部门认可的合规证书的组织。</td></tr>
+        <tr><td class="cid">3.3</td><th scope="row">云服务商（cloud service provider，CSP）</th><td>按需提供可扩展计算资源的第三方组织，例如算力、数据存储或应用服务。常见服务模式有 IaaS、PaaS 和 SaaS。</td></tr>
+        <tr><td class="cid">3.4</td><th scope="row">云责任共担模型（cloud shared responsibility model）</th><td>规定云服务商和云用户各自承担哪些安全责任的安全框架。</td></tr>
+        <tr><td class="cid">3.5</td><th scope="row">网络卫生（cyber hygiene）</th><td>通过基础的网络健康和安全做法，维护和保护组织系统、防范威胁的做法和流程。这些措施宜与组织的业务活动和相关风险相称。</td></tr>
+        <tr><td class="cid">3.6</td><th scope="row">终端用户组织（end-user organisations）</th><td>从提供方那里使用商品或服务的组织。</td></tr>
+        <tr><td class="cid">3.7</td><th scope="row">运营技术（operational technology，OT）</th><td>与物理环境交互，或管理与物理环境交互的设备的可编程系统或设备。它们通过监控或控制设备、流程和事件，检测或直接造成变化。原文脚注 4：IoT 设备算不算 OT，取决于设备的部署场景。</td></tr>
+        <tr><td class="cid">3.8</td><th scope="row">口令短语（passphrase）</th><td>通常指更长的密码，由随机单词组合而成，不只依靠字符。</td></tr>
+        <tr><td class="cid">3.9</td><th scope="row">影子 AI（shadow AI）</th><td>员工未经 IT 部门批准或监督，擅自或临时使用 AI 工具或服务。</td></tr>
+        <tr><td class="cid">3.10</td><th scope="row">信任标志（trust mark）</th><td>表明组织已落实良好做法的可见标签。</td></tr>
+        <tr><td class="cid">3.11</td><th scope="row">shall、should、may、can</th><td>“shall”是严格要求，要符合本标准就必须遵守，不允许偏离；“should”是建议；“may”是许可；“can”是可能性或能力。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>本页译文的用词约定：shall 译作“必须”，shall not 译作“不得”，should 译作“宜”，may 译作“可以”，can 译作“能”。条款里同时出现 shall 和 should 时，按原文逐句保留。其他固定译法：补偿控制（compensating controls）、停止支持（end of support，EOS）、高层管理者（senior management）、第三方或承包商（third parties or contractors）、计划维护窗口或停机时间（scheduled maintenance windows or downtime）。</p>
+
+  <h2 id="s3">三、认证范围</h2>
+
+  <h3 id="s3-1">3.1 范围边界</h3>
+  <p>组织必须确定认证范围的边界，以及环境中哪些部分要评估。范围可以是整个 IT 或 OT 基础设施，也可以是一部分，例如某个业务单元、流程或地点。范围通常包括对核心业务关键或重要的部分。原文鼓励在可行时纳入整个 IT 或 OT 基础设施，以获得最好的保护。<sup><a href="#src-1">1</a></sup>（第 6 页）</p>
+  <p>当前边界必须写清以下内容：</p>
+  <ul>
+    <li>范围内的业务服务；</li>
+    <li>涉及的业务单元；</li>
+    <li>网络边界；</li>
+    <li>范围内的设备或系统；</li>
+    <li>范围内的软件或服务；</li>
+    <li>实际地点。</li>
+  </ul>
+  <p>Cyber Essentials 的要求必须用于边界内所有设备、系统和软件。实行自带设备（BYOD）的组织，员工用来处理公司事务、访问组织数据或服务的个人移动设备也在范围内（原文脚注 6）。使用云软件的组织，这些云服务也在范围内（原文脚注 7）。<sup><a href="#src-1">1</a></sup>（第 7 页）</p>
+
+  <h3 id="s3-2">3.2 范围声明和提交文件</h3>
+  <p>评估开始前，认证范围必须由申请组织和认证机构双方商定，并形成书面文件。申请组织还必须写一份范围声明（statement of scope），描述认证范围。<sup><a href="#src-1">1</a></sup>（第 6–7 页）</p>
+  <div class="tbl">
+    <table>
+      <caption>要准备的文件（标准 4.3.2 节和自评表“Overview &amp; Instruction”页 C 节）</caption>
+      <thead><tr><th scope="col">文件</th><th scope="col">说明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">范围声明</th><td>自评表列为要提交的文件</td></tr>
+        <tr><th scope="row">组织架构图</th><td>画出范围内的业务单元</td></tr>
+        <tr><th scope="row">组织业务背景</th><td>自评表举例：提供的产品或服务、客户情况、所属或供应的行业</td></tr>
+        <tr><th scope="row">系统和网络图</th><td></td></tr>
+        <tr><th scope="row">设备或系统清单</th><td></td></tr>
+        <tr><th scope="row">软件或服务清单</th><td></td></tr>
+        <tr><th scope="row">运营地点</th><td>组织运营或提供服务、要纳入认证范围的地点</td></tr>
+        <tr><th scope="row">自评表</th><td>组织自己填好的 Cyber Essentials 自评表</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>自评表说明：只需提交认证范围内的部分。<sup><a href="#src-2">2</a></sup></p>
+  <p>写范围声明时，组织可以参考以下原则：</p>
+  <ul>
+    <li>描述核心业务中关键或重要的一面，例如软件开发公司写 “Provision of software development services in a SaaS platform”；</li>
+    <li>描述核心业务的一个具体部分，例如 “Management and operations supporting the provision of software development services in a SaaS platform”；</li>
+    <li>在多地运营的组织，写明运营地点，例如 “Management and operations supporting [key functions] in [location in a country, or the name of the country]”；</li>
+    <li>先写一个具体的业务职能，以后逐步增加纳入认证范围的业务职能。</li>
+  </ul>
+
+  <h3 id="s3-3">3.3 四个支柱和“#”号</h3>
+  <p>范围声明必须至少包括以下一个网络安全支柱（cybersecurity pillar）：经典网络安全、云安全、OT 安全、AI 安全。完整的范围声明要写认证范围和相应支柱，原文示例：<sup><a href="#src-1">1</a></sup>（第 7 页）</p>
+  <blockquote lang="en"><p>“Product development, support and operations for [SaaS product]<br>Cybersecurity pillar: Classical cybersecurity, cloud security”</p></blockquote>
+  <p>网络安全的基本原则对云、OT、AI 普遍适用，所以经典网络安全的要求和建议也适用于这三个支柱。认证范围纳入云、OT 或 AI 时，附录 A 会单列该领域的专门条款。没有专门条款、标 “#” 的，表示经典条款在该领域原样适用。</p>
+  <p>原文脚注 8：经典网络安全一般按机密性、完整性、可用性排序；OT 环境改为人身和生产安全（safety）、可用性、完整性、机密性。</p>
+  <div class="tbl">
+    <table>
+      <caption>原文表 2：不同技术环境下条款的写法示例（第 8 页）</caption>
+      <thead><tr><th scope="col">类别</th><th scope="col">云安全</th><th scope="col">OT 安全</th><th scope="col">AI 安全</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">资产</th><td>云工作负载的资产清单</td><td>OT 资产的资产清单</td><td>AI 服务和工具的资产清单</td></tr>
+        <tr><th scope="row">防护</th><td>按云责任共担模型</td><td>使用被动扫描</td><td>#</td></tr>
+        <tr><th scope="row">更新</th><td>#</td><td>优先更新 OT 资产</td><td>#</td></tr>
+        <tr><th scope="row">备份</th><td>#</td><td>#</td><td>#</td></tr>
+        <tr><th scope="row">响应</th><td>加入云相关事件</td><td>加入 OT 相关事件</td><td>加入 AI 相关事件</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>原文 4.4 节说明了范围怎样扩大：组织开始数字化时，可以先落实经典网络安全措施；以后采用云或 AI，可以把认证范围扩到云安全或 AI 安全。工业企业的 IT 和 OT 环境融合后，可以从经典网络安全扩到 OT 安全。<sup><a href="#src-1">1</a></sup>（第 8 页）</p>
+
+  <h2 id="s4">四、认证流程、有效期和资助</h2>
+
+  <h3 id="s4-1">4.1 步骤</h3>
+  <ol class="steps">
+    <li>确定认证范围，写范围声明，选支柱（原文 4.3 节）。</li>
+    <li>填自评表。接触认证机构前，组织必须先完成自评表，逐条标明是否已落实（原文 4.5 节）。</li>
+    <li>准备证明材料：上一节的范围文件，以及自评表每条列出的“建议的证明材料”。自评表说明页提到，CSA 的 Cybersecurity Toolkit for IT Teams 有模板可以参考修改。<sup><a href="#src-2">2</a></sup></li>
+    <li>选一家 CSA 指定的认证机构，提交填好的申请表（原文 4.6 节）。<sup><a href="#src-4">4</a></sup> 各家收费和服务条款不同。<sup><a href="#src-2">2</a></sup></li>
+    <li>独立评估：认证机构的独立评估员对自评表做桌面审核和核实。<sup><a href="#src-4">4</a></sup> 评估员可以按组织的业务背景做专业判断，可以查看文件和其他材料，评估措施的记录和设计。组织必须满足全部要求才能获证。<sup><a href="#src-1">1</a></sup>（第 9 页）</li>
+    <li>获证后证书有效 2 年。到期后组织可以重新申请；风险状况变化时，也可以考虑申请 Cyber Trust（原文 4.7 节）。</li>
+  </ol>
+  <p>认证费用和所需时间随认证范围不同，CSA 网页没有公布价格，要向认证机构询价（待确认）。<sup><a href="#src-4">4</a></sup></p>
+
+  <h3 id="s4-2">4.2 自评表</h3>
+  <p>自评表是 Excel 文件，共五页。<sup><a href="#src-2">2</a></sup></p>
+  <div class="tbl">
+    <table>
+      <caption>自评表各页内容</caption>
+      <thead><tr><th scope="col">工作表</th><th scope="col">内容</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Overview &amp; Instruction</th><td>说明、要准备的文件、认证机构、填写方法</td></tr>
+        <tr><th scope="row">Organisation Data</th><td>组织名称、ACRA 注册号或唯一实体号（UEN）、年营业额、员工人数、自评日期、认证范围</td></tr>
+        <tr><th scope="row">Self-Assessment</th><td>75 行条款，每行有经典、云、OT、AI 四栏条文、建议的证明材料、落实情况和备注</td></tr>
+        <tr><th scope="row">Results</th><td>按九个领域统计要求和建议的落实数，给出是否可以申请认证的提示</td></tr>
+        <tr><th scope="row">Declaration</th><td>申报声明，由获授权代表组织签字的人签署</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>落实情况的填法：</p>
+  <ul>
+    <li>要求（shall）：选 “Yes” 或 “No”。选 “Yes”，组织必须提供证明材料；选 “No”，评估到此结束。</li>
+    <li>建议（should）：选 “Yes”、“No” 或 “Not applicable”。选 “Yes”，组织宜提供证明材料；选 “No” 或 “Not applicable”，组织宜写明理由。说明页另写：建议选 “Not applicable” 时，要在备注里说明原因。</li>
+  </ul>
+  <p>申报声明的内容：申请组织声明所填信息真实、正确，没有隐瞒或歪曲重要事实；信息有变化时，有义务及时通知认证机构。提供虚假或误导陈述，或不披露重要事实，认证机构可以撤销证书或采取其他行动。<sup><a href="#src-2">2</a></sup></p>
+
+  <h3 id="s4-3">4.3 资助</h3>
+  <p>CSA 和指定认证机构合作，给成功获证的组织资助，从认证机构收取的认证费中直接扣除。下表是 CSA 资助的上限。<sup><a href="#src-4">4</a></sup></p>
+  <div class="tbl">
+    <table>
+      <caption>Cyber Essentials（2025）资助上限，期限到 2028 年 2 月 6 日（页面只写 “$”，未注明币种）</caption>
+      <thead><tr><th scope="col">端点数量</th><th scope="col" class="num">经典网络安全</th><th scope="col" class="num">每个云、OT 或 AI 支柱</th><th scope="col" class="num">HIA 实体</th><th scope="col" class="num">HIMS 供应商</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 到 5</th><td class="num" rowspan="2">$250</td><td class="num" rowspan="2">$50</td><td class="num">$250</td><td class="num">$250</td></tr>
+        <tr><th scope="row">6 到 10</th><td class="num">$250</td><td class="num">$300</td></tr>
+        <tr><th scope="row">11 到 20</th><td class="num">$350</td><td class="num">$50</td><td class="num">$350</td><td class="num">$400</td></tr>
+        <tr><th scope="row">21 到 50</th><td class="num">$450</td><td class="num">$50</td><td class="num">$450</td><td class="num">$500</td></tr>
+        <tr><th scope="row">51 到 100</th><td class="num">$600</td><td class="num">$100</td><td class="num">$650</td><td class="num">$675</td></tr>
+        <tr><th scope="row">101 到 200</th><td class="num">$650</td><td class="num">$100</td><td class="num">$725</td><td class="num">$725</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>资助条件：</p>
+  <ul>
+    <li>每个组织只限首次成功获得 Cyber Essentials 认证时使用；</li>
+    <li>只限在新加坡注册成立的中小企业（SME）和非营利组织（NPO）；</li>
+    <li>组织把填好的申请表交给所选的认证机构；</li>
+    <li>云、OT、AI 支柱的资助按支柱分别计算；</li>
+    <li>新加坡全国社会服务理事会（NCSS）的会员，还可以通过 Tech-and-GO! 咨询计划申请 NCSS 的补贴。</li>
+  </ul>
+  <p>同一网页列出的其他支持：CSA 引入的“CISO 即服务”（CISOaaS）顾问帮组织制定网络安全健康计划，符合条件的中小企业有资助；获证组织投保网络保险时，7 家保险公司或经纪公司给优惠费率；已委托认证机构的组织，可以申请 Google 网络安全证书奖学金。具体金额和条件页面没有写，待确认。<sup><a href="#src-4">4</a></sup></p>
+
+  <h3 id="s4-4">4.4 认证机构</h3>
+  <p>CSA 的“How to Get Certified”页（2026 年 11 月 23 日更新）列出 14 家指定认证机构：BSI Group Singapore、Bureau Veritas Quality Assurance、EPI Certification、exida Asia Pacific、Guardian Independent Certification、Intertek Testing Services (Singapore)、ISOCert、Setsco Services、SGS International Certification Services Singapore、SOCOTEC Certification Singapore、Transpacific Certifications (Singapore)、TÜV NORD (Thailand) Singapore Branch、TÜV SÜD PSB、URS Far East。<sup><a href="#src-5">5</a></sup></p>
+  <p>各家获指定的支柱不同。例如 BSI 和 Bureau Veritas 的 Cyber Essentials 指定范围是经典、云和 AI 安全，不含 OT 安全；EPI 和 exida 四个支柱都有。申请 OT 支柱前，要先在名单页核对。<sup><a href="#src-5">5</a></sup></p>
+
+  <h2 id="s5">五、附录 A：九个领域的条款</h2>
+  <p>附录 A 是规范性附录（normative）。每个领域先写引言、适用范围和目标，再列条款。条款表原文分五栏：条款号、经典网络安全、云安全、OT 安全、AI 安全。<sup><a href="#src-1">1</a></sup>（第 11–47 页）</p>
+  <p>本页把每个领域拆成两张表。第一张是经典网络安全条款，“类型”按自评表 Results 页的统计口径，以经典栏的 shall 或 should 定为“要求”或“建议”；每条下方是自评表列出的建议证明材料。第二张是云、OT、AI 补充条款，只列不是 “#” 的栏，共 74 项。补充条款自带“必须”“宜”“可以”，可能和经典栏不同，例如 A.2.4 (k) 经典栏是要求，云栏是“宜”。</p>
+  <div class="tbl">
+    <table>
+      <caption>九个领域的条款数（与自评表 Results 页一致）</caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">领域</th><th scope="col" class="num">要求（shall）</th><th scope="col" class="num">建议（should）</th><th scope="col" class="num">条款合计</th><th scope="col" class="num">补充条款</th><th scope="col">链接</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A.1</th><td>人员</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">8</td><td><a href="#a1">跳到 A.1</a></td></tr><tr><th scope="row">A.2</th><td>硬件和软件</td><td class="num">7</td><td class="num">5</td><td class="num">12</td><td class="num">11</td><td><a href="#a2">跳到 A.2</a></td></tr><tr><th scope="row">A.3</th><td>数据</td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">8</td><td><a href="#a3">跳到 A.3</a></td></tr><tr><th scope="row">A.4</th><td>病毒和恶意软件防护</td><td class="num">7</td><td class="num">3</td><td class="num">10</td><td class="num">10</td><td><a href="#a4">跳到 A.4</a></td></tr><tr><th scope="row">A.5</th><td>访问控制</td><td class="num">13</td><td class="num">3</td><td class="num">16</td><td class="num">14</td><td><a href="#a5">跳到 A.5</a></td></tr><tr><th scope="row">A.6</th><td>安全配置</td><td class="num">6</td><td class="num">4</td><td class="num">10</td><td class="num">9</td><td><a href="#a6">跳到 A.6</a></td></tr><tr><th scope="row">A.7</th><td>软件更新</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td><a href="#a7">跳到 A.7</a></td></tr><tr><th scope="row">A.8</th><td>备份</td><td class="num">4</td><td class="num">5</td><td class="num">9</td><td class="num">6</td><td><a href="#a8">跳到 A.8</a></td></tr><tr><th scope="row">A.9</th><td>事件响应</td><td class="num">2</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td><a href="#a9">跳到 A.9</a></td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td>合计</td><td class="num">46</td><td class="num">29</td><td class="num">75</td><td class="num">74</td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <p>条文以 PDF 为准。自评表和 PDF 有三处措辞不同：A.2.4 (k) 自评表写“确保机密信息已删除”，PDF 写“关键或机密信息已被安全擦除、净化或以其他方式销毁”；A.2.4 (l) 两边措辞不同，意思相同；A.3.4 (a) 的脚注 10 和 A.5.4 (m) 的脚注 11 只在 PDF 里有。</p>
+
+  <h3 id="a1">A.1 人员</h3>
+  <p class="muted">原文标题：Assets: People – Equip employees with know-how to be the first line of defence（原文第 11–14 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>让员工掌握必要知识，成为第一道防线。</dd>
+    <dt>引言</dt><dd>员工是组织的第一道防线，也是安全链中最弱的一环。攻击者越来越多地用社会工程（social engineering）手法针对员工。所以全体员工都要会识别、应对这些手法，并及时报告疑似事件。</dd>
+    <dt>适用范围</dt><dd>认证范围内能接触组织 IT 资产或 IT 环境的全体员工。</dd>
+    <dt>目标</dt><dd>在组织各层级主动培养员工的网络安全意识，并形成人人分担网络安全责任的文化。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.1 经典网络安全条款：2 条要求，3 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.1.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须为全体员工建立网络安全意识和数据保护培训，让员工知道组织期望的安全做法和行为。组织可以用多种方式做到，例如给员工自学材料，或请外部培训机构。</p><span class="ev">证明材料：员工网络安全意识培训的书面记录</span></td></tr><tr><td class="cid">A.1.4 (b)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须制定网络卫生（cyber hygiene）做法和指南，供员工在日常工作中遵守。</p><span class="ev">证明材料：员工日常网络卫生做法和指南的书面文件</span></td></tr><tr><td class="cid">A.1.4 (c)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>网络卫生做法和指南宜包含减少人为因素导致事件的措施：</p><ul><li>警惕日益增多的 AI 社会工程和深度伪造（deepfake）攻击；</li><li>用多因素认证（MFA）和强口令短语保护访问，并保管好它们；</li><li>保护用于工作的公司设备和个人设备，即自带设备（BYOD）；</li><li>谨慎处理和披露业务关键数据，包括个人数据；</li><li>在办公室和远程都保持安全的工作习惯；</li><li>及时报告所有网络安全事件。</li></ul><span class="ev">证明材料：培训内容的书面记录</span></td></tr><tr><td class="cid">A.1.4 (d)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>在可行时，培训内容宜按员工角色区分：</p><ul><li>高层管理者或业务负责人：在组织内建立网络安全文化和意识，或制定网络安全策略、工作计划；</li><li>员工：使用强口令短语，保护用于工作的公司设备和个人设备；</li><li>处理个人数据的员工：熟悉个人数据保护的相关内容。</li></ul><p>注：在新加坡，个人数据保护委员会（PDPC）提供处理个人数据的网上课程。</p><span class="ev">证明材料：培训内容按角色区分的书面记录</span></td></tr><tr><td class="cid">A.1.4 (e)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为最佳做法，这类网络安全意识活动宜至少每年一次，让员工更新认识。</p><span class="ev">证明材料：培训频率的书面记录</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.1 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.1.4 (a)</td><td class="typ">OT 安全</td><td><p>OT 团队和 IT 团队通常是分开的，可能各自运作。所以必须给以下人员提供 OT 专项安全意识培训：</p><ul><li>操作、保护和维护 OT 环境的员工；</li><li>IT 和 OT 业务交汇处的 IT 员工。</li></ul></td></tr><tr><td class="cid">A.1.4 (b)</td><td class="typ">OT 安全</td><td><p>OT 安全做法和指南必须考虑 OT 环境的要求，并和现有 IT 网络安全做法整合。其中必须包括：识别发生网络安全事件、降级或受限运行时所需的关键连接和资产。</p></td></tr><tr><td class="cid">A.1.4 (c)</td><td class="typ">云安全</td><td><p>网络卫生做法和指南宜包含云专题：</p><ul><li>云中的共担责任：了解自己作为云用户负责哪些安全；</li><li>访问云：保护对云服务的访问；</li><li>云配置：检查并加固云服务的默认配置；</li><li>云中数据：保护传到云和存在云中的数据。</li></ul></td></tr><tr><td class="cid">A.1.4 (c)</td><td class="typ">OT 安全</td><td><p>网络卫生做法和指南宜包含 OT 专题：</p><ul><li>运行安全：了解维护 OT 系统安全的最佳做法；</li><li>OT 环境的常见风险，包括 IT 侧事件怎样影响 OT 运行；</li><li>OT 环境中的可疑活动：怎样发现并上报，以便调查；</li><li>OT 事件响应：怎样应对 OT 环境中的疑似事件。</li></ul><p>组织宜结合自己的 OT 应用调整这些专题。</p></td></tr><tr><td class="cid">A.1.4 (c)</td><td class="typ">AI 安全</td><td><p>网络卫生做法和指南宜包含 AI 专题：</p><ul><li>使用公共或企业 AI 工具、服务时，管好业务关键数据：整理数据，分级，恰当地处理和披露数据；</li><li>组织使用 AI 的常见风险。</li></ul></td></tr><tr><td class="cid">A.1.4 (d)</td><td class="typ">云安全</td><td><p>可按使用云服务的不同角色区分：</p><ul><li>高层管理者或业务负责人：权衡业务和云安全风险，包括网络韧性和对大型云服务商的依赖；</li><li>员工：在云中安全处理业务关键数据和个人数据，使用云服务时保护自己的云访问和设置。</li></ul></td></tr><tr><td class="cid">A.1.4 (d)</td><td class="typ">OT 安全</td><td><p>可按 OT 运营中的不同角色区分：</p><ul><li>高层管理者或业务负责人：权衡 OT 安全风险和继续使用老旧 OT 系统；</li><li>OT 工程师和操作员：OT 系统的安全；</li><li>物理安保人员：OT 系统不支持现代 IT 逻辑访问控制时，用 OT 环境的物理访问控制作为补偿控制；</li><li>处理 IT 的员工：IT 和 OT 业务交汇的部分。</li></ul></td></tr><tr><td class="cid">A.1.4 (d)</td><td class="typ">AI 安全</td><td><p>可按使用 AI 工具或服务的不同角色区分：</p><ul><li>高层管理者或业务负责人：权衡业务和 AI 安全风险，包括过度依赖 AI 或 AI 提供方；</li><li>员工：使用公共或企业 AI 服务（包括生成式 AI 服务）时，安全处理和披露业务关键数据。</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(e)。</p>
+
+  <h3 id="a2">A.2 硬件和软件</h3>
+  <p class="muted">原文标题：Assets: Hardware and software – Know what hardware and software the organisation has and protect them（原文第 14–18 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>知道组织有哪些硬件和软件，并保护它们。</dd>
+    <dt>引言</dt><dd>了解自身环境是有效网络安全策略的基础。清点组织内的硬件和软件，可以确保资产（一）经过授权才接入组织环境，（二）得到妥善保护。</dd>
+    <dt>适用范围</dt><dd>硬件包括：终端用户设备（台式机、笔记本，以及平板、手机等便携和移动设备）；网络设备（防火墙、路由器）；非标准计算设备（IoT 设备）；服务器（邮件、网站、应用服务器）。软件包括：业务应用、用业务邮箱登录的在线服务，以及通过设备在本地或远程使用的其他应用。</dd>
+    <dt>目标</dt><dd>主动管理组织环境中的硬件和软件资产。看得见资产，才能有效监控和保护；主动管理还能确保只使用经授权的资产和设备，只安装经授权的软件。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.2 经典网络安全条款：7 条要求，5 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.2.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须维护一份最新的资产清单，覆盖所有硬件和软件资产，包括来自第三方供应商的资产。可以用电子表格或 IT 资产管理软件维护。组织还必须附上自身环境的网络图和图纸。</p><span class="ev">证明材料：硬件和软件资产清单</span></td></tr><tr><td class="cid">A.2.4 (b)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>认证范围内的硬件资产可以包括服务器、网络设备、笔记本和电脑。范围包括移动设备或 IoT 设备时：</p><ul><li>移动设备：组织宜把公司配发的手机、平板等移动设备列入资产清单；</li><li>IoT 设备：清单宜包括组织使用的 IoT 设备，例如闭路电视（CCTV）摄像头、智能打印机、智能电视。</li></ul><span class="ev">证明材料：硬件和软件资产清单</span></td></tr><tr><td class="cid">A.2.4 (c)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>硬件资产清单在有信息时宜记录：硬件名称或型号；资产标签或序列号；资产类型；保修信息；资产位置；网络地址；资产负责人；资产分级；部门；批准或授权日期；服务水平协议（SLA）；停止支持（EOS）日期；供应商联系方式。</p><span class="ev">证明材料：硬件和软件资产清单</span></td></tr><tr><td class="cid">A.2.4 (d)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>软件资产清单在有信息时宜记录：软件名称；软件发行方；软件许可密钥（包括 API key）；软件版本；业务用途；资产分级；批准或授权日期；SLA；EOS 日期；供应商联系方式。</p><span class="ev">证明材料：硬件和软件资产清单</span></td></tr><tr><td class="cid">A.2.4 (e)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为最佳做法，硬件和软件资产清单宜至少每半年（每年两次）复核一次。</p><span class="ev">证明材料：硬件和软件资产清单</span></td></tr><tr><td class="cid">A.2.4 (f)</td><td class="typ"><span class="pill">要求</span></td><td><p>未经授权的硬件和软件资产，以及已过 EOS 日期的资产，必须移除。</p><span class="ev">证明材料：管理未授权资产和 EOS 资产的流程或系统的书面记录</span></td></tr><tr><td class="cid">A.2.4 (g)</td><td class="typ"><span class="pill">要求</span></td><td><p>如果必须继续使用 EOS 资产，组织必须评估并理解它的网络安全风险，并取得高层管理者批准。组织还必须持续监控该资产，直到它被替换。</p><span class="ev">证明材料：管理未授权资产和 EOS 资产的流程或系统的书面记录</span></td></tr><tr><td class="cid">A.2.4 (h)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须建立新硬件和新软件进入组织的授权流程。方法可以是：高层管理者用邮件批准；确保新硬件或软件来自官方或可信来源；用恶意软件扫描检查资产的完整性。也可以用资产白名单或黑名单。</p><span class="ev">证明材料：资产管理流程或系统的书面记录</span></td></tr><tr><td class="cid">A.2.4 (i)</td><td class="typ"><span class="pill">要求</span></td><td><p>取得相应批准后（例如通过邮件或审批表），必须把软件和硬件的授权日期写进资产清单。</p><span class="ev">证明材料：资产管理流程或系统的书面记录</span></td></tr><tr><td class="cid">A.2.4 (j)</td><td class="typ"><span class="pill">要求</span></td><td><p>未经批准的软件和硬件不得在组织内使用。</p><span class="ev">证明材料：资产管理流程或系统的书面记录</span></td></tr><tr><td class="cid">A.2.4 (k)</td><td class="typ"><span class="pill">要求</span></td><td><p>处置任何硬件资产前，组织必须确保所有关键或机密信息已被安全擦除、净化（sanitise）或以其他方式销毁。例如先加密硬盘，再格式化并覆写。</p><span class="ev">证明材料：安全处置资产的书面记录</span></td></tr><tr><td class="cid">A.2.4 (l)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>处置硬件资产时，组织宜采用安全的处置方法，例如物理销毁硬盘，或请硬盘粉碎服务。</p><span class="ev">证明材料：安全处置资产的书面记录</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.2 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.2.4 (a)</td><td class="typ">云安全</td><td><p>清单必须包括云上资产，例如：</p><ul><li>SaaS 订阅；</li><li>IaaS、PaaS 等其他云服务模式的订阅，包括云实例，例如软件、虚拟机、容器和操作系统；</li><li>通往云的接口和 API。</li></ul></td></tr><tr><td class="cid">A.2.4 (a)</td><td class="typ">OT 安全</td><td><p>清单必须覆盖普渡模型（Purdue model）第 1 层“智能设备区”及以上的 OT 资产。OT 资产清单必须区分出发生网络安全事件、降级或受限运行时必需的关键连接和资产。</p></td></tr><tr><td class="cid">A.2.4 (a)</td><td class="typ">AI 安全</td><td><p>清单必须包括对 AI 工具或服务的任何使用或订阅，例如：</p><ul><li>免费或公共 AI 服务；</li><li>企业 AI 工具。</li></ul><p>目的是降低组织内“影子 AI”（shadow AI）的风险。</p></td></tr><tr><td class="cid">A.2.4 (b)</td><td class="typ">OT 安全</td><td><p>IoT 设备是否属于 OT 环境，取决于部署场景。例如在 OT 环境中用于物理安保的 CCTV，必须纳入范围。</p></td></tr><tr><td class="cid">A.2.4 (c)</td><td class="typ">OT 安全</td><td><p>OT 硬件资产清单宜另外记录资产上安装的固件版本。</p></td></tr><tr><td class="cid">A.2.4 (d)</td><td class="typ">AI 安全</td><td><p>AI 资产清单宜另外包括：</p><ul><li>免费或公共 AI 服务；</li><li>企业 AI 工具。</li></ul></td></tr><tr><td class="cid">A.2.4 (g)</td><td class="typ">OT 安全</td><td><p>继续使用无法充分支持网络安全的 EOS OT 资产时，评估必须写明：</p><ul><li>涉及的风险；</li><li>为管控风险而实施的补偿控制。</li></ul></td></tr><tr><td class="cid">A.2.4 (h)</td><td class="typ">云安全</td><td><p>对 SaaS 等云资产，授权流程可以包括核查 SaaS 提供方的网络安全状况和过往记录。</p></td></tr><tr><td class="cid">A.2.4 (h)</td><td class="typ">OT 安全</td><td><p>对 OT 资产，授权流程可以包括净化处理，例如接入前扫描新硬件和新软件中的恶意代码。</p><p>引入外部设备和可移动存储介质（例如 OT 供应商做支持维护时带来的）时，组织必须只在必要时、并且在完成净化处理后才接入。原因是供应商可能用同一批设备和介质服务多个客户，可能把别处的感染带进来（“交叉感染”）。</p></td></tr><tr><td class="cid">A.2.4 (h)</td><td class="typ">AI 安全</td><td><p>对 AI 资产，授权流程可以包括核查 AI 资产来源或提供方的网络安全状况和过往记录，或扫描恶意代码。</p></td></tr><tr><td class="cid">A.2.4 (k)(l)</td><td class="typ">云安全</td><td><p>组织宜检查云服务商处置硬件资产的做法，确保符合自身要求。（两条的云栏原文相同，这里合并。）</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(e)、(f)、(i)、(j)。</p>
+
+  <h3 id="a3">A.3 数据</h3>
+  <p class="muted">原文标题：Assets: Data – Know what data the organisation has, where they are and secure the data（原文第 19–22 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>知道组织有哪些数据、存在哪里，并保护数据。</dd>
+    <dt>引言</dt><dd>数据是组织最有价值的业务资产。识别组织内的关键数据，是对数据分级、监控和保护的基础，既保证数据安全，也让授权人员能正常访问。</dd>
+    <dt>适用范围</dt><dd>认证范围内的数据，包括原始、未经整理的事实。例如纸上的数字或文字、电子存储器里的比特和字节、系统内存大小、员工姓名、产品名称、地址和服务费用。</dd>
+    <dt>目标</dt><dd>主动管理组织环境中的数据。看清组织收集、处理和存储哪些数据，才能有效监控和保护，防止未授权访问或披露。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.3 经典网络安全条款：4 条要求，1 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.3.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须识别业务关键数据，并维护一份清单。可以用电子表格或资产清单软件。清单必须记录：</p><ul><li>描述；</li><li>数据分级或敏感度；</li><li>位置；</li><li>保留期限。</li></ul><p>持有大量个人数据、一旦泄露会造成大规模事件的组织，还必须画出个人数据的数据流图。</p><p>注（原文脚注 10）：业务关键数据包括机密或敏感数据，也包括个人数据。例如对组织运营十分重要、一旦暴露可能带来财务损失或法律问题的产品、员工或财务数据。</p><span class="ev">证明材料：业务关键数据清单</span></td></tr><tr><td class="cid">A.3.4 (b)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>清单宜至少每年复核一次，或在组织收集的数据发生变化时复核。</p><span class="ev">证明材料：业务关键数据清单</span></td></tr><tr><td class="cid">A.3.4 (c)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须建立保护业务关键数据的流程，例如给文档加密码、加密邮件、保护员工用于工作的个人设备（BYOD）上的组织数据。这些个人设备包括个人笔记本、移动设备和 USB 设备。</p><p>持有大量个人数据、一旦泄露会造成大规模事件的组织，必须对这些数据做静态加密和传输加密。</p><span class="ev">证明材料：保护业务关键数据的流程的书面记录</span></td></tr><tr><td class="cid">A.3.4 (d)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须采取措施，防止员工、第三方和承包商向组织外披露或泄露机密或敏感数据。例如：</p><ul><li>禁用 USB 端口；</li><li>在劳动合同，以及和第三方、承包商的合同里，加入禁止未授权披露信息的条款。</li></ul><span class="ev">证明材料：防泄露和数据处置流程的书面记录或落实情况</span></td></tr><tr><td class="cid">A.3.4 (e)</td><td class="typ"><span class="pill">要求</span></td><td><p>处置任何含机密或敏感数据的实物介质（例如纸张）前，组织必须确保数据被安全销毁，例如粉碎介质。</p><span class="ev">证明材料：防泄露和数据处置流程的书面记录或落实情况</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.3 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.3.4 (a)</td><td class="typ">云安全</td><td><p>对存储和处理在云中的数据，组织必须在清单里另外记录：</p><ul><li>云服务商（CSP）；</li><li>云服务。</li></ul></td></tr><tr><td class="cid">A.3.4 (a)</td><td class="typ">OT 安全</td><td><p>清单必须包括存在云中或供应商服务器上的 OT 相关数据。例如：</p><ul><li>OT 专用数据：传感器数据、计算机辅助设计和计算机辅助制造文件、控制器配置文件；</li><li>OT 专用流程：梯形图逻辑（ladder logic）的程序代码。</li></ul></td></tr><tr><td class="cid">A.3.4 (a)</td><td class="typ">AI 安全</td><td><p>清单必须标出以下数据集：</p><ul><li>作为组织内 AI 工具或服务输入的数据集；</li><li>组织内主要 AI 工具或服务输出的数据集；</li><li>使用或生成这些数据集的对应 AI 工具或服务。</li></ul></td></tr><tr><td class="cid">A.3.4 (c)</td><td class="typ">云安全</td><td><p>在云中存储和保护业务关键数据时，组织必须评估：</p><ul><li>数据类型，以及数据怎样传入和传出云；</li><li>给云服务商的数据访问级别；</li><li>失去云中数据的访问权时，对组织的影响；</li><li>为满足客户要求，数据存储、处理和传输的地理位置要求。云服务可能把数据复制到多个服务器和地点。</li></ul><p>组织必须使用云服务商支持的相应机制保护云中的业务关键数据，可以包括：</p><ul><li>细粒度的数据共享控制；</li><li>传输加密和静态加密；</li><li>支持安全协议，例如传输层安全；</li><li>识别或遮盖敏感数据的能力；</li><li>让云用户标记敏感数据或字段的机制。</li></ul></td></tr><tr><td class="cid">A.3.4 (c)</td><td class="typ">OT 安全</td><td><p>保护 OT 环境中的数据，可能需要物理控制或访问控制。在 OT 环境中加密时，组织可能需要考虑加密延迟对 OT 运行的影响。</p></td></tr><tr><td class="cid">A.3.4 (c)</td><td class="typ">AI 安全</td><td><p>保护 AI 工具和服务使用的数据时，组织必须：</p><ul><li>评估作为 AI 输入的数据，按其敏感度或分级，泄露后是否会带来不良后果；</li><li>检查组织内 AI 输入数据的完整性，在相关时做数据清洗，降低输入数据被操纵、进而影响 AI 输出的风险；</li><li>检查组织内 AI 输出数据的完整性，降低被操纵或出现幻觉（hallucination）的风险。</li></ul></td></tr><tr><td class="cid">A.3.4 (d)</td><td class="typ">OT 安全</td><td><p>组织必须限制连接 OT 资产的外部介质和设备（包括 OT 供应商使用的），或只用专用介质和设备。目的是防止 OT 数据丢失或被盗，防止恶意软件进入 OT 资产。</p></td></tr><tr><td class="cid">A.3.4 (d)</td><td class="typ">AI 安全</td><td><p>组织必须控制数据的以下用途：</p><ul><li>输入外部或公共 AI 工具和服务，例如防止数据泄露；</li><li>输入内部或企业 AI 工具和服务，例如在各职能部门之间恰当地分级数据。</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(b)、(e)。</p>
+
+  <h3 id="a4">A.4 病毒和恶意软件防护</h3>
+  <p class="muted">原文标题：Secure/Protect: Virus and malware protection – Protect from malicious software like viruses and malware（原文第 22–26 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>防范病毒、恶意软件等恶意程序。</dd>
+    <dt>引言</dt><dd>硬件和软件连上互联网后，恶意软件就是重大威胁。它攻击系统和设备、窃取数据，通过终端用户设备、邮件附件、网页、云服务、用户操作和可移动介质等多种途径进入。恶意软件变化很快，检测手段要经常更新才有效。</dd>
+    <dt>适用范围</dt><dd>硬件包括：终端用户设备（台式机、笔记本，以及平板、手机等便携和移动设备）；网络设备（防火墙、路由器）；非标准计算设备（IoT 设备）；服务器（邮件、网站、应用服务器），也包括云上托管的系统。软件包括：安装在服务器、台式机、笔记本、平板、手机、防火墙、路由器、存储方案和虚拟化平台上的软件。</dd>
+    <dt>目标</dt><dd>确保有足够的防护措施，持续监控和抵御恶意软件。恶意软件能危及网络访问，损害组织环境。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.4 经典网络安全条款：7 条要求，3 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.4.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须在端点（例如笔记本、台式机、服务器、虚拟环境）上安装和使用防病毒和恶意软件方案，以检测攻击。</p><span class="ev">证明材料：防病毒和恶意软件方案功能和部署的书面记录</span></td></tr><tr><td class="cid">A.4.4 (b)</td><td class="typ"><span class="pill">要求</span></td><td><p>防病毒和恶意软件方案必须配置为访问文件时自动扫描，以发现潜在攻击。范围包括通过浏览器或邮件从互联网下载的文件和附件，以及来自 USB 盘等外部来源的文件。在可行时，扫描宜一直开启，持续防护。</p><span class="ev">证明材料：防病毒和恶意软件方案配置的书面记录</span></td></tr><tr><td class="cid">A.4.4 (c)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须为防病毒和恶意软件方案开启自动更新或相应配置，以发现新的恶意软件。更新对象是特征库或同类机制，例如不依赖特征库的机器学习方案。为达到最佳防护，宜至少每天更新一次。</p><span class="ev">证明材料：防病毒和恶意软件方案配置的书面记录</span></td></tr><tr><td class="cid">A.4.4 (d)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>认证范围包括移动设备、IoT 设备，或浏览器和邮件的使用时：</p><ul><li>移动设备：宜在移动设备上安装并运行防病毒和恶意软件方案；</li><li>IoT 设备：宜把防病毒和恶意软件方案集成到 IoT 设备，例如 CCTV、智能电视、智能打印机、电子门锁；</li><li>浏览器和邮件：宜只用仍获完整支持、带安全控制的浏览器和邮件客户端；宜为浏览器和邮件客户端部署反钓鱼和垃圾邮件过滤工具；不需要的浏览器或邮件插件、扩展、附加组件宜禁用或删除；在可行时，宜部署网页过滤，防范恶意网站；宜部署 SPF、DKIM、DMARC 等邮件认证协议，保障邮件安全。</li></ul><span class="ev">证明材料：防病毒和恶意软件方案配置的书面记录</span></td></tr><tr><td class="cid">A.4.4 (e)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须配置和部署防火墙，保护网络、系统，以及笔记本、台式机、服务器、虚拟环境等端点。按组织的网络结构，防火墙功能可以集成在其他网络设备里，也可以是独立设备。</p><p>有内部网络的组织，必须配置并部署网络边界防火墙，只分析并放行经授权的网络流量。例如域名系统（DNS）防火墙、应用层网关防火墙。</p><p>只有端点直接连互联网或云应用的组织，同样必须配置并部署防火墙。例如操作系统自带的软件防火墙（主机防火墙），或集成在路由器、无线接入点里的防火墙。</p><span class="ev">证明材料：网络或系统图；防火墙配置的书面记录</span></td></tr><tr><td class="cid">A.4.4 (f)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为良好做法，宜每年复核并验证防火墙配置和规则，在适用时保护面向互联网的资产。</p><span class="ev">证明材料：防火墙规则和配置复核的书面记录</span></td></tr><tr><td class="cid">A.4.4 (g)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>认证范围包括移动设备或 IoT 设备时：</p><ul><li>移动设备：员工的移动设备宜安装并开启防火墙；</li><li>IoT 设备：在可能时，宜在 IoT 设备上配置并开启防火墙。</li></ul><span class="ev">证明材料：防火墙方案功能和部署的书面记录</span></td></tr><tr><td class="cid">A.4.4 (h)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须确保员工只安装和使用授权软件，只打开来自官方或可信来源的附件，以保证软件的完整性，例如代码签名（code signing）。</p><span class="ev">证明材料：安装授权软件、打开附件的规定的书面记录</span></td></tr><tr><td class="cid">A.4.4 (i)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须确保员工只用可信的网络连接访问组织数据或业务邮箱，例如手机热点、个人 Wi-Fi、公司 Wi-Fi 和虚拟专用网（VPN）。</p><span class="ev">证明材料：员工网络安全意识培训内容；员工网络安全政策和做法</span></td></tr><tr><td class="cid">A.4.4 (j)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须确保员工立即向 IT 团队或高层管理者报告任何可疑邮件或附件。</p><span class="ev">证明材料：员工网络安全意识培训内容；员工网络安全政策和做法</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.4 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.4.4 (a)</td><td class="typ">云安全</td><td><p>组织必须参照与云服务商之间的云责任共担模型（cloud shared responsibility model）。用 SaaS 时，组织必须核实云服务商已为云服务部署防病毒和恶意软件方案。在由组织负责的其他云服务模式下，组织必须在自己的云工作负载上部署这类方案。</p></td></tr><tr><td class="cid">A.4.4 (a)</td><td class="typ">OT 安全</td><td><p>组织必须采取措施，保护 OT 端点免受病毒和恶意软件侵害，例如：</p><ul><li>端点接入 OT 环境前，在入口处做病毒和恶意软件扫描；</li><li>使用经过 OT 环境兼容性测试、并由 OT 供应商推荐的防护方案；</li><li>或者采用补偿控制，例如基于网络的防护方案或应用白名单。</li></ul></td></tr><tr><td class="cid">A.4.4 (b)</td><td class="typ">云安全</td><td><p>防病毒和恶意软件方案必须自动扫描进入组织云服务的文件。</p></td></tr><tr><td class="cid">A.4.4 (b)</td><td class="typ">OT 安全</td><td><p>自动扫描会干扰 OT 运行时，组织可以在计划维护窗口或停机时间手动扫描 OT 资产。防病毒和恶意软件方案的配置必须经过测试，例如在可行时用离线系统测试。</p></td></tr><tr><td class="cid">A.4.4 (c)</td><td class="typ">OT 安全</td><td><p>自动更新会干扰 OT 运行时，组织可以在计划维护窗口或停机时间更新 OT 系统的特征库。</p></td></tr><tr><td class="cid">A.4.4 (e)</td><td class="typ">云安全</td><td><p>组织必须参照与云服务商之间的云责任共担模型。用 SaaS 时，组织必须核实云服务商已部署防火墙等网络安全措施保护云服务。在由组织负责的其他云服务模式下，组织必须部署防火墙等网络安全措施，保护自己的云工作负载。</p></td></tr><tr><td class="cid">A.4.4 (e)</td><td class="typ">OT 安全</td><td><p>组织必须：</p><ul><li>用防火墙把 OT 网络和 IT（公司）网络分段，只允许经授权的流量进出 IT 网络，例如把需要对外连接的 OT 资产或服务分段到 IT（公司）网络；</li><li>对 OT 网络分段，分段时考虑发生网络安全事件、受限运行时可以减掉哪些 OT 资产；</li><li>在每个网段设边界，管理所有进出流量。</li></ul><p>在相关时，也可以用单向网关（例如数据二极管）强制单向流量。</p></td></tr><tr><td class="cid">A.4.4 (i)</td><td class="typ">OT 安全</td><td><p>远程访问 OT 环境时，组织必须：</p><ul><li>尽量少用远程访问；</li><li>使用安全连接，例如 VPN，并在可行时支持 MFA，例如带 MFA 的跳板机（jump host）。</li></ul></td></tr><tr><td class="cid">A.4.4 (j)</td><td class="typ">OT 安全</td><td><p>OT 环境是确定性的，网络流量可预测、可重复。组织必须确保员工能识别异常流量模式，并报告可疑活动，以便调查。</p></td></tr><tr><td class="cid">A.4.4 (j)</td><td class="typ">AI 安全</td><td><p>组织必须确保员工报告 AI 安全问题或 AI 的异常行为，以便调查。</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(d)、(f)、(g)、(h)。</p>
+
+  <h3 id="a5">A.5 访问控制</h3>
+  <p class="muted">原文标题：Secure/Protect: Access control – Control access to the organisation's data and services（原文第 27–34 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>控制对组织数据和服务的访问。</dd>
+    <dt>引言</dt><dd>活跃的用户账号和物理出入，是进入组织硬件和软件的入口。只让授权用户访问，可以降低数据被盗、软硬件被攻破的风险。</dd>
+    <dt>适用范围</dt><dd>硬件和软件的范围同 A.4：终端用户设备、网络设备、IoT 设备和服务器（包括云上托管的系统），以及安装在这些设备、存储方案和虚拟化平台上的软件。</dd>
+    <dt>目标</dt><dd>确保有足够的防护措施，限制员工和第三方（包括承包商）对组织环境的访问。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.5 经典网络安全条款：13 条要求，3 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.5.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须建立账号管理，维护和管理账号清单。可以用电子表格，或从软件目录服务导出列表。</p><span class="ev">证明材料：用户账号清单；员工名单，含在职期间和职能角色</span></td></tr><tr><td class="cid">A.5.4 (b)</td><td class="typ"><span class="pill">要求</span></td><td><p>账号清单必须包括用户账号、管理员账号、第三方账号和服务账号的信息，至少包括：</p><ul><li>姓名；</li><li>用户名；</li><li>部门；</li><li>角色或账号类型；</li><li>访问开通日期；</li><li>最后登录日期。</li></ul><span class="ev">证明材料：用户账号清单；员工名单，含在职期间和职能角色</span></td></tr><tr><td class="cid">A.5.4 (c)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须建立授予和撤销访问的审批流程（例如邮件审批或访问申请表）。新人入职、调岗等人员变动时，必须执行这个流程。必须记录以下字段：</p><ul><li>姓名；</li><li>要访问的系统；</li><li>部门；</li><li>角色或账号类型；</li><li>起始日期；</li><li>截止日期。</li></ul><span class="ev">证明材料：授予和撤销访问的申请流程的书面记录</span></td></tr><tr><td class="cid">A.5.4 (d)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须管理访问，确保员工只能访问工作角色所需的信息和系统。</p><span class="ev">证明材料：用户账号清单；员工名单，含在职期间和职能角色</span></td></tr><tr><td class="cid">A.5.4 (e)</td><td class="typ"><span class="pill">要求</span></td><td><p>访问权限不必要或已过期的账号，必须停用或从系统中删除。共享、重复、废弃、休眠和不活跃的账号（例如超过 60 天不活跃）必须删除。</p><span class="ev">证明材料：用户账号清单；员工名单，含在职期间和职能角色</span></td></tr><tr><td class="cid">A.5.4 (f)</td><td class="typ"><span class="pill">要求</span></td><td><p>管理员账号必须经高层管理者批准才能创建，并只用于管理工作。管理员账号不得用于日常活动。</p><span class="ev">证明材料：申请系统管理权限的流程的书面记录</span></td></tr><tr><td class="cid">A.5.4 (g)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须管理访问，确保第三方或承包商只能访问其工作角色所需的信息和系统。不再需要时，必须移除这些访问。</p><span class="ev">证明材料：用户账号清单；为组织提供支持的第三方或承包商名单，含支持期间和职能角色</span></td></tr><tr><td class="cid">A.5.4 (h)</td><td class="typ"><span class="pill">要求</span></td><td><p>接触敏感信息的第三方或承包商必须签署保密协议（NDA），写明违约时的合同处置。</p><span class="ev">证明材料：第三方或承包商名单；第三方和承包商签署的保密协议</span></td></tr><tr><td class="cid">A.5.4 (i)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>对接触机密或敏感数据的第三方或承包商，组织宜规定最低网络安全要求，并确保他们发生相关网络安全事件时告知组织。</p><p>注：在新加坡，Cyber Essentials 是帮助组织落实基础网络安全措施的认证之一。</p><span class="ev">证明材料：第三方或承包商网络安全状况的书面记录</span></td></tr><tr><td class="cid">A.5.4 (j)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须执行物理访问控制，保护组织的信息资产或环境，只允许经授权的员工或承包商进入。例如给工作站用线缆锁，用门禁卡门锁核验身份并授权进入。</p><span class="ev">证明材料：对 IT 资产或环境的物理访问控制的落实；授予和撤销物理访问的流程的书面记录</span></td></tr><tr><td class="cid">A.5.4 (k)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为良好做法，宜至少每季度复核一次账号，或在账号列表变化时复核，例如员工入职、离职或组织重组时。</p><span class="ev">证明材料：账号复核流程的书面记录，例如员工入职、离职时授予和撤销访问的做法</span></td></tr><tr><td class="cid">A.5.4 (l)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须更改所有默认密码，换成强口令短语（宜至少 12 个字符，包含大写、小写和/或特殊字符）。</p><span class="ev">证明材料：密码或口令短语政策的书面记录</span></td></tr><tr><td class="cid">A.5.4 (m)</td><td class="typ"><span class="pill">要求</span></td><td><p>多次登录失败后，用户账号必须被停用或锁定，例如失败 10 次后锁定，或对登录尝试做速率限制。</p><p>注（原文脚注 11）：速率限制指每失败一次，下次尝试前要等的时间就更长。</p><span class="ev">证明材料：用户账号政策的书面记录</span></td></tr><tr><td class="cid">A.5.4 (n)</td><td class="typ"><span class="pill">要求</span></td><td><p>发生任何疑似泄露时，必须更改账号密码。</p><span class="ev">证明材料：密码或口令短语政策的书面记录</span></td></tr><tr><td class="cid">A.5.4 (o)</td><td class="typ"><span class="pill">要求</span></td><td><p>对重要系统和数据库服务器的管理访问，必须使用 MFA。这里指含有敏感或业务关键数据，或含有大量个人数据、一旦泄露会造成大规模事件的系统和服务器。MFA 方式包括身份验证器应用和一次性密码（OTP）令牌。</p><span class="ev">证明材料：MFA 功能和部署的书面记录</span></td></tr><tr><td class="cid">A.5.4 (p)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>在可行时，组织宜采取更多措施，帮助员工安全管理口令短语。例如使用可信的口令短语管理器或密码管理器，或使用无密码认证。</p><span class="ev">证明材料：口令短语管理方案功能和部署的书面记录</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.5 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.5.4 (a)</td><td class="typ">云安全</td><td><p>清单必须包括组织对云的访问，例如登录账号、API。</p></td></tr><tr><td class="cid">A.5.4 (a)</td><td class="typ">AI 安全</td><td><p>清单必须包括组织对其 AI 工具和服务的访问，例如登录账号、API。</p></td></tr><tr><td class="cid">A.5.4 (b)</td><td class="typ">OT 安全</td><td><p>对只支持少量账号、因而共用凭据的 OT 资产，账号清单必须包括：</p><ul><li>共享账号；</li><li>对应的 OT 资产；</li><li>共用该账号的员工。</li></ul><p>账号清单还必须包括：</p><ul><li>紧急情况下需要快速、及时访问的账号；</li><li>在适用时，这些密码的安全存放位置，便于 OT 操作员紧急介入。</li></ul><p>对不支持密码找回的 OT 系统，组织必须安全、可靠地管理密码，保证持续运行。</p></td></tr><tr><td class="cid">A.5.4 (c)</td><td class="typ">OT 安全</td><td><p>在审批流程中，同时能访问 OT 网络和 IT（公司）网络的员工，组织必须确保他们使用分开的认证机制或不同的凭据。目的是防止被盗的 IT 凭据被用来进入 OT 环境。</p></td></tr><tr><td class="cid">A.5.4 (d)</td><td class="typ">云安全</td><td><p>组织必须限制员工对云服务的访问，例如：</p><ul><li>只允许从批准的设备访问；</li><li>给账号或服务设资源上限；</li><li>对 BYOD 安排，限制其访问关键云服务。</li></ul></td></tr><tr><td class="cid">A.5.4 (e)</td><td class="typ">OT 安全</td><td><p>对只支持少量账号、因而共用凭据的 OT 资产，组织必须采取额外控制，例如：</p><ul><li>基于角色的访问；</li><li>物理访问控制；</li><li>OT 监控。</li></ul></td></tr><tr><td class="cid">A.5.4 (g)</td><td class="typ">OT 安全</td><td><p>依靠 OT 供应商做技术支持和维护的组织，必须：</p><ul><li>尽量少用远程访问；</li><li>使用安全连接，例如带屏幕共享软件的 VPN，并在可行时支持 MFA，例如带 MFA 的跳板机；</li><li>用网络分段做更细的访问管理；</li><li>保护第三方访问，例如使用两段式口令短语：一段由 OT 资产所有者持有，另一段由第三方持有，第三方无法在所有者不知情时进入。</li></ul></td></tr><tr><td class="cid">A.5.4 (i)</td><td class="typ">云安全</td><td><p>组织宜评估云服务商是否遵守相关行业标准。</p><p>注：在新加坡，提供 IaaS 的云服务商适用多层云安全标准（MTCS），提供 SaaS 的云服务商适用 Cyber Trust。</p><p>组织宜检查云服务商以下做法，确保符合自身要求：</p><ul><li>关于云服务可用性、数据机密性和完整性保护的 SLA；</li><li>云服务商做的漏洞评估和渗透测试。</li></ul></td></tr><tr><td class="cid">A.5.4 (j)</td><td class="typ">OT 安全</td><td><p>除保护组织的物理环境外，OT 系统不支持现代 IT 逻辑访问控制时，可以在 OT 环境中用物理访问控制作为补偿控制。例如端口无法在逻辑上禁用时，把 OT 资产锁进机柜或机房，并管理出入，防止未授权访问。</p></td></tr><tr><td class="cid">A.5.4 (l)</td><td class="typ">OT 安全</td><td><p>OT 资产的默认密码无法更改时，组织必须采取补偿控制，例如物理安全（或隔离）、网络分段。</p><p>OT 资产不支持强密码时，组织必须把密码设到设备能支持的最大强度。</p><p>OT 资产以明文传输密码、容易被截获时，组织必须在加密协议和不加密协议上使用不同的唯一密码。</p><p>以下两点同时成立时，组织必须采取补偿控制，例如物理隔离或网络隔离：操作员被锁定或延迟访问 OT 资产可能危及人身和生产安全（safety）；不建议设密码保护，例如关键流程的控制台。</p></td></tr><tr><td class="cid">A.5.4 (m)</td><td class="typ">OT 安全</td><td><p>OT 资产不支持、或不适合在多次失败后停用或锁定账号时，组织可以采取补偿控制，例如物理访问控制，或被动监控和检测。</p></td></tr><tr><td class="cid">A.5.4 (n)</td><td class="typ">OT 安全</td><td><p>OT 资产无法更改密码时，组织可以采取补偿控制，例如物理访问控制。</p></td></tr><tr><td class="cid">A.5.4 (o)</td><td class="typ">OT 安全</td><td><p>OT 资产不支持 MFA 时，组织可以采取补偿控制，例如物理安全（或隔离）、网络分段，或两段式口令短语。两段式口令短语需要两方共同操作才能进入系统。</p></td></tr><tr><td class="cid">A.5.4 (p)</td><td class="typ">云安全</td><td><p>云服务很多的组织，宜部署方案帮助员工安全管理多个云服务的密码，例如用身份提供方（identity provider）做单点登录（SSO）。</p><p>必须单独管理各个密码时，组织宜：</p><ul><li>使用安全的口令短语；</li><li>确保口令短语不在多个云服务或公司账号之间重复使用；</li><li>确保口令短语不在账号之间共用。</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(f)、(h)、(k)。</p>
+
+  <h3 id="a6">A.6 安全配置</h3>
+  <p class="muted">原文标题：Secure/Protect: Secure configuration – Use secure settings for the organisation's hardware and software（原文第 35–38 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>对组织的硬件和软件使用安全设置。</dd>
+    <dt>引言</dt><dd>硬件和软件出厂时通常带默认设置，往往优先考虑方便部署和使用。这些不安全的默认设置很容易被利用。</dd>
+    <dt>适用范围</dt><dd>硬件和软件的范围同 A.4：终端用户设备、网络设备、IoT 设备和服务器（包括云上托管的系统），以及安装在这些设备、存储方案和虚拟化平台上的软件。</dd>
+    <dt>目标</dt><dd>确保有足够的防护措施，加固硬件和软件的配置和设置，降低默认管理员密码等带来的漏洞及其被利用的风险。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.6 经典网络安全条款：6 条要求，4 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.6.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须对台式机、服务器、路由器等资产强制执行安全配置。方法可以是：采用行业建议和标准；运行基线安全分析工具；用脚本等方式加固系统配置。</p><p>注：互联网安全中心（CIS）是提供安全配置指南的机构之一。</p><span class="ev">证明材料：资产配置的书面记录或落实情况；网络或系统图</span></td></tr><tr><td class="cid">A.6.4 (b)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须替换或升级不安全的配置和弱协议，消除相关漏洞，例如：</p><ul><li>用 HTTPS 代替 HTTP，加密数据通信；</li><li>把 Wi-Fi 从 WEP 升级到 WPA2 或 WPA3，提高 Wi-Fi 安全；</li><li>禁用 SMBv1，它已被更安全的版本取代。</li></ul><span class="ev">证明材料：资产配置的书面记录或落实情况；网络或系统图</span></td></tr><tr><td class="cid">A.6.4 (c)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须禁用或删除不用的功能、服务或应用，例如关闭文件共享服务、文件传输协议（FTP）服务，限制软件宏。</p><span class="ev">证明材料：资产配置的书面记录或落实情况；网络或系统图</span></td></tr><tr><td class="cid">A.6.4 (d)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须确保第三方或承包商保护好他们为本组织提供服务时使用的软件、应用和环境。</p><span class="ev">证明材料：第三方或承包商保护自身软件、应用和环境的措施的书面记录，或认证范围覆盖其对本组织服务的网络安全认证</span></td></tr><tr><td class="cid">A.6.4 (e)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>组织宜检查第三方或承包商的网络安全状况，或审计承包商，以管好供应链风险。</p><p>注：在新加坡，Cyber Essentials 和 Cyber Trust 是帮助组织落实网络安全的认证。</p><span class="ev">证明材料：网络安全审计记录，或认证范围覆盖其对本组织服务的网络安全认证</span></td></tr><tr><td class="cid">A.6.4 (f)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须禁用自动连接开放网络，以及非必要程序的自动运行功能（备份方案和防病毒、恶意软件方案除外）。</p><span class="ev">证明材料：资产配置的书面记录或落实情况；网络或系统图</span></td></tr><tr><td class="cid">A.6.4 (g)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须开启审计日志，记录有助于发现、理解攻击或从攻击中恢复的事件。例如用户登录、文件访问等用户级事件。</p><span class="ev">证明材料：软硬件资产日志的书面记录</span></td></tr><tr><td class="cid">A.6.4 (h)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>组织宜开启其他系统日志、应用日志、安全工具日志和出站代理日志。</p><span class="ev">证明材料：软硬件资产日志的书面记录</span></td></tr><tr><td class="cid">A.6.4 (i)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为良好做法，组织资产宜在 15 分钟无操作后自动锁定或注销会话。包括笔记本、服务器、非移动设备、数据库和管理员门户上的用户会话。</p><span class="ev">证明材料：资产配置的书面记录或落实情况</span></td></tr><tr><td class="cid">A.6.4 (j)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>认证范围包括移动设备或 IoT 设备时：</p><ul><li>移动设备（例如手机、平板）：不宜越狱或 root；宜开启锁屏密码；宜在 2 分钟无操作后自动锁定；应用宜只从官方或可信来源下载，避免侧载应用；</li><li>IoT 设备：承载 IoT 设备的网络宜和承载组织资产与数据的网络隔离；宜开启 IoT 设备的安全功能，例如关闭设备自动发现和通用即插即用（UPnP）；选购 IoT 设备时，在有条件时宜选带网络安全标签的设备。</li></ul><p>注：在新加坡，网络安全标签计划（Cybersecurity Labelling Scheme）为 IoT 设备的网络安全评级。</p><span class="ev">证明材料：资产配置的书面记录或落实情况</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.6 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.6.4 (a)</td><td class="typ">云安全</td><td><p>组织必须采用云服务商发布的安全配置最佳做法或设置（如有）。</p></td></tr><tr><td class="cid">A.6.4 (a)</td><td class="typ">OT 安全</td><td><p>组织必须按 OT 供应商提供的安全配置最佳做法或设置，为 OT 环境里的 OT 资产和维护设备确定并实施安全配置，防范常见攻击。无法对 OT 资产做安全配置时，组织必须采取补偿控制。</p><p>安全配置必须在实施前测试，例如由 OT 供应商在离线系统上测试。</p><p>维护和打补丁后，也必须复核这些配置，因为某些功能可能被无意重新打开，或装上了新功能。</p></td></tr><tr><td class="cid">A.6.4 (a)</td><td class="typ">AI 安全</td><td><p>这些安全配置最佳做法或设置，也必须用于部署组织 AI 工具或服务的环境。</p></td></tr><tr><td class="cid">A.6.4 (b)</td><td class="typ">OT 安全</td><td><p>OT 资产使用无法替换的弱协议时，组织必须采取补偿控制，例如物理安全（或隔离）、网络分段。</p></td></tr><tr><td class="cid">A.6.4 (g)</td><td class="typ">云安全</td><td><p>云环境支持时，组织必须开启云环境的事件审计日志。</p></td></tr><tr><td class="cid">A.6.4 (g)</td><td class="typ">OT 安全</td><td><p>OT 系统的行为和流量通常比 IT 系统更确定、更可重复、更可预测。组织必须监控 OT 环境的日志，因为确定性环境里的异常可能意味着网络安全事件。在漏洞无法及时用补丁修补的环境中更是如此，例如要等维护计划才能打补丁，或老旧设备无法打补丁。</p></td></tr><tr><td class="cid">A.6.4 (g)</td><td class="typ">AI 安全</td><td><p>AI 工具和服务支持时，组织必须开启它们的审计日志。</p></td></tr><tr><td class="cid">A.6.4 (i)</td><td class="typ">OT 安全</td><td><p>OT 资产不支持自动锁定或注销会话时，组织可以采取补偿控制，例如物理访问控制。</p></td></tr><tr><td class="cid">A.6.4 (j)</td><td class="typ">OT 安全</td><td><p>组织宜限制或尽量少在 OT 环境外使用维护设备，或把这类设备接入非 OT 网络。维护完成后，宜断开这些设备，并拆除所有临时连接。</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(c)、(d)、(e)、(f)、(h)。</p>
+
+  <h3 id="a7">A.7 软件更新</h3>
+  <p class="muted">原文标题：Update: Software updates – Update software on devices and systems（原文第 39–41 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>更新设备和系统上的软件。</dd>
+    <dt>引言</dt><dd>软件厂商定期发布更新，带来新功能，并修补新发现的安全漏洞。及时安装这些更新，才能防止攻击者利用漏洞。</dd>
+    <dt>适用范围</dt><dd>安装在服务器、台式机、笔记本、平板、手机、防火墙、路由器、IoT、存储方案和虚拟化平台上的软件。</dd>
+    <dt>目标</dt><dd>确保及时给软件和应用打更新和补丁，保护设备和系统免受安全漏洞影响。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.7 经典网络安全条款：1 条要求，3 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.7.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须优先安装操作系统和应用的关键或重要更新（例如安全补丁），并在可行时尽快安装。更新要来自官方或可信来源（例如用哈希或校验和核实）。</p><span class="ev">证明材料：软件更新和补丁的书面记录或落实情况</span></td></tr><tr><td class="cid">A.7.4 (b)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>组织宜在安装操作系统和应用更新前做兼容性测试。</p><span class="ev">证明材料：操作系统和应用更新兼容性测试的书面记录或落实情况</span></td></tr><tr><td class="cid">A.7.4 (c)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>在可行时，组织宜考虑为关键的操作系统和应用补丁开启自动更新，以便收到最新更新。部署可以分阶段推进，先从组织的一部分资产开始。</p><span class="ev">证明材料：软件更新和补丁的书面记录或落实情况</span></td></tr><tr><td class="cid">A.7.4 (d)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>认证范围包括移动设备或 IoT 设备时：</p><ul><li>移动设备（例如手机、平板）：组织宜确保移动设备的更新和补丁只从可信来源下载（例如厂商的官方应用商店）；</li><li>IoT 设备：组织宜移除或更换不再收到软件补丁或更新的 IoT 设备（例如 CCTV、打印机）。</li></ul><span class="ev">证明材料：软件更新和补丁的书面记录</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.7 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.7.4 (a)</td><td class="typ">云安全</td><td><p>组织必须参照与云服务商之间的云责任共担模型。用 SaaS 时，组织必须核实云服务商负责更新其软件并修补漏洞。在由组织负责的其他云服务模式下，组织必须在自己的云工作负载上更新软件并修补漏洞。</p></td></tr><tr><td class="cid">A.7.4 (a)</td><td class="typ">OT 安全</td><td><p>在 OT 环境中排定更新优先级时，组织必须评估：</p><ul><li>漏洞的适用性、暴露程度和严重程度；</li><li>对 OT 运行和人身、生产安全（safety）的潜在影响；</li><li>供应商是否提供经过认证的补丁。</li></ul><p>打补丁或升级软件前，组织必须制定备份和回滚（恢复）计划，应对更新失败。</p><p>无法打补丁时（例如打补丁会严重干扰或影响运行），宜采取补偿控制。</p></td></tr><tr><td class="cid">A.7.4 (b)</td><td class="typ">OT 安全</td><td><p>这类兼容性测试宜由 OT 供应商等方面执行，评估对 OT 运行或人身、生产安全的潜在影响。</p></td></tr><tr><td class="cid">A.7.4 (c)</td><td class="typ">OT 安全</td><td><p>对已知且已被利用的漏洞，组织宜在安全、合适的时机尽快更新。</p><p>不太关键或不太紧急的更新，组织可以在计划维护窗口或停机时间安装，只在安全、合适时才开启自动更新或及时更新。</p><p>无法打补丁时（例如打补丁会严重干扰或影响运行），宜采取补偿控制。</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(d)。</p>
+
+  <h3 id="a8">A.8 备份</h3>
+  <p class="muted">原文标题：Backup: Back up essential data – Back up the organisation's essential data and store them separately and securely（原文第 42–44 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>备份组织的重要数据，并分开、安全地存放。</dd>
+    <dt>引言</dt><dd>数据备份能让组织在勒索软件、恶意软件等网络安全事件，以及系统故障、失窃、自然灾害等物理中断后快速恢复。</dd>
+    <dt>适用范围</dt><dd>恢复组织服务或运营所需的重要业务信息。</dd>
+    <dt>目标</dt><dd>确保以安全方式定期备份所有重要业务信息，让组织能在网络安全事件后恢复业务运营。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.8 经典网络安全条款：4 条要求，5 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.8.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须识别并备份业务关键数据和系统。识别的依据是：发生网络安全事件时恢复业务所必需的数据和系统，以及合同或法规的要求。</p><p>业务关键系统的例子：客户关系管理（CRM）、企业资源计划（ERP）。</p><p>业务关键数据的例子：财务数据、业务交易和源代码。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (b)</td><td class="typ"><span class="pill">要求</span></td><td><p>对业务关键数据和系统，必须定期备份。备份频率要符合业务需要和组织能容忍的数据丢失程度。</p><span class="ev">证明材料：系统备份的书面记录；备份记录</span></td></tr><tr><td class="cid">A.8.4 (c)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>非业务关键的系统或非重要信息，宜仍然备份，频率可以更低，或按长期方式备份。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (d)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>在可行时，备份过程宜自动化。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (e)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>认证范围包括移动设备或 IoT 设备时：</p><ul><li>移动设备：手机上的重要业务信息（例如短信记录、重要客户联系人）宜自动备份，并传到备用手机或备用存储；</li><li>IoT 设备：含重要业务信息的 IoT 设备（例如农场或医疗用的传感器），没有自动备份时宜手动备份。</li></ul><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (f)</td><td class="typ"><span class="pill">要求</span></td><td><p>所有备份必须防止未授权访问，只允许授权人员接触。例如用有密码保护的存储介质、存放在另一个办公地点的磁带、加密备份。备份宜至少有口令短语保护。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (g)</td><td class="typ"><span class="pill">要求</span></td><td><p>备份必须与运行环境分开存放并隔离。在可行时，备份宜异地存放，例如有密码保护的 USB 闪存盘、加密的移动硬盘、存放在另一个办公地点的磁带。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (h)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>频繁的备份（例如每天或每周）宜在线存放，便于快速恢复，例如云备份存储。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr><tr><td class="cid">A.8.4 (i)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为良好做法，宜至少每半年测试一次备份，或更频繁，确保能有效恢复业务关键数据和系统。</p><span class="ev">证明材料：系统备份的书面记录或落实情况</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.8 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.8.4 (a)</td><td class="typ">云安全</td><td><p>组织必须备份其在云中的业务关键数据，例如存到硬盘、购买合适的备份服务、用多个云服务商备份。</p></td></tr><tr><td class="cid">A.8.4 (a)</td><td class="typ">OT 安全</td><td><p>OT 环境的备份需求，按恢复 OT 运营所需的信息确定。例如定期备份关键 OT 系统的状态、数据、配置文件和程序，以便恢复到稳定状态。（本栏原文没有 shall、should 或 may。）</p></td></tr><tr><td class="cid">A.8.4 (b)</td><td class="typ">OT 安全</td><td><p>备份频率必须与数据变化速度相称。例如数据变化较少的 OT 网络子网段，不一定需要那么频繁的备份。</p></td></tr><tr><td class="cid">A.8.4 (d)</td><td class="typ">OT 安全</td><td><p>自动备份不合适或不建议时，组织可以在计划维护窗口或停机时间做定期计划备份。例如自动备份对 OT 运行或人身、生产安全有负面影响的情况。</p></td></tr><tr><td class="cid">A.8.4 (g)</td><td class="typ">云安全</td><td><p>组织在云中的业务关键数据的备份，必须分开存放，例如存到本地存储或系统、使用合适的备份服务、使用其他云服务商。</p></td></tr><tr><td class="cid">A.8.4 (i)</td><td class="typ">OT 安全</td><td><p>没有冗余或备用的 OT 设备、系统来测试备份的完整性时，宜采取补偿控制，例如哈希或校验和验证。</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(c)、(e)、(f)、(h)。</p>
+
+  <h3 id="a9">A.9 事件响应</h3>
+  <p class="muted">原文标题：Respond: Incident response – Be ready to detect, respond to and recover from cybersecurity and data breach incidents（原文第 45–47 页）</p>
+  <dl class="dom">
+    <dt>措施</dt><dd>准备好发现、应对网络安全事件和数据泄露事件，并从中恢复。</dd>
+    <dt>引言</dt><dd>网络安全事件会在成本、生产力和声誉上严重影响组织。一份完善的事件响应计划，能在事件发生时简化决策、写明流程、规定可用技术的用法，让组织快速、有效地应对。</dd>
+    <dt>适用范围</dt><dd>影响组织运行环境和资产（包括员工和客户）的网络安全事件。</dd>
+    <dt>目标</dt><dd>确保组织有事件响应计划，能及时、专业、恰当地发现、应对网络安全事件，并从中恢复。</dd>
+  </dl>
+  <div class="tbl">
+    <table>
+      <caption>A.9 经典网络安全条款：2 条要求，2 条建议</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">类型</th><th scope="col">要求</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.9.4 (a)</td><td class="typ"><span class="pill">要求</span></td><td><p>组织必须建立一份最新的基本事件响应计划，指导组织应对常见的网络安全事件和数据事件。例如勒索软件、社会工程、数据泄露和分布式拒绝服务（DDoS）攻击。计划必须包括：</p><ul><li>事件响应流程中关键人员清晰的角色和职责；</li><li>发现、应对常见网络安全威胁场景并从中恢复的步骤；</li><li>向内部和外部相关方（例如监管机构、客户、高层管理者）升级和报告事件的沟通计划和时间线。</li></ul><span class="ev">证明材料：事件响应计划，含应对常见网络事件的指引</span></td></tr><tr><td class="cid">A.9.4 (b)</td><td class="typ"><span class="pill">要求</span></td><td><p>必须把事件响应计划告知所有能接触组织 IT 资产或 IT 环境的员工。</p><span class="ev">证明材料：事件响应计划，含应对常见网络事件的指引</span></td></tr><tr><td class="cid">A.9.4 (c)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>组织宜在事件后复盘，把经验教训纳入事件响应计划，加以改进。</p><span class="ev">证明材料：含事后复盘、计划改进和复核历史的事件响应计划</span></td></tr><tr><td class="cid">A.9.4 (d)</td><td class="typ"><span class="pill soft">建议</span></td><td><p>作为良好做法，宜至少每年复核一次事件响应计划。</p><span class="ev">证明材料：含事后复盘、计划改进和复核历史的事件响应计划</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption>A.9 云、OT、AI 补充条款</caption>
+      <thead><tr><th scope="col">条款</th><th scope="col">支柱</th><th scope="col">补充内容</th></tr></thead>
+      <tbody>
+        <tr><td class="cid">A.9.4 (a)</td><td class="typ">云安全</td><td><p>组织必须在事件响应计划中加入云相关事件场景，例如云中数据被意外泄露。</p><p>组织必须核实云服务商在调查和处置事件上的配合义务，并确保这些义务符合组织要求。这里的事件，指已经或可能影响组织存于云中数据的机密性、完整性或可用性的事件。</p></td></tr><tr><td class="cid">A.9.4 (a)</td><td class="typ">OT 安全</td><td><p>组织必须在事件响应计划中加入 OT 相关事件场景，例如：</p><ul><li>勒索软件影响 OT 环境；</li><li>供应商（现场和远程）访问 OT 环境带来的供应链风险；</li><li>凭据被盗，被盗的 IT 凭据被用来进入 OT 网络；</li><li>未打补丁的老旧 OT 设备被攻破；</li><li>网络分段或防火墙配置不当。</li></ul><p>制定计划时，组织必须向 OT 供应商索取所有错误信息和错误状态的说明文档，放进事件响应计划。事件发生时，这些文档必须随手可查，便于判断是设备错误状态还是网络安全事件。</p><p>事件响应必须包括恢复步骤，涵盖：</p><ul><li>部分恢复到降级或受限运行，满足关键服务目标；</li><li>完全恢复到事件发生前最后的运行状态。</li></ul><p>事件响应计划必须以纸质形式保存，或存在网络事件中不会被攻破的离线系统上。</p></td></tr><tr><td class="cid">A.9.4 (a)</td><td class="typ">AI 安全</td><td><p>组织必须在事件响应计划中加入 AI 相关事件场景，例如员工把组织敏感信息透露给外部 AI 工具或服务。</p></td></tr><tr><td class="cid">A.9.4 (b)</td><td class="typ">OT 安全</td><td><p>告知对象必须包括：</p><ul><li>操作、保护和维护 OT 环境的员工；</li><li>IT 和 OT 业务交汇处处理 IT 的员工；</li><li>保护和维护 OT 环境的供应商。</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表中没有列出的支柱栏，原文都标 “#”，即经典条款原样适用。三栏全是 “#” 的条款：(c)、(d)。</p>
+
+
+  <h2 id="s6">六、编写时参考的标准</h2>
+  <p>原文第 5 节列出编写时参考的 25 份文件，包括 ISO/IEC 27001、27002、27017、42001，IEC 62443，NIST CSF 2.0 和 SP 800-82r3，CIS Controls v8，英国 NCSC 和澳大利亚 ACSC 的同类标准，以及新加坡 MAS、GovTech 的指南。<sup><a href="#src-1">1</a></sup>（第 9–10 页）</p>
+  <ol class="refs" lang="en">
+    <li>IEC 62443 series on security of industrial automation and control systems</li>
+    <li>ISO/IEC 27001:2022 Information security management systems: Requirements</li>
+    <li>ISO/IEC 27002:2022 Information security controls</li>
+    <li>ISO/IEC 27017:2015 Code of practice for information security controls based on ISO/IEC 27002 for cloud services</li>
+    <li>ISO/IEC 42001:2023 Artificial intelligence: Management system</li>
+    <li>Baseline cyber security controls for small and medium organisations V1.2, Canadian Centre for Cyber Security</li>
+    <li>CIS controls v8, Center for Internet Security</li>
+    <li>CIS controls v8 cloud companion guide, CIS</li>
+    <li>CIS password policy guide, CIS</li>
+    <li>CISA cyber resilience review (CRR), CISA and Carnegie Mellon University SEI CERT Division</li>
+    <li>Cyber Essentials and Cyber Trust mark (2022), Cyber Security Agency of Singapore</li>
+    <li>Cyber Essentials, UK National Cyber Security Centre</li>
+    <li>Cyber risks associated with generative artificial intelligence, Monetary Authority of Singapore</li>
+    <li>Cybersecurity maturity model certification, U.S. Department of Defence</li>
+    <li>Cybersecurity playbook for large language model (LLM) applications, Government Technology Agency</li>
+    <li>Essential Eight, Australian Cyber Security Centre</li>
+    <li>Cybersecurity assessment tool, Federal Financial Institutions Examination Council</li>
+    <li>FedRAMP, U.S. General Services Administration</li>
+    <li>HITRUST, Health Information Trust Alliance</li>
+    <li>NIST SP 800-82r3 Guide to operational technology (OT) security</li>
+    <li>PCI DSS, Visa, MasterCard, Discover Financial Services, JCB International and American Express</li>
+    <li>System and Organization Controls (SOC) for service organisations, AICPA</li>
+    <li>Technology risk management guidelines, MAS</li>
+    <li>The five ICS cybersecurity critical controls, SANS Institute</li>
+    <li>The NIST cybersecurity framework (CSF) 2.0</li>
+  </ol>
+
+  <h2 id="s8">七、方法与来源</h2>
+  <p>2026 年 12 月 20 日读取 CSA 的标准 PDF 和自评表。PDF 用 pdftotext 提取文字；自评表用 openpyxl 读出五个工作表的全部单元格。条款数取自 Results 页，并和本页逐条标注的数量核对，两者一致。两份文件和 CSA 网页当天链接的文件逐字节相同（SHA-256 一致）。同日抓取 CSA 的三个网页，读资助表、有效期、审核方式和认证机构名单。</p>
+  <p>译文以 PDF 为准，自评表用来核对条款归类和证明材料。补充条款中重复的只合并了一处：A.2.4 (k) 和 (l) 的云栏原文相同。页码按原文页脚，PDF 第 1 页是封面，原文第 N 页是 PDF 第 N+1 页。</p>
+  <p>没拿到的：各认证机构的收费（CSA 不公布）；资助金额的币种（页面只写 “$”）；CISOaaS 资助、保险优惠和奖学金的具体条件。CSA 信息图是 2022 年 3 月生成的文件，内容是第一版的措施分类，没有云、OT、AI，本页只用它核对 A.8 的措辞。认证机构页列出的 SS 712:2025 编号，标准 PDF 本身没有写。</p>
+  <ol class="sources">
+    <li id="src-1">Cyber Security Agency of Singapore，《CSA Cybersecurity Certification: Cyber Essentials mark》第二版，2025-04，48 页，<a href="https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf" target="_blank" rel="noopener">cyber-essentials-v202504.pdf</a>；第 2 节范围（第 3 页），第 3 节术语（第 3–5 页），第 4 节（第 5–9 页），第 5 节参考文件（第 9–10 页），附录 A（第 11–47 页）</li>
+    <li id="src-2">Cyber Security Agency of Singapore，《Self-assessment questionnaire: How ready are you for Cyber Essentials (2025) mark?》，<a href="https://isomer-user-content.by.gov.sg/36/4f33e380-77fe-47eb-9952-bf96f1457d83/cyber-essentials-self-assessment-v202504.xlsx" target="_blank" rel="noopener">cyber-essentials-self-assessment-v202504.xlsx</a>；工作表 Overview &amp; Instruction、Organisation Data、Self-Assessment（第 4–87 行）、Results（第 5–29 行）、Declaration</li>
+    <li id="src-3">Cyber Security Agency of Singapore，Cyber Essentials 介绍页，2025-04-15 更新，<a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/cyber-essentials/" target="_blank" rel="noopener">csa.gov.sg</a></li>
+    <li id="src-4">Cyber Security Agency of Singapore，《Certification for the Cyber Essentials Mark》，2026-12-18 更新，<a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/cyber-essentials/certification-for-the-cyber-essentials-mark" target="_blank" rel="noopener">csa.gov.sg</a>；b 节认证方式，c 节有效期和审核方式，d 节资助表和条件，e 节 CISOaaS，“Added benefit” 一节</li>
+    <li id="src-5">Cyber Security Agency of Singapore，《How to Get Certified》认证机构名单，2026-11-23 更新，<a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/how-to-get-certified/" target="_blank" rel="noopener">csa.gov.sg</a></li>
+    <li id="src-6">Cyber Security Agency of Singapore，Cyber Essentials Mark 信息图，1 页，文件生成于 2022-03-18，<a href="https://isomer-user-content.by.gov.sg/36/4765b4ae-ad67-4b80-b9a1-54e827a0a22f/Cyber-Essentials-Mark.pdf" target="_blank" rel="noopener">Cyber-Essentials-Mark.pdf</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

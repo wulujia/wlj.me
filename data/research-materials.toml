@@ -1463,3 +1463,16 @@ year = "2026"
 description = "给 10 到 50 人公司的轻量方案：用一个私有 Git 仓库记录软硬件和云资产，每天自动比对 CVE、KEV、EPSS 和恶意包公告，并列出遗留风险。"
 original_url = ""
 research_url = "/research/small-company-asset-vuln-plan-2026-11/"
+
+[[materials]]
+slug = "csa-cyber-essentials-2025"
+title = "CSA Cyber Essentials 标志（2025 年 4 月第二版）全部条款中文版"
+subtitle = ""
+author = "新加坡网络安全局（CSA）"
+category = "report"
+tags = ["Security", "Startup"]
+date = "2026-12-20T11:43:09+08:00"
+year = "2026"
+description = "新加坡网络安全局 Cyber Essentials 标志第二版的全部 75 条条款中文版，标出 46 条要求和 29 条建议，附云、OT、AI 补充条款、认证范围、流程和资助。"
+original_url = "https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/cyber-essentials/"
+research_url = "/research/csa-cyber-essentials-2025/"

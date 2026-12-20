@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20
+
+- 新增资料页《CSA Cyber Essentials 标志（2025 年 4 月第二版）全部条款中文版》，`static/research/csa-cyber-essentials-2025/index.html`。新加坡网络安全局 Cyber Essentials 标志第二版的全部 75 条条款中文版，标出 46 条要求和 29 条建议，附云、OT、AI 补充条款、认证范围、流程和资助。
+
 ## 2026-12-19
 
 - 新增资料页《小公司资产库与漏洞跟踪方案》，`static/research/small-company-asset-vuln-plan-2026-11/index.html`。给 10 到 50 人公司的轻量方案：用一个私有 Git 仓库记录软硬件和云资产，每天自动比对 CVE、KEV、EPSS 和恶意包公告，并列出遗留风险。
