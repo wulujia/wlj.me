@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- 清单栏目新增《安全日清单》`content/checklists/security-day.md`，`/checklists/security-day/`。小团队安全日的操作清单，分所有人、文员财务、产品设计运营、研发四部分，共 67 项，附 16 条安全提醒。
 - 新增资料页《Reddit 与 Google AI 搜索：流量去了哪里》，`static/research/reddit-google-ai-search-traffic/index.html`。Reddit CEO 说 Google AI Mode 不带流量。梳理背景、他此前的说法、点击实验和同类公司的财报，判断这句话对不对。
 - 新增资料页《Lissy93 个人安全清单中文版：12 部分 258 条》，`static/research/lissy93-personal-security-checklist/index.html`。Lissy93 Personal Security Checklist 全部 258 条的中文整理，按原文顺序和等级排列，每条写做什么、为什么。
 - 新增资料页《FallibleInc 开发者安全清单：60 条中文版》，`static/research/fallibleinc-developer-security-checklist/index.html`。FallibleInc Security Guide for Developers 安全清单全部 60 条的中文版，按原分组排成上线前核对表，过时条目附现状注和出处。
