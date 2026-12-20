@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FallibleInc 开发者安全清单：60 条中文版</title>
+<meta name="description" content="FallibleInc Security Guide for Developers 安全清单全部 60 条的中文版，按原分组排成上线前核对表，过时条目附现状注和出处。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/fallibleinc-developer-security-checklist/">
+<style id="page-components">
+table.ck th[scope="row"] { width: 64px; white-space: nowrap; font-family: var(--font-mono); font-size: 13.5px; }
+table.ck th[scope="row"] label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+table.ck input { width: 16px; height: 16px; margin: 0; accent-color: var(--acc); }
+table.ck td.kw { width: 150px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+table.ck caption { font-weight: 400; font-size: 13.5px; color: var(--ink-3); }
+.now { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.now .pill { margin: 0 8px 0 0; }
+@media (max-width: 600px) {
+  table.ck td.kw { width: 110px; }
+}
+@media print {
+  table.ck input { -webkit-appearance: none; appearance: none; width: 10pt; height: 10pt; border: .6pt solid #000; }
+}
+sup + sup { margin-left: 3px; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+  <p class="label">Outline</p>
+  <details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#s1">一、仓库概况</a></li>
+      <li><a href="#s2">二、清单全文（60 条）</a>
+        <ul>
+          <li><a href="#s2-a">A. 认证系统（13 条）</a></li>
+          <li><a href="#s2-b">B. 用户数据和授权（7 条）</a></li>
+          <li><a href="#s2-c">C. Android 和 iOS App（6 条）</a></li>
+          <li><a href="#s2-d">D. 安全响应头和配置（10 条）</a></li>
+          <li><a href="#s2-e">E. 输入过滤（7 条）</a></li>
+          <li><a href="#s2-f">F. 运维（11 条）</a></li>
+          <li><a href="#s2-g">G. 人（6 条）</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">三、方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+    <p class="eyebrow">Checklist · 2026 年 12 月 20 日</p>
+    <h1>FallibleInc 开发者安全清单：60 条中文版</h1>
+    <p class="lede">GitHub 项目 Security Guide for Developers 里的安全清单，全部 60 条按原顺序和原分组译成中文，可在上线前逐条核对。原文和当前做法有出入的地方，另加“现状”注，原条目不改。</p>
+    <p class="meta"><span>取样 2026-12-20</span><span>原文 commit 27db5c7</span><span>60 条，7 组</span></p>
+  </header>
+
+  <div class="summary">
+    <p class="label">先说结论</p>
+    <p>清单共 60 条，分 7 组：认证系统 13、用户数据和授权 7、移动 App 6、安全响应头和配置 10、输入过滤 7、运维 11、人 6。<sup><a href="#src-1">1</a></sup></p>
+    <p>清单正文最后一次修改是 2017-02-20，只改了一个链接；内容停在 2016 年 8 月。<sup><a href="#src-3">3</a></sup></p>
+    <p>15 条加了“现状”注。其中三条照原文做会出问题：X-XSS-Protection 头应关掉，<code>require-sri-for</code> 已不被浏览器支持，“只开 TLS 1.2”会把 TLS 1.3 也关掉。<sup><a href="#src-14">14</a></sup><sup><a href="#src-17">17</a></sup><sup><a href="#src-20">20</a></sup></p>
+  </div>
+
+  <h2 id="s1">一、仓库概况</h2>
+  <p>Security Guide for Developers 是 GitHub 组织 FallibleInc 的开源项目，标题是“给 Web 开发者的实用安全指南”，标注“Work in progress”。README 说作者是一群全栈开发者，写给两类人：刚入门、分不清 MD5 和 bcrypt 的开发者，以及懂但会忘的开发者。清单是给第二类人的。<sup><a href="#src-2">2</a></sup></p>
+  <p>README 目录列了 18 章，只有 4 章有链接，其余 14 章只有标题。清单是第 1 章。<sup><a href="#src-2">2</a></sup></p>
+  <dl class="kv">
+    <dt>仓库</dt><dd><a href="https://github.com/FallibleInc/security-guide-for-developers" target="_blank" rel="noopener">FallibleInc/security-guide-for-developers</a></dd>
+    <dt>维护方</dt><dd>Fallible（GitHub 组织，主页 fallible.co）；提交最多的三人是 mkagenius（53）、abhishek-anand（38）、jiacheo（27）</dd>
+    <dt>许可证</dt><dd>仓库没有 LICENSE 文件，GitHub 没有识别出许可证</dd>
+    <dt>创建</dt><dd>2016-06-08</dd>
+    <dt>最后一次提交</dt><dd>2025-08-30，<code>27db5c7</code>，新增 FUNDING.yml</dd>
+    <dt>清单最后修改</dt><dd>2017-02-20，<code>eb1c925</code>，更新 HSTS Preload List 的链接</dd>
+    <dt>提交总数</dt><dd>148</dd>
+    <dt>Star 和 Fork</dt><dd>21,109 和 1,563（2026-12-20）</dd>
+    <dt>中文版</dt><dd>仓库自带 security-checklist-zh.md，60 条，最后修改 2016-08-08</dd>
+  </dl>
+  <p>数据来自 GitHub API。<sup><a href="#src-3">3</a></sup> 仓库自带的中文版和英文版条目一一对应，本页没有沿用，直接从英文原文翻译。<sup><a href="#src-4">4</a></sup></p>
+
+  <h2 id="s2">二、清单全文（60 条）</h2>
+  <p>每组一张表。编号是本页加的，原文没有编号。“原文关键词”列保留英文原词，方便和原文对照。代码名、响应头名、库名保留英文。</p>
+  <p>编号旁的勾选框只在当前页面有效，刷新后清空。要留记录，打印或导出 PDF 后手写勾选。</p>
+  <div class="tbl">
+    <table>
+      <caption>七组的条目数</caption>
+      <thead><tr><th scope="col">组</th><th scope="col">原文组名</th><th scope="col" class="num">条数</th><th scope="col" class="num">带“现状”注</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A. 认证系统</th><td lang="en">AUTHENTICATION SYSTEMS</td><td class="num">13</td><td class="num">2</td></tr>
+        <tr><th scope="row">B. 用户数据和授权</th><td lang="en">USER DATA &amp; AUTHORIZATION</td><td class="num">7</td><td class="num">2</td></tr>
+        <tr><th scope="row">C. Android 和 iOS App</th><td lang="en">ANDROID / IOS APP</td><td class="num">6</td><td class="num">1</td></tr>
+        <tr><th scope="row">D. 安全响应头和配置</th><td lang="en">SECURITY HEADERS &amp; CONFIGURATIONS</td><td class="num">10</td><td class="num">5</td></tr>
+        <tr><th scope="row">E. 输入过滤</th><td lang="en">SANITIZATION OF INPUT</td><td class="num">7</td><td class="num">1</td></tr>
+        <tr><th scope="row">F. 运维</th><td lang="en">OPERATIONS</td><td class="num">11</td><td class="num">2</td></tr>
+        <tr><th scope="row">G. 人</th><td lang="en">PEOPLE</td><td class="num">6</td><td class="num">2</td></tr>
+      </tbody>
+      <tfoot><tr><td>合计</td><td></td><td class="num">60</td><td class="num">15</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h3 id="s2-a">A. 认证系统（13 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">AUTHENTICATION SYSTEMS (Signup/Signin/2 Factor/Password reset)</span>，即注册、登录、两步验证、重置密码</caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> A1</label></th><td>所有地方都用 HTTPS。</td><td class="kw">HTTPS everywhere</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A2</label></th><td>用 <code>Bcrypt</code> 存密码哈希。不用另外加盐，<code>Bcrypt</code> 会自己加。
+          <p class="now"><span class="pill warn">现状</span>OWASP 密码存储速查表首选 Argon2id，其次 scrypt。bcrypt 只建议用在旧系统：工作因子不低于 10，密码不超过 72 字节。<sup><a href="#src-5">5</a></sup></p></td><td class="kw">Bcrypt</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A3</label></th><td>用户 <code>logout</code> 后，销毁会话标识。</td><td class="kw">session identifier, logout</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A4</label></th><td>重置密码时，销毁该用户的全部活动会话，或让用户选择是否销毁。</td><td class="kw">active sessions, reset password</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A5</label></th><td>OAuth2 必须带 <code>state</code> 参数。
+          <p class="now"><span class="pill warn">现状</span>RFC 9700（OAuth 2.0 安全最佳实践，2025 年 1 月）要求客户端防 CSRF。确认授权服务器支持 PKCE 时，可以靠 PKCE 防 CSRF；不支持时，必须在 <code>state</code> 里放一次性令牌。公开客户端必须用 PKCE。<sup><a href="#src-6">6</a></sup></p></td><td class="kw">OAuth2 state</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A6</label></th><td>登录成功后不做开放重定向。其他中间跳转也不做。</td><td class="kw">open redirects</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A7</label></th><td>解析注册和登录的输入时，过滤 <code>javascript://</code>、<code>data://</code> 和 CRLF 字符。</td><td class="kw">javascript://, data://, CRLF</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A8</label></th><td>Cookie 设 <code>secure</code> 和 <code>httpOnly</code>。</td><td class="kw">secure, httpOnly</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A9</label></th><td>手机 <code>OTP</code> 验证：调用 <code>generate OTP</code> 或 <code>Resend OTP</code> 接口时，响应里不返回 OTP。</td><td class="kw">OTP</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A10</label></th><td>限制单个用户调用 <code>Login</code>、<code>Verify OTP</code>、<code>Resend OTP</code>、<code>generate OTP</code> 接口的次数。设指数退避，或加验证码这类挑战，也可以两者都用。</td><td class="kw">exponential backoff, captcha</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A11</label></th><td>检查邮件链接或短信里的重置密码令牌，确认它足够随机。</td><td class="kw">reset password token, randomness</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A12</label></th><td>给重置密码令牌设一个合理的有效期。</td><td class="kw">expiration</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> A13</label></th><td>重置令牌成功使用一次后，立即作废。</td><td class="kw">expire after use</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-b">B. 用户数据和授权（7 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">USER DATA &amp; AUTHORIZATION</span></caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> B1</label></th><td>访问 <code>my cart</code>、<code>my history</code> 这类资源时，用 session id 检查当前登录用户是否拥有这个资源。</td><td class="kw">ownership, session id</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> B2</label></th><td>不用能按顺序遍历的资源 id。用 <code>/me/orders</code>，不用 <code>/user/37153/orders</code>。万一忘了检查授权令牌，这种写法还能挡一层。</td><td class="kw">/me/orders, serially iterable id</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> B3</label></th><td><code>Edit email/phone number</code>（修改邮箱或手机号）功能，要给账户所有人发一封验证邮件。</td><td class="kw">verification email</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> B4</label></th><td>所有上传功能都要清理用户提供的文件名。另外，出于安全以外的常规理由，文件上传到 S3 这类存储，再用 lambda 做后续处理；不上传到自己那台能执行代码的服务器。</td><td class="kw">filename, S3, lambda</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> B5</label></th><td><code>Profile photo upload</code>（头像上传）功能，业务不需要时，还要清掉全部 <code>EXIF</code> 标签。</td><td class="kw">EXIF</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> B6</label></th><td>用户 id 和其他 id 用符合 RFC 的 <code>UUID</code>，不用整数。各语言在 GitHub 上都能找到实现。
+          <p class="now"><span class="pill warn">现状</span>原文链接的 RFC 4122 已在 2024 年 5 月被 RFC 9562 取代。RFC 9562 新增了 UUIDv6、v7、v8。<sup><a href="#src-7">7</a></sup></p></td><td class="kw">UUID, RFC 4122</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> B7</label></th><td>JWT 很好用。单页应用或 API 需要时就用。
+          <p class="now"><span class="pill warn">现状</span>RFC 8725（JWT 最佳实践，2020 年 2 月）要求：JWT 库让调用方指定允许的算法，不用名单外的算法；默认不接受 <code>alg</code> 为 <code>none</code> 的 JWT。<sup><a href="#src-8">8</a></sup></p></td><td class="kw">JWT</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-c">C. Android 和 iOS App（6 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">ANDROID / IOS APP</span></caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> C1</label></th><td>支付网关的 <code>salt</code> 不硬编码。</td><td class="kw">salt, hardcoded</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> C2</label></th><td>第三方 SDK 的 <code>secret</code> 或 <code>auth token</code> 不硬编码。</td><td class="kw">secret, auth token</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> C3</label></th><td>本该 <code>server to server</code>（服务器对服务器）调用的接口，不从 App 里调用。</td><td class="kw">server to server</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> C4</label></th><td>Android 上，仔细评估 App 获得的每一项权限。</td><td class="kw">permissions</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> C5</label></th><td>iOS 上，敏感信息（认证令牌、API key 等）存进系统钥匙串。不要存进 user defaults。</td><td class="kw">keychain, user defaults</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> C6</label></th><td>强烈建议做证书锁定。
+          <p class="now"><span class="pill warn">现状</span>原文链接指向 HTTP Public Key Pinning（HPKP），MDN 把 HPKP 列为已淘汰。<sup><a href="#src-11">11</a></sup> Android 官方文档写明不建议 App 做证书锁定：换 CA 等服务器变更，会让旧版 App 连不上服务器。<sup><a href="#src-9">9</a></sup> OWASP 建议只在同时控制客户端和服务器、能及时发版更新锁定值时才做。<sup><a href="#src-10">10</a></sup></p></td><td class="kw">Certificate pinning</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-d">D. 安全响应头和配置（10 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">SECURITY HEADERS &amp; CONFIGURATIONS</span></caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> D1</label></th><td>加 CSP 头，减少 XSS 和数据注入攻击。原文写明这一条重要。</td><td class="kw">CSP</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D2</label></th><td>加 CSRF 头，防跨站请求伪造。Cookie 也加 SameSite 属性。
+          <p class="now"><span class="pill warn">现状</span>HTTP 没有叫“CSRF 头”的标准头。OWASP CSRF 速查表列的做法是：CSRF 令牌，检查 <code>Sec-Fetch-Site</code> 等请求头，API 要求自定义请求头。SameSite 列为补充防线。Chromium 系浏览器默认把没设 SameSite 的 Cookie 当作 <code>Lax</code>，Firefox 和 Safari 不这样，所以要显式设置。<sup><a href="#src-12">12</a></sup></p></td><td class="kw">CSRF, SameSite</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D3</label></th><td>加 HSTS 头，防 SSL 剥离攻击。</td><td class="kw">HSTS, SSL stripping</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D4</label></th><td>把域名加进 HSTS 预加载列表（hstspreload.org）。</td><td class="kw">HSTS Preload List</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D5</label></th><td>加 <code>X-Frame-Options</code>，防点击劫持。
+          <p class="now"><span class="pill warn">现状</span>MDN 和 OWASP 都写明，CSP 的 <code>frame-ancestors</code> 指令能做同样的事，选项更多。OWASP 建议尽量用 <code>frame-ancestors</code>，同时发 <code>X-Frame-Options: DENY</code>。<sup><a href="#src-13">13</a></sup><sup><a href="#src-14">14</a></sup></p></td><td class="kw">X-Frame-Options, Clickjacking</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D6</label></th><td>加 <code>X-XSS-Protection</code> 头，减少 XSS 攻击。
+          <p class="now"><span class="pill warn">现状</span>MDN 把这个头标为已废弃、非标准，并写明它在某些情况下会给本来安全的网站制造 XSS 漏洞。<sup><a href="#src-15">15</a></sup> OWASP 建议不设这个头，或显式设为 <code>X-XSS-Protection: 0</code>，改用禁止内联脚本的 CSP。<sup><a href="#src-14">14</a></sup></p></td><td class="kw">X-XSS-Protection</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D7</label></th><td>在 DNS 里加 SPF 记录，减少垃圾邮件和钓鱼攻击。
+          <p class="now"><span class="pill warn">现状</span>2024 年 2 月 1 日起，Gmail 要求所有发件人设 SPF 或 DKIM。每天给 Gmail 发 5,000 封以上的发件人，SPF、DKIM、DMARC 三项都要设。<sup><a href="#src-16">16</a></sup></p></td><td class="kw">SPF</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D8</label></th><td>从第三方 CDN 加载 JavaScript 库时，加子资源完整性校验（SRI）。要更安全，再加 CSP 指令 <code>require-sri-for</code>，不加载没有 SRI 的资源。
+          <p class="now"><span class="pill warn">现状</span>MDN 记载，Firefox 68 因标准化状态问题撤掉了 <code>require-sri-for</code>，之前它也只在默认关闭的开关后面。<sup><a href="#src-17">17</a></sup> MDN 现在收录的同类机制是 <code>Integrity-Policy</code> 响应头。<sup><a href="#src-18">18</a></sup></p></td><td class="kw">SRI, require-sri-for</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D9</label></th><td>CSRF 令牌用随机值。业务逻辑接口用 HTTP POST 提供。不要在明文 HTTP 上暴露 CSRF 令牌，例如初次请求升级到 HTTPS 的阶段。</td><td class="kw">random CSRF tokens, POST</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> D10</label></th><td>GET 请求参数里不放关键数据或令牌。服务器日志泄露，或处理日志的机器、软件栈泄露，用户数据都会跟着泄露。</td><td class="kw">GET parameters, server logs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-e">E. 输入过滤（7 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">SANITIZATION OF INPUT</span></caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> E1</label></th><td>过滤全部用户输入，以及所有暴露给用户的输入参数，防 XSS。
+          <p class="now"><span class="pill warn">现状</span>OWASP XSS 防护速查表的做法：优先用把数据当纯文本的安全 API；数据插入会解析语法的位置时，按上下文做输出编码；接受用户写的 HTML 时，用仍在维护的 HTML 净化库。速查表写明，输入校验不能代替这些措施。<sup><a href="#src-19">19</a></sup></p></td><td class="kw">Sanitize, XSS</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> E2</label></th><td>一律用参数化查询，防 SQL 注入。</td><td class="kw">parameterized queries, SQL Injection</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> E3</label></th><td>用户输入直接用于 CSV 导入这类功能时，先过滤。</td><td class="kw">CSV import</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> E4</label></th><td>网址用 <code>coolcorp.io/username</code> 这种格式时，过滤特殊的用户名，例如有人把 <code>robots.txt</code> 注册成用户名。</td><td class="kw">robots.txt, profile names</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> E5</label></th><td>任何时候都不手写 JSON，也不用字符串拼接 JSON，对象再小也不这样做。用语言自带的库或框架。</td><td class="kw">JSON, string concatenation</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> E6</label></th><td>接收网址类输入的地方要过滤，防 SSRF。</td><td class="kw">URLs, SSRF</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> E7</label></th><td>输出显示给用户前，先过滤。</td><td class="kw">Sanitize Outputs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-f">F. 运维（11 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">OPERATIONS</span></caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> F1</label></th><td>团队小、经验少，考虑用 AWS Elastic Beanstalk 或 PaaS 运行代码。</td><td class="kw">elasticbeanstalk, PaaS</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F2</label></th><td>用可靠的部署脚本在云上创建虚拟机。</td><td class="kw">provisioning script</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F3</label></th><td>检查机器上有没有不该对公网开放的端口。</td><td class="kw">open ports</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F4</label></th><td>检查数据库有没有空密码或默认密码，特别是 MongoDB 和 Redis。</td><td class="kw">default passwords, MongoDB, Redis</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F5</label></th><td>用 SSH 登录机器。不设登录密码，改用 SSH 密钥认证。</td><td class="kw">SSH key-based authentication</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F6</label></th><td>及时安装更新，应对 Heartbleed、Shellshock 这类零日漏洞。</td><td class="kw">zero day, Heartbleed, Shellshock</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F7</label></th><td>改服务器配置，HTTPS 只用 TLS 1.2，关掉其他协议版本。原文认为这个取舍划算。
+          <p class="now"><span class="pill warn">现状</span>照原文做会把 TLS 1.3 也关掉。OWASP 传输层安全速查表要求默认用 TLS 1.3，可以为兼容保留 TLS 1.2。TLS 1.0 和 1.1 已被 RFC 8996（2021 年 3 月）废弃，必须关掉。<sup><a href="#src-20">20</a></sup></p></td><td class="kw">TLS 1.2</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F8</label></th><td>不要开着 DEBUG 模式。有些框架的 DEBUG 模式会开放完整的 REPL 或 shell，或在错误信息和堆栈里暴露关键数据。</td><td class="kw">DEBUG mode</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F9</label></th><td>为恶意用户和 DDoS 做好准备：用带 DDoS 缓解的托管服务。</td><td class="kw">DDOS mitigation</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F10</label></th><td>给系统设监控，记日志。原文举例 New Relic 这类工具。</td><td class="kw">monitoring, log, New Relic</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> F11</label></th><td>给企业客户开发时，遵守合规要求。用 AWS S3 时，考虑开数据加密功能。用 AWS EC2 时，考虑用加密卷，现在启动卷也能加密。
+          <p class="now"><span class="pill warn">现状</span>2023 年 1 月 5 日起，S3 对所有新上传的对象默认做服务端加密（SSE-S3），不另收费。<sup><a href="#src-21">21</a></sup></p></td><td class="kw">compliance, S3 encryption, encrypted volumes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-g">G. 人（6 条）</h3>
+  <div class="tbl">
+    <table class="ck">
+      <caption>原文组名：<span lang="en">PEOPLE</span></caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">检查项（中文）</th><th scope="col">原文关键词</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox"> G1</label></th><td>设一个邮箱（例如 <code>security@coolcorp.io</code>）和一个页面，供安全研究者报告漏洞。
+          <p class="now"><span class="pill warn">现状</span>RFC 9116（2022 年 4 月）定义了 security.txt 文件，放在 <code>/.well-known/security.txt</code>，写明漏洞报告的联系方式。<sup><a href="#src-22">22</a></sup></p></td><td class="kw">security@, vulnerability report</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> G2</label></th><td>按产品性质，限制谁能访问用户数据库。</td><td class="kw">limit access, user databases</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> G3</label></th><td>对报告漏洞的人客气。</td><td class="kw">bug reporters</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> G4</label></th><td>请一位同事从安全编码的角度审代码，多一双眼睛。</td><td class="kw">code review, secure coding</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> G5</label></th><td>发生入侵或数据泄露时：查以前的日志，看数据被谁访问过；请用户改密码。有的公司注册地还要求请外部机构审计。</td><td class="kw">data breach, logs, external audit</td></tr>
+        <tr><th scope="row"><label><input type="checkbox"> G6</label></th><td>部署 Netflix 的 Scumblr，监听社交平台和 Google 搜索上关于本组织的讨论。
+          <p class="now"><span class="pill warn">现状</span>Scumblr 的 README 从 2018-08-20 起标为 DEPRECATED：Netflix 不再加功能，也不处理 issue 和 PR。仓库最后一次推送是 2020-01-10。<sup><a href="#src-23">23</a></sup></p></td><td class="kw">Scumblr</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s4">三、方法与来源</h2>
+  <p>2026-12-20 用 curl 从 raw.githubusercontent.com 下载清单原文和 README，用 GitHub API 取仓库信息和提交记录。master 当前 commit 是 <code>27db5c7c04dad17401a84a4c930f3a6b5d05654f</code>。按这个 commit 下载的清单文件和 master 上的文件 SHA-256 相同（<code>210c1b55…a5927d</code>）。</p>
+  <p>条目数按原文每组下的 <code>- [ ]</code> 行计数：13、7、6、10、7、11、6，合计 60。一行算一条，同一行里的几句话放在同一个编号下。</p>
+  <p>“现状”注只写能找到出处的事实。出处同日从 MDN 和 OWASP Cheat Sheet Series 的 GitHub 源文件、rfc-editor.org 的 RFC 原文、AWS、Google、Android 官方文档读取。没有找到当前资料和原文冲突的条目，不加注。原文里指向维基百科的链接没有逐个打开核对。</p>
+  <ol class="sources">
+    <li id="src-1">FallibleInc，《The Security Checklist》，commit 27db5c7，<a href="https://github.com/FallibleInc/security-guide-for-developers/blob/27db5c7c04dad17401a84a4c930f3a6b5d05654f/security-checklist.md" target="_blank" rel="noopener">github.com/FallibleInc/security-guide-for-developers/security-checklist.md</a></li>
+    <li id="src-2">FallibleInc，《A practical security guide for web developers》README，<a href="https://github.com/FallibleInc/security-guide-for-developers/blob/27db5c7c04dad17401a84a4c930f3a6b5d05654f/README.md" target="_blank" rel="noopener">github.com/FallibleInc/security-guide-for-developers/README.md</a></li>
+    <li id="src-3">GitHub API，仓库信息、提交记录、贡献者，2026-12-20 读取，<a href="https://api.github.com/repos/FallibleInc/security-guide-for-developers" target="_blank" rel="noopener">api.github.com/repos/FallibleInc/security-guide-for-developers</a></li>
+    <li id="src-4">FallibleInc，security-checklist-zh.md，<a href="https://github.com/FallibleInc/security-guide-for-developers/blob/27db5c7c04dad17401a84a4c930f3a6b5d05654f/security-checklist-zh.md" target="_blank" rel="noopener">github.com/FallibleInc/security-guide-for-developers/security-checklist-zh.md</a></li>
+    <li id="src-5">OWASP，《Password Storage Cheat Sheet》，<a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></li>
+    <li id="src-6">IETF，RFC 9700《Best Current Practice for OAuth 2.0 Security》，2025-01，第 2.1 节，<a href="https://www.rfc-editor.org/rfc/rfc9700.html" target="_blank" rel="noopener">rfc-editor.org/rfc/rfc9700</a></li>
+    <li id="src-7">IETF，RFC 9562《Universally Unique IDentifiers (UUIDs)》，2024-05，<a href="https://www.rfc-editor.org/rfc/rfc9562.html" target="_blank" rel="noopener">rfc-editor.org/rfc/rfc9562</a></li>
+    <li id="src-8">IETF，RFC 8725《JSON Web Token Best Current Practices》，2020-02，第 3.1 节和 3.2 节，<a href="https://www.rfc-editor.org/rfc/rfc8725.html" target="_blank" rel="noopener">rfc-editor.org/rfc/rfc8725</a></li>
+    <li id="src-9">Android Developers，《Security with network protocols》，Pinning 一节，<a href="https://developer.android.com/privacy-and-security/security-ssl" target="_blank" rel="noopener">developer.android.com</a></li>
+    <li id="src-10">OWASP，《Pinning Cheat Sheet》，<a href="https://cheatsheetseries.owasp.org/cheatsheets/Pinning_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></li>
+    <li id="src-11">MDN，《HPKP》词条，<a href="https://developer.mozilla.org/en-US/docs/Glossary/HPKP" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+    <li id="src-12">OWASP，《Cross-Site Request Forgery Prevention Cheat Sheet》，<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></li>
+    <li id="src-13">MDN，《X-Frame-Options》，<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+    <li id="src-14">OWASP，《HTTP Security Response Headers Cheat Sheet》，<a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></li>
+    <li id="src-15">MDN，《X-XSS-Protection》，<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-XSS-Protection" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+    <li id="src-16">Google Workspace Admin Help，《Email sender guidelines》，<a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">support.google.com</a></li>
+    <li id="src-17">MDN，《Firefox 68 release notes for developers》，<a href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/68" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+    <li id="src-18">MDN，《Integrity-Policy》，<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+    <li id="src-19">OWASP，《Cross Site Scripting Prevention Cheat Sheet》，<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></li>
+    <li id="src-20">OWASP，《Transport Layer Security Cheat Sheet》，<a href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></li>
+    <li id="src-21">AWS，《Using server-side encryption with Amazon S3 managed keys (SSE-S3)》，<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html" target="_blank" rel="noopener">docs.aws.amazon.com</a></li>
+    <li id="src-22">IETF，RFC 9116《A File Format to Aid in Security Vulnerability Disclosure》，2022-04，<a href="https://www.rfc-editor.org/rfc/rfc9116.html" target="_blank" rel="noopener">rfc-editor.org/rfc/rfc9116</a></li>
+    <li id="src-23">Netflix，Scumblr README 和仓库信息，<a href="https://github.com/Netflix/Scumblr" target="_blank" rel="noopener">github.com/Netflix/Scumblr</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

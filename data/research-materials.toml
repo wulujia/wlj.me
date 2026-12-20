@@ -1489,3 +1489,16 @@ year = "2026"
 description = "英国 NCSC 小组织网络安全指南（2026-04-09）六页和防钓鱼指南四层防御的中文全文整理，动作项做成可勾选清单。"
 original_url = "https://www.ncsc.gov.uk/guidance/phishing"
 research_url = "/research/ncsc-small-org-phishing-2026/"
+
+[[materials]]
+slug = "fallibleinc-developer-security-checklist"
+title = "FallibleInc 开发者安全清单：60 条中文版"
+subtitle = ""
+author = "FallibleInc"
+category = "report"
+tags = ["Security", "Tech"]
+date = "2026-12-20T11:43:18+08:00"
+year = "2026"
+description = "FallibleInc Security Guide for Developers 安全清单全部 60 条的中文版，按原分组排成上线前核对表，过时条目附现状注和出处。"
+original_url = "https://github.com/FallibleInc/security-guide-for-developers/blob/master/security-checklist.md"
+research_url = "/research/fallibleinc-developer-security-checklist/"
