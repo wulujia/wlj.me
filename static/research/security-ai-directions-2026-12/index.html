@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全与 AI 导入：可行方向调研</title>
+<meta name="description" content="安全与 AI 导入的七个候选方向，每个方向的证据、未知数和验证方法，以及六类约 60 家相关公司的调研。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/security-ai-directions-2026-12/">
+<style>
+/* Attack chain: ordered steps. */
+.chain { list-style: none; padding: 0; margin: 0 0 1.4em; counter-reset: step; border-top: 1px solid var(--rule); }
+.chain li { display: grid; grid-template-columns: 2.4ch 1fr; gap: 12px; padding: 8px 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.chain li::before { counter-increment: step; content: counter(step); font-family: var(--font-mono); font-weight: 600; color: var(--acc-ink); }
+/* Company profile: one key-value block per company. */
+.co { margin: 0 0 1.6em; }
+.co .kv dd ul { margin: 0; padding-left: 1.1em; }
+.co .kv dd li { margin: 0 0 .2em; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+<li><a href="#dir">一、候选方向</a>
+<ul>
+<li><a href="#dir-criteria">1.1 判断标准</a></li>
+<li><a href="#dir-overview">1.2 七个方向一览</a></li>
+<li><a href="#dir-a">1.3 方向 A：体检加修复，转托管</a></li>
+<li><a href="#dir-b">1.4 方向 B：合规平台的实施伙伴</a></li>
+<li><a href="#dir-c">1.5 方向 C：和保险公司合作</a></li>
+<li><a href="#dir-d">1.6 方向 D：小团队的 Agent 权限产品</a></li>
+<li><a href="#dir-e">1.7 方向 E：经 MSP 卖的平台</a></li>
+<li><a href="#dir-f">1.8 方向 F：小团队的 AI 导入</a></li>
+<li><a href="#dir-g">1.9 市场选择：新加坡与中文出海团队</a></li>
+<li><a href="#dir-combo">1.10 组合与顺序</a></li>
+</ul></li>
+<li><a href="#a-design">二、方向 A 的设计</a>
+<ul>
+<li><a href="#a-path">2.1 攻击路径</a></li>
+<li><a href="#a-modules">2.2 六个检查模块</a></li>
+<li><a href="#a-deliver">2.3 交付物</a></li>
+<li><a href="#a-price">2.4 定价参照</a></li>
+</ul></li>
+<li><a href="#market">三、市场全景</a>
+<ul>
+<li><a href="#market-map">3.1 六类公司</a></li>
+<li><a href="#market-scale">3.2 规模参照</a></li>
+<li><a href="#market-ma">3.3 并购</a></li>
+</ul></li>
+<li><a href="#grc">四、合规自动化</a>
+<ul>
+<li><a href="#co-vanta">Vanta</a></li>
+<li><a href="#co-drata">Drata</a></li>
+<li><a href="#co-secureframe">Secureframe</a></li>
+<li><a href="#co-sprinto">Sprinto</a></li>
+<li><a href="#co-thoropass">Thoropass</a></li>
+<li><a href="#co-delve">Delve</a></li>
+</ul></li>
+<li><a href="#nhi">五、Agent 与非人身份安全</a>
+<ul>
+<li><a href="#co-oasis">Oasis Security</a></li>
+<li><a href="#co-astrix">Astrix Security</a></li>
+<li><a href="#co-aembit">Aembit</a></li>
+<li><a href="#co-token">Token Security</a></li>
+<li><a href="#co-entro">Entro Security</a></li>
+<li><a href="#co-clutch">Clutch Security</a></li>
+<li><a href="#co-hush">Hush Security</a></li>
+<li><a href="#co-keycard">Keycard</a></li>
+<li><a href="#co-natoma">Natoma</a></li>
+<li><a href="#co-descope">Descope</a></li>
+<li><a href="#co-reco">Reco</a></li>
+<li><a href="#co-1password">1Password 与 Apono</a></li>
+</ul></li>
+<li><a href="#code">六、代码、密钥与 CI 安全</a>
+<ul>
+<li><a href="#co-gitguardian">GitGuardian</a></li>
+<li><a href="#co-truffle">Truffle Security（TruffleHog）</a></li>
+<li><a href="#co-aikido">Aikido Security</a></li>
+<li><a href="#co-snyk">Snyk</a></li>
+<li><a href="#co-socket">Socket</a></li>
+<li><a href="#co-stepsecurity">StepSecurity</a></li>
+<li><a href="#co-cycode">Cycode</a></li>
+<li><a href="#co-semgrep">Semgrep</a></li>
+<li><a href="#co-wiz">Wiz</a></li>
+</ul></li>
+<li><a href="#runtime">七、AI Agent 运行时安全</a>
+<ul>
+<li><a href="#co-lakera">Lakera</a></li>
+<li><a href="#co-prompt">Prompt Security</a></li>
+<li><a href="#co-protectai">Protect AI</a></li>
+<li><a href="#co-noma">Noma Security</a></li>
+<li><a href="#co-zenity">Zenity</a></li>
+<li><a href="#co-pillar">Pillar Security</a></li>
+<li><a href="#co-lasso">Lasso Security</a></li>
+<li><a href="#co-geordie">Geordie AI</a></li>
+<li><a href="#co-rig">Rig Security</a></li>
+<li><a href="#co-aim">Aim Security</a></li>
+<li><a href="#co-straiker">Straiker</a></li>
+<li><a href="#runtime-mcp">MCP 审计与网关</a></li>
+</ul></li>
+<li><a href="#msp">八、托管安全与网络保险</a>
+<ul>
+<li><a href="#co-huntress">Huntress</a></li>
+<li><a href="#co-arcticwolf">Arctic Wolf</a></li>
+<li><a href="#co-blackpoint">Blackpoint Cyber</a></li>
+<li><a href="#co-coro">Coro</a></li>
+<li><a href="#co-todyl">Todyl</a></li>
+<li><a href="#co-7ai">7AI</a></li>
+<li><a href="#co-airmdr">AirMDR</a></li>
+<li><a href="#co-dropzone">Dropzone AI</a></li>
+<li><a href="#co-prophet">Prophet Security</a></li>
+<li><a href="#co-coalition">Coalition</a></li>
+<li><a href="#co-atbay">At-Bay</a></li>
+<li><a href="#msp-wtp">中小企业的付费意愿</a></li>
+</ul></li>
+<li><a href="#adopt">九、AI 导入服务</a>
+<ul>
+<li><a href="#co-deployco">OpenAI Deployment Company</a></li>
+<li><a href="#co-ode">Ode with Anthropic</a></li>
+<li><a href="#co-sierra">Sierra</a></li>
+<li><a href="#co-decagon">Decagon</a></li>
+<li><a href="#co-distyl">Distyl AI</a></li>
+<li><a href="#co-palantir">Palantir</a></li>
+<li><a href="#co-inforcer">Inforcer</a></li>
+<li><a href="#co-hatz">Hatz AI</a></li>
+<li><a href="#co-guardz">Guardz</a></li>
+<li><a href="#co-nudge">Nudge Security</a></li>
+<li><a href="#adopt-other">其他中小企业服务样本</a></li>
+<li><a href="#adopt-asia">亚洲与中文市场</a></li>
+</ul></li>
+<li><a href="#gaps">十、需求空缺与验证计划</a>
+<ul>
+<li><a href="#gaps-open">10.1 没有被满足的需求</a></li>
+<li><a href="#gaps-tests">10.2 各方向的验证</a></li>
+<li><a href="#gaps-signals">10.3 会改变判断的外部变化</a></li>
+<li><a href="#gaps-next">10.4 下一步</a></li>
+</ul></li>
+<li><a href="#method">十一、方法与来源</a>
+</li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+  <header>
+    <p class="eyebrow">调研报告 · 2026-12-19</p>
+    <h1>安全与 AI 导入：可行方向调研</h1>
+    <p class="lede">问题：一家有安全和软件能力的小公司，在 AI Agent 普及的阶段，可以往哪些方向走。本页列出七个候选方向，每个方向配上市场证据、经济性、未知数和验证方法，后半部分记录六类、约 60 家相关公司的产品、客户、技术路线、经营数据和融资。</p>
+    <p class="meta"><span>数据截至 2026-12-19</span><span>金额单位：美元，M 为百万，B 为十亿</span><span>范围：英文市场为主，亚洲部分较少</span></p>
+  </header>
+
+  <section class="summary" aria-label="摘要">
+    <p class="label">先说结论</p>
+    <p>七个方向里，证据最强的组合是：用固定价安全体检加修复作入口（方向 A），接月度托管，再延伸到小团队的 AI 导入（方向 F）。托管安全在中小企业有 $250M ARR 级的样本（Huntress），“先做评估再卖服务”也有多家公司在用。</p>
+    <p>合规平台的实施伙伴（方向 B）与保险公司合作（方向 C）更适合作为方向 A 的销售渠道。Vanta 有 20,000 多家小公司客户，2026 年 11 月开放了服务商计划；保险理赔里，凭证和身份问题造成的损失占比最高。</p>
+    <p>做成软件产品（方向 D、E）的样本，多数卖给大企业或经 MSP 卖。这类公司的收购价很高（Clutch 的谈判价约为 ARR 的 50 倍），但小团队这一段正在被 Vanta、Aikido、1Password 这类已有大量小客户的平台加进功能。</p>
+    <p>两个市场没有专门的供给：10 到 200 人团队的 AI Agent 权限检查，以及中文创始人的出海团队。新加坡 CSA 的 CISOaaS 计划给本地中小企业最高 70% 资助。每个方向是否成立，要用 30 天的付费测试判断。</p>
+  </section>
+
+  <h2 id="dir">一、候选方向</h2>
+  <h3 id="dir-criteria">1.1 判断标准</h3>
+  <div class="tbl">
+    <table>
+      <caption>评估每个方向用的六个问题</caption>
+      <thead><tr><th scope="col">问题</th><th scope="col">为什么问</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">谁付钱</th><td>小公司很少为“害怕”付费。要找到和收入、合规或保险挂钩的付费理由。</td></tr>
+        <tr><th scope="row">有没有规模证据</th><td>同一模式已有公司做到多大，用 ARR、客户数、增长率衡量。</td></tr>
+        <tr><th scope="row">模型变强时需求变大还是变小</th><td>Agent 越多，凭证、权限和审计越多；写代码、出报告这类工作会越来越便宜。</td></tr>
+        <tr><th scope="row">进入门槛</th><td>第一个月能不能收费，需不需要先做产品或先拿牌照。</td></tr>
+        <tr><th scope="row">能不能扩大</th><td>服务的毛利能不能靠 AI 提高；有没有渠道可以批量获客。</td></tr>
+        <tr><th scope="row">和现有能力是否契合</th><td>团队的安全背景、已有的读者和客户，以及亲身处理过的真实事件。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="dir-overview">1.2 七个方向一览</h3>
+  <div class="tbl">
+    <table>
+      <caption>候选方向对比（判断基于本页调研，未经客户验证）</caption>
+      <thead><tr><th scope="col">方向</th><th scope="col">卖什么、卖给谁</th><th scope="col">规模证据</th><th scope="col">主要未知数</th><th scope="col">初步判断</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A 体检加修复，转托管</th><td>服务；10–200 人技术团队</td><td>Huntress 托管安全 $250M ARR；AirMDR 18 个月 ARR +373%；多家用免费评估获客</td><td>直销获客成本；客户是否为修复付费</td><td><span class="pill good">优先验证</span></td></tr>
+        <tr><th scope="row">B 合规平台的实施伙伴</th><td>服务；要过 SOC 2 的小公司</td><td>Vanta 20,000+ 客户，2026-11 开放服务商计划；Thoropass 转做审计方</td><td>分成比例；获客依赖平台</td><td><span class="pill">作为 A 的渠道</span></td></tr>
+        <tr><th scope="row">C 和保险公司合作</th><td>服务；保险公司、经纪、投保企业</td><td>Coalition 10 万保单；At-Bay 安全服务只占保费约 8%</td><td>合作周期长；亚洲保险市场未调研</td><td><span class="pill">作为 A 的渠道</span></td></tr>
+        <tr><th scope="row">D 小团队 Agent 权限产品</th><td>软件；技术团队</td><td>大企业同类产品被高价收购；小团队样本少（StepSecurity $8/设备/月）</td><td>平台在加同类功能；免费工具多</td><td><span class="pill warn">先用服务验证需求</span></td></tr>
+        <tr><th scope="row">E 经 MSP 卖的平台</th><td>软件；MSP</td><td>Huntress、Inforcer、Guardz 年增长 65%–300%</td><td>亚洲 MSP 生态未调研；渠道积累慢</td><td><span class="pill warn">暂不优先</span></td></tr>
+        <tr><th scope="row">F 小团队 AI 导入</th><td>服务；10–200 人公司</td><td>大客户样本强（Sierra、OpenAI DeployCo）；小客户只有代理商自述和 MSP 平台</td><td>范围难界定，容易变成人力外包</td><td><span class="pill good">在 A 之后跟进</span></td></tr>
+        <tr><th scope="row">G 新加坡与中文出海市场</th><td>市场选择，适用于 A 到 F</td><td>CISOaaS 最高 70% 资助；没有找到专门服务中文出海团队的供应商</td><td>市场规模；认证条件</td><td><span class="pill good">首批客户来源</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="dir-a">1.3 方向 A：体检加修复，转托管</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>固定价格、5 个工作日的安全体检，检查凭证、CI/CD、云权限和 AI Agent 权限，并直接做完修复。之后按月托管，每周重跑检查。设计细节见第二节。</dd>
+    <dt>证据</dt><dd><ul>
+      <li>托管安全在中小企业能做大：Huntress ARR 超过 $250M，NRR 130%，按端点月付、无最低席位。<sup><a href="#src-1">1</a></sup></li>
+      <li>“AI 做分析、人负责结论”的托管服务增长快：AirMDR 18 个月 ARR +373%，用免费调查获客。<sup><a href="#src-2">2</a></sup></li>
+      <li>评估作为销售入口已被多家使用：Lasso 的免费评估、Palantir 的 1 到 5 天 Bootcamp、MSP 的 Copilot 准备度评估。</li>
+      <li>扫描工具几乎免费（TruffleHog、GitGuardian 25 人以内、Snyk agent-scan、Aikido 免费档），成本集中在人工判断和修复。</li>
+    </ul></dd>
+    <dt>经济性</dt><dd>市场上“只出报告”的评估价约 $1,800 到 $10,700；MCP server 审计 $1,500 到 $5,000。含修复的体检可以定在 $4,000 到 $8,000，托管 $1,000 到 $4,000/月（推断）。</dd>
+    <dt>未知数</dt><dd>Coro 在 2026 年放弃直销、只走渠道，说明中小企业直销获客贵。<sup><a href="#src-3">3</a></sup>方向 A 需要低成本的获客来源：读者、社群、安全事件后的需求。</dd>
+    <dt>验证</dt><dd>30 天内 5 家付费体检，至少 3 家转托管，月费 $1,000 以上。</dd>
+  </dl></div>
+
+  <h3 id="dir-b">1.4 方向 B：合规平台的实施伙伴</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>加入 Vanta、Drata 等平台的服务商计划，替客户做平台发现的问题的修复，并帮客户准备审计证据。</dd>
+    <dt>证据</dt><dd><ul>
+      <li>小公司为合规付费，因为证书能帮它们签大客户。Vanta 有 20,000 多家客户、$400M ARR。<sup><a href="#src-4">4</a></sup></li>
+      <li>平台只发现问题、生成证据，修复靠客户自己或伙伴。Vanta 在 2026-11 推出 Vanta Trusted Network，分服务商和审计师两类。<sup><a href="#src-5">5</a></sup></li>
+      <li>Thoropass 从平台转为审计方，与 Vanta、Drata 合作，说明围绕头部平台做服务有人走通。</li>
+      <li>Vanta 收购 Pillar Security，计划 2027 年加入 Agent 发现、红队和运行时阻断。合规客户会开始需要 Agent 治理。</li>
+    </ul></dd>
+    <dt>经济性</dt><dd>平台入门价 $7,500 到 $15,000/年，审计另付（Thoropass $5,800 起）。实施费用的市场价格本次没有查到。</dd>
+    <dt>未知数</dt><dd>伙伴的获客量和分成条件；亚洲客户对 SOC 2 的需求强度。</dd>
+    <dt>验证</dt><dd>申请 Vanta Trusted Network，问清服务商条件和转介量。</dd>
+  </dl></div>
+
+  <h3 id="dir-c">1.5 方向 C：和保险公司合作</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>成为保险公司或经纪认可的安全服务商。投保企业做完体检和修复，可以拿到保费抵扣或更好的承保条件。</dd>
+    <dt>证据</dt><dd><ul>
+      <li>Coalition 2025 年理赔中，邮件入侵和资金转账欺诈合计占 58%，平均每笔理赔 $116,000，根源多是凭证和身份。<sup><a href="#src-6">6</a></sup></li>
+      <li>At-Bay 给使用认可 MDR 的客户保费抵扣；Chubb 把 Arctic Wolf 列为首选 MDR；Arctic Wolf 设保险经纪伙伴计划。</li>
+      <li>保险公司自营安全服务的样本不理想：At-Bay 2025 年保费 $278M，安全服务收入只有 $23M，最后以 $575M 卖给 Munich Re，低于 2021 年的 $1.35B 估值。<sup><a href="#src-7">7</a></sup></li>
+    </ul></dd>
+    <dt>经济性</dt><dd>$1M 限额的网络险约 $2,500 到 $6,000/年（$10M 营收的服务业公司，第三方数据）。保费抵扣的金额要和保险方谈。</dd>
+    <dt>未知数</dt><dd>新加坡和亚洲的网络险市场本次没有调研。</dd>
+    <dt>验证</dt><dd>联系一家网络保险经纪，问认可服务商的条件，以及修复报告能否影响承保。</dd>
+  </dl></div>
+
+  <h3 id="dir-d">1.6 方向 D：小团队的 Agent 权限产品</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>一个软件产品：在开发机和代码库里发现 Claude Code、Cursor、Codex 等 Agent 和 MCP server，检查它们能读的凭证、自动批准设置、生产访问和日志，并给出修复。</dd>
+    <dt>证据</dt><dd><ul>
+      <li>大企业为同类能力付高价：Clutch 约 $10M ARR，Palo Alto 2026-12 宣布收购，11 月报道的谈判价为 $500M 现金。<sup><a href="#src-8">8</a>,<a href="#src-9">9</a></sup></li>
+      <li>小团队可买的样本：StepSecurity Dev Machine Guard $8/设备/月；GitGuardian 的 AI Agent 与 MCP 清单；Geordie AI 的客户里有几百人的科技公司。</li>
+      <li>发现这一步已经免费：Snyk agent-scan 开源，能列出 Claude Code、Cursor、Codex 的 MCP 与 skill 配置。<sup><a href="#src-10">10</a></sup></li>
+      <li>已有大量小客户的平台在加同类功能：Vanta（AI Governance，2027-01）、1Password（收购 Apono）、Aikido（200,000 多个团队）。</li>
+    </ul></dd>
+    <dt>经济性</dt><dd>软件毛利高，但要和免费工具、平台附加功能比价。小团队的价位参照：$8 到 $16/人/月。</dd>
+    <dt>未知数</dt><dd>小团队是否愿意为单独的 Agent 权限产品付费，还是只在平台里顺手用。</dd>
+    <dt>验证</dt><dd>先在方向 A 的体检里人工做模块 6，记录客户最在意的问题和重复出现的修复动作，再决定是否做成产品。</dd>
+  </dl></div>
+
+  <h3 id="dir-e">1.7 方向 E：经 MSP 卖的平台</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>做一个平台卖给 MSP，由 MSP 转卖给它们服务的中小企业。</dd>
+    <dt>证据</dt><dd>这是中小企业安全和 AI 工具做到规模的主要路径：Huntress（约 4,300 家 MSP 伙伴）、Inforcer（业务 +300%）、Guardz（ARR +300%）、Hatz AI（MSP 伙伴数 3 倍）。Todyl CEO 称 MSP 是解决中小企业安全的“唯一”规模化路径。<sup><a href="#src-11">11</a></sup></dd>
+    <dt>未知数</dt><dd>新加坡和中文市场的 MSP 生态本次没有调研。技术型创业团队通常没有 MSP，和方向 A 的客户不是同一群人。</dd>
+    <dt>验证</dt><dd>暂不投入。如果方向 A 做出可复用的检查工具，再找几家本地 MSP 问合作意愿。</dd>
+  </dl></div>
+
+  <h3 id="dir-f">1.8 方向 F：小团队的 AI 导入</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>替 10 到 200 人的公司选出 2 到 3 个工作流，用 Agent 做出来，配好权限和日志，再按月维护。</dd>
+    <dt>证据</dt><dd><ul>
+      <li>模型公司投了大笔资本做导入：OpenAI Deployment Company 首期超过 $4B，Ode with Anthropic 约 $1.5B（WSJ）。两者都只做中大型企业。<sup><a href="#src-12">12</a>,<a href="#src-13">13</a></sup></li>
+      <li>按结果收费在大企业成立：Sierra ARR 超过 $400M，按问题解决等结果计费。</li>
+      <li>小客户这一段只有两类供给：代理商（$3K–5K 小项目、$30K–100K Agent 项目，自述）和 MSP 平台（Hatz AI、Lemhi）。没有找到把导入和安全治理一起做的小团队服务商。</li>
+      <li>新加坡中小企业 AI 采用率 2025 年为 23.4%，大型本地企业 70.4%（IMDA，二手转引）。</li>
+    </ul></dd>
+    <dt>经济性</dt><dd>项目制容易变成人力外包。参考 Distyl 的“服务费、结果挂钩、平台许可”结构，以及 Lemhi 的模板化评估。</dd>
+    <dt>未知数</dt><dd>小公司的导入需求有多标准化；客户不敢给 Agent 权限的比例。</dd>
+    <dt>验证</dt><dd>在方向 A 的客户里，问有多少家愿意为一个 Agent 工作流付费，按固定价试做 2 家。</dd>
+  </dl></div>
+
+  <h3 id="dir-g">1.9 市场选择：新加坡与中文出海团队</h3>
+  <div class="co"><dl class="kv">
+    <dt>做什么</dt><dd>首批客户从中文创始人的出海团队和新加坡本地中小企业里找。</dd>
+    <dt>证据</dt><dd><ul>
+      <li>新加坡 CSA 的 CISOaaS 计划：认证顾问为中小企业做健康检查和健康计划，合格企业最多获 70% 资助。<sup><a href="#src-14">14</a></sup></li>
+      <li>中国厂商（长亭、微步、腾讯云）在亚洲卖产品，不做小团队的人工服务。没有找到专门服务中文出海团队的 AI 导入或安全服务商。</li>
+      <li>Zenity 在日本、韩国、新加坡有大企业客户，说明区域内 Agent 治理已有预算。</li>
+    </ul></dd>
+    <dt>未知数</dt><dd>CISOaaS 的认证条件和资助上限；中文出海团队的数量和付费能力。</dd>
+    <dt>验证</dt><dd>核实 CISOaaS 认证要求；在读者和社群里发一次体检招募，看报名和付费比例。</dd>
+  </dl></div>
+
+  <h3 id="dir-combo">1.10 组合与顺序</h3>
+  <ol>
+    <li>先做方向 A，市场选 G。体检是最便宜的验证方式：固定价格、周期短、有交付物。</li>
+    <li>同时申请方向 B 和 C 的服务商资格，把它们当作 A 的获客渠道，不单独成立业务。</li>
+    <li>A 的客户里有人愿意为 Agent 工作流付费，再做方向 F。体检做完时，服务方已经掌握客户的系统和权限，导入的信任成本最低。</li>
+    <li>A 积累 20 家以上客户后，看模块 6 的修复动作是否重复，再决定是否做方向 D。</li>
+    <li>方向 E 暂不投入。</li>
+  </ol>
+  <div class="decision"><b>检验标准</b>30 天内 5 家付费体检，至少 3 家愿意为托管付每月 $1,000 以上。达不到，就回到 1.2 的表重新选方向。</div>
+
+  <h2 id="a-design">二、方向 A 的设计</h2>
+  <h3 id="a-path">2.1 攻击路径</h3>
+  <p>体检要回答一个问题：一名员工的电脑失守后，攻击者几步能到达钱和数据。一家小型软件公司在 2026 年 10 月遇到的事件给出了一条真实路径。攻击共七步，下面列出已确认的六步。</p>
+  <ol class="chain">
+    <li><span><b>仿冒域名。</b>员工打开一个拼写相近的域名。</span></li>
+    <li><span><b>ClickFix 诱导。</b>假验证码页面让员工自己复制并运行一条命令。</span></li>
+    <li><span><b>窃密木马。</b>命令在 Mac 上安装 AMOS stealer，收走浏览器和终端里的凭证。</span></li>
+    <li><span><b>重放令牌。</b>攻击者用被盗的 GitHub CLI 令牌（<code>gho_••••</code>）登录代码仓库。</span></li>
+    <li><span><b>读取 CI 密钥。</b>攻击者从 CI 配置中拿到云密钥（<code>AKIA••••</code>）。</span></li>
+    <li><span><b>盗用模型额度。</b>攻击者用云密钥在 AWS Bedrock 上调用模型（LLMjacking），费用记在公司账单上。</span></li>
+  </ol>
+  <p>这条路径不是个例。Verizon 2025 年的报告中，22% 的泄露从凭证滥用开始。<sup><a href="#src-15">15</a></sup>StepSecurity 记录了 2026 年 3 月的 Team PCP 攻击：五天内从 2,186 个组织偷走 78,330 个密钥。<sup><a href="#src-16">16</a></sup></p>
+
+  <h3 id="a-modules">2.2 六个检查模块</h3>
+  <p>模块按攻击路径排列。第三列是可用的免费或低价工具，第四列是需要人工、可以收费的部分。</p>
+  <div class="tbl">
+    <table>
+      <caption>体检模块、可用工具与人工部分</caption>
+      <thead><tr><th scope="col">模块</th><th scope="col">检查内容</th><th scope="col">免费或低价工具</th><th scope="col">需要人工的部分</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. 身份和账号</th><td>SaaS、代码库、云账号清单；管理员；MFA 覆盖率；离职账号；员工授权的 OAuth 应用</td><td>Google Workspace 和 Microsoft 365 管理接口；Nudge Security 150 人以内 $750/月<sup><a href="#src-17">17</a></sup></td><td>判断哪些授权多余，并逐个收回</td></tr>
+        <tr><th scope="row">2. 凭证和密钥</th><td>代码与提交历史里的密钥；长期令牌的数量、年龄、权限；开发机上的明文凭证</td><td>TruffleHog（可验证密钥是否有效，并列出权限）；Gitleaks；GitGuardian Starter（25 名开发者以内免费）<sup><a href="#src-18">18</a>,<a href="#src-19">19</a></sup></td><td>轮换和吊销，确认没有业务中断</td></tr>
+        <tr><th scope="row">3. 代码和 CI/CD</th><td>分支保护；Actions 权限；静态密钥还是 OIDC；第三方 Action 是否钉到 commit；恶意依赖</td><td>StepSecurity secure-repo 和 Harden-Runner（仅公开仓库免费）；Clutch Federator；Socket Firewall Free；Semgrep CE 或 Opengrep</td><td>把静态密钥迁到 OIDC，需要改云 IAM</td></tr>
+        <tr><th scope="row">4. 云和模型用量</th><td>IAM 过度授权；根密钥；模型服务的开通范围和配额；预算告警；审计日志</td><td>Aikido 免费档（1 个云账户）；Clutch AWS Key Lockdown<sup><a href="#src-20">20</a>,<a href="#src-21">21</a></sup></td><td>收紧权限，设预算上限和告警</td></tr>
+        <tr><th scope="row">5. 终端和人</th><td>磁盘加密、系统更新、浏览器保存的密码；员工凭证是否出现在泄露数据中；ClickFix 模拟测试</td><td>GitGuardian ggshield（<code>ggshield machine setup</code>）；StepSecurity Dev Machine Guard $8/设备/月<sup><a href="#src-22">22</a></sup></td><td>培训和模拟测试</td></tr>
+        <tr><th scope="row">6. Agent 权限</th><td>团队用哪些 Agent 和编程工具；它们能读哪些凭证；装了哪些 MCP server；是否自动批准；能否接触生产环境；有没有操作日志</td><td>Snyk agent-scan；GitGuardian AI 清单；Token AI Privilege Guardian</td><td>凭证可读范围、自动批准、生产访问、日志，这四项只能人工判断</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>第一版只做模块 2、3、4、6。它们覆盖这次事件的后半段，也就是损失发生的地方，并且只需要只读权限。模块 1 和 5 涉及员工设备和人事，放进月度托管。服务方的接入方式本身要做成样板：只读、短期令牌、全程留日志、结束后自动吊销。</p>
+
+  <h3 id="a-deliver">2.3 交付物</h3>
+  <ol>
+    <li>攻击路径图。一张图标出从一台笔记本到云账单的每一步，老板能看懂。</li>
+    <li>评分和问题清单。每个问题标明严重程度和修复时间。</li>
+    <li>已完成的修复。轮换密钥、收紧权限、开启告警，由服务方直接做完。</li>
+    <li>复测结果。修复后重新检查，证明路径已切断。</li>
+    <li>应急手册。一页纸：发现失守后，30 分钟内按什么顺序吊销哪些凭证。</li>
+    <li>对外信任报告。客户可以交给自己的客户、投资人和保险公司，也可以作为 Vanta 或 Drata 里的证据。这一项把方向 A 和方向 B、C 连起来。</li>
+  </ol>
+  <p>Delve 在 2026 年被指控伪造审计证据后，买家更看重可核对的真实修复。<sup><a href="#src-23">23</a></sup>报告里每项修复要附命令记录或截图。</p>
+
+  <h3 id="a-price">2.4 定价参照</h3>
+  <div class="tbl">
+    <table>
+      <caption>市场上的价格锚点</caption>
+      <thead><tr><th scope="col">服务或产品</th><th scope="col">价格</th><th scope="col">是否含修复</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Microsoft 365 Copilot 准备度评估</th><td>25 人以下 $1,800–2,800；26–100 人 $3,800–5,900；101–300 人 $6,900–10,700（博客估算）<sup><a href="#src-24">24</a></sup></td><td>否</td></tr>
+        <tr><th scope="row">MCP server 审计（Appsecco、MCPScan、IsoKron 等）</th><td>单个 server $1,500–5,000；英国 Intology £2,500 起</td><td>部分含修复 PR</td></tr>
+        <tr><th scope="row">合规平台入门档（AWS Marketplace）</th><td>Vanta $14,000/年；Drata $15,000/年；Secureframe 与 Sprinto $7,500/年起</td><td>否，审计另付</td></tr>
+        <tr><th scope="row">Thoropass SOC 2 审计</th><td>$5,800/年起</td><td>否</td></tr>
+        <tr><th scope="row">Nudge Security（150 人以内）</th><td>$750/月</td><td>否</td></tr>
+        <tr><th scope="row">StepSecurity Enterprise</th><td>$16/开发者/月；150 人约 $2,400/月</td><td>部分自动修复 PR</td></tr>
+        <tr><th scope="row">Huntress 托管 EDR</th><td>$8.99/端点/月（MSP 拿货价）</td><td>含人工 SOC 响应</td></tr>
+        <tr><th scope="row">Aikido 渗透测试</th><td>$4,000 或 €3,500/次</td><td>否</td></tr>
+        <tr><th scope="row">AI 自动化代理商</th><td>小项目 $3K–5K；Agent 项目 $30K–100K（自述，未核实）</td><td>不涉及安全</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>推断（未经客户验证）：体检分两档，50 人以下 $4,000，50 到 200 人 $8,000，都含修复和复测；月度托管 $1,000 到 $4,000。体检价高于“只出报告”的评估，因为含修复；托管价低于一名兼职安全工程师。</p>
+
+  <h2 id="market">三、市场全景</h2>
+  <h3 id="market-map">3.1 六类公司</h3>
+  <div class="tbl">
+    <table>
+      <caption>六类相关公司，以及它们对各方向的启示</caption>
+      <thead><tr><th scope="col">类别</th><th scope="col">代表公司</th><th scope="col">主要客户</th><th scope="col">卖什么</th><th scope="col">对方向的启示</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">合规自动化</th><td>Vanta、Drata、Secureframe、Sprinto、Thoropass</td><td>初创到企业，含大量小团队</td><td>平台订阅，审计另付</td><td>小公司为合规付费已被证明；服务商计划支持方向 B</td></tr>
+        <tr><th scope="row">Agent 与非人身份安全</th><td>Oasis、Astrix、Aembit、Clutch、Reco、Descope</td><td>大企业</td><td>平台订阅；多数已被收购</td><td>大企业为 Agent 权限付高价；小团队一段空缺（方向 D）</td></tr>
+        <tr><th scope="row">代码、密钥与 CI 安全</th><td>GitGuardian、TruffleHog、Aikido、Snyk、Socket、StepSecurity</td><td>开发者到企业，有免费档</td><td>扫描工具订阅</td><td>扫描接近免费，收费点在修复（方向 A）</td></tr>
+        <tr><th scope="row">AI Agent 运行时安全</th><td>Noma、Zenity、Pillar、Geordie、Rig、Lasso</td><td>大企业</td><td>平台订阅</td><td>Agent 治理正进入合规平台（方向 B、D）</td></tr>
+        <tr><th scope="row">托管安全与网络保险</th><td>Huntress、Arctic Wolf、Coro、Coalition、At-Bay</td><td>中小企业，经 MSP 或保险经纪</td><td>按端点或用户月付；保险</td><td>托管能做大（方向 A、E）；保险是入口（方向 C）</td></tr>
+        <tr><th scope="row">AI 导入服务</th><td>OpenAI DeployCo、Ode with Anthropic、Sierra、Hatz AI、Inforcer</td><td>中大型企业；中小企业经 MSP</td><td>驻场工程师、按结果收费、渠道平台</td><td>大企业样本强，小团队没有专门服务方（方向 F）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="market-scale">3.2 规模参照</h3>
+  <figure>
+    <svg viewBox="0 0 640 250" role="img" aria-label="七家公司的 ARR 横向柱状图：Vanta 400M，Sierra 400M 以上，Snyk 约 326M（估算），Huntress 250M 以上，Drata 约 160M（估算），Aikido 接近 100M，Clutch 接近 10M">
+      <g fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1">
+        <line x1="130" y1="14" x2="130" y2="226"/>
+        <line x1="130" y1="226" x2="570" y2="226"/>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="currentColor" fill-opacity=".7" text-anchor="middle">
+        <text x="130" y="242">0</text><text x="240" y="242">100</text><text x="350" y="242">200</text><text x="460" y="242">300</text><text x="570" y="242">400</text>
+      </g>
+      <g font-size="12.5" fill="currentColor" text-anchor="end">
+        <text x="120" y="33">Vanta</text><text x="120" y="63">Sierra</text><text x="120" y="93">Snyk（估算）</text><text x="120" y="123">Huntress</text><text x="120" y="153">Drata（估算）</text><text x="120" y="183">Aikido</text><text x="120" y="213">Clutch</text>
+      </g>
+      <g fill="var(--acc)">
+        <rect x="130" y="20" width="440" height="18"/><rect x="130" y="50" width="440" height="18"/><rect x="130" y="80" width="359" height="18" fill-opacity=".55"/><rect x="130" y="110" width="275" height="18"/><rect x="130" y="140" width="176" height="18" fill-opacity=".55"/><rect x="130" y="170" width="110" height="18"/><rect x="130" y="200" width="11" height="18"/>
+      </g>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="currentColor">
+        <text x="576" y="33">400</text><text x="576" y="63">400+</text><text x="495" y="93">≈326</text><text x="411" y="123">250+</text><text x="312" y="153">≈160</text><text x="246" y="183">≈100</text><text x="147" y="213">≈10</text>
+      </g>
+    </svg>
+    <figcaption>单位：$M ARR。浅色柱是第三方估算。Vanta 和 Sierra 已到 $400M，Agent 身份初创 Clutch 只有约 $10M，却以约 50 倍 ARR 的传闻价被收购。日期：Vanta 2026-12、Sierra 2026-10、Snyk 2026-02（Sacra）、Huntress 2026-07、Drata 2026-01（Sacra）、Aikido 2026-12（FT）、Clutch 2026-11。</figcaption>
+    <details><summary>数据表</summary>
+      <div class="tbl"><table><thead><tr><th scope="col">公司</th><th scope="col" class="num">ARR（$M）</th><th scope="col">日期</th><th scope="col">口径</th></tr></thead>
+      <tbody>
+        <tr><td>Vanta</td><td class="num">400</td><td>2026-12-08</td><td>CEO 公开帖</td></tr>
+        <tr><td>Sierra</td><td class="num">400+</td><td>2026-10-30</td><td>公司自报</td></tr>
+        <tr><td>Snyk</td><td class="num">≈326</td><td>2026-02</td><td>Sacra 估算</td></tr>
+        <tr><td>Huntress</td><td class="num">250+</td><td>2026-07-30</td><td>公司自报</td></tr>
+        <tr><td>Drata</td><td class="num">≈160</td><td>2026-01</td><td>Sacra 估算</td></tr>
+        <tr><td>Aikido</td><td class="num">≈100</td><td>2026-12-03</td><td>FT 报道</td></tr>
+        <tr><td>Clutch</td><td class="num">≈10</td><td>2026-11-05</td><td>消息人士</td></tr>
+      </tbody></table></div>
+    </details>
+  </figure>
+
+  <h3 id="market-ma">3.3 并购</h3>
+  <p>2025 到 2026 年，独立的 AI 安全和 Agent 身份初创大批被收购。买方是防火墙、EDR、身份、数据和 GRC 平台。并入后，它们基本只卖给平台原有的大企业客户。上市公司在 SEC 文件里披露的对价，常常低于媒体估价，下表两者都列。</p>
+  <div class="tbl">
+    <table>
+      <caption>2025–2026 年 AI 与 Agent 安全主要并购</caption>
+      <thead><tr><th scope="col">宣布</th><th scope="col">买方</th><th scope="col">标的</th><th scope="col">价格</th><th scope="col">状态</th></tr></thead>
+      <tbody>
+        <tr><td>2025-04</td><td>Palo Alto Networks</td><td>Protect AI</td><td>SEC：$634.5M；媒体约 $500M<sup><a href="#src-25">25</a></sup></td><td>2025-07-22 完成</td></tr>
+        <tr><td>2025-06</td><td>Snyk</td><td>Invariant Labs</td><td>未披露<sup><a href="#src-26">26</a></sup></td><td>完成</td></tr>
+        <tr><td>2025-07</td><td>Palo Alto Networks</td><td>CyberArk</td><td>约 $25B<sup><a href="#src-27">27</a></sup></td><td>2026-02-11 完成</td></tr>
+        <tr><td>2025-08</td><td>SentinelOne</td><td>Prompt Security</td><td>SEC：$159.3M；媒体 $250–300M<sup><a href="#src-28">28</a></sup></td><td>2025-09-05 完成</td></tr>
+        <tr><td>2025-09</td><td>Cato Networks</td><td>Aim Security</td><td>估计 $300–375M<sup><a href="#src-29">29</a></sup></td><td>完成日待确认</td></tr>
+        <tr><td>2025-09</td><td>F5</td><td>CalypsoAI</td><td>$180M 现金<sup><a href="#src-30">30</a></sup></td><td>完成公告待确认</td></tr>
+        <tr><td>2025-09</td><td>Check Point</td><td>Lakera</td><td>SEC：约 $201.8M；媒体约 $300M<sup><a href="#src-31">31</a></sup></td><td>2025-10-22 完成</td></tr>
+        <tr><td>2025-12</td><td>ServiceNow</td><td>Veza</td><td>未官方披露；第三方称约 $1.2B<sup><a href="#src-32">32</a></sup></td><td>2026-03-02 完成</td></tr>
+        <tr><td>2026-01</td><td>CrowdStrike</td><td>SGNL</td><td>约 $740M<sup><a href="#src-33">33</a></sup></td><td>交割公告待确认</td></tr>
+        <tr><td>2026-02</td><td>Palo Alto Networks</td><td>Koi Security</td><td>SEC：$231M；媒体约 $400M<sup><a href="#src-34">34</a></sup></td><td>2026-04-14 完成</td></tr>
+        <tr><td>2026-03</td><td>OpenAI</td><td>Promptfoo</td><td>未披露<sup><a href="#src-35">35</a></sup></td><td>宣布时待完成</td></tr>
+        <tr><td>2026-05</td><td>Cisco</td><td>Astrix Security</td><td>未披露；Calcalist 称约 $400M<sup><a href="#src-36">36</a></sup></td><td>2026-06-29 完成</td></tr>
+        <tr><td>2026-05</td><td>Snowflake</td><td>Natoma</td><td>SEC：$128.3M，另有 $54.4M 员工股权<sup><a href="#src-37">37</a></sup></td><td>2026-06-03 完成</td></tr>
+        <tr><td>2026-05</td><td>Palo Alto Networks</td><td>Portkey</td><td>SEC：$117M</td><td>2026-05-29 完成</td></tr>
+        <tr><td>2026-06</td><td>1Password</td><td>Apono</td><td>未披露；Calcalist 称 $250–300M<sup><a href="#src-38">38</a></sup></td><td>完成</td></tr>
+        <tr><td>2026-06</td><td>SailPoint</td><td>Entro Security</td><td>未披露；Calcalist 称约 $200M<sup><a href="#src-39">39</a></sup></td><td>2026-06-29 完成</td></tr>
+        <tr><td>2026-07</td><td>Cyera</td><td>Oasis Security</td><td>约 $1B，其中约 $700M 现金<sup><a href="#src-40">40</a></sup></td><td>二手报道称 2026-09 完成；无官方交割稿</td></tr>
+        <tr><td>2026-08</td><td>Munich Re</td><td>At-Bay（网络保险）</td><td>企业价值 $575M<sup><a href="#src-7">7</a></sup></td><td>预计 2027 Q1 完成</td></tr>
+        <tr><td>2026-11</td><td>CrowdStrike</td><td>Fiddler AI 与 Dreadnode</td><td>合计约 $495M（WSJ）</td><td>预计 FY2027 Q4 完成</td></tr>
+        <tr><td>2026-11</td><td>Vanta</td><td>Pillar Security</td><td>Calcalist 称约 $150M，Vanta 有异议<sup><a href="#src-41">41</a></sup></td><td>截至 2026-11-13 未完成</td></tr>
+        <tr><td>2026-12</td><td>Palo Alto Networks</td><td>Clutch Security</td><td>未披露；11 月报道谈判价 $500M 现金，另有按条件追加的付款<sup><a href="#src-8">8</a>,<a href="#src-9">9</a></sup></td><td>已宣布，预计 PANW FY2027 Q3 交割</td></tr>
+        <tr><td>2026-12</td><td>Salesforce</td><td>Noma Security</td><td>谈判中，$1.6–1.7B（单一来源）<sup><a href="#src-42">42</a></sup></td><td>未签约</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Clutch 约 $10M ARR，谈判价约 50 倍 ARR。Entro 融资 $24M，卖了约 $200M。这些能力被大平台高价买走，没有被做成卖给小团队的产品。唯一明显面向中小企业的买方是 1Password：它有 180,000 多家企业客户，收购 Apono 后能把即时访问和 Agent 权限卖给小团队。</p>
+
+  <h2 id="grc">四、合规自动化</h2>
+  <p>这一类卖“信任”：帮客户拿到 SOC 2、ISO 27001 等证书，再扩展到风险、供应商和 AI 治理。客户里有大量 10 到 200 人的科技公司，和本页设定的客户群重合最多。</p>
+  <div class="tbl">
+    <table>
+      <caption>合规平台横向对比（2026-12）</caption>
+      <thead><tr><th scope="col">维度</th><th scope="col">Vanta</th><th scope="col">Drata</th><th scope="col">Secureframe</th><th scope="col">Sprinto</th><th scope="col">Thoropass</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">最新 ARR</th><td>$400M</td><td>约 $160M（估算）</td><td>待确认</td><td>待确认</td><td>待确认</td></tr>
+        <tr><th scope="row">客户数</th><td>20,000+</td><td>8,500+</td><td>“数千”</td><td>3,000+</td><td>待确认</td></tr>
+        <tr><th scope="row">小公司入门价</th><td>$14,000/年</td><td>$15,000/年</td><td>$7,500/年</td><td>$7,500 + $2,000</td><td>$14,500 含审计</td></tr>
+        <tr><th scope="row">Shadow AI 发现</th><td>有，部分单独收费</td><td>有，限企业</td><td>无</td><td>付费附加</td><td>无</td></tr>
+        <tr><th scope="row">Agent 运行时管控</th><td>有（Pillar）</td><td>有（MCP Proxy）</td><td>无</td><td>无</td><td>无</td></tr>
+        <tr><th scope="row">生成修复</th><td>Agent 做后续工作</td><td>内联拦截</td><td>IaC 修复代码</td><td>Agent 关闭控制缺口</td><td>无</td></tr>
+        <tr><th scope="row">服务商渠道</th><td>MSP 计划、Vanta Trusted Network</td><td>待确认</td><td>Service Partner console</td><td>待确认</td><td>本身是审计方</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>入门价来自 AWS Marketplace 挂牌价，不是官方价目表。<sup><a href="#src-43">43</a>,<a href="#src-44">44</a></sup>在 Vendr 记录的成交中，Vanta 的中位数约 $21,000/年，Drata 约 $24,869/年。<sup><a href="#src-43">43</a></sup></p>
+
+  <h3 id="co-vanta">Vanta</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>“信任管理平台”，从 SOC 2 自动化扩展到风险、供应商和 AI 治理，2026 年自称 Agentic Trust Platform。</dd>
+    <dt>总部 / 成立</dt><dd>San Francisco；2018 年。CEO Christina Cacioppo。</dd>
+    <dt>人数</dt><dd>约 1,000 人（Fortune，2026-04）；约 1,970 人（PitchBook 口径，2026-12），两者冲突。2026-12 宣布裁员约 16%（约 315 人），CEO 称“人更多不再带来更多收入”。<sup><a href="#src-45">45</a></sup></dd>
+    <dt>产品</dt><dd><ul>
+      <li>合规自动化、Trust Center、安全问卷、供应商风险、风险管理、人员与访问；400 多个集成组成 Trust Graph。</li>
+      <li>Vanta Agent：2026-11-12 发布新版，可在 Claude、ChatGPT、Cursor、Slack 中使用。周活 7 个月涨近 10 倍，约 1/3 客户每周使用。</li>
+      <li>AI Governance：2026-11-12 正式发布，发现 AI 工具、Agent、模型和 MCP server，映射 owner 和可访问的数据。AI Inventory 和策略监控在 2027 年 1 月上线，单独收费。<sup><a href="#src-46">46</a></sup></li>
+      <li>Pillar by Vanta：Agent 运行时监控和阻断。红队测试计划 2027 年春上线，运行时阻断计划 2027 年夏上线。</li>
+    </ul></dd>
+    <dt>客户</dt><dd>8,000+（2024-07）→ 约 16,000（2026-04）→ 20,000+（2026-12）。客户含 Snowflake、Atlassian、Duolingo、Ramp、Cursor、Harvey。2024 年时，当期 YC 批次约 3/4 用 Vanta。<sup><a href="#src-47">47</a></sup></dd>
+    <dt>技术路线</dt><dd>用 API 集成持续拉取证据、跑自动测试；Agent 处理没有 API 的系统，读截图做证据（CEO 称 36% 的客户文件仍是截图）。审计由外部 CPA 做。</dd>
+    <dt>经营数据</dt><dd>ARR 超过 $100M（2024-01）；超过 $300M，同比 +63%（2026-04）；$400M（2026-12-08），从 $300M 到 $400M 用约 7 个月。<sup><a href="#src-48">48</a>,<a href="#src-49">49</a></sup>毛利率和盈利未披露。</dd>
+    <dt>融资</dt><dd>A 轮 $50M（2021，Sequoia）；B 轮 $110M（2022-06，Craft，估值 $1.6B）；C 轮 $150M（2024-07，Sequoia，$2.45B）；D 轮 $150M（2025-07，Wellington，$4.15B）。累计超过 $500M。<sup><a href="#src-50">50</a></sup></dd>
+    <dt>并购</dt><dd>Trustpage（2023-01）、Riskey（2025-07）、Pillar Security（2026-11，见第六节）。</dd>
+    <dt>渠道</dt><dd>MSP Partner Program（2023-03）；2026-11 推出 Vanta Trusted Network，分服务商和审计师两类。<sup><a href="#src-5">5</a></sup></dd>
+    <dt>启示</dt><dd>合规平台能把小公司客户做到 20,000 家，说明“证书带来收入”这个付费理由成立。它卖 shadow AI 盘点、Agent 权限映射和运行时阻断，但只发现问题、生成证据，修复靠客户或伙伴。这一段对应方向 B：做修复执行方，让体检报告能作为 Vanta 证据导入。</dd>
+  </dl></div>
+
+  <h3 id="co-drata">Drata</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>“Agentic Trust Management”平台，从合规自动化扩展到 Trust Center、第三方风险和 AI Agent 治理。</dd>
+    <dt>总部 / 成立</dt><dd>2026-02 设 San Francisco 总部，原总部 San Diego；2020 年。人数待确认。</dd>
+    <dt>产品</dt><dd><ul>
+      <li>合规自动化、Trust Center（来自 SafeBase）、AI 问卷、第三方风险、Drata MCP 与 Open API。</li>
+      <li>AI Agent Governance：2026-08-04 进入有限开放，先支持 Anthropic。三层架构：受管设备上的 Drata Sensor、Agent 工具调用路径上的 MCP Proxy、脱敏后送入防篡改证据流的遥测。用自然语言写策略，在违规动作执行前拦截。<sup><a href="#src-51">51</a></sup></li>
+    </ul></dd>
+    <dt>客户</dt><dd>7,000+（2025-02）→ 8,500+（2026-08）。客户含 Notion、LinkedIn、Okta、OpenAI。Foundation 套餐上限 50 人。</dd>
+    <dt>经营数据</dt><dd>ARR 超过 $100M（2025-02，公司公告）<sup><a href="#src-52">52</a></sup>；约 $160M（2026-01，Sacra 估算）。<sup><a href="#src-53">53</a></sup>企业收入同比 +190%（2026-03，公司口径）。</dd>
+    <dt>价格</dt><dd>官网只写“联系销售”。AWS Marketplace：Foundation（1–50 人）$15,000/年；AI Agent Governance 价格未公开。</dd>
+    <dt>融资</dt><dd>A 轮 $25M（2021，GGV）；B 轮 $100M（2021-11，ICONIQ，约 $1B）；C 轮 $200M（2022-12，估值 $2B，仅 Sacra 来源）。累计约 $328M。</dd>
+    <dt>并购</dt><dd>SafeBase，约 $250M（2025-02）。<sup><a href="#src-54">54</a></sup></dd>
+    <dt>启示</dt><dd>Agent 权限管理已进入合规平台的路线图。目前只对合格企业开放、价格不公开，以后可能下放到 Foundation 档。下放后，方向 D 在小团队里单独收费会更难。</dd>
+  </dl></div>
+
+  <h3 id="co-secureframe">Secureframe</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>合规自动化平台，近两年重点转向美国国防和联邦市场（CMMC、FedRAMP）。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>San Francisco；2020-01；200 多人（官网，2026-12）。<sup><a href="#src-55">55</a></sup></dd>
+    <dt>产品</dt><dd>Fundamentals、Complete、Defense 三档。Comply AI for Remediation 为 AWS、Azure、GCP 错误配置生成 IaC 修复代码；托管 MCP Server（2026-08）。没有专门的 shadow AI 或 Agent 治理产品。<sup><a href="#src-56">56</a></sup></dd>
+    <dt>客户</dt><dd>初创、中型企业、国防工业承包商。官网写“数千家”。</dd>
+    <dt>经营数据</dt><dd>ARR 未披露。2021 年 ARR 增长 10 倍。Fundamentals 起价 $7,500/年（第三方读取）。</dd>
+    <dt>融资</dt><dd>种子 $4.5M（2020，Base10）；A 轮 $18M（2021-03，Kleiner Perkins）；B 轮 $56M（2022-02，Accomplice）。累计 $79M，2022 年后无新融资。<sup><a href="#src-57">57</a></sup></dd>
+    <dt>启示</dt><dd>唯一明确“生成修复代码”的合规厂商，说明自动修复有需求。它的重心已转向联邦市场，可以作为方向 B 的合作或渠道对象。</dd>
+  </dl></div>
+
+  <h3 id="co-sprinto">Sprinto</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向 SaaS 公司的合规自动化，2026-03 改称“Autonomous Trust Platform”。研发主要在 Bengaluru。</dd>
+    <dt>成立 / 人数</dt><dd>2020 年；约 200 人（2024-04），最新数字待确认。</dd>
+    <dt>产品</dt><dd>25 个以上框架；AI 治理已含在 Foundation；Shadow AI 发现作为付费附加项；Sprinto MCP 上架 Claude 和 ChatGPT 连接器市场，列出 395 个工具（其中 142 个可写），管理员只能整体关闭。<sup><a href="#src-58">58</a>,<a href="#src-59">59</a></sup></dd>
+    <dt>客户</dt><dd>1,000+（2024-04）→ 3,000+，75 个国家（2026-03）。客户含 CodeRabbit、Anaconda、Whatfix。</dd>
+    <dt>经营数据</dt><dd>ARR 绝对值待确认；2022 到 2023 年增长 3 倍。AWS Marketplace 起价 $7,500/年（100 人以内）加首个框架 $2,000。</dd>
+    <dt>融资</dt><dd>A 轮 $10M（2022-02，Elevation）；B 轮 $20M（2024-04，Accel）。累计 $31.8M。<sup><a href="#src-60">60</a></sup></dd>
+    <dt>启示</dt><dd>价格锚点很低（$7,500/年起）。它的 MCP 写权限大、管控粗，是“Agent 权限”检查项的真实案例。</dd>
+  </dl></div>
+
+  <h3 id="co-thoropass">Thoropass</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>原 Laika，现自称“AI 原生网络安全审计方”。平台加自有审计（Thoropass Assurance），2026 年起与 Vanta、Drata 对接。<sup><a href="#src-61">61</a></sup></dd>
+    <dt>总部 / 成立 / 人数</dt><dd>New York；2019 年；约 234 人（聚合站估算）。</dd>
+    <dt>产品</dt><dd>SOC 2、ISO 27001、PCI DSS、HITRUST 等 30 多个框架的审计；审计用渗透测试；Smart Sort AI 把任意 GRC 平台的导出转成可审计证据；MCP Server（2026-07）。</dd>
+    <dt>经营数据</dt><dd>绝对值待确认；2022 到 2025 年三位数增长，入选 Deloitte Fast 500。AWS Marketplace：平台 $8,700/年起，SOC 2 审计 $5,800/年起。</dd>
+    <dt>融资</dt><dd>C 轮 $50M（2022-11，Fin Capital）。累计约 $98M。</dd>
+    <dt>启示</dt><dd>从平台退到“审计加服务”，说明围绕头部平台做服务可以成立。方向 B 可以和它配合：一方修复，一方出审计报告。</dd>
+  </dl></div>
+
+  <h3 id="co-delve">Delve</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>YC 出身的 AI 合规初创（2023 年），承诺“几天拿到 SOC 2”。</dd>
+    <dt>融资</dt><dd>A 轮 $32M，Insight Partners 领投，估值 $300M（2025-07）。</dd>
+    <dt>事件</dt><dd>2026-03 匿名爆料称 Delve 伪造董事会记录和测试证据，494 份 SOC 2 报告中 493 份几乎相同。Delve 否认。2026-10 前 YC 把它移出投资组合。<sup><a href="#src-62">62</a></sup></dd>
+    <dt>启示</dt><dd>买家对“AI 自动出合规结果”更警惕。人工确认的真实修复更容易被信任，前提是每项修复都附可核对的证据。</dd>
+  </dl></div>
+
+  <h2 id="nhi">五、Agent 与非人身份安全</h2>
+  <p>“非人身份”指 API key、服务账号、OAuth 令牌、AI Agent 这类不属于某个员工的身份。这一类厂商发现这些身份，收紧权限，或在运行时发放短期凭证。下表列出 11 家，其中 5 家已被收购或已宣布被收购。</p>
+  <div class="tbl">
+    <table>
+      <caption>Agent 与非人身份厂商总览（2026-12）</caption>
+      <thead><tr><th scope="col">公司</th><th scope="col">现状</th><th scope="col">主攻客户</th><th scope="col">技术路线</th><th scope="col" class="num">已知融资</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Oasis Security</th><td>Cyera 收购，约 $1B</td><td>大企业</td><td>API 连接器，自动轮换</td><td class="num">$195M</td></tr>
+        <tr><th scope="row">Astrix Security</th><td>Cisco 收购，约 $400M</td><td>大企业</td><td>无代理 API 发现</td><td class="num">$85–95M</td></tr>
+        <tr><th scope="row">Aembit</th><td>独立</td><td>中大型，有免费档</td><td>短期凭证，MCP 网关</td><td class="num">约 $41.6M</td></tr>
+        <tr><th scope="row">Token Security</th><td>独立</td><td>中大型科技公司</td><td>API 连接器</td><td class="num">约 $27M</td></tr>
+        <tr><th scope="row">Entro Security</th><td>SailPoint 收购，约 $200M</td><td>中大型</td><td>密钥血缘，运行时检测</td><td class="num">$24M</td></tr>
+        <tr><th scope="row">Clutch Security</th><td>Palo Alto 宣布收购</td><td>大企业，金融为主</td><td>身份血缘图，无代理</td><td class="num">$28.5M</td></tr>
+        <tr><th scope="row">Hush Security</th><td>独立</td><td>大企业</td><td>去掉静态凭证，即时授权</td><td class="num">$41M</td></tr>
+        <tr><th scope="row">Keycard</th><td>独立</td><td>设计伙伴阶段</td><td>OAuth 扩展，令牌服务</td><td class="num">$38M</td></tr>
+        <tr><th scope="row">Natoma</th><td>Snowflake 收购，$128.3M</td><td>大企业</td><td>MCP 网关</td><td class="num">待确认</td></tr>
+        <tr><th scope="row">Descope</th><td>独立</td><td>开发者到大企业，有免费档</td><td>OAuth 代理，MCP 认证</td><td class="num">$88M</td></tr>
+        <tr><th scope="row">Reco</th><td>独立</td><td>大企业</td><td>SaaS 连接器，浏览器信号</td><td class="num">$140M</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="co-oasis">Oasis Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>非人身份管理平台，2025-11 推出 Agentic Access Management，按意图给 Agent 发放有时限的权限。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>纽约，研发在以色列；2022 年；82 到 142 人（聚合站数据冲突）。</dd>
+    <dt>客户</dt><dd>大企业，多数来自 Fortune 500，多年合同。早期客户含 Chipotle、JLL。</dd>
+    <dt>技术路线</dt><dd>API 连接器覆盖 AWS、Azure、GCP、GitHub、Salesforce、Snowflake、ChatGPT、Copilot；能自动轮换或下线凭证。</dd>
+    <dt>经营数据</dt><dd>ARR 未披露；新增 ARR 同比 5 倍（公司说法，2026-03）。<sup><a href="#src-63">63</a></sup></dd>
+    <dt>融资</dt><dd>种子加 A 轮 $40M（2024-01，Sequoia）；A 轮扩展 $35M；B 轮 $120M（2026-03，Craft Ventures）。累计 $195M。</dd>
+    <dt>收购</dt><dd>Cyera 约 $1B（2026-07-28 签意向书）。二手报道称 2026-09 完成，以 Cyera Identity 运营；没有官方交割稿。KuppingerCole 指出 Accel 和 Cyberstarts 同时投了买卖双方。<sup><a href="#src-64">64</a>,<a href="#src-65">65</a></sup></dd>
+    <dt>启示</dt><dd>证明“非人身份清点加修复”有人付费。它只卖大企业，10 到 200 人这一段没有覆盖。</dd>
+  </dl></div>
+
+  <h3 id="co-astrix">Astrix Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>发现和治理 AI Agent 与非人身份，检测过度授权和凭证泄露。</dd>
+    <dt>总部 / 成立</dt><dd>以色列；2021 年，创始人出自 8200 部队。</dd>
+    <dt>客户</dt><dd>大企业，含 Workday、NetApp、Priceline、Figma。</dd>
+    <dt>技术路线</dt><dd>无代理，通过 API 连接 SaaS、云和身份提供方，发现第三方集成。</dd>
+    <dt>融资</dt><dd>B 轮 $45M（2024-12，Menlo Ventures 与 Anthropic 合作的 Anthology Fund）。累计 $85M 或 $95M（来源冲突）。<sup><a href="#src-66">66</a></sup></dd>
+    <dt>收购</dt><dd>Cisco，2026-05-04 宣布，2026-06-29 完成。价格未披露，Calcalist 称约 $400M。并入 Duo 和 Splunk。<sup><a href="#src-67">67</a></sup></dd>
+    <dt>启示</dt><dd>Cisco Duo 有大量中小企业客户，以后可能把 Agent 身份可见性打包进 Duo。这会让方向 D 的小团队市场变窄，短期内影响不大。</dd>
+  </dl></div>
+
+  <h3 id="co-aembit">Aembit</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>工作负载与 AI Agent 的身份和访问管理，用短期凭证替代静态密钥。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>马里兰州 Silver Spring；2021 年；约 47 人（目录站，估算）。</dd>
+    <dt>产品</dt><dd>Workload IAM；IAM for Agentic AI（2025-10），含 MCP Identity Gateway；2026 年接入 Copilot Studio、Snowflake、CrowdStrike Falcon MCP、Okta Cross App Access。</dd>
+    <dt>价格</dt><dd>Starter 免费，10 个工作负载；Teams 每个工作负载 $20/月起（搜索摘要，官网拒绝抓取）。<sup><a href="#src-68">68</a></sup></dd>
+    <dt>融资</dt><dd>种子 $16.6M（2023-03，Ballistic）；A 轮 $25M（2024-09，Acrew）。<sup><a href="#src-69">69</a></sup></dd>
+    <dt>启示</dt><dd>少数小团队能自助购买的厂商，可以作为体检修复时推荐的工具。</dd>
+  </dl></div>
+
+  <h3 id="co-token">Token Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>“机器优先”的身份安全，覆盖非人身份和 AI Agent 的发现、生命周期和最小权限。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>纽约，研发在特拉维夫；2023 年；约 30 人（RSAC 2026 档案，估算）。</dd>
+    <dt>产品</dt><dd>AI Discovery Engine、Agent 身份生命周期管理、MCP server 发现、意图驱动的控制（2026-03）。免费工具：AI Privilege Guardian、GPTs Compliance Insights（开源）。</dd>
+    <dt>客户</dt><dd>中大型科技公司，含 HPE、HiBob、BetterHelp、Dayforce。</dd>
+    <dt>经营数据</dt><dd>2025 年“三位数增长”（公司说法）。收入约 $1M（聚合站估算，可信度低）。</dd>
+    <dt>融资</dt><dd>种子 $7M（2024-05，TLV Partners）；A 轮 $20M（2025-01，Notable Capital）。<sup><a href="#src-70">70</a></sup></dd>
+    <dt>启示</dt><dd>客户画像接近 10 到 200 人团队的上沿，说明这一规模已有人在买。它的免费工具可以用在体检里。</dd>
+  </dl></div>
+
+  <h3 id="co-entro">Entro Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>非人身份与密钥安全：CI/CD、代码库、镜像仓库里的密钥，加上密钥血缘（哪个应用或 Agent 在用）和运行时检测。</dd>
+    <dt>总部 / 成立</dt><dd>特拉维夫；2022 年。</dd>
+    <dt>客户</dt><dd>中大型企业，含 Booking、SolarWinds、Elastic、KAYAK。</dd>
+    <dt>融资</dt><dd>种子 $6M（2023-05）；A 轮 $18M（2024-06，Dell Technologies Capital）。</dd>
+    <dt>收购</dt><dd>SailPoint，2026-06-15 宣布，2026-06-29 完成；Calcalist 称约 $200M。<sup><a href="#src-71">71</a></sup></dd>
+    <dt>启示</dt><dd>范围和体检模块 2、3 重合最多，并入 SailPoint 后只卖大企业。大平台愿意为这类能力付钱。</dd>
+  </dl></div>
+
+  <h3 id="co-clutch">Clutch Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>非人身份、AI Agent 和密钥的身份安全平台，核心是身份血缘图。</dd>
+    <dt>总部 / 成立</dt><dd>特拉维夫；2023-10，两位联合创始人出自 Axonius。</dd>
+    <dt>产品</dt><dd>身份清单、Agent Guardrails、密钥治理、渐进式零信任（行为基线、ACL、短期凭证）。免费开源工具：AWS Key Lockdown（吊销泄露的 AWS key）、Federator（自动配置云联合身份）、VS Code 密钥扫描扩展。</dd>
+    <dt>客户</dt><dd>大企业，银行、保险、科技为主，含 NTT Data、BankUnited。</dd>
+    <dt>经营数据</dt><dd>ARR 接近 $10M（2026-11，消息人士）。</dd>
+    <dt>融资</dt><dd>种子 $8.5M（2024-07，Lightspeed）；A 轮 $20M（2025-01，SignalFire，估值 $85M）。<sup><a href="#src-72">72</a></sup></dd>
+    <dt>收购</dt><dd>Palo Alto Networks 2026-12-17 宣布，预计 PANW FY2027 Q3 交割，价格未披露。11 月报道谈判价 $500M 现金，另有按条件追加的付款，约 50 倍 ARR。</dd>
+    <dt>启示</dt><dd>约 $10M ARR、谈判价约 50 倍 ARR，是方向 D 价值上限的参照。它的开源工具可以直接用在体检交付里。</dd>
+  </dl></div>
+
+  <h3 id="co-hush">Hush Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>“无密钥”的机器访问平台，扩展为 AI Agent 治理。团队曾创办 Meta Networks（2019 年被 Proofpoint 以 $120M 收购）。</dd>
+    <dt>技术路线</dt><dd>去掉静态凭证，运行时按策略即时授权；每个 Agent 进中央注册表，每个动作记日志，有集中“kill switch”。</dd>
+    <dt>客户与渠道</dt><dd>大企业；Kyndryl 内部部署并作为转售渠道。<sup><a href="#src-73">73</a></sup></dd>
+    <dt>融资</dt><dd>种子 $11M（2025-09，另有来源写 $8M）；A 轮 $30M（2026-07，Akamai 战略领投）。累计 $41M。</dd>
+    <dt>启示</dt><dd>服务商转售工具的先例。如果它开放 MSP 渠道，方向 A 的服务方可以成为转售方。</dd>
+  </dl></div>
+
+  <h3 id="co-keycard">Keycard</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI Agent 的运行时授权：每个 Agent 一个身份，每次请求按策略签发短期、按任务限定的令牌。创始人出自 Snyk，另一位是 Passport.js 作者。</dd>
+    <dt>技术路线</dt><dd>OAuth 2.1 扩展、MCP、WIMSE；接入方式有 SDK、网关、sidecar 代理（Agent 不持有真实凭证）；策略用 Cedar 编写、用 Terraform 管理。<sup><a href="#src-74">74</a></sup></dd>
+    <dt>融资</dt><dd>种子 $8M（a16z、Boldstart）加 A 轮 $30M（Acrew），2025-10 出隐身时公布。2026 年动态待确认。<sup><a href="#src-75">75</a></sup></dd>
+    <dt>启示</dt><dd>给自建 Agent 的工程团队用。可作为修复后的长期方案推荐。</dd>
+  </dl></div>
+
+  <h3 id="co-natoma">Natoma</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>企业级 MCP 网关：所有 Agent 到 MCP server 的调用经过网关，按身份和策略放行。</dd>
+    <dt>融资</dt><dd>种子约 $7M（2025-05，聚合站数据，待确认）。</dd>
+    <dt>收购</dt><dd>Snowflake，2026-06-03 完成。初步对价 $128.3M（股票约 $110.5M、现金 $17.7M），另发员工股权 $54.4M。<sup><a href="#src-76">76</a></sup></dd>
+    <dt>启示</dt><dd>独立 MCP 网关很快被平台吸收。小团队要的是“盘点加收紧配置”，这属于方向 A 的服务，不适合单独做成网关产品。</dd>
+  </dl></div>
+
+  <h3 id="co-descope">Descope</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>认证平台，Agentic Identity Hub 给 AI Agent 和 MCP server 做认证与授权。</dd>
+    <dt>产品</dt><dd>Hub 2.0（2026-01）：Agent 身份目录、MCP 认证、凭证库、审计。Hub 3.0（2026-10）：员工自助申请 Agent、审批后才开通，用私钥断言替代静态 client secret。<sup><a href="#src-77">77</a></sup></dd>
+    <dt>客户</dt><dd>1,000 多家组织（2026-01），含 GoFundMe、Databricks、Navan。</dd>
+    <dt>价格</dt><dd>免费档 7,500 MAU；Pro $249/月起；Growth $799/月起。<sup><a href="#src-78">78</a></sup></dd>
+    <dt>融资</dt><dd>种子 $53M（2023-02）加种子扩展 $35M（2025-09），累计 $88M。</dd>
+    <dt>启示</dt><dd>服务“自己做 Agent 产品”的团队，和体检客户重合少。客户要给内部 MCP server 加认证时可以推荐。</dd>
+  </dl></div>
+
+  <h3 id="co-reco">Reco</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>SaaS 与 AI 安全平台，把 Agent 映射到应用、人员、账号和权限，并收紧多余权限。</dd>
+    <dt>客户</dt><dd>100 多家（2026-09），金融约占 40%，含 Check Point、Nestlé、monday.com。一家 Fortune 100 客户被发现 21,000 个未知 Agent。</dd>
+    <dt>技术路线</dt><dd>280 多个应用的 API 连接器，通过浏览器和网络信号发现 Agent。</dd>
+    <dt>经营数据</dt><dd>ARR “两位数百万美元”（2026-09），CEO 预计当年增长 3 倍。<sup><a href="#src-79">79</a></sup></dd>
+    <dt>融资</dt><dd>B 轮 $30M（2026-02，Zeev Ventures）；B 轮扩展 $55M（2026-09，AT&amp;T Ventures 等参投）。累计 $140M。</dd>
+    <dt>启示</dt><dd>员工随手授权的 AI 应用是小团队最常见的 Agent 风险。体检的模块 1 可以用 Google Workspace、Microsoft 365、GitHub 原生接口做轻量版。</dd>
+  </dl></div>
+
+  <h3 id="co-1password">1Password 与 Apono</h3>
+  <div class="co"><dl class="kv">
+    <dt>事件</dt><dd>1Password 于 2026-06 收购 Apono（即时访问治理，80 人），Calcalist 称 $250–300M。</dd>
+    <dt>规模</dt><dd>1Password 有 180,000 多家企业客户和 100 万以上开发者。</dd>
+    <dt>启示</dt><dd>已有大量小团队客户的平台在补 Agent 权限能力。它能把即时访问和 Agent 权限直接卖给小团队，这会压低方向 D 的单独售价；对方向 A，它是可推荐的修复工具。</dd>
+  </dl></div>
+
+  <h2 id="code">六、代码、密钥与 CI 安全</h2>
+  <p>这一类公司多数有免费档或开源工具，覆盖体检模块 2、3、4 的大部分扫描。对方向 A 来说，它们是交付工具；扫描本身难以单独收费。</p>
+
+  <h3 id="co-gitguardian">GitGuardian</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>密钥泄露检测与非人身份治理，2026 年扩展到 AI 编程 Agent 的密钥防护。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>巴黎和纽约；2017 年；约 170 到 211 人（第三方估算）。</dd>
+    <dt>产品</dt><dd><ul>
+      <li>内部密钥监控（代码、CI/CD、容器、Slack、Jira、Confluence），公开泄露监控，开发者终端保护，蜜罐密钥；550 多种密钥类型。</li>
+      <li>ggshield AI Hooks：在提交 prompt、调用工具前后检查密钥，支持 Claude Code、Cursor、Copilot CLI、Codex 等。<sup><a href="#src-80">80</a></sup></li>
+      <li>AI Agent 与 MCP 清单（2026-09）：列出每台电脑上的 Agent 和 MCP server，区分个人和公司订阅；可回放 MCP 调用历史。<sup><a href="#src-81">81</a></sup></li>
+    </ul></dd>
+    <dt>客户</dt><dd>企业客户覆盖 115,000 多名开发者；免费用户仓库 1,600 万以上。客户含 Deutsche Telekom、ING、BASF、Snowflake。</dd>
+    <dt>经营数据</dt><dd>ARR 未披露；北美贡献 80% 以上新增 ARR（2025）。<sup><a href="#src-82">82</a></sup>价格：Starter 免费（25 名开发者以内）；其余档位不公开。</dd>
+    <dt>融资</dt><dd>C 轮 $50M（2026-02，Insight Partners 与 Quadrille）；累计约 $106M（第三方）。<sup><a href="#src-83">83</a></sup></dd>
+    <dt>启示</dt><dd>免费档加开源 ggshield 足够做一次性体检的密钥扫描。超过 25 人或要治理功能时，价格要谈。</dd>
+  </dl></div>
+
+  <h3 id="co-truffle">Truffle Security（TruffleHog）</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>开源密钥扫描器 TruffleHog 的公司，强项是验证密钥是否仍有效，以及泄露后能访问什么。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>San Francisco；2021 年（项目始于 2016 年）；30 到 48 人（估算）。</dd>
+    <dt>产品</dt><dd>开源 TruffleHog：800 多个检测器，AGPL-3.0，GitHub 30,195 star（2026-12-19），含 <code>trufflehog analyze</code>。企业版加 20 多个集成；附加 Analyze for Cloud（AWS 版 2026-08）；Topology 图显示一个密钥能连锁访问哪些服务。<sup><a href="#src-84">84</a></sup></dd>
+    <dt>客户</dt><dd>中型企业和 Fortune 1000。下载 1,500 万次，每日运行 25 万次以上（2025-11）。</dd>
+    <dt>经营数据</dt><dd>ARR 未披露，一年收入翻倍以上（2025-11）。企业版价格不公开。</dd>
+    <dt>融资</dt><dd>A 轮 $14M（2021-12，a16z）；B 轮 $25M（2025-11，Intel Capital 与 a16z）。<sup><a href="#src-85">85</a></sup></dd>
+    <dt>启示</dt><dd>可以作为体检的扫描主引擎。AGPL 只限制把修改版作为网络服务提供；做成 SaaS 前需要法务确认。</dd>
+  </dl></div>
+
+  <h3 id="co-aikido">Aikido Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向开发者和小团队的一体化安全平台：SAST、SCA、密钥、IaC、云配置、容器、DAST、AI 渗透测试。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>比利时；2022 年；180 人（2026-01）→ 400 多人，计划 2027 年超过 700 人（2026-12）。</dd>
+    <dt>产品</dt><dd>Code、Cloud、Attack、Protect 四组模块。开源：Opengrep（Semgrep CE 分叉）、Safe Chain（安装时拦截恶意包）、Zen（应用内防火墙）。Aikido MCP 接入 Claude、Cursor、Codex。</dd>
+    <dt>客户</dt><dd>100,000+ 团队（2026-01）→ 200,000+ 团队（2026-12）。客户含 Toyota、Revolut、Deel、Lovable。</dd>
+    <dt>价格</dt><dd>免费档：2 名用户、10 个仓库、1 个云账户。Basic 300/月、Pro 600/月（页面无货币符号）。渗透测试 $4,000/次。<sup><a href="#src-20">20</a></sup></dd>
+    <dt>经营数据</dt><dd>ARR 接近 $100M（FT，2026-12）；收入一年 5 倍（2026-01）。</dd>
+    <dt>融资</dt><dd>B 轮 $60M，估值 $1B（2026-01，DST Global）；C 轮 $370M，估值 $4B（2026-12-03，PSG）。累计 $455M。<sup><a href="#src-86">86</a>,<a href="#src-87">87</a></sup></dd>
+    <dt>并购</dt><dd>Trag（2025-08）、Allseek 与 Haicker（2025-09）、Root（2026-06）。</dd>
+    <dt>启示</dt><dd>说明小团队愿意为一体化扫描付费，规模能做到 200,000 多个团队。它在加自动修复和 AI 渗透测试，所以扫描本身难以单独收费。对方向 A，它是扫描工具；收费点在人工修复，以及跨工具的身份与权限治理。</dd>
+  </dl></div>
+
+  <h3 id="co-snyk">Snyk</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>老牌开发者安全平台，2025 到 2026 年转向 AI 安全平台和编程 Agent 安全。</dd>
+    <dt>人数与管理层</dt><dd>2025 年底约 990 人，2026-06 裁员约 203 人。2026-02 CEO 卸任，CFO 任临时 CEO。<sup><a href="#src-88">88</a></sup></dd>
+    <dt>产品</dt><dd>Open Source、Code、Container、IaC、Secrets；Evo AI-SPM；Snyk Studio（接入 Claude Code、Cursor 等）。Agent Security（2026-03）：Agent Scan、Agent Guard、Agent Red Teaming。开源 agent-scan（原 Invariant Labs 的 mcp-scan）。<sup><a href="#src-89">89</a></sup></dd>
+    <dt>客户</dt><dd>4,800 多家（2026-03），以企业为主。</dd>
+    <dt>经营数据</dt><dd>2025 年收入 $309M，增长 11%，净亏损 $189M。ARR 约 $326M（Sacra 估算）。价格：免费档；Team $25/月起（10 名开发者以内）；Enterprise 按 credit。<sup><a href="#src-90">90</a></sup></dd>
+    <dt>融资</dt><dd>F 轮 $530M，估值 $8.5B（2021-09）；G 轮 $196.5M，估值 $7.4B（2022-12）。累计超过 $1B。</dd>
+    <dt>启示</dt><dd>增长放缓、换 CEO，重心在大企业，不会下沉做小团队托管。它的开源 agent-scan 可以用在模块 6。</dd>
+  </dl></div>
+
+  <h3 id="co-socket">Socket</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>开源依赖供应链安全，在安装前拦截恶意包，用可达性分析减少误报。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>San Francisco；2020 年；103 人（2026-05）。</dd>
+    <dt>产品</dt><dd>Socket Firewall（免费版支持 npm、pip、cargo 等）；可达性分析（来自 2025-04 收购的 Coana）；GitHub Actions 扫描；免费 MCP server，并上架 Claude 连接器。</dd>
+    <dt>客户</dt><dd>Anthropic、xAI、Replit、Cursor、Figma、Vercel。Axios 包被投毒后 24 小时内 2,000 多个组织接入。</dd>
+    <dt>价格</dt><dd>免费 1 席位；Team $25/人/月（5 席起）；Business $50/人/月（20 席起）。<sup><a href="#src-91">91</a></sup></dd>
+    <dt>融资</dt><dd>B 轮 $40M（2024-10，Abstract）；C 轮 $60M，估值 $1B（2026-05，Thrive Capital）。累计 $125M。<sup><a href="#src-92">92</a></sup></dd>
+    <dt>启示</dt><dd>免费 Firewall 可以零成本装到客户的开发机和 CI 里。</dd>
+  </dl></div>
+
+  <h3 id="co-stepsecurity">StepSecurity</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>CI/CD 运行时安全，Harden-Runner 相当于 GitHub Actions runner 上的 EDR。</dd>
+    <dt>总部 / 成立</dt><dd>西雅图地区；2021 年。</dd>
+    <dt>产品</dt><dd>Harden-Runner（监控 runner 出口和进程）；工作流加固（钉 commit SHA、最小权限 <code>GITHUB_TOKEN</code>，自动发修复 PR）；Secure Registry；Dev Machine Guard（开发机上的 AI 编程 Agent 和 MCP server 清单）。</dd>
+    <dt>客户</dt><dd>20,000 多个开源项目用社区版；客户含 Circle、Dexcom、Kong、Mercari。2025-03 发现 tj-actions 被入侵事件。</dd>
+    <dt>价格</dt><dd>社区版只限公开仓库；Dev Machine Guard $8/设备/月；Enterprise $16/开发者/月。</dd>
+    <dt>融资</dt><dd>种子 $3M（2024-05）；A 轮 $20M（2026-11，Elephant）。ARR 金额未公开，2024、2025 年各增长 5 倍。</dd>
+    <dt>启示</dt><dd>直接对应体检的 Actions 加固。客户多数是私有仓库，需要付费版，这笔费用可以打包进月度托管。$8/设备/月的 Dev Machine Guard 是方向 D 的小团队价位参照。</dd>
+  </dl></div>
+
+  <h3 id="co-cycode">Cycode</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向大企业的应用安全态势管理和软件供应链安全，2026 年改称“Agentic Development Security”。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>特拉维夫和美国；2019 年；约 163 到 183 人（估算）。</dd>
+    <dt>经营数据</dt><dd>2026 Q3 新增 ARR 同比 2.4 倍；没有公开价格和免费档。<sup><a href="#src-93">93</a></sup></dd>
+    <dt>融资</dt><dd>A 轮 $20M（2021-05）；B 轮 $56M（2021-11，Insight Partners）。累计 $81M。收购 Bearer（2024-03）。</dd>
+    <dt>启示</dt><dd>它的模块清单可以作为体检范围的参照。</dd>
+  </dl></div>
+
+  <h3 id="co-semgrep">Semgrep</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>开源规则引擎起家的代码安全平台：Code、Supply Chain、Secrets。</dd>
+    <dt>总部 / 成立 / 人数</dt><dd>San Francisco；2017 年；约 236 到 257 人（估算）。</dd>
+    <dt>产品</dt><dd>Semgrep Community Edition（LGPL-2.1，18,384 star）；Multimodal（2026-03，AI 加规则）；多文件自动修复（2026-06）。</dd>
+    <dt>价格</dt><dd>免费档：10 名贡献者、10 个私有仓库；Teams：Code $30、Supply Chain $30、Secrets $15，每人每月。<sup><a href="#src-94">94</a></sup></dd>
+    <dt>融资</dt><dd>C 轮 $53M（2023，Lightspeed）；D 轮 $100M（2025-02，Menlo）。累计 $204M。<sup><a href="#src-95">95</a></sup></dd>
+    <dt>启示</dt><dd>可以写自定义规则检查 Actions 里的 <code>pull_request_target</code> 和明文密钥。</dd>
+  </dl></div>
+
+  <h3 id="co-wiz">Wiz</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>云安全平台，覆盖云配置、身份权限、漏洞。</dd>
+    <dt>收购</dt><dd>Google 以 $32B 现金收购，2026-03-11 完成，保留品牌。<sup><a href="#src-96">96</a></sup></dd>
+    <dt>经营数据</dt><dd>ARR $500M（2024-10）；Sacra 估算 2025 年超过 $1B。</dd>
+    <dt>启示</dt><dd>对 10 到 200 人团队偏贵。客户长大后可以转向这类平台。</dd>
+  </dl></div>
+
+  <h2 id="runtime">七、AI Agent 运行时安全</h2>
+  <p>这一类防 prompt 注入、工具投毒、Agent 越权，并发现员工私用的 AI。成规模的厂商都卖年度订阅给大企业，最早一批已被防火墙和 EDR 厂商收购。</p>
+
+  <h3 id="co-lakera">Lakera</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>GenAI 应用和 Agent 的运行时防护与红队测试。Zurich 和 San Francisco 双总部，2021 年成立。</dd>
+    <dt>技术路线</dt><dd>应用把 prompt 和输出发给检测接口；Gandalf 社区提供 8,000 万条以上对抗样本（公司自报）。</dd>
+    <dt>融资</dt><dd>A 轮 $20M（2024-07，Atomico），累计约 $30M。</dd>
+    <dt>收购</dt><dd>Check Point，2025-10-22 完成。20-F 披露对价约 $201.8M；媒体估计约 $300M。<sup><a href="#src-97">97</a></sup></dd>
+    <dt>启示</dt><dd>公开研究可以作为体检报告的引用。</dd>
+  </dl></div>
+
+  <h3 id="co-prompt">Prompt Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>企业 GenAI 使用安全：员工用 AI、AI 代码助手、自建应用和 Agent。以色列公司，2023-08 成立。</dd>
+    <dt>技术路线</dt><dd>员工设备上的浏览器扩展；应用侧用网关或 API。</dd>
+    <dt>融资</dt><dd>种子 $5M 加 A 轮 $18M，累计 $23M。</dd>
+    <dt>收购</dt><dd>SentinelOne，2025-09-05 完成。10-Q 披露对价 $159.3M（现金 $133.6M）；媒体估计 $250–300M。<sup><a href="#src-98">98</a></sup></dd>
+    <dt>启示</dt><dd>最早把“AI 代码助手”和 MCP 列为独立模块的厂商之一，说明需求真实存在。现按企业席位卖。</dd>
+  </dl></div>
+
+  <h3 id="co-protectai">Protect AI</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI 与机器学习全生命周期安全：模型扫描、红队、运行时防护。Seattle。</dd>
+    <dt>融资</dt><dd>累计 $108.5M；2024 年 B 轮 $60M，估值约 $400M。</dd>
+    <dt>收购</dt><dd>Palo Alto Networks，2025-07-22 完成，并入 Prisma AIRS。10-K 披露对价 $634.5M。<sup><a href="#src-99">99</a></sup></dd>
+    <dt>启示</dt><dd>重点是模型训练和供应链。10 到 200 人团队一般不训练模型，和本页的方向关系小。</dd>
+  </dl></div>
+
+  <h3 id="co-noma">Noma Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI 与 Agent 安全平台：发现、态势、运行时拦截、访问控制、红队。Tel Aviv，2023 年成立。</dd>
+    <dt>产品</dt><dd>AI-SPM 发现 Agent、MCP server、skill；AI-DR 运行时拦截和 kill switch；Agent Access Control 审批或阻止 MCP server 和 skill。同一策略在 AI 网关、MCP 网关、沙箱、Agent hooks、SDK、API 六处执行。<sup><a href="#src-100">100</a></sup></dd>
+    <dt>客户</dt><dd>大企业，官网称覆盖 Fortune 100 的 10% 以上，含 Pfizer、Mercado Libre、UiPath。</dd>
+    <dt>经营数据</dt><dd>ARR 一年增长超过 1,300%，无绝对值（2025-07）。</dd>
+    <dt>融资</dt><dd>累计 $132M，其中 B 轮 $100M（2025-07，Evolution Equity Partners），估值约 $400M（估计）。<sup><a href="#src-101">101</a></sup></dd>
+    <dt>收购</dt><dd>Calcalist 2026-12-10 报道 Salesforce 在谈收购，$1.6–1.7B，未签约，单一来源。</dd>
+    <dt>启示</dt><dd>功能最接近体检模块 6 的 Agent 权限检查，但售价和销售对准 Fortune 100。说明这项检查在大企业已有预算。</dd>
+  </dl></div>
+
+  <h3 id="co-zenity">Zenity</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI Agent 安全与治理：在动作执行前分析意图，允许、修改或阻止。研发在 Tel Aviv，市场在 New York。</dd>
+    <dt>人数</dt><dd>230 人（2026-08）。</dd>
+    <dt>产品</dt><dd>Surface、Enforce、Protect 三部分；覆盖 SaaS、云端自建 Agent 和终端；支持 Copilot、ChatGPT Enterprise、Gemini，以及 Claude、Codex、Cursor 这类编程 Agent。</dd>
+    <dt>客户</dt><dd>多数是 Fortune 500 和 Global 2000，SoftBank 是大客户；在日本、韩国、新加坡有客户。</dd>
+    <dt>经营数据</dt><dd>营收过去两年每年增到 3 倍，预计 2026 年再增 3 倍（公司自报）；ARR 和估值不披露。</dd>
+    <dt>融资</dt><dd>B 轮 $38M；C 轮 $125M（2026-08，Norwest，SoftBank Vision Fund 2 等新进）。累计 $180M 或 $185M（来源冲突）。<sup><a href="#src-102">102</a></sup></dd>
+    <dt>启示</dt><dd>说明编程 Agent 治理已成为大企业的预算项。</dd>
+  </dl></div>
+
+  <h3 id="co-pillar">Pillar Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI Agent 的发现、红队、运行时护栏和治理。Tel Aviv，2023 年成立。</dd>
+    <dt>人数</dt><dd>约 10 人（2025-04）→ 20 或 33 人（2026-11 到 12，来源冲突）。</dd>
+    <dt>产品</dt><dd>AI 发现与态势、红队、运行时护栏、Agentic Endpoint、MCP 与工具安全；SAIL 框架列出 91 项 AI 风险。</dd>
+    <dt>融资</dt><dd>种子 $9M（2025-04，Shield Capital）。</dd>
+    <dt>收购</dt><dd>Vanta 于 2026-11-09 签最终协议。Calcalist 报约 $150M，Vanta 有异议。Vanta 计划：2027-01 上线 AI Inventory 和付费的 AI Governance；2027 年春上线红队；2027 年夏上线运行时阻断。<sup><a href="#src-103">103</a>,<a href="#src-104">104</a></sup></dd>
+    <dt>启示</dt><dd>被 Vanta 收购后，Agent 发现、红队和运行时阻断会进入 20,000 多家小公司在用的合规平台（2027-01 起）。对方向 B，合规客户会需要 Agent 治理的实施；对方向 D，同类功能会成为平台附加项。</dd>
+  </dl></div>
+
+  <h3 id="co-lasso">Lasso Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI 安全平台，强调低成本、低延迟的运行时护栏。Tel Aviv 与 New York，2023 年成立。</dd>
+    <dt>产品</dt><dd>LEAP：不需要 GPU，判定低于 5 ms（公司自测）；RAPID 自托管模型；用例页含 AI 编程助手、Claude Enterprise、MCP。官网提供“免费评估”。</dd>
+    <dt>客户</dt><dd>BMW、eToro、Fiverr、美国国土安全部。</dd>
+    <dt>融资</dt><dd>种子 $6M（2023）；$30M（2026-09，ClearSky）。累计超过 $37M。<sup><a href="#src-105">105</a></sup></dd>
+    <dt>启示</dt><dd>“免费评估”是获客入口，形式接近体检，目的是导向平台订阅。方向 A 可以用同样的方式获客。</dd>
+  </dl></div>
+
+  <h3 id="co-geordie">Geordie AI</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI Agent 安全与治理：有哪些 Agent、能访问什么、行为如何。London，2025 年初成立，CEO 出自 Darktrace，CTO 出自 Snyk。</dd>
+    <dt>产品</dt><dd>Agent 发现、态势、行为分析、风险情报；Beam 在动作发生时内联修正；统计 token 花费。支持 Claude、Cursor、GitHub Copilot、n8n、Claude Desktop。</dd>
+    <dt>技术路线</dt><dd>轻量终端传感器、浏览器扩展、仓库扫描、遥测；Beam 通过 hooks、插件、MCP 接入。和体检的检查清单最接近。<sup><a href="#src-106">106</a></sup></dd>
+    <dt>客户</dt><dd>中型到大型企业，含 Synthesia、AlphaSense、Matillion、OakNorth。</dd>
+    <dt>融资</dt><dd>种子 $6.5M（2025-09）；A 轮 $30M（2026-05，Balderton）。RSAC 2026 Innovation Sandbox 冠军。<sup><a href="#src-107">107</a></sup></dd>
+    <dt>启示</dt><dd>客户里有几百人的科技公司，技术路线和体检最接近。它是否推出自助或低价套餐，是判断方向 D 空间的信号。</dd>
+  </dl></div>
+
+  <h3 id="co-rig">Rig Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>把 Agent 的动作从员工账号的动作里分出来，并实时拦截高风险动作。Tel Aviv，2025 年成立，创始人出自 Wiz；20 人（2026-09）。</dd>
+    <dt>产品</dt><dd>RICE 把账号、密钥、Agent 对应到具体员工；Gatewatch 在开发者笔记本、服务器上拦截 Agent 的高风险动作；支持 Claude Code、Codex、Copilot、MCP server。<sup><a href="#src-108">108</a></sup></dd>
+    <dt>融资</dt><dd>种子 $12M（2026-09，Ten Eleven Ventures 与 Brightmind）。<sup><a href="#src-109">109</a></sup></dd>
+    <dt>启示</dt><dd>它解决“编程 Agent 用员工身份访问生产”，正是体检模块 6 的两项。问题框架可以借用到小团队报告。</dd>
+  </dl></div>
+
+  <h3 id="co-aim">Aim Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>企业 AI 使用与应用安全：AI 防火墙、AI-SPM、本地 Agent 的 MCP 防护。以色列，约 30 人（2025-09）。</dd>
+    <dt>收购</dt><dd>Cato Networks，2025-09-03 宣布，Cato 首次收购；估计 $300–375M。并入 SASE 平台。</dd>
+    <dt>启示</dt><dd>说明 Cursor 与 MCP 在 2025 年已进入大企业采购清单。</dd>
+  </dl></div>
+
+  <h3 id="co-straiker">Straiker</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI Agent 的发现、上线前测试和运行时防护。Mountain View，2025-03 出隐身。</dd>
+    <dt>产品</dt><dd>Discover AI、Ascend AI（对抗测试）、Defend AI、Agentic Kill Switch。公司研究称 28.6% 的 MCP 工具本身有危险（公司自报）。</dd>
+    <dt>经营数据</dt><dd>运行收入不到一年增长超过 15 倍，无绝对值。</dd>
+    <dt>融资</dt><dd>出隐身时 $21M；A 轮 $64M（2026-06）。累计约 $85M。<sup><a href="#src-110">110</a></sup></dd>
+    <dt>启示</dt><dd>它的编程 Agent 和 MCP 研究可作为报告的外部基准。</dd>
+  </dl></div>
+
+  <h3 id="runtime-mcp">MCP 审计与网关</h3>
+  <p>小团队市场里有一批个人或小公司卖固定价的 MCP 审计。它们审计团队自己构建的 MCP server，不审计团队成员在用的编程 Agent 的权限、凭证、自动批准和生产访问。这是空位。</p>
+  <div class="tbl">
+    <table>
+      <caption>固定价 MCP 审计服务（2026-12-19 读取）</caption>
+      <thead><tr><th scope="col">厂商</th><th scope="col">价格</th><th scope="col">范围</th><th scope="col">周期</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Appsecco</th><td>单 server $3,500–5,000；2–5 个 $7,500–12,500</td><td>server、工具、认证、供应链；30 天内免费复测<sup><a href="#src-111">111</a></sup></td><td>3–10 天</td></tr>
+        <tr><th scope="row">MCPScan</th><td>$1,500 / $2,500 / $5,000</td><td>配置、工具、权限、审批映射，对照 OWASP MCP Top 10<sup><a href="#src-112">112</a></sup></td><td>5–10 个工作日</td></tr>
+        <tr><th scope="row">Intology（英国）</th><td>£2,500 / £5,000 / £10,000</td><td>连接器与 MCP 清单、数据暴露、OAuth scope、日志缺口；Starter 面向 250 人以下<sup><a href="#src-113">113</a></sup></td><td>2–5 天</td></tr>
+        <tr><th scope="row">Pyfio mcp-audit（德国）</th><td>自动扫描免费到 €99/月；人工 €2,500</td><td>扫描 MCP server 源码仓库<sup><a href="#src-114">114</a></sup></td><td>48 小时到 3 天</td></tr>
+        <tr><th scope="row">IsoKron</th><td>$2,500；第二个 server 加 $1,750</td><td>在测试租户上测写操作路径，附修复 PR<sup><a href="#src-115">115</a></sup></td><td>未写</td></tr>
+        <tr><th scope="row">Codersarts</th><td>$1,490 起；多 server $6,900 起（搜索摘要）</td><td>对照 OWASP MCP Top 10<sup><a href="#src-116">116</a></sup></td><td>待确认</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>MCP 网关一类：Runlayer（种子 $11M，2025-11，客户含 Gusto、Instacart）<sup><a href="#src-117">117</a></sup>；Lumos MCP Governance（2026-09，覆盖 Claude Code 和 Codex）<sup><a href="#src-118">118</a></sup>；Portkey 被 Palo Alto 以 $117M 收购（2026-05）。</p>
+
+  <h2 id="msp">八、托管安全与网络保险</h2>
+  <p>这一类卖安全的“结果”：托管检测响应、AI SOC、保险加安全。做到规模的公司都经 MSP 或保险经纪卖货，按端点或用户月付。</p>
+  <div class="tbl">
+    <table>
+      <caption>中小企业安全服务的价格与规模</caption>
+      <thead><tr><th scope="col">公司</th><th scope="col">类型</th><th scope="col">渠道</th><th scope="col">规模</th><th scope="col">公开价格</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Huntress</th><td>托管 EDR、身份、SIEM</td><td>MSP</td><td>ARR 超过 $250M（2026-07）</td><td>EDR $8.99/端点/月</td></tr>
+        <tr><th scope="row">Arctic Wolf</th><td>MDR 加礼宾服务</td><td>100% 渠道</td><td>客户超过 10,000（2025-08）</td><td>$3–8/用户/月（估算）</td></tr>
+        <tr><th scope="row">Blackpoint Cyber</th><td>MDR</td><td>只走 MSP</td><td>待确认</td><td>$8–15/端点/月（第三方）</td></tr>
+        <tr><th scope="row">Coro</th><td>一体化平台</td><td>2026 年起只走渠道</td><td>4,500 家（2022）</td><td>$6–15/用户/月（第三方）</td></tr>
+        <tr><th scope="row">Todyl</th><td>SASE、SIEM、MXDR</td><td>MSP</td><td>待确认</td><td>待确认</td></tr>
+        <tr><th scope="row">7AI</th><td>AI SOC 加托管</td><td>直销大企业</td><td>待确认</td><td>待确认</td></tr>
+        <tr><th scope="row">AirMDR</th><td>AI 驱动 MDR</td><td>直销加 MSSP</td><td>18 个月 ARR +373%</td><td>$4/用户/月（G2，未核实）</td></tr>
+        <tr><th scope="row">Dropzone AI</th><td>AI SOC 分析师软件</td><td>直销加 MSSP</td><td>300 多家（2026-01）</td><td>$36,000/年起</td></tr>
+        <tr><th scope="row">Prophet Security</th><td>AI SOC 平台</td><td>直销</td><td>待确认</td><td>待确认</td></tr>
+        <tr><th scope="row">Coalition</th><td>网络保险加安全</td><td>保险经纪</td><td>保单持有人 100,000 以上</td><td>$1M 限额约 $2,500–6,000/年</td></tr>
+        <tr><th scope="row">At-Bay</th><td>网络保险加自营 MDR</td><td>保险经纪</td><td>2025 年保费 $278M</td><td>待确认</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="co-huntress">Huntress</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向中小企业和 MSP 的托管安全平台，每个产品都带 24/7 人工 SOC。Columbia, MD，2015 年成立，800 多人（2026-07）。</dd>
+    <dt>产品</dt><dd>托管 EDR、身份威胁检测、SIEM、安全意识培训；两年内新推 SIEM、身份态势、端点态势。</dd>
+    <dt>客户与渠道</dt><dd>约 4,300 家 MSP 伙伴（2024）；保护 270,000 多家企业（2026-07）。MSP 签 12 个月，按已部署数量月付，没有最低席位。</dd>
+    <dt>经营数据</dt><dd>ARR 超过 $250M，同比 +65%，NRR 130%（2026-07-30，自报）。<sup><a href="#src-1">1</a></sup>定价：EDR $8.99/端点、SIEM $4/数据源、培训 $2.08/学员，每月。<sup><a href="#src-119">119</a></sup></dd>
+    <dt>融资</dt><dd>D 轮 $150M，估值 $1.55B（2024-06，Kleiner Perkins、Meritech、Sapphire）。累计约 $309.8M。</dd>
+    <dt>启示</dt><dd>“产品加人工 SOC、按单位月付、无最低席位”在中小企业做到了 $250M ARR，是方向 A 托管部分和方向 E 的主要证据。它新的方向是身份和态势管理，和体检范围重叠。它依赖 MSP，而 10 到 200 人的技术团队通常没有 MSP，这群客户要靠直销。</dd>
+  </dl></div>
+
+  <h3 id="co-arcticwolf">Arctic Wolf</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>以“礼宾”安全团队为卖点的 MDR 平台，做中端市场。Eden Prairie, MN，2012 年成立，约 2,000 人。</dd>
+    <dt>产品</dt><dd>MDR、风险管理、事件响应、培训、终端防护（来自 Cylance）；Security Operations Warranty 最高赔付 $3M；2026 年推 Agentic SOC。</dd>
+    <dt>渠道</dt><dd>100% 渠道，伙伴超过 2,200；有保险经纪伙伴计划。Chubb 把它列为 100 人以上保单客户的首选 MDR。</dd>
+    <dt>经营数据</dt><dd>ARR $200M（2021）；约 $438M（2023，估算）。<sup><a href="#src-120">120</a></sup></dd>
+    <dt>融资</dt><dd>F 轮 $150M，估值 $4.3B（2021-07）；可转债 $401M（2022-10）；累计约 $899M。仍未上市。收购 Cylance，$160M（2025-02 完成）。</dd>
+    <dt>启示</dt><dd>用保证金额和保险公司推荐名单，把“为结果负责”做成卖点，是方向 C 的样本。2021 年后至今未上市，说明人力密集的 MDR 难以支撑高估值。</dd>
+  </dl></div>
+
+  <h3 id="co-blackpoint">Blackpoint Cyber</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>只通过 MSP 销售的 MDR。Ellicott City, MD。</dd>
+    <dt>产品</dt><dd>MDR、CompassOne 平台；2026-07 推出身份威胁 AI SOC Agent，是首个正式发布的自主响应能力。</dd>
+    <dt>融资</dt><dd>$190M 成长投资（2023-06，Bain Capital 取得控股权）。<sup><a href="#src-121">121</a></sup></dd>
+    <dt>启示</dt><dd>它专门做身份威胁 Agent，说明凭证滥用是中小企业被攻击的主入口。MDR 厂商可以是合作方。</dd>
+  </dl></div>
+
+  <h3 id="co-coro">Coro</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向中小企业和中端市场的一体化安全平台（端点、邮件、云应用、数据、网络）。</dd>
+    <dt>产品</dt><dd>称 92% 告警自动处理（2026-03，自报）；Shadow AI 发现 Beta（2026-12）。</dd>
+    <dt>渠道</dt><dd>2026 年从直销转为只走渠道。<sup><a href="#src-3">3</a></sup></dd>
+    <dt>融资</dt><dd>C 轮 $60M，估值约 $500M（2022-04）；D 轮 $100M，估值超过 $750M（2024-03）。<sup><a href="#src-122">122</a></sup></dd>
+    <dt>启示</dt><dd>它放弃直销，说明中小企业直销的获客成本难以承受。方向 A 直销技术团队，需要低成本的获客来源和“修好并负责”这种更硬的卖点。</dd>
+  </dl></div>
+
+  <h3 id="co-todyl">Todyl</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向 MSP 的统一安全平台：SASE、SIEM、MXDR、端点、GRC。Denver。2026-04 推出 Todyl Assurance Marketplace（合规与保险证明）。</dd>
+    <dt>融资</dt><dd>A 轮 $28M（2022）；B 轮 $50M（2024-03，Base10）。累计 $83.8M。<sup><a href="#src-123">123</a></sup></dd>
+    <dt>启示</dt><dd>中小企业买安全，常因需要向别人证明自己安全。这支持方向 A 的对外信任报告。</dd>
+  </dl></div>
+
+  <h3 id="co-7ai">7AI</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>Agent 驱动的安全运营平台，2026-05 起加卖全托管 AI SOC 服务 PLAID ELITE。Boston，2024 年由 Cybereason 联合创始人创立。</dd>
+    <dt>客户</dt><dd>大企业，如 DXC Technology、BigID。客户数季度环比 3 倍（2026-05，自报）。</dd>
+    <dt>融资</dt><dd>种子 $36M（2025）；A 轮 $130M（2025-12，Index Ventures），累计 $166M。<sup><a href="#src-124">124</a></sup></dd>
+    <dt>启示</dt><dd>先卖工具，半年后加卖托管，说明客户愿意直接买结果。它的调查能力可以作为托管服务的后台。</dd>
+  </dl></div>
+
+  <h3 id="co-airmdr">AirMDR</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>AI 分析师驱动的 MDR，面向精简安全团队和 MSSP。Menlo Park，2023 年成立。</dd>
+    <dt>技术路线</dt><dd>AI 完成 80% 到 90% 的分析工作，人工专家监督和问责（自报）。免费 AI SOC 平台和免费调查 100 次用于获客。</dd>
+    <dt>经营数据</dt><dd>18 个月内 ARR +373%，客户 +186%；最近 8 个新客户中 7 个从传统 MDR 迁来（2026-10，自报）。<sup><a href="#src-2">2</a></sup></dd>
+    <dt>融资</dt><dd>种子 $5M（2024-06，Foundation Capital）；种子加扩展 $15.5M（2025-07）。</dd>
+    <dt>启示</dt><dd>“AI 做分析、人来担责”在中端市场的直接样本。用免费调查获客，和固定价体检的思路一致。</dd>
+  </dl></div>
+
+  <h3 id="co-dropzone">Dropzone AI</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>自主 AI SOC 分析师，纯软件，不提供人工 SOC。Seattle，约 30 人（2025-07）。</dd>
+    <dt>经营数据</dt><dd>2025 年 ARR 增长 11 倍，NRR 超过 370%；300 多家企业在生产环境使用（2026-01，自报）。起价 $36,000/年。<sup><a href="#src-125">125</a></sup></dd>
+    <dt>融资</dt><dd>B 轮 $37M（2025-07，Theory Ventures），累计约 $57M。<sup><a href="#src-126">126</a></sup></dd>
+    <dt>启示</dt><dd>对小团队太贵。托管服务方可以采购这类工具，把成本摊到多个小客户上。服务毛利能否提高，取决于这一步。</dd>
+  </dl></div>
+
+  <h3 id="co-prophet">Prophet Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>Agent 驱动的 AI SOC 平台，纯软件。Palo Alto, CA，客户含 Docker、Instacart、Udemy。</dd>
+    <dt>研究</dt><dd>三分之一安全告警无人调查（2026-08，自报调研）。<sup><a href="#src-127">127</a></sup></dd>
+    <dt>融资</dt><dd>种子 $11M（2024-04，Bain Capital Ventures）；A 轮 $30M（2025-07，Accel）；2026-02 获 Amex Ventures、Citi Ventures 战略投资。</dd>
+    <dt>启示</dt><dd>有安全团队的企业尚且有三分之一告警没人看，没有安全人员的小团队缺口更大。Prophet 只卖软件、不担责，担责这一层留给服务方。</dd>
+  </dl></div>
+
+  <h3 id="co-coalition">Coalition</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>“主动网络保险”：保险加持续扫描、事件响应、自动检测响应。San Francisco，2017 年成立。</dd>
+    <dt>产品</dt><dd>Coalition Control（风险扫描与修复）；SIRT 事件响应；2026 年收购 Wirespeed（规则优先的 AI SOC）。</dd>
+    <dt>渠道</dt><dd>100% 经保险经纪，佣金约 10% 到 25%。2026-05 Allianz 把独立商业网络险业务转给 Coalition，期限至少 10 年。<sup><a href="#src-128">128</a></sup></dd>
+    <dt>经营数据</dt><dd>保单持有人超过 100,000（2026-03）。保费约 $630M（2023），2024 年初“接近每年 $1B”。2025 年理赔：平均损失 $116,000；邮件入侵加资金欺诈占 58%；勒索平均 $269,000。</dd>
+    <dt>融资</dt><dd>F 轮 $250M，估值 $5B（2022-07，Allianz X）。累计约 $800M（第三方）。</dd>
+    <dt>启示</dt><dd>收入主要来自保险，不是安全服务费。按它的理赔报告，邮件入侵和资金欺诈占理赔的 58%，根源是凭证和身份。<sup><a href="#src-6">6</a></sup>这支持方向 C：“修好凭证与权限”可以作为降低理赔的证据，与经纪或保险公司合作。</dd>
+  </dl></div>
+
+  <h3 id="co-atbay">At-Bay</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>“InsurSec”：网络保险加自营 MDR（Stance）。San Francisco，约 280 人（2026-08）。</dd>
+    <dt>产品</dt><dd>2025-10 推出两款套餐：24/7 防护与修复，出险后续保保费不变，自留额低至 $0；使用认可 MDR 的客户获保费抵扣。<sup><a href="#src-129">129</a></sup></dd>
+    <dt>经营数据</dt><dd>近 40,000 家企业投保；2025 年保费 $278M，安全服务收入 $23M（约占 8%）。</dd>
+    <dt>融资与收购</dt><dd>2021 年估值 $1.35B；2026-08 Munich Re 同意以企业价值 $575M 收购，预计 2027 Q1 完成。<sup><a href="#src-130">130</a></sup></dd>
+    <dt>启示</dt><dd>安全服务难以单独撑起估值。方向 C 更现实的做法是当保险公司的认可服务商，用保费抵扣做卖点，自己不承保。</dd>
+  </dl></div>
+
+  <h3 id="msp-wtp">中小企业的付费意愿</h3>
+  <div class="tbl">
+    <table>
+      <caption>一次安全事件的成本</caption>
+      <thead><tr><th scope="col">指标</th><th scope="col" class="num">数值</th><th scope="col">数据年份</th><th scope="col">来源</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Coalition 理赔平均损失</th><td class="num">$116,000</td><td>2025</td><td>Coalition</td></tr>
+        <tr><th scope="row">Coalition 勒索平均损失</th><td class="num">$269,000</td><td>2025</td><td>Coalition</td></tr>
+        <tr><th scope="row">Coalition 资金欺诈平均损失</th><td class="num">$141,000</td><td>2025</td><td>Coalition</td></tr>
+        <tr><th scope="row">Coalition 邮件入侵平均损失</th><td class="num">$27,000</td><td>2025</td><td>Coalition</td></tr>
+        <tr><th scope="row">At-Bay 中小企业勒索平均成本</th><td class="num">约 $470,000</td><td>2024</td><td>At-Bay</td></tr>
+        <tr><th scope="row">Verizon 赎金中位数</th><td class="num">$115,000</td><td>2024</td><td>Verizon DBIR</td></tr>
+        <tr><th scope="row">全球数据泄露平均成本（各规模）</th><td class="num">$4.99M</td><td>2026</td><td>IBM<sup><a href="#src-131">131</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>购买触发点有四个。保险公司普遍要求全员 MFA 和 24/7 EDR。At-Bay 给使用认可 MDR 的客户保费抵扣。Chubb 有首选 MDR 名单。Vanta 调研中，61% 的领导者称花在“证明安全”上的时间多于“做安全”。<sup><a href="#src-132">132</a></sup>客户安全问卷作为触发点的量化数据，本次没有找到。</p>
+  <p>估算（未经验证）：一个 50 人团队按 $8–15/端点/月买 MDR，月支出约 $400–750。这类团队面对一次 $27K 到 $269K 的损失有付费动机，但市场价位偏低，方向 A 的月费要靠“修复加担责”拉开差距。</p>
+
+  <h2 id="adopt">九、AI 导入服务</h2>
+  <p>这一类卖“把 AI Agent 用起来”。模型公司和按结果收费的 Agent 公司只服务中大型企业；服务中小企业的公司大多经 MSP 渠道卖平台。专门给 10 到 200 人公司做“AI 导入加安全治理”的创业公司，本次没有找到。</p>
+
+  <h3 id="co-deployco">OpenAI Deployment Company</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>OpenAI 控股的独立公司，把驻场工程师（FDE）派到客户内部，把模型接入客户的数据和流程。2026-05-11 宣布成立。<sup><a href="#src-12">12</a></sup></dd>
+    <dt>人数</dt><dd>收购 Tomoro 带来约 150 名 FDE；再收购 Northslope 后自称“数百名”。2026-12 在美国、英国、法国、新加坡、阿联酋、澳大利亚招聘。</dd>
+    <dt>交付</dt><dd>先做诊断，再选少量优先工作流，由 FDE 构建和部署。2026-12 起和 AWS 合作，三方 FDE 一起在客户的 AWS 环境里工作。</dd>
+    <dt>客户</dt><dd>合作伙伴投资的 2,000 多家企业，重点是 PE 投资组合公司和大企业。客户名单未公开。</dd>
+    <dt>经营数据</dt><dd>收入、价格未披露。FDE 年薪 $170,000–400,000 加股权（招聘广告）。<sup><a href="#src-133">133</a></sup></dd>
+    <dt>融资</dt><dd>首期超过 $4B，TPG 领投，19 家机构参与；投前估值 $10B（Axios）。FT 报道 PE 投资方获每年 17.5% 保底回报，Reuters 未能确认。<sup><a href="#src-134">134</a></sup></dd>
+    <dt>启示</dt><dd>成本结构不可能服务小公司。它证明“诊断、少量工作流、长期陪跑”的销售路径有效，方向 F 可以做成小规格、固定价格的版本。它在新加坡招人，要观察是否下探到区域中型企业。</dd>
+  </dl></div>
+
+  <h3 id="co-ode">Ode with Anthropic</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>Anthropic、Blackstone、Hellman &amp; Friedman、Goldman Sachs 的合资公司，用 Claude 和驻场工程师给中型企业做 AI 项目。2026-05-04 宣布，2026-07-15 以 Ode 品牌亮相。<sup><a href="#src-135">135</a></sup></dd>
+    <dt>人数</dt><dd>约 100 名工程师（2026-07）。CEO 和 CTO 是 Fractional AI 的联合创始人。</dd>
+    <dt>客户</dt><dd>中型企业：社区银行、地区医院、中型制造商。先做 Blackstone 投资组合公司。项目必须是客户 CEO 的头号优先事项。<sup><a href="#src-13">13</a></sup></dd>
+    <dt>经营数据</dt><dd>收入、价格、客户名单未披露。</dd>
+    <dt>融资</dt><dd>WSJ 报道合计约 $1.5B：Anthropic、Blackstone、H&amp;F 各约 $300M，Goldman Sachs $150M（四笔合计约 $1.05B，其余来源不明）。收购 Fractional AI 和 Casper Studios。</dd>
+    <dt>相关</dt><dd>Anthropic 投入 $100M 做 Claude Frontier Academy，目标 2027 年底前培训 10,000 名 FDE。</dd>
+    <dt>启示</dt><dd>10 到 200 人的团队不在它的范围。方向 F 可以申请成为 Claude Partner，借用品牌和培训资源。</dd>
+  </dl></div>
+
+  <h3 id="co-sierra">Sierra</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>面向大企业的客服和销售 AI Agent 平台，Bret Taylor 创办。San Francisco，2023 年。</dd>
+    <dt>交付</dt><dd>按结果收费，例如问题解决、贷款发放、用户留存；有工程师按客户调优 Agent。</dd>
+    <dt>客户</dt><dd>约一半客户年收入超过 $1B；含 BNY、JPMorganChase、Wells Fargo、HSBC。</dd>
+    <dt>经营数据</dt><dd>ARR 超过 $400M，Q3 单季新增超过 $150M（2026-10-30，自报）。<sup><a href="#src-136">136</a></sup></dd>
+    <dt>融资</dt><dd>F 轮 $1.75B，估值 $30B（2026-11-23，Greenoaks 与 Lightspeed）；E 轮 $950M（2026-05）。SoftBank 是它在日本的独家销售伙伴。<sup><a href="#src-137">137</a></sup></dd>
+    <dt>启示</dt><dd>证明大企业愿意为结果付费。中小企业不是它的目标。</dd>
+  </dl></div>
+
+  <h3 id="co-decagon">Decagon</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>企业 AI 客服 Agent 平台，客户用 Agent Operating Procedures 自己迭代，强调不需要大批驻场工程师。</dd>
+    <dt>交付与定价</dt><dd>按对话次数收费，或按完全解决的对话收更高单价，转人工不收费；无公开价格。</dd>
+    <dt>经营数据</dt><dd>ARR 2025 年底约 $35M（报道）或 $44M（Sacra 估算）；另有转引称 2026-08 年化收入超过 $100M，未核实。</dd>
+    <dt>融资</dt><dd>D 轮 $250M，估值 $4.5B（2026-01，Coatue 与 Index）。<sup><a href="#src-138">138</a></sup></dd>
+    <dt>启示</dt><dd>Agent 落地有两条路：人工驻场（Sierra）和产品自助（Decagon）。小团队预算有限，适合“模板化加少量人工”。</dd>
+  </dl></div>
+
+  <h3 id="co-distyl">Distyl AI</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>给 Fortune 500 做“AI 原生运营模式”：工程服务加平台（Distillery）。San Francisco，2022 年，创始人出自 Palantir。</dd>
+    <dt>交付</dt><dd>FDE 驻场，部分项目费用与客户目标挂钩，另收平台许可费。客户含 T-Mobile。</dd>
+    <dt>经营数据</dt><dd>收入未公布；2024 年增长 5 倍。</dd>
+    <dt>融资</dt><dd>B 轮 $175M，投后 $1.8B（2025-09，Khosla 与 Lightspeed）。累计约 $202M。<sup><a href="#src-139">139</a></sup></dd>
+    <dt>启示</dt><dd>“服务费、结果挂钩、平台许可”的结构可以参考。方向 A 的托管和方向 F 的维护都可以设计成轻量的平台许可。</dd>
+  </dl></div>
+
+  <h3 id="co-palantir">Palantir</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>数据和 AI 平台（Foundry、AIP），FDE 模式的开创者。上市公司。</dd>
+    <dt>交付</dt><dd>AIP Bootcamp：1 到 5 天上机实操，让客户从零做出一个用例，再签大合同。截至 2024-03 完成近 850 场。<sup><a href="#src-140">140</a></sup></dd>
+    <dt>经营数据</dt><dd>2026 Q3 总收入 $2.313B，同比 +96%；美国商业收入 $984M，同比 +148%；调整后经营利润率 62%。</dd>
+    <dt>启示</dt><dd>固定价体检在销售漏斗上的作用和 Bootcamp 相同：低价、短周期、有交付物，然后转成更大的合同。</dd>
+  </dl></div>
+
+  <h3 id="co-inforcer">Inforcer</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>给 MSP 用的 Microsoft 365 安全和 AI 管理平台，含 shadow AI 检测。London，2023 年。</dd>
+    <dt>经营数据</dt><dd>业务同比 +300%，ARR 未披露（2026-07）。</dd>
+    <dt>融资</dt><dd>C 轮 $50M（2026-07，Insight Partners）；约 18 个月内三轮共 $110M。<sup><a href="#src-141">141</a></sup></dd>
+    <dt>启示</dt><dd>把中小企业的安全加 AI 治理打包卖给 MSP，是方向 E 的样本。它不做中文市场，也不做 Agent 落地项目。</dd>
+  </dl></div>
+
+  <h3 id="co-hatz">Hatz AI</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>给中小企业的“AI 操作系统”，只经 MSP 销售。MSP 用它提供自有品牌的 AI 服务，管理安全、治理、支出和多模型访问。</dd>
+    <dt>产品</dt><dd>Activate（2026-08）评估客户的 AI 准备度；Hatz Spaces 协作工作区；已发出 15,000 多个 AI 认证。</dd>
+    <dt>规模</dt><dd>人数从 14 增到近 60；MSP 伙伴数同比 3 倍。</dd>
+    <dt>融资</dt><dd>A 轮 $24M（2026-11，Nadia Partners）。<sup><a href="#src-11">11</a></sup></dd>
+    <dt>启示</dt><dd>产品组合和“安全先行、导入跟进”很像，区别是它卖给 MSP。可以评估能否作为方向 F 的交付底座。</dd>
+  </dl></div>
+
+  <h3 id="co-guardz">Guardz</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>给 MSP 用的 AI 原生中小企业安全平台：M365 和 Google Workspace 身份、邮件、终端、云数据。以色列，100 多人。</dd>
+    <dt>经营数据</dt><dd>2025 年 ARR 同比 +300%。<sup><a href="#src-142">142</a></sup></dd>
+    <dt>融资</dt><dd>B 轮 $56M（2025-06，ClearSky），累计约 $84M。</dd>
+    <dt>启示</dt><dd>不覆盖 CI/CD、云密钥和 Agent 权限，这些在体检范围内。经 MSP 卖的中小企业安全平台，还没有覆盖技术团队的这一段。</dd>
+  </dl></div>
+
+  <h3 id="co-nudge">Nudge Security</h3>
+  <div class="co"><dl class="kv">
+    <dt>定位</dt><dd>发现和治理员工使用的 SaaS 与 AI 应用，含 OAuth 授权和 AI Agent。只需一个只读的 M365 或 Google Workspace 集成。</dd>
+    <dt>价格</dt><dd>Essential：150 人以内 $750/月；Growth：$5/用户/月；按年付。</dd>
+    <dt>融资</dt><dd>A 轮 $22.5M（2025-11，Cerberus Ventures）。</dd>
+    <dt>启示</dt><dd>给出价格锚点：150 人以下的 AI 与 SaaS 治理工具年费约 $9,000。体检可以调用它做发现，人工解读、修复和中文服务由服务方提供。</dd>
+  </dl></div>
+
+  <h3 id="adopt-other">其他中小企业服务样本</h3>
+  <div class="tbl">
+    <table>
+      <caption>AI 导入的小型样本</caption>
+      <thead><tr><th scope="col">公司</th><th scope="col">做什么</th><th scope="col">数据</th><th scope="col">启示</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lemhi</th><td>给 MSP 的“AI 转型即服务”：准备度评分、ROI 计划、M365 评估、路线图</td><td>2026-06 出隐身，Pre-seed<sup><a href="#src-143">143</a></sup></td><td>评估到路线图到持续服务可以做成模板</td></tr>
+        <tr><th scope="row">Titan</th><td>收购 MSP，再用 AI 平台改造 IT 服务</td><td>$74M，General Catalyst 领投（2025-08）</td><td>资本在收购传统 MSP 并加上 AI</td></tr>
+        <tr><th scope="row">Accordion / Stride</th><td>咨询公司收购约 50 名 FDE 的工程公司</td><td>2026-10，金额未披露</td><td>能交付 Agent 的工程团队是稀缺资产</td></tr>
+        <tr><th scope="row">Morningside AI</th><td>AI 代理商加培训社区</td><td>自述 40 多人、收入超过 $7M，未核实</td><td>代理商市场门槛低、竞争多，大多不做安全</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="adopt-asia">亚洲与中文市场</h3>
+  <p>本组的搜索额度不足，数据偏少。</p>
+  <div class="tbl">
+    <table>
+      <caption>亚洲相关公司与项目</caption>
+      <thead><tr><th scope="col">名称</th><th scope="col">做什么</th><th scope="col">数据</th><th scope="col">启示</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">长亭科技</th><td>WAF、安全评估、主机安全、安全大模型；开源 WAF 雷池（SafeLine）</td><td>2014 年成立；2026-01 融资 5 亿元人民币<sup><a href="#src-144">144</a></sup>；SafeLine 23.7k star<sup><a href="#src-145">145</a></sup></td><td>面向国内政企；SafeLine 可列入工具清单</td></tr>
+        <tr><th scope="row">微步在线（ThreatBook）</th><td>威胁情报、NDR、Agent 安全产品 SafeSkill</td><td>2015 年成立；办公室含新加坡、香港<sup><a href="#src-146">146</a></sup>；港股上市进展待确认</td><td>卖产品，不做陪跑；可作为情报来源</td></tr>
+        <tr><th scope="row">腾讯云 WorkBuddy</th><td>办公 Agent 推向东南亚</td><td>2026-06 新加坡发布，2026-07 进入印尼<sup><a href="#src-147">147</a></sup></td><td>只卖产品；出海团队用这些工具时需要第三方做配置和安全审查</td></tr>
+        <tr><th scope="row">新加坡 CSA CISOaaS</th><td>认证顾问担任中小企业的外包 CISO：健康检查、健康计划、补漏洞、准备 Cyber Essentials</td><td>合格中小企业最多获 70% 资助，经 SMEs Go Digital 申请；价格和上限未列出<sup><a href="#src-14">14</a></sup></td><td>成为认证服务商后，本地客户的成交门槛大幅降低</td></tr>
+        <tr><th scope="row">新加坡 AI 初创</th><td>Dyna.Ai（A 轮八位数美元，2026-03）；Parallel Loop（$6.6M，2026-10）</td><td>其他信息待确认</td><td>没有一家专门服务中国创始人出海团队</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>新加坡中小企业的 AI 采用率从 2024 年的 14.5% 升到 2025 年的 23.4%，大型本地企业为 70.4%（IMDA 报告，二手转引）。<sup><a href="#src-148">148</a></sup></p>
+
+    <h2 id="gaps">十、需求空缺与验证计划</h2>
+  <h3 id="gaps-open">10.1 没有被满足的需求</h3>
+  <ol>
+    <li>规模。模型公司的部署部门和 FDE 公司只服务中大型企业，10 到 200 人团队没有专门的服务方（方向 A、F）。</li>
+    <li>范围。中小企业安全平台覆盖身份、邮件、终端和 M365。CI/CD 密钥、云凭证和 AI Agent 权限的组合检查，没有面向小团队的固定价产品（方向 A、D）。</li>
+    <li>对象。现有 MCP 审计只审团队构建的 MCP server，不审团队在用的 Claude Code、Cursor、Codex 的凭证可读范围、自动批准、生产访问和日志（方向 A、D）。</li>
+    <li>渠道。中小企业的安全和 AI 服务大多经 MSP 卖。技术型创业团队通常没有 MSP，需要直销或别的入口（方向 B、C、G）。</li>
+    <li>人群。没有找到专门服务中文创始人出海团队的 AI 导入或安全服务商（方向 G）。</li>
+  </ol>
+
+  <h3 id="gaps-tests">10.2 各方向的验证</h3>
+  <div class="tbl">
+    <table>
+      <caption>每个方向用一个小实验验证（30 到 60 天）</caption>
+      <thead><tr><th scope="col">方向</th><th scope="col">实验</th><th scope="col">通过标准</th><th scope="col">不通过意味着</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A 体检加修复</th><td>按 $4,000 和 $8,000 两档向中文出海团队招募</td><td>30 天 5 家付费，3 家转托管</td><td>小团队不为修复付费，或获客渠道不对</td></tr>
+        <tr><th scope="row">B 合规实施伙伴</th><td>申请 Vanta Trusted Network，问分成和转介量</td><td>60 天内拿到至少 2 个转介客户</td><td>平台渠道带不来量，只能作为补充</td></tr>
+        <tr><th scope="row">C 和保险公司合作</th><td>联系 1 到 2 家网络保险经纪</td><td>修复报告能影响承保或保费</td><td>保险入口在亚洲不成立</td></tr>
+        <tr><th scope="row">D Agent 权限产品</th><td>在 A 的体检里人工做模块 6，记录问题和修复动作</td><td>20 家客户里，重复动作占多数，且客户愿为持续监控付费</td><td>需求零散，留在服务里</td></tr>
+        <tr><th scope="row">E 经 MSP 的平台</th><td>暂不投入；A 做出检查工具后再找本地 MSP</td><td>至少 2 家 MSP 愿意试用</td><td>继续直销</td></tr>
+        <tr><th scope="row">F 小团队 AI 导入</th><td>在 A 的客户里按固定价试做 2 个 Agent 工作流</td><td>2 家付费，交付周期不超过 3 周</td><td>需求不标准，容易变成人力外包</td></tr>
+        <tr><th scope="row">G 新加坡与中文市场</th><td>核实 CISOaaS 认证；在读者和社群里发一次体检招募</td><td>报名转付费的比例可算出来，且认证条件可达</td><td>换市场，或换获客方式</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="gaps-signals">10.3 会改变判断的外部变化</h3>
+  <div class="tbl">
+    <table>
+      <caption>需要跟踪的变化，以及它们影响的方向</caption>
+      <thead><tr><th scope="col">变化</th><th scope="col">时间</th><th scope="col">影响</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vanta 推出付费 AI 治理，并整合 Pillar</th><td>2027-01 起</td><td>方向 B 的实施需求变大；方向 D 的单独产品空间变小</td></tr>
+        <tr><th scope="row">Aikido 的自动修复和 AI 渗透测试普及</th><td>持续</td><td>方向 A 中可自动修复的部分会变便宜，人工部分要集中在身份、权限和 Agent 配置</td></tr>
+        <tr><th scope="row">1Password 把 Apono 的即时访问打包给小团队</th><td>待确认</td><td>方向 D 的价格被压低；方向 A 多一个修复工具</td></tr>
+        <tr><th scope="row">Geordie AI 或同类厂商推出低价套餐</th><td>待确认</td><td>方向 D 的空间变小</td></tr>
+        <tr><th scope="row">Drata 把 Agent 权限管理下放到 Foundation 档</th><td>待确认</td><td>同上</td></tr>
+        <tr><th scope="row">OpenAI DeployCo 或 Ode 下探到区域中型企业</th><td>待确认</td><td>方向 F 的上沿客户被拿走，10 到 200 人这一段不受直接影响</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="gaps-next">10.4 下一步</h3>
+  <ol>
+    <li>按第二节的模块 2、3、4、6 搭好工具链：TruffleHog、StepSecurity secure-repo、Aikido 免费档、Snyk agent-scan，加一份人工检查表。</li>
+    <li>先在自己团队的环境里做第一次体检，产出样板报告和攻击路径图。</li>
+    <li>从中文出海创始人里找 5 家，按 $4,000 或 $8,000 报价。</li>
+    <li>核实 CSA CISOaaS 的认证要求和资助上限。</li>
+    <li>联系 Vanta Trusted Network 和至少一家网络保险经纪，问服务商条件。</li>
+  </ol>
+  <div class="todo"><b>待确认</b>Clutch 最终收购价；Noma 收购是否成交；Vanta 实际人数；Aikido 价格的货币单位；CSA CISOaaS 的认证条件和资助上限；客户安全问卷作为购买触发点的量化数据；新加坡和亚洲的网络险与 MSP 市场。</div>
+
+<h2 id="method">十一、方法与来源</h2>
+  <p>方法：2026-12-19 按六类公司并行检索公开资料，优先使用公司新闻稿、定价页、SEC 文件和主流科技与财经媒体（TechCrunch、Fortune、Bloomberg、SiliconANGLE、Calcalist）。GitHub star 数和许可证在同日从 GitHub 接口读取。攻击路径来自一家小型软件公司 2026 年 10 月的事件复盘，公司名不公开。</p>
+  <p>口径：“自报”指公司自己公布的数字；“估算”指 Sacra、PitchBook、Vendr 等第三方推算；“搜索摘要”指原网页拒绝抓取，只看到了搜索结果摘要。上市公司 SEC 文件披露的收购对价与媒体估价不一致时，两者都列，以 SEC 为准。</p>
+  <p>没拿到的：多数私有公司的 ARR、毛利率和人数；网络保险的亏损率；中小企业安全预算总额；客户安全问卷的量化数据。检索额度在后期用完，亚洲部分、Cowbell、Sophos MDR、ThreatLocker、Expel 没有覆盖。第二节的定价建议、第八节末尾的月支出和第一节的方向判断是推断，没有客户验证。</p>
+  <p>来源按在正文中首次出现的顺序编号。</p>
+  <ol class="sources">
+<li id="src-1">Huntress 新闻稿，ARR 超过 $250M，2026-07-30，<a href="https://www.huntress.com/press-release/huntress-surpasses-250-million-in-arr" target="_blank" rel="noopener">huntress.com</a></li>
+<li id="src-2">AirMDR 新闻稿（Barchart 转载），2026-10-06，<a href="https://www.webull.com/news/15701212737127424" target="_blank" rel="noopener">webull.com</a></li>
+<li id="src-3">Channel Insider，Coro 转向 MSP，2026-04-02，<a href="https://www.channelinsider.com/security/managed-services/coro-smb-security-msps/" target="_blank" rel="noopener">channelinsider.com</a></li>
+<li id="src-4">Dealroom，Vanta 达到 $400M ARR，2026-12-08，<a href="https://dealroom.co/news/179991-vanta-hits-400m-arr-adding-100m-in-seven-months/" target="_blank" rel="noopener">dealroom.co</a></li>
+<li id="src-5">Vanta，Vanta Trusted Network，<a href="https://www.vanta.com/webinars/introducing-the-vanta-trusted-network" target="_blank" rel="noopener">vanta.com</a></li>
+<li id="src-6">Coalition，2026 网络理赔报告，2026-03-05，<a href="https://www.coalitioninc.com/announcements/2026-cyber-claims-report" target="_blank" rel="noopener">coalitioninc.com</a></li>
+<li id="src-7">Munich Re / HSB 新闻稿，2026-08-19，<a href="https://www.munichre.com/hsb/en/press-and-publications/press-releases/2026/media-release-2026-08-19.en.html" target="_blank" rel="noopener">munichre.com</a></li>
+<li id="src-8">Palo Alto Networks 新闻稿，收购 Clutch，2026-12-17，<a href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise" target="_blank" rel="noopener">paloaltonetworks.com</a></li>
+<li id="src-9">TechCrunch，Palo Alto 洽购 Clutch，2026-11-05，<a href="https://techcrunch.com/?p=3185713" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-10">GitHub，snyk/agent-scan，<a href="https://github.com/snyk/agent-scan" target="_blank" rel="noopener">github.com</a></li>
+<li id="src-11">Channel Insider，Hatz AI A 轮，2026-11-12，<a href="https://www.channelinsider.com/channel-business/hatz-ai-24m-series-a-msp-growth/" target="_blank" rel="noopener">channelinsider.com</a></li>
+<li id="src-12">OpenAI，Deployment Company 成立，2026-05-11，<a href="https://openai.com/index/openai-launches-the-deployment-company" target="_blank" rel="noopener">openai.com</a></li>
+<li id="src-13">TechCrunch，Ode 亮相，2026-07-15，<a href="https://techcrunch.com/2026/07/15/anthropic-blackstone-bet-the-next-trillion-dollar-ai-business-is-implementation-not-models" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-14">CSA，CISO as-a-Service，<a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/ciso-as-a-service-to-develop-cybersecurity-health-plan/" target="_blank" rel="noopener">csa.gov.sg</a></li>
+<li id="src-15">Verizon，2025 DBIR，2025-04-23，<a href="https://www.verizon.com/about/news/2025-data-breach-investigations-report" target="_blank" rel="noopener">verizon.com</a></li>
+<li id="src-16">StepSecurity 博客，Series A，2026-11-18，<a href="https://www.stepsecurity.io/blog/stepsecurity-20-million-series-a" target="_blank" rel="noopener">stepsecurity.io</a></li>
+<li id="src-17">Nudge Security 定价页，<a href="https://nudgesecurity.com/pricing" target="_blank" rel="noopener">nudgesecurity.com</a></li>
+<li id="src-18">GitHub，trufflesecurity/trufflehog，<a href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener">github.com</a></li>
+<li id="src-19">GitGuardian 定价页，<a href="https://www.gitguardian.com/pricing" target="_blank" rel="noopener">gitguardian.com</a></li>
+<li id="src-20">Aikido 定价页，<a href="https://www.aikido.dev/pricing" target="_blank" rel="noopener">aikido.dev</a></li>
+<li id="src-21">Clutch Security 官网，<a href="https://www.clutch.security/" target="_blank" rel="noopener">clutch.security</a></li>
+<li id="src-22">StepSecurity 定价页，<a href="https://www.stepsecurity.io/pricing" target="_blank" rel="noopener">stepsecurity.io</a></li>
+<li id="src-23">TechCrunch，Insight Partners 撤下 Delve 投资文章，2026-03-23，<a href="https://techcrunch.com/2026/03/23/insight-partners-scrubs-investment-post-amid-fake-compliance-allegations/" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-24">Sagnik Bhattacharya 博客，Copilot 评估定价，<a href="https://sagnikbhattacharya.com/blog/msps-copilot-readiness-assessment-pricing" target="_blank" rel="noopener">sagnikbhattacharya.com</a></li>
+<li id="src-25">Palo Alto Networks 10-K（FY2025），SEC，<a href="https://www.sec.gov/Archives/edgar/data/1327567/000132756725000027/panw-20250731.htm" target="_blank" rel="noopener">sec.gov</a></li>
+<li id="src-26">Snyk 新闻稿，收购 Invariant Labs，2025-06-24，<a href="https://snyk.io/news/snyk-acquires-invariant-labs-to-accelerate-agentic-ai-security-innovation" target="_blank" rel="noopener">snyk.io</a></li>
+<li id="src-27">Palo Alto Networks 新闻稿，完成收购 CyberArk，2026-02-11，<a href="https://paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-cyberark-to-secure-the-ai-era" target="_blank" rel="noopener">paloaltonetworks.com</a></li>
+<li id="src-28">SentinelOne 10-Q（2025-10-31），SEC，<a href="https://www.sec.gov/Archives/edgar/data/1583708/000158370825000159/s-20251031.htm" target="_blank" rel="noopener">sec.gov</a></li>
+<li id="src-29">ITPro，Cato 收购 Aim，2025-09-05，<a href="https://www.itpro.com/business/business-strategy/cato-networks-buys-ai-security-startup-aim-security-in-debut-acquisition" target="_blank" rel="noopener">itpro.com</a></li>
+<li id="src-30">F5 新闻稿，收购 CalypsoAI，2025-09-11，<a href="https://www.f5.com/company/news/press-releases/f5-to-acquire-calypsoai-to-bring-advanced-ai-guardrails-to-large-enterprises" target="_blank" rel="noopener">f5.com</a></li>
+<li id="src-31">Check Point 20-F（FY2025），SEC，<a href="https://www.sec.gov/Archives/edgar/data/1015922/000117891326001932/zk2634942.htm" target="_blank" rel="noopener">sec.gov</a></li>
+<li id="src-32">ServiceNow 新闻稿，收购 Veza，2025-12-02，<a href="https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-to-Expand-Security-Portfolio-With-Acquisition-of-Vezas-Leading-AI-native-Identity-Security-Platform/default.aspx" target="_blank" rel="noopener">newsroom.servicenow.com</a></li>
+<li id="src-33">CrowdStrike IR，收购 SGNL，2026-01-08，<a href="https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-sgnl-transform-identity-security-ai-era" target="_blank" rel="noopener">ir.crowdstrike.com</a></li>
+<li id="src-34">Palo Alto Networks 10-K（FY2026），SEC，<a href="https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm" target="_blank" rel="noopener">sec.gov</a></li>
+<li id="src-35">OpenAI，收购 Promptfoo，2026-03-09，<a href="https://openai.com/blog/openai-to-acquire-promptfoo" target="_blank" rel="noopener">openai.com</a></li>
+<li id="src-36">Calcalist，Cisco 收购 Astrix，2026-05-04，<a href="https://www.calcalistech.com/ctechnews/article/dy5obf581" target="_blank" rel="noopener">calcalistech.com</a></li>
+<li id="src-37">Snowflake 10-Q（2026-07-31），SEC，<a href="https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm" target="_blank" rel="noopener">sec.gov</a></li>
+<li id="src-38">1Password 新闻稿，收购 Apono，2026-06，<a href="https://1password.com/press/2026/june/1password-acquires-apono" target="_blank" rel="noopener">1password.com</a></li>
+<li id="src-39">SailPoint 新闻稿，完成收购 Entro，2026-06-29，<a href="https://www.sailpoint.com/press-releases/sailpoint-closes-entro-security-acquisition" target="_blank" rel="noopener">sailpoint.com</a></li>
+<li id="src-40">Calcalist，Cyera 收购 Oasis，2026-07-28，<a href="https://www.calcalistech.com/ctechnews/article/8115vtsb5" target="_blank" rel="noopener">calcalistech.com</a></li>
+<li id="src-41">Vanta，Vanta + Pillar，2026-11-09，<a href="https://www.vanta.com/resources/vanta-acquires-pillar" target="_blank" rel="noopener">vanta.com</a></li>
+<li id="src-42">Calcalist，Salesforce 洽购 Noma，2026-12-10，<a href="https://www.calcalistech.com/ctechnews/article/ankmtuatz" target="_blank" rel="noopener">calcalistech.com</a></li>
+<li id="src-43">SOC2Auditors.org，Vanta 定价（引 AWS Marketplace 与 Vendr），<a href="https://soc2auditors.org/insights/vanta-pricing/" target="_blank" rel="noopener">soc2auditors.org</a></li>
+<li id="src-44">SOC2Auditors.org，Drata 定价，<a href="https://soc2auditors.org/insights/drata-pricing/" target="_blank" rel="noopener">soc2auditors.org</a></li>
+<li id="src-45">American Bazaar，Vanta 裁员 16%，2026-12-16，<a href="https://americanbazaaronline.com/2026/12/16/vanta-lays-off-16-of-workforce-despite-hitting-revenue-milestone-494699/" target="_blank" rel="noopener">americanbazaaronline.com</a></li>
+<li id="src-46">SiliconANGLE，Vanta 发布 AI Governance，2026-11-12，<a href="https://siliconangle.com/2026/11/12/vanta-launches-ai-governance-risk-quantification-and-a-vanta-agent-for-entire-jobs/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-47">TechCrunch，Vanta C 轮，2024-07-24，<a href="https://techcrunch.com/2024/07/24/trust-management-platform-vanta-raises-150m-series-c-now-valued-at-2-45b" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-48">Vanta 官方博客，ARR 超过 $300M，2026-04-29，<a href="https://vanta.com/resources/vanta-crosses-300m-in-arr-as-growth-accelerates" target="_blank" rel="noopener">vanta.com</a></li>
+<li id="src-49">Fortune，Vanta 达到 $300M ARR，2026-04-29，<a href="https://fortune.com/2026/04/29/exclusive-vanta-arr-300-million-sequoia-shadow-ai-claude-cursor/" target="_blank" rel="noopener">fortune.com</a></li>
+<li id="src-50">Bloomberg，Vanta 估值 $4.15B，2025-07-23，<a href="https://www.bloomberg.com/news/articles/2025-07-23/vanta-notches-4-15-billion-valuation-with-new-funding-round" target="_blank" rel="noopener">bloomberg.com</a></li>
+<li id="src-51">Drata 新闻稿，AI Agent 治理，2026-08-04，<a href="https://drata.com/about/news/drata-extends-trust-management-platform-to-continuously-monitor-and-govern-ai-agents" target="_blank" rel="noopener">drata.com</a></li>
+<li id="src-52">Drata 博客，ARR 超过 $100M，2025-02-19，<a href="https://drata.com/blog/announcing-fy25-momentum" target="_blank" rel="noopener">drata.com</a></li>
+<li id="src-53">Sacra，Drata，<a href="https://sacra.com/c/drata/" target="_blank" rel="noopener">sacra.com</a></li>
+<li id="src-54">TechCrunch，Drata 收购 SafeBase，2025-02-12，<a href="https://techcrunch.com/2025/02/12/security-compliance-firm-drata-acquires-safebase-for-250m" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-55">Secureframe 官网 About，<a href="https://secureframe.com/about" target="_blank" rel="noopener">secureframe.com</a></li>
+<li id="src-56">Secureframe 产品更新页，<a href="https://secureframe.com/product-updates" target="_blank" rel="noopener">secureframe.com</a></li>
+<li id="src-57">TechCrunch，Secureframe B 轮，2022-02-23，<a href="https://techcrunch.com/2022/02/23/secureframe-secures-56m-for-a-platform-that-automates-an-enterprises-compliance-with-standards-like-hipaa-and-soc2" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-58">Sprinto 定价页，<a href="https://sprinto.com/pricing/" target="_blank" rel="noopener">sprinto.com</a></li>
+<li id="src-59">SOC2Auditors.org，Sprinto MCP Server，<a href="https://soc2auditors.org/insights/sprinto-mcp-server/" target="_blank" rel="noopener">soc2auditors.org</a></li>
+<li id="src-60">TechCrunch，Sprinto B 轮，2024-04-09，<a href="https://techcrunch.com/2024/04/09/sprinto-funding-security-compliance-management/" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-61">Thoropass 新闻稿，与 Drata 和 Vanta 合作，2026-11-17，<a href="https://www.thoropass.com/company/newsroom/thoropass-announces-strategic-partnerships-with-drata-and-vanta" target="_blank" rel="noopener">thoropass.com</a></li>
+<li id="src-62">Startup Fortune，YC 与 Delve 分开，2026-10-07，<a href="https://startupfortune.com/y-combinator-cut-ties-with-delve-after-fake-audit-evidence-surfaced/" target="_blank" rel="noopener">startupfortune.com</a></li>
+<li id="src-63">Calcalist，Oasis B 轮，2026-03-19，<a href="https://www.calcalistech.com/ctechnews/article/ske4mstcwl" target="_blank" rel="noopener">calcalistech.com</a></li>
+<li id="src-64">KuppingerCole，Cyera 收购 Oasis，2026-07-31，<a href="https://www.kuppingercole.com/blog/care/cyera-buys-its-way-into-identity" target="_blank" rel="noopener">kuppingercole.com</a></li>
+<li id="src-65">SecurityBrief UK，Cyera 完成收购 Oasis，2026-09-08，<a href="https://securitybrief.co.uk/story/cyera-completes-usd-1-billion-oasis-security-deal" target="_blank" rel="noopener">securitybrief.co.uk</a></li>
+<li id="src-66">SiliconANGLE，Astrix B 轮，2024-12-10，<a href="https://siliconangle.com/2024/12/10/astrix-security-secures-45m-strengthen-nonhuman-identity-protection-enterprise/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-67">Cisco 博客，收购 Astrix，<a href="https://blogs.cisco.com/news/cisco-announces-intent-to-acquire-astrix-security" target="_blank" rel="noopener">blogs.cisco.com</a></li>
+<li id="src-68">Aembit FAQ，<a href="https://aembit.io/faq/" target="_blank" rel="noopener">aembit.io</a></li>
+<li id="src-69">SiliconANGLE，Aembit A 轮，2024-09-12，<a href="https://siliconangle.com/2024/09/12/aembit-raises-25m-tackle-non-human-identity-security-challenges/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-70">TechCrunch，Token Security A 轮，2025-01-27，<a href="https://techcrunch.com/2025/01/27/hackers-are-targeting-machine-identities-token-security-just-raised-20m-to-stop-them" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-71">SiliconANGLE，SailPoint 收购 Entro，2026-06-15，<a href="https://siliconangle.com/2026/06/15/sailpoint-acquires-ai-agent-security-startup-entro-reported-200m/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-72">TechCrunch，Clutch A 轮，2025-01-29，<a href="https://techcrunch.com/2025/01/29/clutch-grabs-20m-to-build-out-its-non-human-security-id-platform" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-73">PR Newswire，Hush A 轮，2026-07-28，<a href="https://www.prnewswire.com/il/news-releases/hush-security-raises-30m-to-close-the-ai-agent-governance-gap-with-akamai-joining-as-strategic-investor-302836307.html" target="_blank" rel="noopener">prnewswire.com</a></li>
+<li id="src-74">Keycard 官网，<a href="https://www.keycard.ai/" target="_blank" rel="noopener">keycard.ai</a></li>
+<li id="src-75">Help Net Security，Keycard 出隐身，2025-10-22，<a href="https://www.helpnetsecurity.com/2025/10/22/keycard-ai-agents-identity-access-platform/" target="_blank" rel="noopener">helpnetsecurity.com</a></li>
+<li id="src-76">Snowflake 新闻稿，收购 Natoma，2026-05-27，<a href="https://www.snowflake.com/en/news/press-releases/snowflake-announces-intent-to-acquire-natoma-providing-secure-connectivity-for-the-agentic-enterprise" target="_blank" rel="noopener">snowflake.com</a></li>
+<li id="src-77">SiliconANGLE，Descope Hub 3.0，2026-10-15，<a href="https://siliconangle.com/2026/10/15/descopes-agentic-identity-hub-3-0-takes-aim-at-shadow-ai-agents-inside-companies/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-78">Descope 定价页，<a href="https://www.descope.com/pricing" target="_blank" rel="noopener">descope.com</a></li>
+<li id="src-79">TechCrunch，Reco 融资 $55M，2026-09-29，<a href="https://techcrunch.com/2026/09/29/reco-raises-55m-as-ai-agent-security-startups-crowd-the-market/" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-80">GitGuardian，Agentic AI Security，<a href="https://www.gitguardian.com/agentic-ai-security" target="_blank" rel="noopener">gitguardian.com</a></li>
+<li id="src-81">GitGuardian 更新日志，2026-09-07，<a href="https://docs.gitguardian.com/releases/saas/2026/09/07/changelog" target="_blank" rel="noopener">docs.gitguardian.com</a></li>
+<li id="src-82">GitGuardian 博客，2025 年业绩，2026-01-14，<a href="https://blog.gitguardian.com/gitguardian-closes-2025-with-strong-enterprise-momentum-protecting-millions-of-developers-worldwide" target="_blank" rel="noopener">blog.gitguardian.com</a></li>
+<li id="src-83">GitGuardian 博客，C 轮，2026-02-11，<a href="https://blog.gitguardian.com/series-c-pr/" target="_blank" rel="noopener">blog.gitguardian.com</a></li>
+<li id="src-84">Help Net Security，TruffleHog AWS Analyze，2026-08-25，<a href="https://www.helpnetsecurity.com/2026/08/25/trufflehog-aws-analyze-leaked-credentials/" target="_blank" rel="noopener">helpnetsecurity.com</a></li>
+<li id="src-85">Intel Capital，Truffle B 轮，2025-11-06，<a href="https://www.intelcapital.com/truffle-security-raises-25-million-series-b-to-expand-nhi-security/" target="_blank" rel="noopener">intelcapital.com</a></li>
+<li id="src-86">TechCrunch，Aikido C 轮，2026-12-03，<a href="https://techcrunch.com/?p=3194863" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-87">Aikido 博客，B 轮，<a href="https://www.aikido.dev/blog/aikido-funding-series-b" target="_blank" rel="noopener">aikido.dev</a></li>
+<li id="src-88">tech.eu，Snyk 裁员与 2025 收入，2026-10-01，<a href="https://tech.eu/2026/10/01/snyk-laid-off-over-200-employees-revenues-top-300m/" target="_blank" rel="noopener">tech.eu</a></li>
+<li id="src-89">Snyk 新闻稿，Agent Security，2026-03-23，<a href="https://snyk.io/news/snyk-launches-agent-security-solution/" target="_blank" rel="noopener">snyk.io</a></li>
+<li id="src-90">Snyk 定价页，<a href="https://snyk.io/plans/" target="_blank" rel="noopener">snyk.io</a></li>
+<li id="src-91">Socket 定价页，<a href="https://socket.dev/pricing" target="_blank" rel="noopener">socket.dev</a></li>
+<li id="src-92">Socket 新闻稿，C 轮，<a href="https://socket.dev/blog/socket-raises-60m-series-c-press-release" target="_blank" rel="noopener">socket.dev</a></li>
+<li id="src-93">IT Brief UK，Cycode 扩张，2026-11-25，<a href="https://itbrief.co.uk/story/cycode-expands-uk-team-after-record-growth-in-revenue" target="_blank" rel="noopener">itbrief.co.uk</a></li>
+<li id="src-94">Semgrep 定价页，<a href="https://semgrep.dev/pricing" target="_blank" rel="noopener">semgrep.dev</a></li>
+<li id="src-95">SiliconANGLE，Semgrep D 轮，2025-02-05，<a href="https://siliconangle.com/2025/02/05/code-security-startup-semgrep-reels-100m-investors/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-96">TechCrunch，Google 完成收购 Wiz，2026-03-11，<a href="https://techcrunch.com/2026/03/11/google-completes-32b-acquisition-of-wiz" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-97">Check Point 新闻稿，收购 Lakera，2025-09-16，<a href="https://www.checkpoint.com/press-releases/check-point-acquires-lakera/" target="_blank" rel="noopener">checkpoint.com</a></li>
+<li id="src-98">SiliconANGLE，SentinelOne 收购 Prompt Security，2025-08-05，<a href="https://siliconangle.com/2025/08/05/sentinelone-acquires-ai-security-startup-prompt-security/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-99">Palo Alto Networks 新闻稿，完成收购 Protect AI，2025-07-22，<a href="https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai" target="_blank" rel="noopener">paloaltonetworks.com</a></li>
+<li id="src-100">Noma Security 官网，<a href="https://noma.security/" target="_blank" rel="noopener">noma.security</a></li>
+<li id="src-101">SiliconANGLE，Noma B 轮，2025-07-31，<a href="https://siliconangle.com/2025/07/31/ai-security-startup-noma-security-closes-100m-funding-round/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-102">Fortune，Zenity C 轮，2026-08-03，<a href="https://fortune.com/2026/08/03/softbank-hitachi-lg-back-zenitys-125-million-round-to-police-ai-agents/" target="_blank" rel="noopener">fortune.com</a></li>
+<li id="src-103">Pillar Security 博客，Vanta 收购 Pillar，2026-11-09，<a href="https://www.pillar.security/blog/vanta-to-acquire-pillar-security-building-trust-in-ai-together" target="_blank" rel="noopener">pillar.security</a></li>
+<li id="src-104">BankInfoSecurity，Vanta 裁员 16%，2026-12-16，<a href="https://www.bankinfosecurity.com/vanta-lays-off-16-staff-to-eliminate-overlapping-roles-a-33733" target="_blank" rel="noopener">bankinfosecurity.com</a></li>
+<li id="src-105">SiliconANGLE，Lasso 融资，2026-09-02，<a href="https://siliconangle.com/2026/09/02/lasso-security-launches-cpu-only-ai-guardrail-raises-30m/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-106">Geordie AI 官网，<a href="https://www.geordie.ai/" target="_blank" rel="noopener">geordie.ai</a></li>
+<li id="src-107">tech.eu，Geordie A 轮，2026-05-29，<a href="https://tech.eu/2026/05/29/geordie-raises-30m-to-bring-security-and-governance-to-agentic-ai/" target="_blank" rel="noopener">tech.eu</a></li>
+<li id="src-108">Rig Security 官网，<a href="https://www.rig.security/" target="_blank" rel="noopener">rig.security</a></li>
+<li id="src-109">Techstartups，Rig 出隐身，2026-09-29，<a href="https://techstartups.com/2026/09/29/rig-security-emerges-from-stealth-with-12m-to-secure-ai-agents-using-human-identities/" target="_blank" rel="noopener">techstartups.com</a></li>
+<li id="src-110">SiliconANGLE，Straiker A 轮，2026-06-29，<a href="https://siliconangle.com/2026/06/29/straiker-lands-64m-defend-enterprise-ai-agents-attack/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-111">Appsecco，MCP server 安全测试，<a href="https://appsecco.com/mcp-pentesting" target="_blank" rel="noopener">appsecco.com</a></li>
+<li id="src-112">MCPScan 官网，<a href="https://getmcpscan.xyz/" target="_blank" rel="noopener">getmcpscan.xyz</a></li>
+<li id="src-113">Intology，MCP 安全审计，<a href="https://www.intology.co/solutions/mcp-security-audit" target="_blank" rel="noopener">intology.co</a></li>
+<li id="src-114">Pyfio mcp-audit，<a href="http://audit.pyfio.com/" target="_blank" rel="noopener">audit.pyfio.com</a></li>
+<li id="src-115">IsoKron 官网，<a href="https://isokron.ai/" target="_blank" rel="noopener">isokron.ai</a></li>
+<li id="src-116">Codersarts，MCP 安全审计，<a href="https://www.codersarts.com/solutions/audit/mcp-security-audit" target="_blank" rel="noopener">codersarts.com</a></li>
+<li id="src-117">Ventureburn，Runlayer 种子轮，2025-11-18，<a href="https://ventureburn.com/runlayer-seed-11m/" target="_blank" rel="noopener">ventureburn.com</a></li>
+<li id="src-118">Lumos，MCP Governance 发布，2026-09-22，<a href="https://www.lumos.com/blog/pr-lumos-launches-mcp-governance-provide-agent-runtime-security" target="_blank" rel="noopener">lumos.com</a></li>
+<li id="src-119">Sacra，Huntress，<a href="https://sacra.com/c/huntress/" target="_blank" rel="noopener">sacra.com</a></li>
+<li id="src-120">Sacra，Arctic Wolf，<a href="https://sacra.com/c/arctic-wolf" target="_blank" rel="noopener">sacra.com</a></li>
+<li id="src-121">Bain Capital 新闻稿，Blackpoint，2023-06，<a href="https://baincapital.com/news/blackpoint-cyber-secures-190-million-growth-investment-bain-capital-tech-opportunities-and" target="_blank" rel="noopener">baincapital.com</a></li>
+<li id="src-122">TechCrunch，Coro D 轮，2024-03-28，<a href="https://techcrunch.com/2024/03/28/coro-smb-security-series-d/" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-123">Todyl 新闻稿，B 轮，2024-03-07，<a href="https://www.todyl.com/news/todyl-raises-50m-in-series-b-funding" target="_blank" rel="noopener">todyl.com</a></li>
+<li id="src-124">SiliconANGLE，7AI A 轮，2025-12-04，<a href="https://siliconangle.com/2025/12/04/7ai-raises-130m-automate-cybersecurity-investigations-ai-agents/" target="_blank" rel="noopener">siliconangle.com</a></li>
+<li id="src-125">UnderDefense，Dropzone 定价，2026-07-03，<a href="https://underdefense.com/blog/dropzone-pricing/" target="_blank" rel="noopener">underdefense.com</a></li>
+<li id="src-126">GeekWire，Dropzone B 轮，2025-07-28，<a href="https://www.geekwire.com/2025/seattle-startup-dropzone-raises-37m-to-supercharge-its-ai-soc-analyst-security-software/" target="_blank" rel="noopener">geekwire.com</a></li>
+<li id="src-127">Prophet Security 调研，2026-08-04，<a href="https://www.prophetsecurity.ai/newsroom/prophet-security-research-one-third-of-security-alerts-go-uninvestigated" target="_blank" rel="noopener">prophetsecurity.ai</a></li>
+<li id="src-128">Insurance Business，Allianz 转让业务给 Coalition，2026-05-06，<a href="https://www.insurancebusinessmag.com/us/news/cyber/allianz-transfers-global-commercial-cyber-portfolio-to-coalition-574271.aspx" target="_blank" rel="noopener">insurancebusinessmag.com</a></li>
+<li id="src-129">At-Bay 新闻稿，2025-10-02，<a href="https://www.at-bay.com/press_releases/launches-industry-first-solutions-that-unlock-crucial-cyber-insurance-coverage-for-ransomware-and-financial-fraud/" target="_blank" rel="noopener">at-bay.com</a></li>
+<li id="src-130">Business Insurance，Munich Re 收购 At-Bay，2026-08-19，<a href="https://www.businessinsurance.com/munich-re-agrees-to-buy-us-cyber-insurer-at-bay/" target="_blank" rel="noopener">businessinsurance.com</a></li>
+<li id="src-131">IBM，Cost of a Data Breach 2026，<a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener">ibm.com</a></li>
+<li id="src-132">Vanta，State of Trust，<a href="https://www.vanta.com/state-of-trust" target="_blank" rel="noopener">vanta.com</a></li>
+<li id="src-133">Educative，DeployCo 七个月，2026-12-11，<a href="https://www.educative.io/newsletter/artificial-intelligence/openai-deployment-company" target="_blank" rel="noopener">educative.io</a></li>
+<li id="src-134">The Decoder，DeployCo 融资，2026-05-04，<a href="https://the-decoder.com/openai-raises-over-4-billion-for-new-enterprise-deployment-venture/" target="_blank" rel="noopener">the-decoder.com</a></li>
+<li id="src-135">Anthropic，企业 AI 服务公司，2026-05-04，<a href="https://www.anthropic.com/news/enterprise-ai-services-company" target="_blank" rel="noopener">anthropic.com</a></li>
+<li id="src-136">Sierra 博客，增长，2026-10-30，<a href="https://sierra.ai/blog/our-customers-ambition-is-accelerating-our-growth" target="_blank" rel="noopener">sierra.ai</a></li>
+<li id="src-137">CMSWire，Sierra F 轮，2026-11-23，<a href="https://www.cmswire.com/contact-center/sierra-hits-30b-valuation-on-175b-series-f/" target="_blank" rel="noopener">cmswire.com</a></li>
+<li id="src-138">Decagon，D 轮公告，2026-01-27，<a href="https://decagon.ai/resources/series-d-announcement" target="_blank" rel="noopener">decagon.ai</a></li>
+<li id="src-139">Revenue Memo，Distyl 融资，2026-10-04，<a href="https://www.revenuememo.com/p/distyl-ai-funding" target="_blank" rel="noopener">revenuememo.com</a></li>
+<li id="src-140">Business Wire，Palantir AIPCon，2024-03-06，<a href="https://www.businesswire.com/news/home/20240306456134/en/Palantir-to-Unveil-New-Customers-at-Oversubscribed-AIPCon" target="_blank" rel="noopener">businesswire.com</a></li>
+<li id="src-141">TechCrunch，Inforcer C 轮，2026-07-30，<a href="https://techcrunch.com/2026/07/30/inforcer-raises-50m-to-help-prepare-smbs-for-a-new-world-of-ai-and-security-risks" target="_blank" rel="noopener">techcrunch.com</a></li>
+<li id="src-142">PR Newswire，Guardz 2026 动态，2026-01-29，<a href="https://www.prnewswire.com/il/news-releases/guardz-builds-momentum-into-2026-with-300-growth-strategic-partnerships-and-continued-platform-innovation-302673814.html" target="_blank" rel="noopener">prnewswire.com</a></li>
+<li id="src-143">Dealroom，Lemhi 发布，2026-06-03，<a href="https://dealroom.co/news/131110-lemhi-launches-ai-transformation-as-a-service-platform-for-msps-with-pre/" target="_blank" rel="noopener">dealroom.co</a></li>
+<li id="src-144">投资界，长亭科技 5 亿元融资，2026-01-29，<a href="https://news.pedaily.cn/202601/560536.shtml" target="_blank" rel="noopener">news.pedaily.cn</a></li>
+<li id="src-145">GitHub，chaitin/SafeLine，<a href="https://github.com/chaitin/SafeLine" target="_blank" rel="noopener">github.com</a></li>
+<li id="src-146">ThreatBook，About，<a href="https://threatbook.io/company" target="_blank" rel="noopener">threatbook.io</a></li>
+<li id="src-147">PR Newswire APAC，腾讯云 WorkBuddy，2026-06-11，<a href="https://www.prnewswire.com/apac/news-releases/tencent-cloud-unveils-new-ai-agents-workbuddy-and-miora-driving-innovation-and-real-business-outcomes-across-southeast-asia-302797910.html" target="_blank" rel="noopener">prnewswire.com</a></li>
+<li id="src-148">Crowdfund Insider，新加坡中小企业 GenAI 项目，2026-04，<a href="https://www.crowdfundinsider.com/2026/04/275497-dbs-singapore-agencies-expand-genai-programme-to-support-sme-digital-transformation/" target="_blank" rel="noopener">crowdfundinsider.com</a></li>
+</ol>
+
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

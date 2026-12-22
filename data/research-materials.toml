@@ -1554,3 +1554,16 @@ year = "2026"
 description = "Cindy 与新版 Projects 在运行位置、模型、费用、入口、多人使用、数据六个方面的逐项对比，以及公司的用法。"
 original_url = ""
 research_url = "/research/cindy-vs-claude-projects-2026-12/"
+
+[[materials]]
+slug = "security-ai-directions-2026-12"
+title = "安全与 AI 导入：可行方向调研"
+subtitle = ""
+author = "Luca"
+category = "report"
+tags = ["AI", "Security", "Startup"]
+date = "2026-12-22T09:39:06+08:00"
+year = "2026"
+description = "安全与 AI 导入的七个候选方向，每个方向的证据、未知数和验证方法，以及六类约 60 家相关公司的调研。"
+original_url = ""
+research_url = "/research/security-ai-directions-2026-12/"
