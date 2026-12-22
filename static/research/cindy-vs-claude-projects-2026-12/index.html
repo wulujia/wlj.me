@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cindy 与 Claude Projects 的对比</title>
+<meta name="description" content="Cindy 与新版 Projects 在运行位置、模型、费用、入口、多人使用、数据六个方面的逐项对比，以及公司的用法。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/cindy-vs-claude-projects-2026-12/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+    <summary>目录</summary>
+    <ul>
+      <li><a href="#s1">一、两个产品</a>
+        <ul>
+          <li><a href="#s1-1">1.1 Claude Projects</a></li>
+          <li><a href="#s1-2">1.2 Cindy</a></li>
+          <li><a href="#s1-3">1.3 名词对照</a></li>
+        </ul>
+      </li>
+      <li><a href="#s2">二、逐项对比</a>
+        <ul>
+          <li><a href="#s2-1">2.1 在哪里运行</a></li>
+          <li><a href="#s2-2">2.2 模型与费用</a></li>
+          <li><a href="#s2-3">2.3 项目的底子</a></li>
+          <li><a href="#s2-4">2.4 入口与能做的事</a></li>
+          <li><a href="#s2-5">2.5 多人使用</a></li>
+          <li><a href="#s2-6">2.6 数据与源码</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">三、各自的长处</a>
+        <ul>
+          <li><a href="#s3-1">3.1 Claude Projects 的长处</a></li>
+          <li><a href="#s3-2">3.2 Cindy 的长处</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">四、各自的短处</a></li>
+      <li><a href="#s5">五、公司怎么用</a></li>
+      <li><a href="#s6">六、方法与来源</a></li>
+    </ul>
+  </details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<h1>Cindy 与 Claude Projects 的对比</h1>
+<p class="lede">两个产品都能让一个 agent 把工作拆给几个并行的 agent。这页按运行位置、模型、费用、入口、多人使用、数据六个方面逐项比较，并给出公司的用法。</p>
+<p class="meta">对比 · 2026-12-20 · Claude 文档取于 2026-12-19，Cindy 的 README、定价页和隐私文档取于 2026-12-19 至 12-20；这里的 Claude Projects 指 2026-09-17 公测的新版</p>
+</header>
+<section class="summary" aria-label="摘要">
+<p>Claude Projects 是托管服务，线程跑在 Anthropic 的云端，只用 Claude 模型，做的是仓库里的编码任务。Cindy 是 Apache-2.0 的开源客户端，工作跑在用户自己的电脑上，可以混用 Claude Code、Codex、Pi 和本地模型，编码以外的事也做。</p>
+    <p>合上电脑之后，Claude Projects 的线程继续跑，Cindy 需要有一台电脑保持在线。</p>
+    <p>Cindy 能从飞书、企业微信、钉钉收任务，Claude Projects 的入口只有网页、桌面应用和手机应用。</p>
+    <p>两个产品今天都不提供“一个团队共用一个项目”。Claude Projects 的项目属于一个人；Cindy 的 Team 版还在排队登记阶段。</p>
+</section>
+<h2 id="s1">一、两个产品</h2>
+
+  <h3 id="s1-1">1.1 Claude Projects</h3>
+  <p>官方文档的定义是：一个项目是一个长期对话，Claude 在里面协调一连串相关的工作，用户说要做什么，它为每件事开一个线程<sup><a href="#src-1">1</a></sup>。每个线程通常是一个云端会话，各用一个分支<sup><a href="#src-3">3</a></sup>。它在 2026-09-17 开始公测，2026-12-19 的文档写明 Pro、Max、Ultra、Team、Enterprise 都在公测范围内<sup><a href="#src-1">1</a></sup>。</p>
+
+  <h3 id="s1-2">1.2 Cindy</h3>
+  <p>README 的第一句是：Cindy 是免费、开源（Apache-2.0）的 AI agent，用在电脑和手机上<sup><a href="#src-4">4</a></sup>。它把 Claude Code、Codex、Pi 三种 agent 装在一个界面里，任务做到一半可以换一种接着做。工作变大时，一个主理 agent 把工作分给多个 Worker 并行做<sup><a href="#src-4">4</a></sup>。GitHub 上 11,314 个星标，取于 2026-12-19<sup><a href="#src-5">5</a></sup>。</p>
+
+  <h3 id="s1-3">1.3 名词对照</h3>
+  <p>两边用的词不同，指的东西大体能对上。</p>
+  <div class="tbl">
+    <table>
+      <caption>同一件事在两边的叫法</caption>
+      <thead><tr><th scope="col">指什么</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">拆任务、跟进度的那个 agent</th><td>协调者（Project coordinator）</td><td>主理 agent（lead agent）</td></tr>
+        <tr><th scope="row">领一件事去做的 agent</th><td>线程（thread）</td><td>Worker</td></tr>
+        <tr><th scope="row">各做各的、互不覆盖的办法</th><td>每个线程一个云端会话、一个分支</td><td>每个本地 Worker 可选一个 Git worktree</td></tr>
+        <tr><th scope="row">长期带着的角色设定</th><td>项目指令</td><td>伙伴（companion）的角色、指令和技能</td></tr>
+        <tr><th scope="row">跨任务记住的东西</th><td>项目记忆，索引文件是 <code>MEMORY.md</code></td><td>持久记忆和 Skills</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s2">二、逐项对比</h2>
+
+  <h3 id="s2-1">2.1 在哪里运行</h3>
+  <div class="tbl">
+    <table>
+      <caption>运行位置与隔离</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">工作跑在哪</th><td>Anthropic 的云端；需要时可让某个线程通过 Remote Control 跑在自己电脑上<sup><a href="#src-2">2</a></sup></td><td>自己的电脑；Worker 也可以跑在自己的其他电脑或 SSH 主机上<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">合上电脑之后</th><td>线程继续跑<sup><a href="#src-8">8</a></sup></td><td>要有一台电脑保持在线<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">隔离</th><td>每个线程是独立的会话，有自己的上下文窗口<sup><a href="#src-1">1</a></sup></td><td>worktree 隔开的是代码改动，Worker 仍在同一台机器上</td></tr>
+        <tr><th scope="row">本机的配置</th><td>云端线程拿不到 <code>.mcp.json</code> 里的服务，也拿不到 <code>.claude/settings.json</code> 里的 hooks、权限规则和环境变量<sup><a href="#src-1">1</a></sup></td><td>直接用本机的文件、终端、浏览器和桌面应用<sup><a href="#src-4">4</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Cindy 的 README 写着“你的电脑就是服务器”，不用租服务器。代价是电脑要开着，每台机器上的环境要自己维护。</p>
+
+  <h3 id="s2-2">2.2 模型与费用</h3>
+  <div class="tbl">
+    <table>
+      <caption>能用什么模型，钱付给谁</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">模型</th><td>Claude</td><td>已有的 Claude、ChatGPT/Codex 订阅，自己的 API key，本地模型（Ollama、llama.cpp、LM Studio），或 Cindy 的模型服务<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">中途换模型</th><td>文档没有提</td><td>可以，新的 agent 会收到一份到目前为止的工作交接<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">软件本身的价格</th><td>含在 Claude 订阅里</td><td>客户端免费<sup><a href="#src-6">6</a></sup></td></tr>
+        <tr><th scope="row">用量</th><td>算在 Claude 套餐的额度里；几个线程同时跑，额度用得快<sup><a href="#src-8">8</a></sup></td><td>付给所接的模型。用 Cindy 的模型服务时，个人档是每月 0、20、100、200 美元的用量额度<sup><a href="#src-6">6</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Cindy 的四个个人档只差模型额度，软件功能一样<sup><a href="#src-6">6</a></sup>。同事各自已有 Claude 或 Codex 订阅时，用 0 美元那一档就够。</p>
+
+  <h3 id="s2-3">2.3 项目的底子</h3>
+  <div class="tbl">
+    <table>
+      <caption>每个任务开工时带着什么</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">开工时带着的</th><td>项目的仓库和文件、项目指令、项目记忆，加上各仓库的 <code>CLAUDE.md</code><sup><a href="#src-1">1</a></sup></td><td>所在目录的文件、持久记忆、已装的 Skills</td></tr>
+        <tr><th scope="row">指令长度</th><td>最长 16,000 个字符<sup><a href="#src-1">1</a></sup></td><td>公开文档没有写上限</td></tr>
+        <tr><th scope="row">记忆的形式</th><td>一组文件，每个云端线程开工先读 <code>MEMORY.md</code><sup><a href="#src-1">1</a></sup></td><td>按工作目录保存的记忆条目，也有一份索引</td></tr>
+        <tr><th scope="row">把做法存下来复用</th><td>写进项目指令</td><td>做成 Skill，可以分享；SkillHub 里可以找别人的<sup><a href="#src-4">4</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>说明</b>Cindy 一栏里“按工作目录保存”“也有一份索引”来自这次使用中看到的界面和工具，公开文档只写了“持久记忆”四个字。</div>
+
+  <h3 id="s2-4">2.4 入口与能做的事</h3>
+  <div class="tbl">
+    <table>
+      <caption>从哪里派活，能派什么活</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">入口</th><td>claude.ai/code、桌面应用、手机应用。终端 CLI、VS Code 扩展、JetBrains 插件里没有<sup><a href="#src-1">1</a></sup></td><td>macOS、Windows、Linux、iOS、Android 客户端<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">聊天工具</th><td>没有</td><td>微信、飞书、钉钉、企业微信、Slack、Telegram、Discord<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">工作范围</th><td>仓库里的编码任务</td><td>编码之外，还能操作桌面应用和浏览器，生成 Word、PowerPoint、Excel 文件和图片<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">合并请求</th><td>线程在自己的分支上交付</td><td>开了合并请求后在后台跟进：修失败的检查、回评审意见、解冲突<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">定时任务</th><td>另一个功能（云端定时任务），不在项目对话里<sup><a href="#src-8">8</a></sup></td><td>自带，按 cron、固定间隔或 webhook 触发<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">手机上</th><td>可以用项目</td><td>可以接着做任务、看文件，还带远程桌面，能直接操作连着的电脑<sup><a href="#src-4">4</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-5">2.5 多人使用</h3>
+  <div class="tbl">
+    <table>
+      <caption>同事之间怎么一起用</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">把一个项目或任务给同事</th><td>不能。文档原句：“A project belongs to one user. You can't share a project with another user.”<sup><a href="#src-1">1</a></sup></td><td>客户端里有共享任务链接和群，加入的同事能看进度、往任务里发消息。待确认</td></tr>
+        <tr><th scope="row">Team 版</th><td>有。Owner 依次打开 Cloud sessions、Chat and Cowork unified、Project coordinator 三个设置<sup><a href="#src-1">1</a></sup></td><td>只开放排队登记，价格和功能清单没有公布<sup><a href="#src-6">6</a></sup></td></tr>
+        <tr><th scope="row">Team 版多出来的</th><td>公司统一的账号和席位。项目仍然各归各人</td><td>定价页只提了四样：共用账号、模型策略、用量控制、私有部署<sup><a href="#src-6">6</a></sup></td></tr>
+        <tr><th scope="row">不能用的组织</th><td>开了 HIPAA 配置、零数据保留、客户自管密钥的组织<sup><a href="#src-1">1</a></sup></td><td>没有这类限制的说明</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="todo"><b>待确认</b>Cindy 的共享任务链接和群，是这次在客户端的功能列表里看到的，公开的常见问题文档没有写。能共享到什么程度、对方能不能接手，要实际试一次。</div>
+
+  <h3 id="s2-6">2.6 数据与源码</h3>
+  <div class="tbl">
+    <table>
+      <caption>东西存在哪，代码能不能看</caption>
+      <thead><tr><th scope="col">项目</th><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">代码和文件</th><td>克隆到云端会话里</td><td>留在自己的电脑上。README 原句：“Project files stay on their computer”<sup><a href="#src-4">4</a></sup></td></tr>
+        <tr><th scope="row">对话和记忆</th><td>在 Anthropic 的服务上</td><td>开了云同步的伙伴，对话、资料、记忆和技能在 Cindy 的服务器上留一份；关掉同步就不上传，但不能进群聊，也不能换电脑<sup><a href="#src-7">7</a></sup></td></tr>
+        <tr><th scope="row">发给模型的内容</th><td>发给 Anthropic</td><td>发给所接的那家模型服务；接本地模型时不出本机</td></tr>
+        <tr><th scope="row">源码</th><td>不公开</td><td>客户端 Apache-2.0，可以读、可以改<sup><a href="#src-5">5</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s3">三、各自的长处</h2>
+
+  <h3 id="s3-1">3.1 Claude Projects 的长处</h3>
+  <ul>
+    <li>几乎不用准备。Owner 打开三个设置，成员给仓库装好 GitHub 应用就能用<sup><a href="#src-8">8</a></sup>，不维护机器。</li>
+    <li>每个线程一个干净的云端环境，一个线程装坏了依赖，不影响另一个。</li>
+    <li>所有设备都关着，工作也在继续。适合一次派出去十几件、过几个小时回来收的编码任务。</li>
+    <li>协调者会标出哪些线程在等用户<sup><a href="#src-2">2</a></sup>，用户只看一个对话。</li>
+  </ul>
+
+  <h3 id="s3-2">3.2 Cindy 的长处</h3>
+  <ul>
+    <li>够得着云端线程够不着的东西：本机文件、已登录的浏览器、桌面应用、公司内网。</li>
+    <li>不绑一家模型。一个团队里可以让 Claude Code 写、Codex 评审<sup><a href="#src-4">4</a></sup>；某家限额用完，换一家接着做。</li>
+    <li>入口在飞书和企业微信里，不写代码的同事也能派活。</li>
+    <li>编码以外的事也做：整理文档、做表格、操作网页。</li>
+    <li>代码公开，缺的功能可以自己加。</li>
+  </ul>
+
+  <h2 id="s4">四、各自的短处</h2>
+  <div class="tbl">
+    <table>
+      <caption>用之前要知道的限制</caption>
+      <thead><tr><th scope="col">Claude Projects</th><th scope="col">Cindy</th></tr></thead>
+      <tbody>
+        <tr><td>只用 Claude 模型</td><td>要有一台电脑一直在线</td></tr>
+        <tr><td>没有聊天工具入口</td><td>Worker 之间的隔离弱于各自独立的云端会话</td></tr>
+        <tr><td>云端线程用不了本机配置的 MCP 服务和 hooks</td><td>每台机器的环境、登录状态、权限要自己管</td></tr>
+        <tr><td>项目不能共享</td><td>公司级的管理功能（统一账号、用量上限、模型策略）还没有</td></tr>
+        <tr><td>开了零数据保留等设置的组织用不了</td><td>聊天入口和多设备同步要经过 Cindy 的服务器</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s5">五、公司怎么用</h2>
+  <p>两个产品做的事重叠不多，可以同时用。</p>
+  <div class="tbl">
+    <table>
+      <caption>按任务类型选</caption>
+      <thead><tr><th scope="col">任务</th><th scope="col">用哪个</th><th scope="col">原因</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">一批互不相干的编码任务，可以无人值守</th><td>Claude Projects</td><td>云端并行，关机也在跑</td></tr>
+        <tr><th scope="row">要用内网、数据库、已登录的后台</th><td>Cindy</td><td>云端线程进不了内网</td></tr>
+        <tr><th scope="row">同事在飞书里提的需求</th><td>Cindy</td><td>Claude Projects 没有聊天工具入口</td></tr>
+        <tr><th scope="row">想让两家模型互相评审</th><td>Cindy</td><td>Claude Projects 只有 Claude</td></tr>
+        <tr><th scope="row">运营、客服的文档和表格</th><td>Cindy</td><td>Claude Projects 面向仓库里的代码</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Cindy 现在按个人版用，费用是零。Team 版先登记排队，等公布价格和功能再定。公司需要私有部署、统一付费或限制可用模型时，Team 版才有买的理由；对存着用户数据的业务，私有部署排在第一位。</p>
+  <p>“一个团队共用一个项目”两边都没有。想让几个人往同一个项目里派活、共用同一份资料和记忆，仍然要自己做。</p>
+
+  <h2 id="s6">六、方法与来源</h2>
+  <p>Claude Projects 的内容来自官方文档的两页，2026-12-19 抓取，引文照抄原文。Cindy 的内容来自 GitHub 上的 README、官网定价页和隐私文档，2026-12-19 至 12-20 抓取。星标数在 2026-12-19 从 GitHub 接口读取。</p>
+  <p>两个产品都没有为这次对比专门装起来测。Cindy 的共享任务、群、记忆的保存方式三项来自使用中看到的界面，没有公开文档可引。Claude Projects“关机后线程继续跑”“定时任务是另一个功能”“线程多时额度用得快”三项来自 2026-11-28 抓取的帮助中心、官方文档和 The Register 的报道，这次没有重抓。没有来源编号的格子是从同一行的其他事实推出来的。第三节到第五节是这份对比的判断，供参考。</p>
+  <ol class="sources">
+    <li id="src-1">Claude Code 文档，Projects，取于 2026-12-19，<a href="https://code.claude.com/docs/en/claude-projects" target="_blank" rel="noopener">code.claude.com/docs/en/claude-projects</a></li>
+    <li id="src-2">Claude Code 文档，Run agents in parallel，取于 2026-12-19，<a href="https://code.claude.com/docs/en/agents" target="_blank" rel="noopener">code.claude.com/docs/en/agents</a></li>
+    <li id="src-3">Claude 官方博客，Projects redesigned: from folder to conversation，2026-09-17，<a href="https://claude.com/blog/projects-redesigned" target="_blank" rel="noopener">claude.com/blog/projects-redesigned</a></li>
+    <li id="src-4">Cindy README，取于 2026-12-19，<a href="https://github.com/makecindy/cindy#readme" target="_blank" rel="noopener">github.com/makecindy/cindy 的 README</a></li>
+    <li id="src-5">GitHub 仓库信息，取于 2026-12-19，<a href="https://github.com/makecindy/cindy" target="_blank" rel="noopener">github.com/makecindy/cindy</a></li>
+    <li id="src-6">Cindy 定价页，取于 2026-12-20，<a href="https://cindy.app/pricing" target="_blank" rel="noopener">cindy.app/pricing</a></li>
+    <li id="src-7">Cindy 隐私与遥测文档，取于 2026-12-20，<a href="https://github.com/makecindy/cindy/blob/main/docs/privacy-and-telemetry.md" target="_blank" rel="noopener">docs/privacy-and-telemetry.md</a></li>
+    <li id="src-8">2026-11-28 抓取的三个页面：Claude 帮助中心，Claude's Projects，<a href="https://support.claude.com/en/articles/9517075-claude-s-projects" target="_blank" rel="noopener">support.claude.com 文章 9517075</a>；Claude Code 文档 Projects 页（同来源 1）；The Register，2026-09-18，<a href="https://www.theregister.com/a/5297532" target="_blank" rel="noopener">theregister.com/a/5297532</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

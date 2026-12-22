@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 新增资料页《Cindy 与 Claude Projects 的对比》，`static/research/cindy-vs-claude-projects-2026-12/index.html`。Cindy 与新版 Projects 在运行位置、模型、费用、入口、多人使用、数据六个方面的逐项对比，以及公司的用法。
 - 模板读取数据文件的写法由 `.Site.Data` 改为 `hugo.Data`，共 5 个文件 6 处（`layouts/sitemap.xml`、`layouts/research/list.html`、`layouts/_default/index.html`、`featured.html`、`archives.html`）。Hugo 0.172.3 已移除 `.Site.Data`，本机构建报错，`publish.sh research` 的构建检查无法通过。新写法在线上使用的 0.159.2 和本机的 0.172.3 都构建通过，页面输出不变。
 
 ## 2026-12-20

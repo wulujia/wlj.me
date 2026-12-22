@@ -1541,3 +1541,16 @@ year = "2026"
 description = "国行 Poke7 Pro 不 root，用 ADB 和 Aurora Store 装上 Google Keep、微信输入法并更新 Google Play 服务：Play 商店为什么打不开，Keep 为什么提示设备不兼容，以及具体步骤。"
 original_url = ""
 research_url = "/research/boox-poke7-google-apps-2026-12/"
+
+[[materials]]
+slug = "cindy-vs-claude-projects-2026-12"
+title = "Cindy 与 Claude Projects 的对比"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["AI", "Tools"]
+date = "2026-12-22T09:23:03+08:00"
+year = "2026"
+description = "Cindy 与新版 Projects 在运行位置、模型、费用、入口、多人使用、数据六个方面的逐项对比，以及公司的用法。"
+original_url = ""
+research_url = "/research/cindy-vs-claude-projects-2026-12/"
