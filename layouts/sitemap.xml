@@ -11,7 +11,7 @@
     {{- end }}
   {{- end }}
   {{- /* Reading materials are static HTML files, not Hugo pages; list them from the data file. */}}
-  {{- $reading := index .Site.Data "research-materials" }}
+  {{- $reading := index hugo.Data "research-materials" }}
   {{- range $reading.materials }}
     {{- if not .noindex }}
   <url>

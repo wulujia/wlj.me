@@ -14,7 +14,7 @@
       "url" .RelPermalink
       "tag" $tag) }}
   {{ end }}
-  {{ range (index (index .Site.Data "research-materials") "materials") }}
+  {{ range (index (index hugo.Data "research-materials") "materials") }}
     {{ $date := time .date }}
     {{ $items = $items | append (dict
       "sortKey" ($date.Format "2006-01-02T15:04:05")

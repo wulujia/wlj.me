@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $labels := dict "book" "书" "report" "研究报告" "documentary" "纪录片" "misc" "杂项" -}}
 {{- $order := slice "book" "report" "documentary" "misc" -}}
-{{- $materials := index (index .Site.Data "research-materials") "materials" -}}
+{{- $materials := index (index hugo.Data "research-materials") "materials" -}}
 {{- $sorted := sort $materials "date" "desc" -}}
 {{- $tags := slice -}}
 {{- range $materials -}}{{- range .tags -}}{{- $tags = $tags | append . -}}{{- end -}}{{- end -}}
