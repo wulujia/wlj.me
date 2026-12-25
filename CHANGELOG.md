@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- 新增资料页《出差检查清单》，`static/research/business-trip-checklist/index.html`。出差前逐层检查：每次必查 20 项，出国再加签证、保险和药品，去美国、英国、日本各有一层。规则核对于 2026-12-25，适用中国护照、常住新加坡的短期商务出行。
+
 ## 2026-12-22
 
 - 新增资料页《安全与 AI 导入：可行方向调研》，`static/research/security-ai-directions-2026-12/index.html`。安全与 AI 导入的七个候选方向，每个方向的证据、未知数和验证方法，以及六类约 60 家相关公司的调研。
