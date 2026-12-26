@@ -598,3 +598,14 @@ html, body {
 .checklist .post-content blockquote p { margin: 0 0 .3em; }
 .checklist .post-content hr { margin: 2.6em 0 1.4em; border: 0; border-top: 1px solid var(--muted); opacity: .35; }
 .checklist .post-content hr + p { font-size: .9em; color: var(--muted); }
+.checklist-index { margin: 0 0 2.4em; padding: 0 0 1.2em; border-bottom: 1px solid var(--muted); }
+.checklist-index ul { display: flex; flex-wrap: wrap; gap: .6em 1.8em; margin: 0; padding: 0; list-style: none; }
+.checklist-index li { margin: 0; padding: 0; }
+.checklist-index li::before { content: none !important; }
+/* Business trip checklist: destination filter. */
+.checklist [hidden] { display: none !important; }
+.trip-tools { display: flex; flex-wrap: wrap; gap: .6em; align-items: center; margin: 1.6em 0; }
+.trip-tools button { min-height: 44px; margin: 0; padding: 0 14px; border: 1px solid var(--muted); border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.trip-tools button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.trip-tools span { margin: 0 .6em; }
+.checklist .post-content li label { cursor: pointer; }

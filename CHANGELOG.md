@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26
+
+- 《出差检查清单》从研究移到清单栏目：`content/checklists/business-trip.md`，`/checklists/business-trip/`。删除原研究页和 `data/research-materials.toml` 条目，旧链接 301 到新地址。目的地筛选和勾选记录保留，脚本在 `static/checklists/business-trip.js`。
+- `/checklists/` 顶部新增索引，按 `weight` 列出全部清单，点击跳到对应清单。
+
 ## 2026-12-25
 
 - 新增资料页《出差检查清单》，`static/research/business-trip-checklist/index.html`。出差前逐层检查：每次必查 20 项，出国再加签证、保险和药品，去美国、英国、日本各有一层。规则核对于 2026-12-25，适用中国护照、常住新加坡的短期商务出行。

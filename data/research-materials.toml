@@ -1567,16 +1567,3 @@ year = "2026"
 description = "安全与 AI 导入的七个候选方向，每个方向的证据、未知数和验证方法，以及六类约 60 家相关公司的调研。"
 original_url = ""
 research_url = "/research/security-ai-directions-2026-12/"
-
-[[materials]]
-slug = "business-trip-checklist"
-title = "出差检查清单"
-subtitle = ""
-author = "公开资料整理"
-category = "misc"
-tags = ["Life", "Work", "Tools"]
-date = "2026-12-25T12:30:53+08:00"
-year = "2026"
-description = "出差前逐层检查：每次必查 20 项，出国再加签证、保险和药品，去美国、英国、日本各有一层。规则核对于 2026-12-25，适用中国护照、常住新加坡的短期商务出行。"
-original_url = ""
-research_url = "/research/business-trip-checklist/"
