@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- 主题 `themes/terminal` 从 Git submodule 改为仓库内的普通文件，内容与上游 v4.2.3（`5a2b4c0`）完全一致，页面输出不变。删除 `.gitmodules`，GitHub Actions 不再拉取 submodule。原因：Cindy 不自动清理含 submodule 的 worktree，每次都暂停并提示。以后升级主题时，用上游新版本的文件替换这个目录。
 - 《出差检查清单》从研究移到清单栏目：`content/checklists/business-trip.md`，`/checklists/business-trip/`。删除原研究页和 `data/research-materials.toml` 条目，旧链接 301 到新地址。目的地筛选和勾选记录保留，脚本在 `static/checklists/business-trip.js`。
 - `/checklists/` 顶部新增索引，按 `weight` 列出全部清单，点击跳到对应清单。
 
