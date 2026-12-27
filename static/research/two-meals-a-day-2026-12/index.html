@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一天两餐：早七点半，晚六点</title>
+<meta name="description" content="早 7:30 和晚 18:00 各吃一餐、中午只喝咖啡是否健康：四个问题的答案和把握，2024 到 2026 年的试验与综述，两餐搭配，不适合的人，以及两周试行办法。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/two-meals-a-day-2026-12/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+<li><a href="#s1">一、这个安排是否健康</a><ul><li><a href="#s1-0">逐条回答</a></li><li><a href="#s1-1">一天的时间分布</a></li><li><a href="#s1-2">研究结果</a></li><li><a href="#s1-3">医学和卫生机构的建议</a></li><li><a href="#s1-4">证据的限度</a></li></ul></li>
+<li><a href="#s-new">二、2024 到 2026 年的新研究</a><ul><li><a href="#s-new-1">减重效果</a></li><li><a href="#s-new-2">早吃和晚吃</a></li><li><a href="#s-new-3">不吃午餐的影响</a></li><li><a href="#s-new-4">肌肉和长期风险</a></li></ul></li>
+<li><a href="#s2">三、两餐怎么吃</a><ul><li><a href="#s2-1">早餐</a></li><li><a href="#s2-2">中午的咖啡</a></li><li><a href="#s2-3">晚餐</a></li><li><a href="#s2-4">下午饿了</a></li></ul></li>
+<li><a href="#s3">四、不适合的人</a><ul><li><a href="#s3-1">先问医生的情况</a></li><li><a href="#s3-2">看医生时问什么</a></li></ul></li>
+<li><a href="#s4">五、其他健康习惯</a></li>
+<li><a href="#s5">六、先试两周</a><ul><li><a href="#s5-1">每天记录</a></li><li><a href="#s5-2">两周后怎么决定</a></li></ul></li>
+<li><a href="#s6">七、方法与来源</a></li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+  <header>
+    <h1>一天两餐：早七点半，晚六点</h1>
+    <p class="lede">中午不吃饭，可能喝一杯咖啡。这页说明这样吃是否健康、两餐怎么配、哪些人不适合，以及先试两周的办法。</p>
+    <p class="meta"><span>资料说明</span><span>2026-12-27</span><span>适用于没有慢性病的成年人</span><span>一般信息，不能代替医生诊断</span></p>
+  </header>
+
+  <section class="summary" aria-label="摘要">
+    <p class="label">先说结论</p>
+    <p><strong>健康，可以吃。</strong>前提是没有慢性病、不用药、没有进食障碍史，也没有怀孕或哺乳。</p>
+    <p><strong>没有证据说明它比三餐更健康。</strong>减重主要看全天吃多少。两餐的用处是帮人少吃一顿。</p>
+    <p><strong>值得试两周。</strong>晚餐没有变大、下午精力正常，就继续。晚餐经常吃撑，就改回三餐，把午餐减半。</p>
+  </section>
+
+  <h2 id="s1">一、这个安排是否健康</h2>
+  <h3 id="s1-0">逐条回答</h3>
+  <div class="tbl">
+    <table>
+      <caption>四个问题的答案和把握</caption>
+      <thead><tr><th scope="col">问题</th><th scope="col">答案</th><th scope="col">把握</th><th scope="col">依据</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">健康成年人这样吃安全吗</th><td>一年以内，安全</td><td>中</td><td>更严格的 8 小时进食试验里，12 周没有严重不良事件<sup><a href="#src-20">20</a></sup>；12 个月的不良事件和对照组没有明显差别<sup><a href="#src-1">1</a></sup>。受试者是超重或肥胖者</td></tr>
+        <tr><th scope="row">比三餐更健康吗</th><td>没有证据支持</td><td>中</td><td>热量相同时，缩短进食时间没有让体重或血糖更好<sup><a href="#src-17">17</a></sup>。两餐胜过六餐的试验只有糖尿病患者，也没有和三餐比较<sup><a href="#src-2">2</a></sup></td></tr>
+        <tr><th scope="row">能减重吗</th><td>全天总量少了就能</td><td>高</td><td>间歇性断食和每天少吃，减重效果接近<sup><a href="#src-3">3</a></sup></td></tr>
+        <tr><th scope="row">吃很多年会怎样</th><td>不知道</td><td>无</td><td>没有找到一年以上的两餐试验，只有不能证明因果的人群调查</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>“把握”是根据试验数量、人数和与这个安排的接近程度做的判断，不是正式评级。</p>
+
+  <h3 id="s1-1">一天的时间分布</h3>
+  <p>假设早餐 7:30 到 8:00，晚餐 18:00 到 18:30。白天两餐间隔 10 小时，夜间空腹 13 小时。</p>
+  <figure>
+    <div style="overflow-x:auto">
+    <svg viewBox="0 0 640 150" style="min-width:520px" role="img" aria-label="24 小时时间轴：7:30 早餐，中午咖啡，18:00 晚餐，22:30 到 6:30 睡觉。两餐间隔 10 小时，夜间空腹 13 小时">
+      <rect x="20" y="56" width="600" height="30" fill="var(--mid)"/>
+      <rect x="20" y="56" width="162.5" height="30" fill="var(--rule-2)"/>
+      <rect x="582.5" y="56" width="37.5" height="30" fill="var(--rule-2)"/>
+      <rect x="207.5" y="48" width="12.5" height="46" fill="var(--acc)"/>
+      <rect x="470" y="48" width="12.5" height="46" fill="var(--acc)"/>
+      <circle cx="332.5" cy="71" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g font-size="13" fill="currentColor" text-anchor="middle">
+        <text x="214" y="38">早餐 7:30</text><text x="332" y="38">咖啡 12:30</text><text x="476" y="38">晚餐 18:00</text>
+        <text x="100" y="76">睡觉</text>
+      </g>
+      <g font-size="12" fill="currentColor" fill-opacity=".75" text-anchor="middle">
+        <text x="20" y="112" text-anchor="start">0 点</text><text x="170" y="112">6 点</text><text x="320" y="112">12 点</text><text x="470" y="112">18 点</text><text x="620" y="112" text-anchor="end">24 点</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>按 22:30 睡、6:30 起画的示意图。睡觉时间是假设，按自己的作息移动。</figcaption>
+  </figure>
+
+  <h3 id="s1-2">研究结果</h3>
+  <div class="tbl">
+    <table>
+      <caption>与两餐、进食时间有关的三项主要研究</caption>
+      <thead><tr><th scope="col">研究</th><th scope="col">比较</th><th scope="col">体重结果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">广州，2022<sup><a href="#src-1">1</a></sup></th><td>139 名肥胖者，都限制热量。一组只在 8 点到 16 点吃，一组不限时间</td><td>12 个月减 8.0 公斤和 6.3 公斤，差别没有统计显著性</td></tr>
+        <tr><th scope="row">布拉格，2014<sup><a href="#src-2">2</a></sup></th><td>54 名 2 型糖尿病患者，热量相同。两餐和六餐各吃 12 周</td><td>两餐减 3.7 公斤，六餐减 2.3 公斤</td></tr>
+        <tr><th scope="row">BMJ 综述，2025<sup><a href="#src-3">3</a></sup></th><td>99 项试验，6,582 人。比较间歇性断食、每日限热量、随意吃</td><td>断食和限热量都比随意吃减得多，两者之间差别很小</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>布拉格试验的两餐是早餐和午餐，不吃晚餐，和这里的安排不同。三项研究的对象也以超重、肥胖或有慢性病的人为主。</p>
+  <p>按这些结果推断，两餐的好处在于少了一次吃多的机会。晚餐把午餐的量补回来，减重效果就没有了。</p>
+
+  <h3 id="s1-3">医学和卫生机构的建议</h3>
+  <div class="tbl">
+    <table>
+      <caption>与这个安排有关的机构建议</caption>
+      <thead><tr><th scope="col">机构</th><th scope="col">建议</th><th scope="col">用在这里</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">美国国立卫生研究院<sup><a href="#src-14">14</a></sup></th><td>有某些疾病或在用某些药的人不要断食。经常每天空腹超过 16 到 18 小时的人，胆结石风险更高</td><td>夜间空腹 13 小时，低于这个范围。不要再推迟早餐</td></tr>
+        <tr><th scope="row">新加坡保健促进局<sup><a href="#src-7">7</a></sup></th><td>每餐一半蔬菜水果，四分之一全谷物，四分之一蛋白质</td><td>早餐和晚餐都按这个比例配</td></tr>
+        <tr><th scope="row">美国 FDA<sup><a href="#src-6">6</a></sup></th><td>多数成年人每天不超过 400 毫克咖啡因</td><td>中午一杯咖啡通常在范围内，全天合计</td></tr>
+        <tr><th scope="row">美国睡眠医学会<sup><a href="#src-9">9</a></sup></th><td>成年人每晚至少睡 7 小时</td><td>咖啡影响睡眠时，先停咖啡</td></tr>
+        <tr><th scope="row">世界卫生组织<sup><a href="#src-11">11</a></sup></th><td>每周 150 到 300 分钟中等强度运动，至少两天力量训练</td><td>减少一餐后照常运动</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s1-4">证据的限度</h3>
+  <ul>
+    <li>没有找到直接测试“早餐加晚餐”的长期试验，只找到短期小试验。“健康，可以吃”是根据相近研究的推断。</li>
+    <li>没有找到哪家卫生机构专门推荐一天两餐。上面的建议针对断食、配餐、咖啡因、睡眠和运动。</li>
+    <li>这页没有经过医生审阅，也没有考虑个人的体检结果和用药。</li>
+  </ul>
+
+  <h2 id="s-new">二、2024 到 2026 年的新研究</h2>
+  <p>这里的安排从 7:30 吃到 18:30，进食时间约 11 小时。下面不少试验把进食时间压到 8 小时，结果不能直接套用。</p>
+  <h3 id="s-new-1">减重效果</h3>
+  <div class="tbl">
+    <table>
+      <caption>近三年的主要试验和综述</caption>
+      <thead><tr><th scope="col">研究</th><th scope="col">比较</th><th scope="col">结果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cochrane 综述，2026<sup><a href="#src-15">15</a></sup></th><td>22 项试验，1,995 名超重或肥胖者。间歇性断食对比常规饮食建议</td><td>减重几乎没有差别，相差 0.33 个百分点，无统计显著性。证据确定性低</td></tr>
+        <tr><th scope="row">JAMA Network Open 综述，2024<sup><a href="#src-16">16</a></sup></th><td>29 项试验，2,485 人，每项至少 12 周</td><td>餐次较少的一组多减 1.85 公斤，热量多放在早些时候的一组多减 1.75 公斤。多数试验偏倚风险高</td></tr>
+        <tr><th scope="row">约翰斯·霍普金斯大学，2024<sup><a href="#src-17">17</a></sup></th><td>41 人，12 周，两组热量相同。一组 10 小时内吃完，多数热量在 13 点前</td><td>减 2.3 公斤和 2.6 公斤，没有差别。血糖也没有差别</td></tr>
+        <tr><th scope="row">丹佛，2025<sup><a href="#src-18">18</a></sup></th><td>165 人，12 个月。每周 3 天少吃 80%，对比每天少吃 34%</td><td>每周 3 天大幅少吃的一组多减 2.89 公斤。两组都有高强度辅导</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>约翰斯·霍普金斯大学的试验里，热量相同时，缩短进食时间没有多减体重。少吃一餐如果有效，主要是因为总量少了。丹佛试验的吃法和一天两餐不同，不能当作两餐的证据。</p>
+
+  <h3 id="s-new-2">早吃和晚吃</h3>
+  <ul>
+    <li>西班牙一项 197 人的试验比较早、晚和自选的 8 小时进食时间。12 周后，三组的内脏脂肪变化都和只接受地中海饮食指导的一组没有显著差别<sup><a href="#src-20">20</a></sup>。</li>
+    <li>德国一项 31 名女性的试验让参与者吃平时的量。8 点到 16 点吃，或 13 点到 21 点吃，胰岛素敏感性都没有改善<sup><a href="#src-19">19</a></sup>。</li>
+    <li>2026 年一项 12 周试验中，早吃组减 1.98 公斤，晚吃组减 1.41 公斤，差别不显著。晚吃组更能坚持<sup><a href="#src-21">21</a></sup>。</li>
+  </ul>
+  <p>时间选自己能长期坚持的就行。早七点半和晚六点如果合适，不用为了“更早”再改。</p>
+
+  <h3 id="s-new-3">不吃午餐的影响</h3>
+  <ul>
+    <li>2025 年一项 13 名健康年轻人的试验发现，不吃午餐时，晚餐后的血糖比吃午餐、不吃早餐时高 1.6 mmol/L<sup><a href="#src-22">22</a></sup>。试验只持续几天，长期影响不清楚。</li>
+    <li>2008 年一项 14 名女性的试验直接比较了“早餐加晚餐”和三餐，总热量相同。两种吃法的全天能量消耗没有差别，三餐更管饱<sup><a href="#src-23">23</a></sup>。这项研究较早，因为最接近这里的安排，所以列在这里。</li>
+  </ul>
+  <p>对应的做法：晚餐主食不加量，先吃菜和蛋白质，饭后走 10 到 15 分钟。</p>
+
+  <h3 id="s-new-4">肌肉和长期风险</h3>
+  <ul>
+    <li>一篇 2025 年的综述汇总 20 项试验、1,242 人。限时进食减脂肪约 0.93 公斤，也减去脂体重约 0.58 公斤<sup><a href="#src-24">24</a></sup>。去脂体重包括肌肉和水分，所以要配合力量训练。</li>
+    <li>美国一项 19,831 人的调查中，进食时间不到 8 小时的人，心血管死亡风险是 12 到 14 小时的人的 2.35 倍<sup><a href="#src-25">25</a></sup>。</li>
+    <li>另一项 33,052 人的分析中，进食时间约 11 到 12 小时的人死亡风险最低<sup><a href="#src-26">26</a></sup>。这里的 11 小时在这个范围内。</li>
+    <li>2026 年一项 31,044 人的分析中，第一餐在 7 点到 8 点的人死亡风险低于更晚的人。最后一餐早于 19 点的人，风险比 19 点到 20 点的人高 13%<sup><a href="#src-27">27</a></sup>。</li>
+  </ul>
+  <div class="warn"><b>怎么看死亡风险</b>后三项用的都是美国同一个全国调查，进食时间只靠一两天的饮食回忆。它们只能说明相关，不能证明因果。生病、收入和工作时间也会影响吃饭时间。</div>
+
+  <h2 id="s2">三、两餐怎么吃</h2>
+  <h3 id="s2-1">早餐</h3>
+  <p>早餐要撑 10 小时，按正餐准备，目标是 30 到 40 克蛋白质，再加蔬菜或全谷物。只吃面包或白粥，上午就容易饿。</p>
+  <p>一项 20 人的试验比较过 13 克和 35 克蛋白质的早餐，热量都是 350 千卡。35 克那组饱腹感更强，晚上吃的高脂零食比不吃早餐时少，但全天总热量没有差别<sup><a href="#src-4">4</a></sup>。受试者是超重的年轻女性，用在别人身上只能参考。</p>
+  <div class="tbl">
+    <table>
+      <caption>早餐搭配示例（蛋白质为估算值）</caption>
+      <thead><tr><th scope="col">搭配</th><th scope="col" class="num">蛋白质</th></tr></thead>
+      <tbody>
+        <tr><td>鸡蛋 2 个、无糖希腊酸奶 200 克、燕麦 40 克、一份水果</td><td class="num">约 36 克</td></tr>
+        <tr><td>鸡蛋 2 个、北豆腐 150 克、无糖豆浆 250 毫升、一份青菜</td><td class="num">约 38 克</td></tr>
+        <tr><td>熟鱼肉或鸡胸肉 100 克、全麦面包 2 片、一份蔬菜</td><td class="num">约 30 到 39 克</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">中午的咖啡</h3>
+  <ul>
+    <li>喝黑咖啡，或者只加少量奶。加糖的拿铁按一次加餐算。</li>
+    <li>建议 13 点前喝完。一项试验发现，睡前 6 小时摄入 400 毫克咖啡因仍会影响睡眠<sup><a href="#src-5">5</a></sup>。13 点比这个底线更保守。</li>
+    <li>美国 FDA 给多数成年人的参考量是每天不超过 400 毫克咖啡因<sup><a href="#src-6">6</a></sup>。早上喝的咖啡和茶也算在内。</li>
+    <li>空腹喝了反酸、心慌或手抖，就配一小把坚果，或者不喝。</li>
+  </ul>
+
+  <h3 id="s2-3">晚餐</h3>
+  <p>按新加坡保健促进局的“健康餐盘”分：一半蔬菜和水果，四分之一全谷物，四分之一蛋白质<sup><a href="#src-7">7</a></sup>。先吃菜和蛋白质，再吃饭。盛一盘，吃完等 15 分钟，还饿再添。</p>
+
+  <h3 id="s2-4">下午饿了</h3>
+  <p>15 点左右很饿就吃一点：一个鸡蛋、一份水果或一小把坚果。饿着等到 18 点，晚餐更容易吃多。</p>
+
+  <h2 id="s3">四、不适合的人</h2>
+  <h3 id="s3-1">先问医生的情况</h3>
+  <div class="warn"><b>先问医生</b>有下面任何一种情况，先不要自己跳过午餐。</div>
+  <ul>
+    <li>用胰岛素或其他降糖药。跳过一餐可能引起低血糖<sup><a href="#src-8">8</a></sup>。</li>
+    <li>现在有或以前有进食障碍。</li>
+    <li>怀孕或哺乳。</li>
+    <li>有胃溃疡、严重反酸或胆结石，或者在吃需要随餐服用的药。</li>
+  </ul>
+  <p>尝试期间出现头晕、出冷汗、手抖或心慌，马上吃东西，恢复吃午餐。再次出现就去看医生。</p>
+
+  <h3 id="s3-2">看医生时问什么</h3>
+  <ul>
+    <li>说明计划：早上 7:30 和晚上 18:00 各吃一餐，中午只喝咖啡。</li>
+    <li>带上最近的体检报告和正在用的药、保健品清单。</li>
+    <li>问用药：哪些药要随餐服用，剂量或时间要不要改。不要自己停药或改药。</li>
+    <li>问指标：根据自己的情况，血糖、血脂、血压、体重里哪些要复查，多久查一次。</li>
+    <li>没有上面这些情况，可以先试两周，下次体检时和上一次的结果比较。</li>
+  </ul>
+
+  <h2 id="s4">五、其他健康习惯</h2>
+  <p>按优先级排列，睡眠在最前面，因为睡不够会直接让人多吃。</p>
+  <ol>
+    <li><strong>每晚至少睡 7 小时。</strong>这是美国睡眠医学会给成年人的建议<sup><a href="#src-9">9</a></sup>。一项 80 人的试验让平时睡不到 6.5 小时的超重者每晚多睡约 1.2 小时，他们每天少摄入约 270 千卡<sup><a href="#src-10">10</a></sup>。</li>
+    <li><strong>每周做两次力量训练。</strong>世界卫生组织建议成年人每周至少两天练主要肌群<sup><a href="#src-11">11</a></sup>。吃得少的时候，力量训练和蛋白质一起帮助保住肌肉。</li>
+    <li><strong>每周 150 到 300 分钟中等强度运动。</strong>快走就算<sup><a href="#src-11">11</a></sup>。</li>
+    <li><strong>晚饭后走 10 到 15 分钟。</strong>一篇汇总 8 项试验的综述发现，饭后尽早活动，比饭前活动更能压低餐后血糖<sup><a href="#src-12">12</a></sup>。</li>
+    <li><strong>少喝含糖饮料和酒，晚饭后不吃零食。</strong>这几样热量不低，又不太管饱。</li>
+  </ol>
+  <div class="note"><b>想增肌</b>两餐不是理想安排。一篇综述建议每公斤体重每天至少 1.6 克蛋白质，分到至少四餐<sup><a href="#src-13">13</a></sup>。体重 70 公斤就是 112 克，两餐吃完，每餐要 56 克。</div>
+
+  <h2 id="s5">六、先试两周</h2>
+  <h3 id="s5-1">每天记录</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col">记录什么</th><th scope="col">怎么记</th><th scope="col">什么情况要调整</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">体重</th><td>早上空腹称，看一周平均值</td><td>一周下降超过 1 公斤，并且感觉疲劳</td></tr>
+        <tr><th scope="row">下午精力</th><td>16 点打分，1 到 5 分</td><td>连续三天在 2 分以下</td></tr>
+        <tr><th scope="row">晚餐食量</th><td>正常，或吃撑</td><td>一周吃撑三次以上</td></tr>
+        <tr><th scope="row">睡眠</th><td>入睡和起床时间</td><td>比以前更难入睡，或半夜饿醒</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表里的界线是为了方便执行定的，没有临床依据。</p>
+  <h3 id="s5-2">两周后怎么决定</h3>
+  <ul>
+    <li>四项都正常，继续两餐。</li>
+    <li>有一项需要调整，先给早餐加蛋白质，或在 15 点加餐，再试一周。</li>
+    <li>仍然不舒服，恢复三餐，把午餐改小：一份蛋白质加一份蔬菜，主食减半。这样也能减少总量，还方便和家人、同事一起吃饭。</li>
+  </ul>
+
+  <h2 id="s6">七、方法与来源</h2>
+  <p>资料查于 2026 年 12 月 27 日。来源 6、7、8、9、14，以及来源 11 中的力量训练频率，依据的是检索结果摘录，没有读到原网页全文。其余来源核对了 PubMed 摘要，没有读论文全文。新研究从 PubMed 检索 2024 到 2026 年的随机试验、综述和队列研究，挑选和两餐关系最近的，不是完整清单。搭配表的蛋白质按常见食物含量估算，品牌不同会有出入。没有标来源的建议是一般经验。</p>
+  <ol class="sources">
+    <li id="src-1">Liu 等，Calorie Restriction with or without Time-Restricted Eating in Weight Loss，NEJM，2022，<a href="https://pubmed.ncbi.nlm.nih.gov/35443107/" target="_blank" rel="noopener">PubMed 35443107</a></li>
+    <li id="src-2">Kahleova 等，Eating two larger meals a day (breakfast and lunch)…，Diabetologia，2014，<a href="https://pubmed.ncbi.nlm.nih.gov/24838678/" target="_blank" rel="noopener">PubMed 24838678</a></li>
+    <li id="src-3">Semnani-Azad 等，间歇性断食网络荟萃分析，BMJ，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/40533200/" target="_blank" rel="noopener">PubMed 40533200</a></li>
+    <li id="src-4">Leidy 等，Beneficial effects of a higher-protein breakfast…，AJCN，2013，<a href="https://pubmed.ncbi.nlm.nih.gov/23446906/" target="_blank" rel="noopener">PubMed 23446906</a></li>
+    <li id="src-5">Drake 等，Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed，JCSM，2013，<a href="https://pubmed.ncbi.nlm.nih.gov/24235903/" target="_blank" rel="noopener">PubMed 24235903</a></li>
+    <li id="src-6">美国 FDA，Spilling the Beans: How Much Caffeine is Too Much?，<a href="https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much" target="_blank" rel="noopener">fda.gov</a></li>
+    <li id="src-7">新加坡国立大学保健中心，My Healthy Plate（保健促进局设计），<a href="https://www.nus.edu.sg/uhc/resources/articles/details/my-healthy-plate" target="_blank" rel="noopener">nus.edu.sg</a></li>
+    <li id="src-8">佛罗里达大学 IFAS 推广部，间歇性断食说明 FS409，<a href="https://ask.ifas.ufl.edu/publication/FS409" target="_blank" rel="noopener">ask.ifas.ufl.edu</a></li>
+    <li id="src-9">美国睡眠医学会，Adult Sleep Duration Health Advisory，<a href="https://aasm.org/advocacy/position-statements/adult-sleep-duration-health-advisory/" target="_blank" rel="noopener">aasm.org</a></li>
+    <li id="src-10">Tasali 等，Effect of Sleep Extension on Objectively Assessed Energy Intake…，JAMA Internal Medicine，2022，<a href="https://pubmed.ncbi.nlm.nih.gov/35129580/" target="_blank" rel="noopener">PubMed 35129580</a></li>
+    <li id="src-11">Bull 等，World Health Organization 2020 guidelines on physical activity and sedentary behaviour，BJSM，2020，<a href="https://pubmed.ncbi.nlm.nih.gov/33239350/" target="_blank" rel="noopener">PubMed 33239350</a></li>
+    <li id="src-12">Engeroff 等，After Dinner Rest a While, After Supper Walk a Mile?，Sports Medicine，2023，<a href="https://pubmed.ncbi.nlm.nih.gov/36715875/" target="_blank" rel="noopener">PubMed 36715875</a></li>
+    <li id="src-13">Schoenfeld、Aragon，How much protein can the body use in a single meal for muscle-building?，JISSN，2018，<a href="https://pubmed.ncbi.nlm.nih.gov/29497353/" target="_blank" rel="noopener">PubMed 29497353</a></li>
+    <li id="src-14">美国国立卫生研究院 NIH News in Health，To Fast or Not to Fast，<a href="https://newsinhealth.nih.gov/node/3841" target="_blank" rel="noopener">newsinhealth.nih.gov</a></li>
+    <li id="src-15">Garegnani 等，Intermittent fasting for adults with overweight or obesity，Cochrane Database of Systematic Reviews，2026，<a href="https://pubmed.ncbi.nlm.nih.gov/41692034/" target="_blank" rel="noopener">PubMed 41692034</a></li>
+    <li id="src-16">Liu 等，Meal Timing and Anthropometric and Metabolic Outcomes，JAMA Network Open，2024，<a href="https://pubmed.ncbi.nlm.nih.gov/39485353/" target="_blank" rel="noopener">PubMed 39485353</a></li>
+    <li id="src-17">Maruthur 等，Effect of Isocaloric, Time-Restricted Eating on Body Weight in Adults With Obesity，Annals of Internal Medicine，2024，<a href="https://pubmed.ncbi.nlm.nih.gov/38639542/" target="_blank" rel="noopener">PubMed 38639542</a></li>
+    <li id="src-18">Catenacci 等，The Effect of 4:3 Intermittent Fasting on Weight Loss at 12 Months，Annals of Internal Medicine，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/40163873/" target="_blank" rel="noopener">PubMed 40163873</a></li>
+    <li id="src-19">Peters 等，Intended isocaloric time-restricted eating shifts circadian clocks…，Science Translational Medicine，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/41160666/" target="_blank" rel="noopener">PubMed 41160666</a></li>
+    <li id="src-20">Dote-Montero 等，Effects of early, late and self-selected time-restricted eating…，Nature Medicine，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/39775037/" target="_blank" rel="noopener">PubMed 39775037</a></li>
+    <li id="src-21">Bohn 等，Effect of Time-Restricted Eating Windows on Weight Loss, Adherence, and Satisfaction，Obesity，2026，<a href="https://pubmed.ncbi.nlm.nih.gov/43104607/" target="_blank" rel="noopener">PubMed 43104607</a></li>
+    <li id="src-22">Kanazawa 等，Effects of skipping breakfast, lunch or dinner on subsequent postprandial blood glucose levels…，Nutrition &amp; Metabolism，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/40671110/" target="_blank" rel="noopener">PubMed 40671110</a></li>
+    <li id="src-23">Smeets 等，Acute effects on metabolism and appetite profile of one meal difference…，British Journal of Nutrition，2008，<a href="https://pubmed.ncbi.nlm.nih.gov/18053311/" target="_blank" rel="noopener">PubMed 18053311</a></li>
+    <li id="src-24">Sun 等，Efficiency of time-restricted eating and energy restriction on anthropometrics and body composition in adults，IJBNPA，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/41034862/" target="_blank" rel="noopener">PubMed 41034862</a></li>
+    <li id="src-25">Chen 等，Association of eating duration less than 8 h with all-cause, cardiovascular, and cancer mortality，Diabetes &amp; Metabolic Syndrome，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/40849219/" target="_blank" rel="noopener">PubMed 40849219</a></li>
+    <li id="src-26">Mao 等，Association of Eating Window With Mortality Among US Adults，Aging Cell，2025，<a href="https://pubmed.ncbi.nlm.nih.gov/40944446/" target="_blank" rel="noopener">PubMed 40944446</a></li>
+    <li id="src-27">Hu 等，Meal timing and eating window with all-cause and cardiovascular mortality and life expectancy，European Journal of Clinical Nutrition，2026，<a href="https://pubmed.ncbi.nlm.nih.gov/42538400/" target="_blank" rel="noopener">PubMed 42538400</a></li>
+  </ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

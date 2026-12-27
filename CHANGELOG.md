@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27
+
+- 新增资料页《一天两餐：早七点半，晚六点》，`static/research/two-meals-a-day-2026-12/index.html`。早 7:30 和晚 18:00 各吃一餐、中午只喝咖啡是否健康：四个问题的答案和把握，2024 到 2026 年的试验与综述，两餐搭配，不适合的人，以及两周试行办法。
+
 ## 2026-12-26
 
 - 主题 `themes/terminal` 从 Git submodule 改为仓库内的普通文件，内容与上游 v4.2.3（`5a2b4c0`）完全一致，页面输出不变。删除 `.gitmodules`，GitHub Actions 不再拉取 submodule。原因：Cindy 不自动清理含 submodule 的 worktree，每次都暂停并提示。以后升级主题时，用上游新版本的文件替换这个目录。
