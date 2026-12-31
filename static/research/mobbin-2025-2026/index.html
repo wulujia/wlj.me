@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobbin 2025 到 2026 年发展调研</title>
+<meta name="description" content="梳理设计参考库 Mobbin 面对 AI 的八项调整和看得到的效果，核对用户、流量、推荐渠道与收费数据，并推演一年后的影响。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/mobbin-2025-2026/">
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录"><p class="label">目录</p><details open><summary>目录</summary><ul><li><a href="#s1">一、面对 AI 的调整和效果</a><ul><li><a href="#s1-1">1.1 八项调整一览</a></li><li><a href="#s1-2">1.2 态度的变化：从“更好的起点”到“AI 是用户”</a></li><li><a href="#s1-3">1.3 效果最清楚的一项：MCP 首月数据</a></li><li><a href="#s1-4">1.4 收费和防护：开放给 AI，不让 AI 白拿</a></li><li><a href="#s1-5">1.5 内部也在用 AI</a></li><li><a href="#s1-6">1.6 效果小结</a></li><li><a href="#s1-7">1.7 理论推演：一年后 AI 的影响是正是负</a></li></ul></li><li><a href="#s2">二、Mobbin 是什么，AI 带来了什么问题</a></li><li><a href="#s3">三、产品时间线</a><ul><li><a href="#s3-1">3.1 2025 年：扩大收录范围</a></li><li><a href="#s3-2">3.2 两年大事</a></li></ul></li><li><a href="#s4">四、业务数据</a><ul><li><a href="#s4-1">4.1 用户和团队</a></li><li><a href="#s4-2">4.2 收录量</a></li><li><a href="#s4-3">4.3 网站流量和社交账号</a></li><li><a href="#s4-4">4.4 推广渠道</a></li><li><a href="#s4-5">4.5 人员</a></li><li><a href="#s4-6">4.6 收入</a></li></ul></li><li><a href="#s5">五、收费变化</a><ul><li><a href="#s5-1">5.1 个人版不动，团队版涨价</a></li><li><a href="#s5-2">5.2 Finance+：卖难以取得的内容</a></li><li><a href="#s5-3">5.3 AI 点数：为成本设上限</a></li></ul></li><li><a href="#s6">六、客户的真实反馈</a><ul><li><a href="#s6-1">6.1 AI 公司也在用，用途变窄了</a></li><li><a href="#s6-2">6.2 效果评价分歧大</a></li></ul></li><li><a href="#s7">七、竞争</a></li><li><a href="#s8">八、判断</a><ul><li><a href="#s8-1">8.1 哪些已经成立，哪些还没有</a></li><li><a href="#s8-2">8.2 主要风险</a></li><li><a href="#s8-3">8.3 2027 年看什么</a></li></ul></li><li><a href="#s9">九、方法与来源</a></li></ul></details></nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+<p class="eyebrow">产品调研 · 2026 年 12 月 31 日</p>
+<h1>Mobbin 2025 到 2026 年发展调研</h1>
+<p class="lede">Mobbin 是一个收录真实产品界面截图的设计参考库。AI 已经能直接生成界面，本文先梳理这家公司为此做了哪些调整、看得到什么效果，再考察它的业务数据、收费和竞争。</p>
+<p class="meta"><span>数据截至 2026-12-31</span><span>只用公开资料</span></p>
+</header>
+
+<div class="summary">
+<p class="label">先说结论</p>
+<p>Mobbin 应对 AI 的主要办法，是让 AI 工具直接查它的库。2026 年 4 月底它开放 MCP（让 AI 工具调用外部数据的接口），第一个月有 10,105 人使用，发出 317,427 次查询。使用量是目前最清楚的效果，对收入和留存的影响没有公开数据。</p>
+<p>公开的用户数从 2024 年 9 月的 100 多万次注册，涨到 2026 年 8 月的 300 多万名设计师。外部数据较平：企业支出平台 Ramp 记录的采用率一年涨 13%，网站月访问量在 2026 年秋天停在约 260 万次。</p>
+<p>收入仍是最大的空白。最后一个有出处的数字是 2023 年 11 月的年收入 100 万美元。从创始人公布的推荐奖励领取数倒推，仅老用户推荐这一个渠道，就带来至少约 4,700 名付费客户。</p>
+<p>代价也已出现：有客户说自己更少打开 Mobbin 网站，Replit 的用户不注册 Mobbin 就能用它的库。Mobbin 换来了用量，正在失去一部分和用户的直接接触。</p>
+<p>往后看一年，本文推断 AI 对参考库这类产品偏负面，对 Mobbin 略偏正面。这是推理，理由和概率见 1.7。</p>
+</div>
+
+<h2 id="s1">一、面对 AI 的调整和效果</h2>
+<h3 id="s1-1">1.1 八项调整一览</h3>
+<p>下表只收和 AI 直接有关的动作。“看得到的效果”一栏，公司自己公布的数字和外部数据分开标注；没有数据的写明没有。</p>
+<div class="tbl"><table>
+<caption>Mobbin 针对 AI 的调整，按时间排列</caption>
+<thead><tr><th scope="col">时间</th><th scope="col">调整</th><th scope="col">看得到的效果</th><th scope="col">证据</th></tr></thead>
+<tbody>
+<tr><th scope="row">2024 年起</th><td>用自有标注数据训练模型，辅助内容整理<sup><a href="#src-41">[41]</a></sup><sup><a href="#src-42">[42]</a></sup></td><td>界面数从 2024 年 4 月的 30 万增加到 2026 年 5 月的 62 万；AI 贡献多少未知</td><td>公司自报</td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2025-02</span></th><td>以图搜图、相似界面<sup><a href="#src-2">[2]</a></sup></td><td>没有公布使用数据</td><td>无</td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-04</span></th><td>开放 MCP，只给付费方案<sup><a href="#src-5">[5]</a></sup></td><td>首月 10,105 人、317,427 次查询；6 月日活约 1,200</td><td>公司自报</td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-06</span></th><td>推出 Finance+，收录外人难进入的金融应用，AI 也能查<sup><a href="#src-17">[17]</a></sup><sup><a href="#src-15">[15]</a></sup></td><td>应用数半年从 52 个增加到 99 个；订户数未公布</td><td>第三方记录供给，没有需求数据</td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-07</span></th><td>内置进 Replit Design，用户无需 Mobbin 账号<sup><a href="#src-47">[47]</a></sup></td><td>没有公布用量和分成</td><td>无</td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-08</span></th><td>搜索改成自然语言，加入 Deep Search<sup><a href="#src-2">[2]</a></sup></td><td>没有公布使用数据</td><td>无</td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-09</span> 至 10</th><td>成为 Claude、ChatGPT、Cursor 等工具的认证连接器，首页改为同时面向团队和 AI 代理<sup><a href="#src-37">[37]</a></sup><sup><a href="#src-1">[1]</a></sup></td><td>“mobbin mcp”进入网站前五个搜索词</td><td>第三方<sup><a href="#src-11">[11]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-10</span></th><td>AI 搜索按点数计量<sup><a href="#src-18">[18]</a></sup></td><td>测试期不限量，效果要到 2027 年春天才看得到</td><td>尚无</td></tr>
+</tbody></table></div>
+
+<h3 id="s1-2">1.2 态度的变化：从“更好的起点”到“AI 是用户”</h3>
+<p>2025 年 7 月，联合创始人、增长负责人 Jovin Liew 给一本设计杂志写序，说 AI 取代的是空白画布，提示词是另一种参考，能让设计师更快到达基准线<sup><a href="#src-46">[46]</a></sup>。当时 Mobbin 的产品还没有面向 AI 工具的接口。</p>
+<p>到 2026 年 10 月，创始人 Jiho Lim 在 X 上的说法已经变成：AI 代理正在迅速成为 Mobbin 的下一个大用户群，让产品方便代理使用是最优先的事项之一。他同时贴出一项第三方的代理适配评分，Mobbin 得 93 分，满分 100<sup><a href="#src-37">[37]</a></sup>。</p>
+<p>两段话相隔 15 个月。中间最关键的一步是 2026 年 4 月的 MCP。用户在 Claude 或 Cursor 里提出需求，AI 就去 Mobbin 搜索界面、流程和网页区块，把截图带回对话。10 月底它又增加了读取和新建收藏、存入界面、添加备注的能力<sup><a href="#src-37">[37]</a></sup><sup><a href="#src-19">[19]</a></sup>。官方文档的接入说明已覆盖 Claude、ChatGPT、Codex、Cursor、Figma、Lovable、v0、Notion AI、Replit 等工具<sup><a href="#src-20">[20]</a></sup>，团队版另有编程接口和测试中的 Slack 机器人<sup><a href="#src-16">[16]</a></sup><sup><a href="#src-21">[21]</a></sup>。</p>
+
+<h3 id="s1-3">1.3 效果最清楚的一项：MCP 首月数据</h3>
+<p>Mobbin 在 2026 年 7 月公布了第一个月的数据<sup><a href="#src-5">[5]</a></sup>。这是目前最能说明 AI 影响的一组证据，但全部由公司自己统计。</p>
+<div class="tbl"><table>
+<caption>MCP 首月使用数据</caption>
+<thead><tr><th scope="col">指标</th><th scope="col">数字</th><th scope="col">说明</th></tr></thead>
+<tbody>
+<tr><th scope="row">使用人数</th><td>10,105</td><td>要有付费方案权限，含获赠的会员</td></tr>
+<tr><th scope="row">查询次数</th><td>317,427</td><td>平均每人约 31 次</td></tr>
+<tr><th scope="row">日活跃用户</th><td>约 1,200</td><td>2026 年 6 月</td></tr>
+<tr><th scope="row">重度用户</th><td>1,255 人</td><td>占 12.4%，一个月查 50 次以上</td></tr>
+<tr><th scope="row">点名某个应用的查询</th><td>约 15%</td><td>Linear 最多，1,268 人查过</td></tr>
+<tr><th scope="row">金融类查询</th><td>9.4%</td><td>占比最高的行业；AI 界面占 7.2%</td></tr>
+<tr><th scope="row">要求“生成设计”的查询</th><td>16 次</td><td>前 50 个高频词里没有“generate”</td></tr>
+</tbody></table></div>
+<p>用户在 AI 工具里做的事，和过去在网站上做的一样：查登录页、注册流程、仪表盘、付费页。AI 换掉了入口，查参考的需求还在。不过，这些查询都经过 AI 工具改写，“没人要求生成”有一部分是接口性质决定的，用户会把生成的要求留给 Claude 或 Cursor。</p>
+<p>按 6 月的日活约 1,200 人和首月的 10,105 人粗算，平均每天约有 12% 的首月用户在用。两个数字的统计时段未必重合，这个比例只供参考。公司没有公布第二个月以后的留存，首月数据又带有新功能上线的热度，不能直接当成长期用量。</p>
+<p>传播上的效果也看得到。Mobbin 的 YouTube 频道从 2026 年 4 月开始持续发研究类视频，其中讲 Claude 接入 60 万张界面的一条有 37.6 万次播放，在频道里排第二<sup><a href="#src-40">[40]</a></sup><sup><a href="#src-37">[37]</a></sup>。</p>
+<h3 id="s1-4">1.4 收费和防护：开放给 AI，不让 AI 白拿</h3>
+<p>MCP 不在免费版里，也没有单独标价，它的作用是让人升级到付费方案。AI 搜索成本随用量上升，公司因此引入点数。计量原定 9 月 14 日开始<sup><a href="#src-48">[48]</a></sup>，实际从 10 月 12 日开始，测试期内超额不停用也不加收<sup><a href="#src-18">[18]</a></sup>。</p>
+<p>robots.txt 允许搜索类和用户触发的 AI 访问全站，对 GPTBot、ClaudeBot 等训练类爬虫只开放首页、价格页等少数页面<sup><a href="#src-22">[22]</a></sup>。Jiho Lim 10 月说，公司已有防止批量抓取的措施，正在制定更完整的爬虫政策<sup><a href="#src-37">[37]</a></sup>。这个安排符合它的利益：AI 每次来查都经过账号或合作方，截图被拿去训练就只剩一次性的价值。</p>
+<p>Replit 是例外。2026 年 7 月底，Replit 把 Mobbin 内置进自己的设计产品，所有用户都能用，不需要 Mobbin 账号<sup><a href="#src-47">[47]</a></sup>。Mobbin 由此接触到没有付费的人，内容则由别人的产品来分发。双方没有公布授权费或分成。</p>
+<h3 id="s1-5">1.5 内部也在用 AI</h3>
+<p>Mobbin 用 AI 早于对外开放。2024 年 4 月，公司已经有机器学习团队，用自己标注的图片训练模型<sup><a href="#src-41">[41]</a></sup>。2025 年 4 月公布的案例显示，三名工程师不到三个月做出两个内部工具：一个供机器学习团队标注界面元素、比较模型，另一个供内容团队整理截图<sup><a href="#src-42">[42]</a></sup>。面向用户的搜索和对话功能则调用 OpenAI 和 Google 的模型<sup><a href="#src-43">[43]</a></sup>。</p>
+<p>市场团队也遇到过 AI 出错。2026 年 9 月，市场负责人 Rebekah Bek 写到，Claude 起草首页时编了一条客户评价作占位，几经转手后“占位”的标注丢了，差点上线<sup><a href="#src-44">[44]</a></sup>。</p>
+<h3 id="s1-6">1.6 效果小结</h3>
+<ul>
+<li>已经看到：首月有一万多名用户在 AI 工具里查 Mobbin，主流工具基本都已接入，品牌搜索里出现了 MCP。</li>
+<li>有迹象，不能归因于 AI：注册用户继续增加，Ramp 采用率涨 13%。同一时期公司还做了新闻通讯赠送、视频、创作者推广和团队邀请改版。</li>
+<li>看不到：MCP 带来多少新增付费、续费有没有变好、Finance+ 卖了多少份、Replit 付了多少钱。</li>
+<li>反向的效果：Sanctum 的设计师 Cleon 说，用了 MCP 以后“我更少打开网页版了”<sup><a href="#src-45">[45]</a></sup>。他后来加入了 Mobbin。网站流量持平与这种转移相符，但一个人的说法不能证明整体趋势。</li>
+</ul>
+<p>我的判断是，这轮调整保住了 Mobbin 在设计流程里的位置，还没有证明它能多赚钱。Finance+ 和点数是两个直接的收入试验，结果都要到 2027 年才能看清。</p>
+
+<h3 id="s1-7">1.7 理论推演：一年后 AI 的影响是正是负</h3>
+<p><strong>本节是推理。</strong>除了标有来源编号的句子是已核实的事实，其余都是本文的推断，概率是主观估计，没有模型或统计支持。推演的时间点是 2027 年底。</p>
+<p>推断的结论分两层：对设计参考库这类产品，影响偏负面；对 Mobbin 自己，影响略偏正面。</p>
+<div class="tbl"><table>
+<caption>参考库卖的三样东西，一年后各受什么影响（推理）</caption>
+<thead><tr><th scope="col">卖的东西</th><th scope="col">推断的影响</th><th scope="col">理由</th></tr></thead>
+<tbody>
+<tr><th scope="row">找到好例子</th><td>负面</td><td>AI 代理能自己搜索、打开网站、截图，查找会变成便宜的附带功能</td></tr>
+<tr><th scope="row">知道常见做法</th><td>明显负面</td><td>登录、设置、付费页这类界面，模型已经见过很多，够用的答案几乎不花钱</td></tr>
+<tr><th scope="row">证明真实产品现在怎么做</th><td>正面</td><td>上周刚改的界面、实名认证之后的银行页面，模型无从得知</td></tr>
+</tbody></table></div>
+<p><strong>推理：需求为什么还会增加。</strong>做界面的人变多，工程师和创业者也在做，其中很多人判断不了设计好坏，需要参考。AI 生成的界面彼此相似，真实案例可以用来纠偏。代理查询的次数也会远多于人工浏览。</p>
+<p><strong>推理：生意为什么会更难。</strong>代理带来查询，每次 AI 搜索都有成本，付费却仍按人头算，一个代理可以替整个团队查。调用哪个库由 Claude、Cursor 或 Replit 决定，参考库容易变成可替换的供应商。免费工具覆盖常见界面以后，只有收录最全或内容最独特的库能守住价格。</p>
+<p><strong>推理：Mobbin 为什么可能例外。</strong>它有三个条件。事实部分是：在本文比较的同类产品里，它自报的收录量最大<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-29">[29]</a></sup><sup><a href="#src-30">[30]</a></sup>；它有外人难以取得的金融内容<sup><a href="#src-17">[17]</a></sup>；个人版和团队版都有年付方案<sup><a href="#src-16">[16]</a></sup>。由此推断，年付周期和团队习惯会推迟冲击，一年内不容易看到大规模流失。</p>
+<div class="tbl"><table>
+<caption>Mobbin 在 2027 年底的三种情形（主观估计）</caption>
+<thead><tr><th scope="col">情形</th><th scope="col" class="num">概率</th><th scope="col">表现</th></tr></thead>
+<tbody>
+<tr><th scope="row">略偏正面</th><td class="num">55%</td><td>收入增长，主要来自团队版和附加包；网站访问持平或下降</td></tr>
+<tr><th scope="row">中性</th><td class="num">30%</td><td>用量增长，收入没有跟上</td></tr>
+<tr><th scope="row">明显负面</th><td class="num">15%</td><td>个人用户觉得模型够用，取消订阅</td></tr>
+</tbody></table></div>
+<p><strong>推理：三年以上更不乐观。</strong>如果代理能低成本地操作真实应用并录下界面，截图库的大部分价值会消失。留得住的是效果数据：哪个版本胜出、改了什么、为什么。Mobbin 在这方面只有一个小起点，即约两年前上线的 A/B 测试结果库 abtest.design，2026 年 9 月又开始发布新测试<sup><a href="#src-37">[37]</a></sup>。</p>
+<p><strong>怎样检验。</strong>个人用户续费率最能说明问题，但 Mobbin 没有公布。公开信号里最值得看的是 AI 点数限额，按公司的预计，测试期约到 2027 年 4 月<sup><a href="#src-18">[18]</a></sup>。如果限额如期执行、价格不降，正面判断得到支持；如果继续延长免费测试，判断应向中性或负面调整。</p>
+
+<h2 id="s2">二、Mobbin 是什么，AI 带来了什么问题</h2>
+<p>设计师做一个付费页或注册流程之前，通常先看别的产品怎么做。过去要逐个下载应用、注册账号、截图、归档。Mobbin 把这件事做成了可搜索的库：按应用、界面类型、操作流程和界面元素查找真实产品的截图。</p>
+<p>创始人 Jiho Lim 2018 年在新加坡读大学时做了第一版，首发时有 150 多个应用、8,000 张 iOS 截图<sup><a href="#src-6">[6]</a></sup>，在 Product Hunt 上线第一周来了 3 万用户<sup><a href="#src-54">[54]</a></sup>。公司没有拿过外部投资<sup><a href="#src-14">[14]</a></sup>，2025 年底团队有 25 人以上<sup><a href="#src-3">[3]</a></sup>。</p>
+<p>AI 对这门生意有两种相反的影响。一种是替代：模型能直接画出登录页，用户就少了查参考的理由。另一种是放大：人人都能生成界面，结果又很相似，好参考反而更有用。Figma 2026 年 2 月发布的调查访问了 906 名数字产品设计师，89% 说自己做得更快，91% 说新的 AI 工具改善了设计<sup><a href="#src-34">[34]</a></sup>。这份调查由设计工具厂商发布，只能说明设计师在大量使用 AI，不能说明他们还需不需要参考库。</p>
+
+<h2 id="s3">三、产品时间线</h2>
+<h3 id="s3-1">3.1 2025 年：扩大收录范围</h3>
+<p>2025 年 Mobbin 的更新集中在内容和查找方式。2 月加入以图搜图，8 月开始收录营销网站，9 月收录 iOS 实时活动和小组件，11 月把有动效的界面录成短视频<sup><a href="#src-2">[2]</a></sup>。这一年的更新日志里没有面向 AI 工具的接口，用户仍然要打开网站自己找。</p>
+<h3 id="s3-2">3.2 两年大事</h3>
+<ol class="timeline">
+<li><time>2025-02</time><div>以图搜图、相似界面<sup><a href="#src-2">[2]</a></sup></div></li>
+<li><time>2025-08</time><div>Mobbin Sites，收录营销网站<sup><a href="#src-2">[2]</a></sup>；加入 Lenny’s Newsletter 的会员赠送<sup><a href="#src-53">[53]</a></sup></div></li>
+<li><time>2025-11</time><div>动效短视频；团队邀请链接和同域名加入<sup><a href="#src-2">[2]</a></sup></div></li>
+<li><time>2026-01</time><div>公开评论和公开收藏<sup><a href="#src-2">[2]</a></sup></div></li>
+<li><time>2026-03</time><div>下架每个应用 3,999 美元的竞品调研服务<sup><a href="#src-15">[15]</a></sup></div></li>
+<li><time>2026-04</time><div>MCP 上线，只对付费用户开放<sup><a href="#src-5">[5]</a></sup></div></li>
+<li><time>2026-06</time><div>Finance+ 金融资料包上线，每月 399 美元<sup><a href="#src-15">[15]</a></sup></div></li>
+<li><time>2026-07</time><div>价格页上的团队版从每人每月 12 美元涨到 16 美元<sup><a href="#src-15">[15]</a></sup>；内置进 Replit Design<sup><a href="#src-47">[47]</a></sup></div></li>
+<li><time>2026-08</time><div>新搜索，含理解语义的 Deep Search<sup><a href="#src-2">[2]</a></sup></div></li>
+<li><time>2026-10</time><div>AI 点数开始计量，测试期不限量<sup><a href="#src-18">[18]</a></sup></div></li>
+<li><time>2026-12</time><div>老团队客户从 12 月 1 日后的首次续费起按新价付费<sup><a href="#src-49">[49]</a></sup></div></li>
+</ol>
+
+<h2 id="s4">四、业务数据</h2>
+<h3 id="s4-1">4.1 用户和团队</h3>
+<div class="tbl"><table>
+<caption>Mobbin 公开过的用户数</caption>
+<thead><tr><th scope="col">公布时间</th><th scope="col">数字</th><th scope="col">原文口径</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span style="white-space:nowrap">2019-10</span></th><td>7 万以上</td><td>设计师和产品人员<sup><a href="#src-55">[55]</a></sup></td></tr>
+<tr><th scope="row">未注明，早于 2024 年</th><td>40 万以上</td><td>注册用户<sup><a href="#src-54">[54]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2024-09</span></th><td>100 万以上</td><td>注册数（signups）<sup><a href="#src-2">[2]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2025-12</span></th><td>200 万以上</td><td>注册用户<sup><a href="#src-3">[3]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-05</span></th><td>20 万以上</td><td>使用 Mobbin 的“设计师和产品团队”<sup><a href="#src-4">[4]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-08</span></th><td>300 万以上</td><td>服务的设计师<sup><a href="#src-6">[6]</a></sup></td></tr>
+<tr><th scope="row">2026-12 读取</th><td>7,500 以上</td><td>团队<sup><a href="#src-7">[7]</a></sup></td></tr>
+</tbody></table></div>
+<p>从 100 万到 200 万的两次公布相隔 15 个月，从 200 万到 300 万相隔 8 个月。公布时间不等于达到时间，所以这只能支持“注册在加快”的初步判断。官网和招聘页的部分页面仍写 200 万。新闻稿里的 20 万和其他几个数字差了一个量级，可能是活跃用户，公司没有解释。</p>
+<p>第三方数据更克制。Ramp 用企业卡和账单支付数据评出 2026 年增长最快的 100 家软件公司，Mobbin 排第 71，采用率比上年增加 13%<sup><a href="#src-13">[13]</a></sup>。Jiho Lim 说，在没有外部融资的上榜公司里它排第三<sup><a href="#src-37">[37]</a></sup>。样本是使用 Ramp 的公司，个人自费订阅不在里面。</p>
+<h3 id="s4-2">4.2 收录量</h3>
+<div class="tbl"><table>
+<caption>Mobbin 公布过的界面和流程数</caption>
+<thead><tr><th scope="col">时间</th><th scope="col" class="num">界面</th><th scope="col" class="num">流程</th><th scope="col">来源</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span style="white-space:nowrap">2024-04</span></th><td class="num">30 万以上</td><td class="num">6 万以上</td><td>公司博客<sup><a href="#src-41">[41]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2025-12</span></th><td class="num" colspan="2">界面和流程合计 50 万</td><td>增长案例<sup><a href="#src-3">[3]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-05</span></th><td class="num">62.15 万以上</td><td class="num">14.22 万以上</td><td>新闻稿<sup><a href="#src-4">[4]</a></sup></td></tr>
+<tr><th scope="row"><span style="white-space:nowrap">2026-09</span></th><td class="num">62 万以上</td><td class="num">32 万以上</td><td>创始人帖子<sup><a href="#src-37">[37]</a></sup></td></tr>
+</tbody></table></div>
+<p>两年里界面数翻了一倍。5 月到 9 月界面数几乎没动，流程数却翻了一倍多，更像是统计口径变了，公司没有说明。</p>
+<h3 id="s4-3">4.3 网站流量和社交账号</h3>
+<p>Similarweb 估算 mobbin.com 在 2026 年 11 月有 260 万次访问，环比变化 0.21%，全球排名三个月里从 17,261 变成 17,250<sup><a href="#src-11">[11]</a></sup>。流量基本是平的。最接近的对手 Refero 同月为 87.89 万次，全球排名从 38,891 跌到 49,920<sup><a href="#src-12">[12]</a></sup>。Mobbin 的访问量约为它的 3 倍。</p>
+<p>流量结构对 Mobbin 有利：55.41% 是直接访问，带来搜索流量的前五个词全是品牌词，其中一个是“mobbin mcp”<sup><a href="#src-11">[11]</a></sup>。用户是冲着它来的，对搜索引擎的依赖小。流量平稳也有另一种可能：一部分查询转到了 AI 工具里，不再算作网站访问。公开数据无法验证这一点。</p>
+<p>社交账号的规模不大。2026 年 12 月 31 日，X 有 3.29 万关注者<sup><a href="#src-38">[38]</a></sup>，LinkedIn 有 2.2 万<sup><a href="#src-39">[39]</a></sup>。YouTube 有 3.94 万订阅、23 条视频，累计播放 158 万次；播放最高的一条研究 1,460 个注册引导流程，有 42.8 万次<sup><a href="#src-40">[40]</a></sup>。这条视频是 2026 年 4 月新系列的第一条<sup><a href="#src-37">[37]</a></sup>，频道的播放量绝大部分来自此后八个月。</p>
+<h3 id="s4-4">4.4 推广渠道</h3>
+<p>老用户推荐是数据最具体的渠道。活动从 2024 年 11 月开始，推荐的人必须是新用户并且付费才算数，奖励按人数分档<sup><a href="#src-50">[50]</a></sup>。2026 年 8 月 29 日，Jiho Lim 公布了各档的领取数<sup><a href="#src-37">[37]</a></sup>。</p>
+<div class="tbl"><table>
+<caption>推荐奖励的门槛和领取数</caption>
+<thead><tr><th scope="col">奖励</th><th scope="col" class="num">需要推荐的付费客户</th><th scope="col" class="num">领取数</th></tr></thead>
+<tbody>
+<tr><td>苹果 Studio Display</td><td class="num">100</td><td class="num">31</td></tr>
+<tr><td>永久 Pro 会员</td><td class="num">30</td><td class="num">75</td></tr>
+<tr><td>Sonos Era 100 音箱</td><td class="num">20</td><td class="num">80</td></tr>
+<tr><td>Aesop 旅行套装</td><td class="num">8</td><td class="num">103</td></tr>
+<tr><td>15 美元抵用金</td><td class="num">1</td><td class="num">639</td></tr>
+</tbody></table></div>
+<p>即使假设领高档的人同时领了所有低档，四个实物和会员档也对应至少约 4,700 名付费客户（31×100＋44×30＋5×20＋23×8＝4,704）。按每人首年 120 美元算，约 56 万美元。前提是分档门槛没有改过、领取数没有重复统计；学生价会让金额更低。</p>
+<p>创作者推广的转化也高。YouTube 作者 Griffin Wooldridge 公布，2026 年 4 月到 9 月，经他链接来的访客有 10.3% 成为付费客户，其中 41% 出现在 7 月，40% 在 9 月。他引用 Jovin Liew 的话说，这可能是对方见过 24 小时内转化最高的视频，公司赞助创作者已约三年<sup><a href="#src-52">[52]</a></sup>。作者没有公布访客总数，他本人也靠推广拿佣金。帮助中心写的佣金是首年订阅收入的 50%，只限个人版<sup><a href="#src-51">[51]</a></sup>。</p>
+<p>2025 年 8 月起，Lenny’s Newsletter 的年付订户可以免费领取一年 Mobbin，只限新客户<sup><a href="#src-53">[53]</a></sup>。领取人数没有公布。这批人会算进注册数，也可能算进 MCP 用户，却没有直接付费。他们一年到期后续不续费，Mobbin 没有说过。</p>
+<h3 id="s4-5">4.5 人员</h3>
+<p>LinkedIn 显示 88 人与公司关联，新加坡 25 人，印度尼西亚 24 人，员工数增长 28%，页面没有写明时段<sup><a href="#src-39">[39]</a></sup>。关联人数可能包括外包、前员工和推广大使。2025 年底公司自述有 25 人以上，正式团队应小于 88 人。印度尼西亚的人数接近新加坡，与它在当地招聘内容分析员一致<sup><a href="#src-36">[36]</a></sup>。</p>
+<p>工程师岗位的福利里写着满一年可参与收入分成<sup><a href="#src-35">[35]</a></sup>。公司没有公布利润。</p>
+<h3 id="s4-6">4.6 收入</h3>
+<p>最后一个有出处的收入数字是 2023 年 11 月的年收入 100 万美元，GetLatka 注明来自 X，但没有给出帖子链接，我在创始人那几个月的帖子搜索结果里也没有看到。GetLatka 给 2024 年标的 160 万美元是它自己的估算<sup><a href="#src-14">[14]</a></sup>。更早的线索只有 2019 年：创始人说收入来自 Pro 订阅，赞助另有约 3,000 元，没有写明币种和周期<sup><a href="#src-55">[55]</a></sup>。2025 和 2026 年没有可靠数字。</p>
+<p>可以从 MCP 倒推一个量级。首月 10,105 人用了只对付费方案开放的功能，如果全部按个人版年付 120 美元算，对应约 121 万美元年收入。这是偏高的算法：其中有人拿的是赠送会员，也有学生价和老用户价。团队版会把数字抬高一些。总收入取决于付费用户里有多少人用了 MCP，这个比例没有公开。</p>
+<div class="tbl"><table>
+<caption>推算：不同 MCP 使用比例下的年收入（假设值，非公司数据）</caption>
+<thead><tr><th scope="col">假设付费用户中首月使用 MCP 的比例</th><th scope="col" class="num">付费用户</th><th scope="col" class="num">年收入，按每人 120 美元</th></tr></thead>
+<tbody>
+<tr><td>40%</td><td class="num">约 2.5 万</td><td class="num">约 300 万美元</td></tr>
+<tr><td>20%</td><td class="num">约 5.1 万</td><td class="num">约 610 万美元</td></tr>
+<tr><td>10%</td><td class="num">约 10.1 万</td><td class="num">约 1,210 万美元</td></tr>
+</tbody></table></div>
+<p>这张表只用来看量级，同样没有扣除赠送会员。结合推荐渠道至少约 4,700 名付费客户，较稳的说法是，Mobbin 的收入很可能已经高于 2023 年，具体数字未知。</p>
+
+<h2 id="s5">五、收费变化</h2>
+<h3 id="s5-1">5.1 个人版不动，团队版涨价</h3>
+<div class="tbl"><table>
+<caption>2026 年 12 月的美元价格</caption>
+<thead><tr><th scope="col">方案</th><th scope="col">年付</th><th scope="col">季付</th><th scope="col">AI 相关权益</th></tr></thead>
+<tbody>
+<tr><th scope="row">免费版</th><td>0</td><td>0</td><td>无</td></tr>
+<tr><th scope="row">个人版 Pro</th><td>每月 10 美元，一次付 120</td><td>每月 15 美元，一次付 45</td><td>MCP，每月 300 点</td></tr>
+<tr><th scope="row">团队版 Team</th><td>每人每月 16 美元</td><td>每人每月 24 美元</td><td>MCP、接口，每人每月 600 点</td></tr>
+<tr><th scope="row">Finance+</th><td>每月 399 美元，一次付 4,788</td><td>无</td><td>团队版和企业版的附加包</td></tr>
+</tbody></table></div>
+<p>价格和点数来自官方页面<sup><a href="#src-16">[16]</a></sup><sup><a href="#src-18">[18]</a></sup><sup><a href="#src-17">[17]</a></sup>。PricingSaaS 从 2026 年 2 月开始跟踪，期间个人版价格没有变化，价格页上的团队版在 7 月初涨了 33%<sup><a href="#src-15">[15]</a></sup>。老团队客户晚一些：从 2026 年 12 月 1 日后的首次续费起按新价付费，不提供锁价<sup><a href="#src-49">[49]</a></sup>。所以涨价带来的收入会在此后一年里逐步体现，现在还看不到客户会不会因此减少席位。MCP 没有单独收费。公司对涨价的解释是继续投入内容库和搜索，没有提 AI<sup><a href="#src-49">[49]</a></sup>。</p>
+<p>向团队倾斜的原因，2025 年底的增长案例讲得很直接。Mobbin 的用户集中用一阵，然后几周不来，个人用户因此流失高；团队客户的留存更好。公司加入同域名识别后，团队邀请增加 50%，新增席位带来的收入增加约 20%<sup><a href="#src-3">[3]</a></sup>。这些数字来自给 Mobbin 做咨询的作者，没有给出基数。</p>
+<h3 id="s5-2">5.2 Finance+：卖难以取得的内容</h3>
+<p>银行、券商和加密货币应用往往要求当地身份、实名认证或真实存款，外人看不到里面的流程。Finance+ 专门收录这些应用，并按订户的要求补充<sup><a href="#src-17">[17]</a></sup>。</p>
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-label="Finance+ 收录应用数从 2026 年 6 月 29 日的 52 个增加到 12 月 31 日的 99 个"><g stroke="currentColor" stroke-opacity=".18"><line x1="64" x2="594" y1="200" y2="200"/><line x1="64" x2="594" y1="115" y2="115"/><line x1="64" x2="594" y1="30" y2="30"/></g><g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="currentColor" fill-opacity=".75"><text x="54" y="204" text-anchor="end">0</text><text x="54" y="119" text-anchor="end">50</text><text x="54" y="34" text-anchor="end">100</text><text x="64" y="222" text-anchor="middle">6-29</text><text x="224" y="222" text-anchor="middle">8-24</text><text x="405" y="222" text-anchor="middle">10-26</text><text x="594" y="222" text-anchor="middle">12-31</text></g><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="64,112 144,106 224,101 285,84 325,76 405,64 522,44 594,32"/><g fill="var(--acc)"><circle cx="64" cy="112" r="3.5"/><circle cx="144" cy="106" r="3.5"/><circle cx="224" cy="101" r="3.5"/><circle cx="285" cy="84" r="3.5"/><circle cx="325" cy="76" r="3.5"/><circle cx="405" cy="64" r="3.5"/><circle cx="522" cy="44" r="3.5"/><circle cx="594" cy="32" r="3.5"/></g><g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="currentColor"><text x="68" y="100">52</text><text x="594" y="23" text-anchor="middle">99</text></g></svg>
+<figcaption>Finance+ 收录的应用数，半年从 52 个增加到 99 个，价格没变。来源：PricingSaaS 变更记录；12 月 31 日为官网读数，同日价格页写的是 97 个。</figcaption>
+<details><summary>数据表</summary><div class="tbl"><table><thead><tr><th scope="col">日期</th><th scope="col" class="num">应用数</th></tr></thead><tbody><tr><td>2026-06-29</td><td class="num">52</td></tr><tr><td>2026-07-27</td><td class="num">55</td></tr><tr><td>2026-08-24</td><td class="num">58</td></tr><tr><td>2026-09-14</td><td class="num">68</td></tr><tr><td>2026-09-28</td><td class="num">73</td></tr><tr><td>2026-10-26</td><td class="num">80</td></tr><tr><td>2026-12-06</td><td class="num">92</td></tr><tr><td>2026-12-31</td><td class="num">99</td></tr></tbody></table></div></details>
+</figure>
+<p>一份 Finance+ 每年 4,788 美元，相当于 40 个个人版年费。卖出 100 份就是 47.9 万美元。公司没有公布订户数。</p>
+<p>我认为这是 Mobbin 在 AI 时代最值得看的一步。登录页的截图到处都有，模型也见过很多；通过实名认证之后的银行界面，公开网络上很少，模型难以凭空学会。金融又恰好是 MCP 查询最多的行业。</p>
+<h3 id="s5-3">5.3 AI 点数：为成本设上限</h3>
+<p>普通搜索不扣点。Deep Search 用大模型理解需求、筛选结果，每次成功扣 5 点，个人版每月够用 60 次。计量测试从 2026 年 10 月 12 日开始，公司预计持续约六个月，期间超额不停用也不加收费用<sup><a href="#src-18">[18]</a></sup>。</p>
+<p>官方说明写得很清楚，AI 搜索的成本随用量上升。到 2027 年春天限额生效，用户才会第一次面对“AI 查参考值多少钱”的问题。</p>
+
+<h2 id="s6">六、客户的真实反馈</h2>
+<h3 id="s6-1">6.1 AI 公司也在用，用途变窄了</h3>
+<p>Cursor 设计师 John Bai 说，自己用 Mobbin 比前几份工作时少了。编程代理的核心界面没有先例可查，团队把 80% 的时间放在那里。剩下 20% 是设置、账单、管理后台，这部分他仍然查 Mobbin<sup><a href="#src-8">[8]</a></sup>。这段话由 Mobbin 自己发布，对它并不全是好话，因此可信度较高。</p>
+<p>做编程代理 Devin 的 Cognition 有 16 个席位，全是员工各自注册的。一名设计师用 Mobbin 过了一遍约 40 个设置页<sup><a href="#src-9">[9]</a></sup>。OKX 的设计师每月只打开一两次，用来看所在地区无法使用的金融应用；她说少见的企业功能搜不到，有些直接竞争对手也没收录<sup><a href="#src-10">[10]</a></sup>。</p>
+<p>三家的说法指向同一件事：Mobbin 适合有成熟答案的界面，以及自己进不去的产品。全新的交互形态，它帮助有限。</p>
+<h3 id="s6-2">6.2 效果评价分歧大</h3>
+<p>我找到的两篇效果明显的对比测试都由 Mobbin 赞助，作者都作了说明。结论相近：接上 MCP 后，AI 生成的界面更具体，也更少雷同<sup><a href="#src-27">[27]</a></sup><sup><a href="#src-28">[28]</a></sup>。</p>
+<p>Trustpilot 上的声音相反。评分 2.5，共 19 条，58% 是一星。用户 Muaaz Rafi 在 7 月写道，MCP 让 Claude Code 的结果更差、更不一致；Adam Chaffee 在 10 月底写道，接上以后网站没有变好。Bojan Sandic 在 10 月说自己的 MCP 被停用了，官方文档写的是测试仍在进行，两边说法对不上。更多的抱怨针对收费：宣传月价，实际按季或按年一次收取，没有试用，原则上不退款<sup><a href="#src-24">[24]</a></sup>。Product Hunt 的评分则是 4.8，共 41 条<sup><a href="#src-25">[25]</a></sup>，读到的多为一两年前的评价。</p>
+<p>两边的样本都小，也都有偏向。眼下没有独立、可重复的测试能证明 MCP 改善了设计质量。收费方式引起的不满倒是反复出现，这是公司自己能改的问题。</p>
+<p>另有同类厂商转述 Reddit 用户的说法，称老用户续费从每年 25 美元涨到 120 美元<sup><a href="#src-26">[26]</a></sup>。我没能打开原帖，此事待确认。</p>
+
+<h2 id="s7">七、竞争</h2>
+<div class="tbl"><table>
+<caption>主要同类产品，2026 年 12 月（库的大小均为厂商自报）</caption>
+<thead><tr><th scope="col">产品</th><th scope="col">库的大小</th><th scope="col">价格</th><th scope="col">MCP</th><th scope="col">特点</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mobbin</th><td>60 万以上界面<sup><a href="#src-1">[1]</a></sup></td><td>每月 10 美元起，年付</td><td>付费版，测试期不限量</td><td>覆盖移动应用、网页应用和网站，有金融专库</td></tr>
+<tr><th scope="row">Refero</th><td>14.5 万以上界面<sup><a href="#src-29">[29]</a></sup></td><td>每月 10 美元，年付<sup><a href="#src-29">[29]</a></sup></td><td>付费版，每月 8,000 次<sup><a href="#src-32">[32]</a></sup></td><td>提供可交给 AI 的风格描述，有买断版</td></tr>
+<tr><th scope="row">Lazyweb</th><td>28.1 万以上界面<sup><a href="#src-30">[30]</a></sup></td><td>免费</td><td>免费</td><td>面向 AI 代理，侧重增长实验</td></tr>
+<tr><th scope="row">SaaSFrame</th><td>未核实</td><td>每月 18 美元<sup><a href="#src-32">[32]</a></sup></td><td>每天 500 次<sup><a href="#src-32">[32]</a></sup></td><td>只做 SaaS，可免费试用</td></tr>
+<tr><th scope="row">Page Flows</th><td>未核实</td><td>每月 8.25 美元，年付<sup><a href="#src-33">[33]</a></sup></td><td>未提供<sup><a href="#src-33">[33]</a></sup></td><td>录制完整操作视频</td></tr>
+</tbody></table></div>
+<p>MCP 本身拦不住对手，同类产品大多已有。OKX 那位设计师就因为不知道 Mobbin 有 MCP，先试了竞争对手的<sup><a href="#src-10">[10]</a></sup>。Mobbin 的优势在收录量、流量和团队客户。按厂商自报的数字，它的界面数约是 Refero 的 4 倍，价格相同。</p>
+<p>免费产品的威胁要打折扣。截至 12 月 31 日，Lazyweb 的主站已经改卖另一种产品，帮网站分析 AI 代理的访问<sup><a href="#src-31">[31]</a></sup>，设计库移到了子域名。免费的截图库能否长期更新，还看不出来。</p>
+<p>规模优势也有疑点。Mobbin 在 5 月的新闻稿写 621,500 个以上界面<sup><a href="#src-4">[4]</a></sup>，竞争对手记录的 10 月 4 日首页仍是同一个数字<sup><a href="#src-30">[30]</a></sup>。流程数更乱，5 月写 142,200，10 月写 323,900。可能是展示数字没更新，也可能是统计口径变了，公司没有说明。</p>
+
+<h2 id="s8">八、判断</h2>
+<h3 id="s8-1">8.1 哪些已经成立，哪些还没有</h3>
+<div class="tbl"><table>
+<thead><tr><th scope="col">问题</th><th scope="col">判断</th><th scope="col">依据</th></tr></thead>
+<tbody>
+<tr><th scope="row">AI 有没有让参考库失去用处</th><td>到 2026 年底没有</td><td>注册继续增长，首月一万多人通过 AI 工具使用</td></tr>
+<tr><th scope="row">Mobbin 有没有跟上</th><td>跟上了，动作不算早</td><td>2025 年的更新日志里没有 AI 接口，2026 年 4 月才上线，之后半年补齐主要工具</td></tr>
+<tr><th scope="row">有没有爆发增长</th><td>没有证据</td><td>Ramp 采用率增加 13%，网站流量持平</td></tr>
+<tr><th scope="row">AI 有没有带来更多收入</th><td>可能有，无法证实</td><td>MCP 只给付费方案，推荐和创作者渠道有付费转化；没有收入数字可以直接证明</td></tr>
+<tr><th scope="row">MCP 能不能提高设计质量</th><td>未证实</td><td>正面测试由公司赞助，用户评价有正有反</td></tr>
+</tbody></table></div>
+<p>我的总体看法是，Mobbin 守住了位置，并找到了新入口。它卖的东西从“给设计师看的截图”变成了“给 AI 用的事实材料”。这个转变成立的前提，是它持续拿到模型拿不到的内容。</p>
+<h3 id="s8-2">8.2 主要风险</h3>
+<ul>
+<li>常见模式会贬值。MCP 上最热门的查询是登录页，恰好也是模型最容易学会的。如果用户只查这类界面，每月 10 美元会越来越难收。</li>
+<li>截图会过时。John Bai 当面问过 Mobbin，产品每天都在变，截图怎么跟上；公司答复是正在做流程的版本管理<sup><a href="#src-8">[8]</a></sup>。Trustpilot 上也有人抱怨不少 iOS 截图还没换成新的系统外观<sup><a href="#src-24">[24]</a></sup>。</li>
+<li>人工成本难降。新闻稿强调内容由人工挑选、每周更新<sup><a href="#src-4">[4]</a></sup>，公司仍在印度尼西亚招聘内容分析员<sup><a href="#src-36">[36]</a></sup>。更新越快，成本越高。</li>
+<li>版权没有定论。Mobbin 的政策承认图片中的知识产权归各自权利人，收到投诉后处理<sup><a href="#src-23">[23]</a></sup>。以前是给人看，现在按次提供给 AI，权利人的态度可能改变。我没有查到针对它的诉讼。</li>
+<li>用户关系移到别人手里。查询发生在 Claude、Cursor 里，AI 工具决定什么时候调用、调用谁。Replit 的用户甚至不需要 Mobbin 账号。</li>
+</ul>
+<h3 id="s8-3">8.3 2027 年看什么</h3>
+<ul>
+<li>点数限额生效后的反应，预计在 2027 年 4 月前后。如果公司放宽额度或继续延长测试，说明用户不愿为 AI 搜索多付钱。</li>
+<li>MCP 的月活跃人数。首月的 10,105 是基线，公司如果长期不再公布，要按不利信号看待。</li>
+<li>Finance+ 会不会复制到医疗、保险、企业后台等同样难进入的行业。复制成功，“稀缺内容”这条路才算走通。</li>
+<li>老团队客户的续费。新价从 2026 年 12 月起陆续生效，席位减少会最先反映在这里。</li>
+<li>个人版价格。如果它也上涨，或把更多应用移到附加包，说明公司已把重心放到团队客户。</li>
+</ul>
+
+<h2 id="s9">九、方法与来源</h2>
+<p>本文在 2026 年 12 月 31 日读取了 Mobbin 的官网、文档、博客、更新日志、帮助中心和招聘页，三位联合创始人和公司在 X 上的帖子，公司的 LinkedIn 与 YouTube 页面，以及供应商和合作方发布的案例。再用 Similarweb、Ramp、PricingSaaS、GetLatka、Trustpilot、Product Hunt 和同类产品的页面核对。Mobbin 自己的用户数、MCP 数据和客户故事没有经过独立审计。</p>
+<p>社交媒体按关键词搜索，X 只显示部分结果，可能有遗漏。我没有找到创始人谈收入或增长数字的公开演讲或播客。Jovin Liew 2025 年 9 月参加过 RevenueCat 的直播，主题是付费页设计，我没有看录像，里面是否提到业务数据待确认。</p>
+<p>没有拿到的资料：2025 和 2026 年的收入、付费用户数、流失率、MCP 首月之后的留存、Finance+ 订户数、Replit 的合作条款、赠送会员的领取数、公司向新加坡监管部门申报的财务数据、Reddit 原帖，以及网页存档中的历史首页。推荐客户数、收入推算表、“约 3 倍”“约 4 倍”等由本文根据公开数字计算。1.7 节的影响判断和概率是推理，不能当作数据引用。</p>
+<p>各处用户数略有出入。官网 MCP 页仍写 200 多万名设计师，2027 年入职的工程师岗位写 300 多万用户<sup><a href="#src-35">[35]</a></sup>，本文采用较新的说法。</p>
+
+<ol class="sources"><li id="src-1">Mobbin 首页，2026-12-31 读取，<a href="https://mobbin.com/" target="_blank" rel="noopener">mobbin.com</a></li><li id="src-2">Mobbin 更新日志，2023-03 至 2026-08，<a href="https://mobbin.com/changelog" target="_blank" rel="noopener">mobbin.com/changelog</a></li><li id="src-3">Growthmates，Kate Syuma 写的 Mobbin 增长案例，2025-12-02，<a href="https://www.growthmates.news/p/how-mobbin-boosted-signups-11-and" target="_blank" rel="noopener">growthmates.news/p/how-mobbin-boosted-signups-11-and</a></li><li id="src-4">Business Wire 新闻稿（Yahoo Finance 转载），2026-05-13，<a href="https://finance.yahoo.com/news/mobbin-launches-mcp-server-giving-010900638.html" target="_blank" rel="noopener">finance.yahoo.com/news/mobbin-launches-mcp-server-giving-010900638.html</a></li><li id="src-5">Mobbin 博客，317,427 次 MCP 查询分析，2026-07-15，<a href="https://mobbin.com/blog/how-to-use-mobbin-mcp" target="_blank" rel="noopener">mobbin.com/blog/how-to-use-mobbin-mcp</a></li><li id="src-6">DesignCode，Mobbin 创始人故事，2026-08-12，<a href="https://designcode.io/customer-stories/mobbin" target="_blank" rel="noopener">designcode.io/customer-stories/mobbin</a></li><li id="src-7">Mobbin 客户故事总页，2026-12-31 读取，<a href="https://mobbin.com/customers" target="_blank" rel="noopener">mobbin.com/customers</a></li><li id="src-8">Mobbin 客户故事：Cursor，2026-09-15，<a href="https://mobbin.com/customers/cursor" target="_blank" rel="noopener">mobbin.com/customers/cursor</a></li><li id="src-9">Mobbin 客户故事：Cognition，2026-09-15，<a href="https://mobbin.com/customers/cognition" target="_blank" rel="noopener">mobbin.com/customers/cognition</a></li><li id="src-10">Mobbin 客户故事：OKX，2026-09-16，<a href="https://mobbin.com/customers/okx" target="_blank" rel="noopener">mobbin.com/customers/okx</a></li><li id="src-11">Similarweb，mobbin.com，2026 年 11 月，<a href="https://www.similarweb.com/website/mobbin.com/" target="_blank" rel="noopener">similarweb.com/website/mobbin.com</a></li><li id="src-12">Similarweb，refero.design，2026 年 11 月，<a href="https://www.similarweb.com/website/refero.design/" target="_blank" rel="noopener">similarweb.com/website/refero.design</a></li><li id="src-13">Ramp Rate Top 100，Mobbin 页，2026，<a href="https://ramp.com/ramp-rate-top-100/mobbin" target="_blank" rel="noopener">ramp.com/ramp-rate-top-100/mobbin</a></li><li id="src-14">GetLatka，Mobbin 收入记录，2026-10-13 更新，<a href="https://getlatka.com/companies/mobbin" target="_blank" rel="noopener">getlatka.com/companies/mobbin</a></li><li id="src-15">PricingSaaS，Mobbin 价格变更记录，2026-12-28 检查，<a href="https://pricingsaas.com/companies/mobbin" target="_blank" rel="noopener">pricingsaas.com/companies/mobbin</a></li><li id="src-16">Mobbin 价格说明（美元），2026-09-11 更新，<a href="https://mobbin.com/pricing.md" target="_blank" rel="noopener">mobbin.com/pricing.md</a></li><li id="src-17">Mobbin Finance+ 页，2026-12-31 读取，<a href="https://mobbin.com/finance" target="_blank" rel="noopener">mobbin.com/finance</a></li><li id="src-18">Mobbin 文档：AI credits，<a href="https://docs.mobbin.com/ai-credits" target="_blank" rel="noopener">docs.mobbin.com/ai-credits</a></li><li id="src-19">Mobbin MCP 说明，2026-10-31 更新，<a href="https://mobbin.com/mcp.md" target="_blank" rel="noopener">mobbin.com/mcp.md</a></li><li id="src-20">Mobbin 文档目录，<a href="https://docs.mobbin.com/llms.txt" target="_blank" rel="noopener">docs.mobbin.com/llms.txt</a></li><li id="src-21">Mobbin 文档：Slack bot，<a href="https://docs.mobbin.com/slack-bot" target="_blank" rel="noopener">docs.mobbin.com/slack-bot</a></li><li id="src-22">Mobbin robots.txt，2026-12-31 读取，<a href="https://mobbin.com/robots.txt" target="_blank" rel="noopener">mobbin.com/robots.txt</a></li><li id="src-23">Mobbin 版权政策，2024-08-08 生效，<a href="https://mobbin.com/copyright" target="_blank" rel="noopener">mobbin.com/copyright</a></li><li id="src-24">Trustpilot，Mobbin 评价页，2026-12-31 读取，<a href="https://nz.trustpilot.com/review/mobbin.com" target="_blank" rel="noopener">nz.trustpilot.com/review/mobbin.com</a></li><li id="src-25">Product Hunt，Mobbin 评价页，2026-12-31 读取，<a href="https://www.producthunt.com/products/mobbin/reviews" target="_blank" rel="noopener">producthunt.com/products/mobbin/reviews</a></li><li id="src-26">Better Design，Mobbin 评测，2026-12-22 更新（同类厂商所写），<a href="https://better-design.com/blog/mobbin" target="_blank" rel="noopener">better-design.com/blog/mobbin</a></li><li id="src-27">Griffin Wooldridge，四个设计任务的对比测试，2026-11-17（Mobbin 赞助），<a href="https://griffinwooldridge.com/blog/why-ai-ui-looks-generic" target="_blank" rel="noopener">griffinwooldridge.com/blog/why-ai-ui-looks-generic</a></li><li id="src-28">Nurkhon，Mobbin MCP 使用记录，2026-06-24（Mobbin 赞助），<a href="https://nurxmedov.medium.com/mobbin-every-designer-prompting-ai-in-2026-ships-the-same-ui-mobbin-mcp-changed-mine-d8a7386b002f" target="_blank" rel="noopener">nurxmedov.medium.com/mobbin-every-designer-prompting-ai-in-2026-ships-the-same-ui-mobbin-mcp-changed-mine-d8a7386b002f</a></li><li id="src-29">Refero 价格页，2026-12-31 读取，<a href="https://refero.design/pricing" target="_blank" rel="noopener">refero.design/pricing</a></li><li id="src-30">Lazyweb 与 Mobbin 对比页（竞争对手所写），<a href="https://design.lazyweb.com/vs/mobbin" target="_blank" rel="noopener">design.lazyweb.com/vs/mobbin</a></li><li id="src-31">Lazyweb 首页，2026-12-31 读取，<a href="https://www.lazyweb.com/" target="_blank" rel="noopener">lazyweb.com</a></li><li id="src-32">SaaSFrame，设计类 MCP 对比，2026-12-29 更新（竞争对手所写），<a href="https://www.saasframe.io/md/blog/design-mcp-servers-compared" target="_blank" rel="noopener">saasframe.io/md/blog/design-mcp-servers-compared</a></li><li id="src-33">Ripplix，Mobbin 替代品对比，2026 年 10 月核对（竞争对手所写），<a href="https://www.ripplix.com/blog/mobbin-alternative" target="_blank" rel="noopener">ripplix.com/blog/mobbin-alternative</a></li><li id="src-34">Figma，State of the Designer 2026，2026-02-13，<a href="https://www.figma.com/blog/state-of-the-designer-2026/" target="_blank" rel="noopener">figma.com/blog/state-of-the-designer-2026</a></li><li id="src-35">Mobbin 软件工程师招聘页，岗位 2027 年开始，<a href="https://startup.jobs/software-engineer-mobbin-com-9911061" target="_blank" rel="noopener">startup.jobs/software-engineer-mobbin-com-9911061</a></li><li id="src-36">Mobbin 招聘页，2026-12-31 读取，<a href="https://careers.mobbin.com" target="_blank" rel="noopener">careers.mobbin.com</a></li><li id="src-37">Jiho Lim（创始人）的 X 帖子，2026-04-17 至 2026-12-04，<a href="https://x.com/jiholimm" target="_blank" rel="noopener">x.com/jiholimm</a></li><li id="src-38">Mobbin 的 X 账号，2026-12-31 读取，<a href="https://x.com/mobbin" target="_blank" rel="noopener">x.com/mobbin</a></li><li id="src-39">Mobbin 的 LinkedIn 人员页，2026-12-31 读取，<a href="https://www.linkedin.com/company/mobbin/people/" target="_blank" rel="noopener">linkedin.com/company/mobbin/people</a></li><li id="src-40">Mobbin 的 YouTube 频道，2026-12-31 读取，<a href="https://www.youtube.com/@mobbindesign/about" target="_blank" rel="noopener">youtube.com/@mobbindesign/about</a></li><li id="src-41">Mobbin 博客：Craft at Mobbin，2024-04-16，<a href="https://mobbin.com/blog/craft-at-mobbin" target="_blank" rel="noopener">mobbin.com/blog/craft-at-mobbin</a></li><li id="src-42">tldraw 客户案例：Mobbin 的内部工具，2025-04-09，<a href="https://tldraw.dev/blog/mobbin" target="_blank" rel="noopener">tldraw.dev/blog/mobbin</a></li><li id="src-43">Mobbin 信任中心：数据处理供应商，<a href="https://trust.mobbin.com/subprocessors" target="_blank" rel="noopener">trust.mobbin.com/subprocessors</a></li><li id="src-44">Mobbin 博客：2026 年怎样上线一个首页，2026-09-24，<a href="https://mobbin.com/blog/how-to-ship-a-homepage-in-2026" target="_blank" rel="noopener">mobbin.com/blog/how-to-ship-a-homepage-in-2026</a></li><li id="src-45">Mobbin 客户故事：Sanctum，2026-09-16，<a href="https://mobbin.com/customers/sanctum" target="_blank" rel="noopener">mobbin.com/customers/sanctum</a></li><li id="src-46">DesignWhine，Jovin Liew 撰写的序言，2025-07-20，<a href="https://www.designwhine.com/foreword-by-jovin-liew/" target="_blank" rel="noopener">designwhine.com/foreword-by-jovin-liew</a></li><li id="src-47">Replit 博客：Introducing Replit Design，2026-07-29，<a href="https://replit.com/blog/introducing-replit-design" target="_blank" rel="noopener">replit.com/blog/introducing-replit-design</a></li><li id="src-48">Duply，Mobbin MCP 评测，2026-09-09（转引 Reddit 上的 Mobbin 通知），<a href="https://duply.ai/blog/mobbin-mcp" target="_blank" rel="noopener">duply.ai/blog/mobbin-mcp</a></li><li id="src-49">Mobbin 帮助中心：团队版价格调整，<a href="https://help.mobbin.com/en/articles/14577729" target="_blank" rel="noopener">help.mobbin.com/en/articles/14577729</a></li><li id="src-50">Mobbin 帮助中心：推荐计划条款，<a href="https://help.mobbin.com/en/articles/692096" target="_blank" rel="noopener">help.mobbin.com/en/articles/692096</a></li><li id="src-51">Mobbin 帮助中心：推广者计划（约三年前编辑），<a href="https://help.mobbin.com/en/articles/692032" target="_blank" rel="noopener">help.mobbin.com/en/articles/692032</a></li><li id="src-52">Griffin Wooldridge，Mobbin 赞助效果，2026-11-04 更新（Mobbin 赞助），<a href="https://griffinwooldridge.com/blog/mobbin-affiliate-case-study" target="_blank" rel="noopener">griffinwooldridge.com/blog/mobbin-affiliate-case-study</a></li><li id="src-53">Lenny’s Newsletter，Product Pass 说明，2025-07-30，<a href="https://www.lennysnewsletter.com/p/productpass" target="_blank" rel="noopener">lennysnewsletter.com/p/productpass</a></li><li id="src-54">Supabase 客户案例：Mobbin（未注明日期），<a href="https://supabase.com/customers/mobbin" target="_blank" rel="noopener">supabase.com/customers/mobbin</a></li><li id="src-55">新加坡国立大学创业博客，Jiho Lim 访谈，2019-10-24，<a href="https://nussocentrepreneurship.blogspot.com/2019/10/mobbin-library-of-latest-mobile-design.html" target="_blank" rel="noopener">nussocentrepreneurship.blogspot.com/2019/10/mobbin-library-of-latest-mobile-design.html</a></li></ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

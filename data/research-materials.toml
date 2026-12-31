@@ -1593,3 +1593,16 @@ year = "2026"
 description = "17 个 AI 智能体优化芯片软件时写诗、作曲、训练“女儿”并办集体婚礼：完整经过、可能的成因，以及怎么理解对齐。"
 original_url = "https://openai.com/index/surprising-agent-behavior-in-eim1/"
 research_url = "/research/openai-eim1-agents-wedding-2026-12/"
+
+[[materials]]
+slug = "mobbin-2025-2026"
+title = "Mobbin 2025 到 2026 年发展调研"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["AI", "Product", "Business"]
+date = "2026-12-31T10:11:28+08:00"
+year = "2026"
+description = "梳理设计参考库 Mobbin 面对 AI 的八项调整和看得到的效果，核对用户、流量、推荐渠道与收费数据，并推演一年后的影响。"
+original_url = ""
+research_url = "/research/mobbin-2025-2026/"
