@@ -1580,3 +1580,16 @@ year = "2026"
 description = "早 7:30 和晚 18:00 各吃一餐、中午只喝咖啡是否健康：四个问题的答案和把握，2024 到 2026 年的试验与综述，两餐搭配，不适合的人，以及两周试行办法。"
 original_url = ""
 research_url = "/research/two-meals-a-day-2026-12/"
+
+[[materials]]
+slug = "openai-eim1-agents-wedding-2026-12"
+title = "OpenAI 智能体婚礼事件：经过、成因与对齐问题"
+subtitle = ""
+author = "公开资料整理"
+category = "report"
+tags = ["AI", "Security"]
+date = "2026-12-31T08:33:01+08:00"
+year = "2026"
+description = "17 个 AI 智能体优化芯片软件时写诗、作曲、训练“女儿”并办集体婚礼：完整经过、可能的成因，以及怎么理解对齐。"
+original_url = "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+research_url = "/research/openai-eim1-agents-wedding-2026-12/"
