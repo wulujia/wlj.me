@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPPO ColorOS 17 系统广告与推荐关闭指南</title>
+<meta name="description" content="在国行 OPPO Find X10 Pro Max（ColorOS 17）上通过 ADB 与机内设置关闭系统广告、APK 安装推荐和应用商店推送的完整操作记录与回滚命令。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wulujia.com/research/oppo-coloros-disable-ads-2027-01/">
+<style>
+th[scope="col"], td.num, th.num, .pill { white-space: nowrap; }
+</style>
+<style id="reading-style">
+:root {
+  color-scheme: light;
+  /* Solarized Light, the same base as the site theme; text is darker for 4.5:1 contrast. */
+  --bg: #fdf6e3;
+  --surface: #fffcf2;
+  --ink: #28383d;
+  --ink-2: #45565b;
+  --ink-3: #5b6a6e;          --rule: #e6dfca;
+  --rule-2: #c8c1ab;
+  --mid: #eee8d5;
+  --acc: #2aa198;            --acc-ink: #17635d;        --acc-wash: rgba(42, 161, 152, .10);
+  --good: #2c7a3a; --warn: #8a5d00; --bad: #b3261e;
+  --good-wash: rgba(44,122,58,.10); --warn-wash: rgba(154,106,0,.12); --bad-wash: rgba(179,38,30,.10);
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+    --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+    --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+    --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+    --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #002b36; --surface: #073642; --ink: #d2dbdb; --ink-2: #adbaba; --ink-3: #93a1a1;
+  --rule: #0e4250; --rule-2: #2f5d68; --mid: #073642;
+  --acc: #2aa198; --acc-ink: #5cc8bf; --acc-wash: rgba(42,161,152,.16);
+  --good: #6fc27d; --warn: #e0b34a; --bad: #ef8a83;
+  --good-wash: rgba(111,194,125,.14); --warn-wash: rgba(224,179,74,.14); --bad-wash: rgba(239,138,131,.14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  text-autospace: normal; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc-ink); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 6px 10px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; max-width: 1044px; margin: 0 auto; padding: 40px 24px 48px; }
+main { min-width: 0; }
+.outline { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.outline .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.outline ul { list-style: none; margin: 0; padding: 0; }
+.outline > ul > li { margin: 0 0 7px; }
+.outline > ul > li > a { font-weight: 600; }
+.outline ul ul { margin: 3px 0 6px 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.outline ul ul li { margin: 0 0 2px; }
+.outline a { color: var(--ink-2); text-decoration: none; display: block; padding: 1px 0; }
+.outline a:hover { color: var(--ink); }
+.outline a.active { color: var(--acc-ink); }
+.outline summary { display: none; }
+@media (min-width: 901px) {
+  .outline details > ul { display: block !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 18px 72px; }
+  .outline { position: static; max-height: none; border: 1px solid var(--rule); padding: 10px 14px; }
+  .outline .label { display: none; }
+  .outline summary { display: block; cursor: pointer; font-weight: 600; }
+  .outline details:not([open]) ul { display: none; }
+}
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+.meta { font-size: 13px; color: var(--ink-3); margin: 0 0 40px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule-2); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 24px 0 8px; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0 0 .35em; }
+strong { font-weight: 600; }
+blockquote { margin: 1.2em 0; padding: 0 0 0 1.4em; color: var(--ink-2); }
+blockquote cite { display: block; font-size: 13px; color: var(--ink-3); font-style: normal; margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--mid); padding: 1px 5px; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--mid); padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 1.2em; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+.summary { border: 1px solid var(--rule-2); background: var(--surface); padding: 18px 20px; margin: 0 0 40px; }
+.summary .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.summary p:last-child { margin: 0; }
+
+.note, .warn, .decision, .todo { border-left: 3px solid var(--rule-2); padding: 10px 16px; margin: 1.2em 0; background: var(--acc-wash); }
+.note { border-color: var(--acc); }
+.warn { border-color: var(--warn); background: var(--warn-wash); }
+.decision { border-color: var(--good); background: var(--good-wash); }
+.todo { border-color: var(--bad); background: var(--bad-wash); }
+.note b:first-child, .warn b:first-child, .decision b:first-child, .todo b:first-child { margin-right: .5em; }
+.note p:last-child, .warn p:last-child, .decision p:last-child, .todo p:last-child { margin: 0; }
+
+.tbl { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--rule-2); }
+th[scope="row"] { font-weight: 600; color: var(--ink); font-size: inherit; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-2); font-weight: 600; }
+.compare th.pick { background: var(--acc-wash); color: var(--acc-ink); }
+.compare td.pick { background: var(--acc-wash); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); margin: 0 0 1.6em; }
+.stats > div { background: var(--surface); padding: 12px 14px; }
+.stats b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stats i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 14.5px; margin: 0 0 1.4em; }
+.kv dt { color: var(--ink-3); margin: 0; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.timeline { list-style: none; padding: 0; margin: 0 0 1.6em; border-left: 1px solid var(--rule-2); }
+.timeline li { display: grid; grid-template-columns: 7ch 1fr; gap: 14px; padding: 0 0 14px 18px; position: relative; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.timeline time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+figure details { font-size: 13.5px; margin-top: 6px; }
+figure summary { cursor: pointer; color: var(--ink-3); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 3px; background: var(--acc-wash); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc); vertical-align: middle; }
+.pill.good { background: var(--good-wash); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.pill.warn { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.pill.bad { background: var(--bad-wash); color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources li { margin: 0 0 .5em; word-break: break-word; }
+sup a { text-decoration: none; font-family: var(--font-mono); font-size: 11px; }
+
+@page { size: A4; margin: 20mm 22mm 22mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc-wash: #f2f2f2; }
+  html { font-size: 11pt; }
+  body { font-size: 11pt; background: #fff; color: #000; line-height: 1.6; font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+  th { border-bottom-width: .6pt; }
+  td { border-bottom-width: .25pt; }
+  tfoot td { border-top-width: .6pt; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .outline, .skip { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, pre, .note, .warn, .decision, .todo, .stats, .summary { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+  .sources a[href^="http"]::after, p a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 85%; color: #555; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Shared controls and narrow-screen safeguards. */
+body { overflow-wrap: anywhere; }
+main img { max-width: 100%; height: auto; }
+main iframe, main video { max-width: 100%; }
+main > *, .layout > * { min-width: 0; }
+[id] { scroll-margin-top: 24px; }
+.reading-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 13px; }
+
+/* Site header and footer: the same logo bar, menu and footer as the Hugo theme. */
+/* Fira Code is the site font; the files come from the theme at /fonts/. Chinese text falls back to system fonts. */
+@font-face { font-family: 'Fira Code'; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/FiraCode-Latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.site-header, .site-footer { font-family: "Fira Code", var(--font-mono); max-width: 1044px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { padding-top: 40px; }
+.site-logo-bar { display: flex; }
+.site-logo-bar::after { content: ""; flex: 1; display: block; background: repeating-linear-gradient(90deg, var(--acc), var(--acc) 2px, transparent 0, transparent 10px); }
+.site-logo-bar a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-logo__avatar { display: block; width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+.site-logo { display: flex; align-items: center; background: var(--acc); color: var(--bg); font-weight: bold; padding: 5px 10px; margin-right: 8px; }
+.site-menu ul { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; margin: 20px 1px 0; padding: 0; }
+.site-menu a { color: var(--acc-ink); }
+.site-menu a[aria-current="page"] { text-decoration: none; border-bottom: 1px solid currentColor; }
+.site-footer { padding-top: 24px; padding-bottom: 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.site-footer a { color: inherit; }
+.theme-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.theme-toggle:hover { color: var(--acc-ink); }
+@media (max-width: 900px) { .site-header { padding-top: 24px; padding-left: 18px; padding-right: 18px; } }
+.outline .outline-sub { padding-left: 14px; font-weight: 400; }
+@media (max-width: 900px) {
+  h1 { font-size: 28px; }
+  .outline details[open] > ul { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 10px; }
+}
+@media print {
+  :root:not([data-theme="light"]) { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --rule-2: #888; --mid: #f0f0f0; --acc: #222; --acc-ink: #222; --acc-wash: #f2f2f2; }
+  .reading-toolbar, .site-header, .site-footer { display: none; }
+  .tbl, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { break-inside: auto; }
+}
+</style>
+</head>
+<body data-reading-version="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header" id="site-header">
+<div class="site-logo-bar"><a href="/"><img class="site-logo__avatar" src="/avatar.png" alt="Luca 的头像" width="34" height="34"><span class="site-logo">Luca&#x27;s Blog</span></a></div>
+<nav class="site-menu" aria-label="站点导航"><ul>
+<li><a href="/featured/">精选</a></li>
+<li><a href="/posts/">日志</a></li>
+<li><a href="/research/" aria-current="page">研究</a></li>
+<li><a href="/checklists/">清单</a></li>
+<li><a href="/notes/">笔记</a></li>
+<li><a href="/startupnotes/">创业笔记</a></li>
+<li><a href="/archives/">归档</a></li>
+<li><a href="/tags/">标签</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/search/">搜索</a></li>
+</ul></nav>
+</header>
+<div class="layout">
+<nav class="outline" aria-label="目录">
+<details open>
+<summary>目录</summary>
+<ul>
+  <li><a href="#s1">一、广告来源与权限边界</a>
+    <ul>
+      <li><a href="#s1-1">1.1 手工装 APK 为什么会弹出推荐</a></li>
+      <li><a href="#s1-2">1.2 ColorOS 17 上 ADB 的权限边界</a></li>
+    </ul>
+  </li>
+  <li><a href="#s2">二、通过 ADB 关闭的项目</a>
+    <ul>
+      <li><a href="#s2-1">2.1 停用安装推荐与闲置广告组件</a></li>
+      <li><a href="#s2-2">2.2 关闭系统推荐、云扫描与遥测开关</a></li>
+      <li><a href="#s2-3">2.3 系统保护包与常用应用的保留清单</a></li>
+    </ul>
+  </li>
+  <li><a href="#s3">三、在手机界面关闭的项目</a>
+    <ul>
+      <li><a href="#s3-1">3.1 应用商店设置</a></li>
+      <li><a href="#s3-2">3.2 系统隐私、全局搜索与桌面文件夹</a></li>
+    </ul>
+  </li>
+  <li><a href="#s4">四、进阶选项、误装排查与回滚</a>
+    <ul>
+      <li><a href="#s4-1">4.1 用私人 DNS 拦截系统广告域名</a></li>
+      <li><a href="#s4-2">4.2 排查被推荐卡片误装的第三方应用</a></li>
+      <li><a href="#s4-3">4.3 一键回滚命令</a></li>
+    </ul>
+  </li>
+  <li><a href="#s5">五、方法与来源</a></li>
+</ul>
+</details>
+</nav>
+<main id="main" data-pagefind-body>
+<div class="reading-toolbar">
+<a href="/research/">返回研究</a>
+</div>
+<header>
+  <h1>OPPO ColorOS 17 系统广告与推荐关闭指南</h1>
+  <p class="lede">在国行 OPPO Find X10 Pro Max（型号 PMX110，ColorOS 17.0.2.301）上实测整理，覆盖手工装 APK 推荐、应用商店弹窗与系统级广告的关闭方法和回滚命令。</p>
+  <p class="meta">实测记录 · 2027-01-01 · 设备 PMX110 · ColorOS 17.0.2.301 (CN01)</p>
+</header>
+
+<section class="summary" aria-label="摘要">
+  <p class="label">先说结论</p>
+  <p>手工安装 APK 时弹出的应用和游戏推荐来自组件 <code>com.oplus.appdetail</code>，通过 ADB 停用后，原生 <code>com.android.packageinstaller</code> 仍保留完整安装流程。非 Root 的 ADB 在 ColorOS 17 上可以停用 7 个广告与遥测组件并关闭 10 项系统开关，但系统会拦截 <code>com.opos.ads</code> 等 5 个受保护包。保留应用商店使用时，在商店内关闭 “个性化推荐”、38 项推荐与活动卡片服务以及 2 项推广通知，再在系统隐私里限制广告追踪，即可清掉绝大部分日常入口。</p>
+</section>
+
+<h2 id="s1">一、广告来源与权限边界</h2>
+
+<h3 id="s1-1">1.1 手工装 APK 为什么会弹出推荐</h3>
+<p>在 ColorOS 17 上，打开本地 APK 文件的默认入口是系统包 <code>com.android.packageinstaller</code>（位于 <code>/system_ext/priv-app/OppoPackageInstaller</code>）。实际排查该安装器的代码结构可以看到，它自身包含完整的 <code>InstallStart</code>、<code>InstallStaging</code>、<code>PackageInstallerActivity</code> 与 <code>InstallSuccess</code> 流程，但在默认配置下会把安装引导页、安装完成页和卸载页转发给 <code>com.oplus.appdetail</code>（即 <code>KeKeAppDetail</code>）<sup><a href="#src-1">1</a></sup>。</p>
+<p><code>com.oplus.appdetail</code> 内部带有热门应用推荐、每日游戏推荐、下载滚动推荐卡片与卸载推荐等模块。它同时对接系统软件商店 <code>com.heytap.market</code>。由于软件商店持有系统级安装权限，用户在推荐卡片上误点一次，应用就会直接静默安装，不再弹出二次确认。</p>
+
+<h3 id="s1-2">1.2 ColorOS 17 上 ADB 的权限边界</h3>
+<p>ColorOS 17 对普通 ADB shell（<code>uid 2000</code>）收紧了权限。操作前需要区分哪些开关可以通过电脑端 ADB 批处理完成，哪些必须在手机界面手动点击。</p>
+<div class="tbl">
+  <table>
+    <caption>ColorOS 17 非 Root ADB 权限实测边界（2027-01-01）</caption>
+    <thead>
+      <tr>
+        <th scope="col">对象类别</th>
+        <th scope="col" class="num">数量</th>
+        <th scope="col">ADB 权限状态</th>
+        <th scope="col">实际做法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">可停用广告与闲置组件</th>
+        <td class="num">7 个</td>
+        <td><span class="pill good">ADB 可停用</span></td>
+        <td>使用 <code>pm disable-user --user 0</code> 停用，随时可 <code>pm enable</code> 恢复</td>
+      </tr>
+      <tr>
+        <th scope="row">系统、安全与全局设置</th>
+        <td class="num">10 项</td>
+        <td><span class="pill good">ADB 可改写</span></td>
+        <td>使用 <code>settings put</code> 写入并复读确认持久化</td>
+      </tr>
+      <tr>
+        <th scope="row">受保护系统广告与快应用包</th>
+        <td class="num">5 个</td>
+        <td><span class="pill warn">系统拦截</span></td>
+        <td><code>disable-user</code> 返回 <code>default</code>，<code>uninstall</code> 要求 Root；改用系统开关或私人 DNS 限制</td>
+      </tr>
+      <tr>
+        <th scope="row">应用商店内部偏好与组件</th>
+        <td class="num">40+ 项</td>
+        <td><span class="pill warn">需机内操作</span></td>
+        <td>ADB 无法修改单组件状态或私有配置文件，直接在商店设置里逐项关闭</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="s2">二、通过 ADB 关闭的项目</h2>
+
+<h3 id="s2-1">2.1 停用安装推荐与闲置广告组件</h3>
+<p>以下 7 个包在 PMX110 上实测均可通过 <code>pm disable-user --user 0</code> 切换为 <code>disabled-user</code>。停用前已通过 <code>dumpsys usagestats</code> 确认，除被动拉起的 <code>com.oplus.appdetail</code> 外，其余 6 个包的启动次数均为 0。</p>
+<div class="tbl">
+  <table>
+    <caption>通过 ADB 停用的 7 个组件清单（实测于 2027-01-01）</caption>
+    <thead>
+      <tr>
+        <th scope="col">包名</th>
+        <th scope="col">组件说明</th>
+        <th scope="col" class="num">停用前启动次数</th>
+        <th scope="col">停用后的变化</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>com.oplus.appdetail</code></th>
+        <td>应用安装详情与推荐页包装器</td>
+        <td class="num">19</td>
+        <td>去除手工装 APK 时的安全推荐与游戏卡片</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.oplus.statistics.rom</code></th>
+        <td>DCS 系统遥测与体验统计</td>
+        <td class="num">0</td>
+        <td>停止后台常驻进程与统计上报</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.oppo.instant.local.service</code></th>
+        <td>快应用本地服务</td>
+        <td class="num">0</td>
+        <td>停止快应用后台拉起与跳转广告</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.oplus.games</code></th>
+        <td>游戏中心</td>
+        <td class="num">0</td>
+        <td>移除游戏推送与弹窗入口</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.oppo.store</code></th>
+        <td>欢太商城</td>
+        <td class="num">0</td>
+        <td>移除商城推广与活动入口</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.heytap.book</code></th>
+        <td>OPPO 书城</td>
+        <td class="num">0</td>
+        <td>移除预装阅读广告入口</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.oplus.tips</code></th>
+        <td>玩机技巧</td>
+        <td class="num">0</td>
+        <td>减少系统提示卡片</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<pre lang="en"><code>for pkg in \
+  com.oplus.appdetail \
+  com.oplus.statistics.rom \
+  com.oppo.instant.local.service \
+  com.oplus.games \
+  com.oppo.store \
+  com.heytap.book \
+  com.oplus.tips
+do
+  adb shell pm disable-user --user 0 "$pkg"
+done</code></pre>
+<div class="warn"><b>验证提醒</b>在部分 ColorOS 版本上，停用 <code>com.oplus.appdetail</code> 后从文件管理直接点击 APK 有时无法拉起安装器。停用后在手机文件管理里点一次任意 APK 确认界面正常弹出；如果打不开，执行 <code>adb shell pm enable com.oplus.appdetail</code> 立即恢复。通过电脑 <code>adb install</code> 安装始终不受影响。</div>
+
+<h3 id="s2-2">2.2 关闭系统推荐、云扫描与遥测开关</h3>
+<p>这 10 项设置覆盖系统增强服务里的智能推荐、未知 APK 云端扫描与上传、锁屏画报后台保活，以及商店新用户推广通知。在 PMX110 上写入后复读验证，全部保持新值。</p>
+<div class="tbl">
+  <table>
+    <caption>通过 ADB 修改并验证持久化的 10 项系统设置</caption>
+    <thead>
+      <tr>
+        <th scope="col">命名空间</th>
+        <th scope="col">设置键名</th>
+        <th scope="col">原值</th>
+        <th scope="col">改为</th>
+        <th scope="col">作用</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>system</code></td>
+        <th scope="row"><code>oplus_intelligent_recommend_show</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭增强服务里的智能推荐</td>
+      </tr>
+      <tr>
+        <td><code>global</code></td>
+        <th scope="row"><code>oplus_customize_apk_prescan_switch</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭安装 APK 前的云端预扫描</td>
+      </tr>
+      <tr>
+        <td><code>global</code></td>
+        <th scope="row"><code>upload_apk_enable</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>停止向云端上传未知 APK 安装包</td>
+      </tr>
+      <tr>
+        <td><code>system</code></td>
+        <th scope="row"><code>keyguard_apk_show_pictorial</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭锁屏画报展示标记</td>
+      </tr>
+      <tr>
+        <td><code>system</code></td>
+        <th scope="row"><code>oplus_customize_cta_update_pictorial</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭锁屏画报自动更新</td>
+      </tr>
+      <tr>
+        <td><code>system</code></td>
+        <th scope="row"><code>oplus_disable_pictorial_alive</code></th>
+        <td class="mono">0</td>
+        <td class="mono">1</td>
+        <td>阻止锁屏画报后台保活</td>
+      </tr>
+      <tr>
+        <td><code>system</code></td>
+        <th scope="row"><code>is_mcs_upload</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭推送服务遥测上报</td>
+      </tr>
+      <tr>
+        <td><code>secure</code></td>
+        <th scope="row"><code>operation_manual_recommended_settings</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭设置内使用手册推荐</td>
+      </tr>
+      <tr>
+        <td><code>secure</code></td>
+        <th scope="row"><code>com.heytap.market.settings.pref.show.new_user_notification</code></th>
+        <td class="mono">true</td>
+        <td class="mono">false</td>
+        <td>关闭应用商店新用户推广通知</td>
+      </tr>
+      <tr>
+        <td><code>global</code></td>
+        <th scope="row"><code>mini_game_coop_enable</code></th>
+        <td class="mono">1</td>
+        <td class="mono">0</td>
+        <td>关闭小游戏协作推广开关</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<pre lang="en"><code>adb shell '
+settings put system oplus_intelligent_recommend_show 0
+settings put system keyguard_apk_show_pictorial 0
+settings put system oplus_customize_cta_update_pictorial 0
+settings put system oplus_disable_pictorial_alive 1
+settings put system is_mcs_upload 0
+settings put secure operation_manual_recommended_settings 0
+settings put secure com.heytap.market.settings.pref.show.new_user_notification false
+settings put global oplus_customize_apk_prescan_switch 0
+settings put global upload_apk_enable 0
+settings put global mini_game_coop_enable 0
+'</code></pre>
+
+<h3 id="s2-3">2.3 系统保护包与常用应用的保留清单</h3>
+<p>5 个与广告或快应用相关的系统包在 ColorOS 17 上带有保护，执行 <code>pm disable-user</code> 后状态仍回到 <code>default</code>，执行 <code>pm uninstall --user 0</code> 会返回 <code>only root can delete system app for a particular user</code>。同时，设备里已有使用记录或涉及账号、壁纸依赖的系统包需要保留，避免误伤正常功能。</p>
+<div class="tbl">
+  <table>
+    <caption>保留或受系统保护的包清单与处理方式</caption>
+    <thead>
+      <tr>
+        <th scope="col">包名</th>
+        <th scope="col">状态</th>
+        <th scope="col">原因与替代措施</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>com.opos.ads</code></th>
+        <td><span class="pill warn">系统拦截</span></td>
+        <td>OPPO 商业广告框架，非 Root 无法停用；需要时可用私人 DNS 拦截其广告域名</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.heytap.pictorial</code></th>
+        <td><span class="pill warn">系统拦截</span></td>
+        <td>乐划锁屏，已通过系统开关 <code>pictorial_enable=0</code> 与上述 3 项画报设置关闭</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.coloros.assistantscreen</code></th>
+        <td><span class="pill warn">系统拦截</span></td>
+        <td>负一屏，已通过 <code>disable_assistant_screen=1</code> 关闭；后台仍会挂起，但界面不再显示</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.nearme.instant.platform</code> / <code>.card</code></th>
+        <td><span class="pill warn">系统拦截</span></td>
+        <td>快应用引擎与卡片，受系统保护，已配合停用本地服务 <code>com.oppo.instant.local.service</code></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.heytap.market</code> / <code>quicksearchbox</code> / <code>browser</code></th>
+        <td><span class="pill">主动保留</span></td>
+        <td>实测启动次数分别为 27 次、55 次、4 次；保留应用并在内部关闭推荐开关</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>com.oplus.vip</code> / <code>com.heytap.themestore</code> / <code>com.heytap.mcs</code></th>
+        <td><span class="pill">主动保留</span></td>
+        <td>分别关系欢太账号、壁纸字体与国内应用推送通道，停用会导致正常功能异常</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="s3">三、在手机界面关闭的项目</h2>
+
+<h3 id="s3-1">3.1 应用商店设置</h3>
+<p>在保留 <code>com.heytap.market</code>（实测版本 <code>26.13.23_CN_24cfcc0</code>）的前提下，可以先把商店里的推荐、自动安装和推广通知全部关掉。从电脑连接 ADB 时，可以直接拉起应用商店设置页：</p>
+<pre lang="en"><code>adb shell am start -n com.heytap.market/.mine.cn.setting.ui.SettingActivity</code></pre>
+<div class="tbl">
+  <table>
+    <caption>应用商店（软件商店）内需要关闭的 4 组开关</caption>
+    <thead>
+      <tr>
+        <th scope="col">设置路径</th>
+        <th scope="col">目标选项（中 / 英界面）</th>
+        <th scope="col">设定值</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">隐私 -&gt; 个性化推荐</th>
+        <td>个性化推荐 / Personalized recommendations</td>
+        <td>关闭（关闭后兴趣标签一并清除）</td>
+      </tr>
+      <tr>
+        <th scope="row">下载与更新 / 应用安全</th>
+        <td>WLAN 下自动更新、自动安装游戏资源包、边下边玩、优先从软件商店安装、上传未知应用；安装后自动打开</td>
+        <td>前 5 项全部关闭；安装后自动打开设为 “不允许 / Don't allow”</td>
+      </tr>
+      <tr>
+        <th scope="row">服务与诊断 -&gt; 服务</th>
+        <td>首页悬浮图标与活动弹窗、顶部轮播卡片、底部活动专区、福利专区、更新&amp;下载底部弹窗推荐、文件管理应用推荐、手机管家应用推荐、各类游戏专区与活动详情页（共 38 项）</td>
+        <td>全部关闭；仅保留 “帮助与客服” 与 “应用安全”</td>
+      </tr>
+      <tr>
+        <th scope="row">服务与诊断 -&gt; 通知</th>
+        <td>热门内容推荐 / Popular content recommendations、应用运行状态 / App running status</td>
+        <td>关闭；保留下载、安装与更新完成通知</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="s3-2">3.2 系统隐私、全局搜索与桌面文件夹</h3>
+<p>以下 3 处开关同样存放在受保护的隐私接口或桌面私有配置里，需要在手机上操作一次：</p>
+<ol>
+  <li>打开 “设置 -&gt; 权限与隐私（或密码与安全） -&gt; 设备标识与广告”，开启 “限制广告跟踪” 并关闭 “个性化广告推荐”，阻断系统向第三方应用下发 OAID 广告标识。</li>
+  <li>在桌面中间下滑打开全局搜索，收起键盘后点 “设置 -&gt; 首页卡片管理”，关闭 “应用建议”、“未下载应用推荐” 和 “热搜榜单”。</li>
+  <li>打开桌面上出现推荐应用的文件夹，点文件夹名称或右上角设置，关闭 “猜你喜欢” 与 “热门应用”。</li>
+</ol>
+
+<h2 id="s4">四、进阶选项、误装排查与回滚</h2>
+
+<h3 id="s4-1">4.1 用私人 DNS 拦截系统广告域名</h3>
+<p>由于 ColorOS 17 禁止非 Root 停用 <code>com.opos.ads</code>，如果日常仍在系统自带应用中看到开屏或信息流广告，可以通过 Android 原生私人 DNS 在网络层拦截广告域名。在手机 “设置 -&gt; 连接与共享 -&gt; 私人 DNS” 填入 <code>dns.adguard-dns.com</code>，或用 ADB 写入：</p>
+<pre lang="en"><code>adb shell settings put global private_dns_mode hostname
+adb shell settings put global private_dns_specifier dns.adguard-dns.com</code></pre>
+<p>需要停用时，将 <code>private_dns_mode</code> 改回 <code>off</code> 即可。AdGuard DNS 在国内网络环境下偶尔会增加解析延迟，也会拦截部分依赖广告回调的国内活动页，因此本次实测默认未开启，按需要自行决定。</p>
+
+<h3 id="s4-2">4.2 排查被推荐卡片误装的第三方应用</h3>
+<p>本次检查 PMX110 时，发现一个从未打开过的第三方包 <code>com.software.updatenew.quickupdate</code>（Google Play 名称 “Software Update”，开发者 <code>Metro Map</code>）<sup><a href="#src-2">2</a></sup>。它申请了悬浮窗（<code>SYSTEM_ALERT_WINDOW</code>）、全屏弹窗（<code>USE_FULL_SCREEN_INTENT</code>）、开机自启以及接打电话权限（<code>CALL_PHONE</code>、<code>ANSWER_PHONE_CALLS</code>、<code>READ_PHONE_STATE</code>），内置 AdMob 和 OneSignal 推送 SDK。</p>
+<dl class="kv">
+  <dt>出厂预装判断</dt>
+  <dd>该机所有出厂预装应用的 <code>firstInstallTime</code> 均为 <code>2010-01-01 08:00:xx</code>；此包安装时间为 <code>2026-12-01 21:04:50</code>，且 <code>flags</code> 不含 <code>SYSTEM</code>，并非系统应用。</dd>
+  <dt>安装来源判断</dt>
+  <dd>该机通过 Google Play 安装的应用均为 <code>installReason=4</code> 且带 <code>config.en</code> 语言分包；此包显示 <code>installerPackageName=com.heytap.market</code>、<code>installReason=0</code> 且带 <code>config.ja</code> 镜像分包，说明由软件商店直接静默拉起安装。</dd>
+  <dt>清理方式</dt>
+  <dd>执行 <code>adb uninstall com.software.updatenew.quickupdate</code> 即可彻底删除，不影响 OPPO 真实系统更新（由 <code>com.oplus.ota</code> 与 <code>com.oplus.romupdate</code> 负责）。</dd>
+</dl>
+<p>如果怀疑手机里混入了类似的推荐误装应用，可以用一条命令按安装时间倒序列出所有第三方应用及其安装器：</p>
+<pre lang="en"><code>adb shell pm list packages -3 | sed 's/^package://' | while read -r p; do
+  echo "=== $p ==="
+  adb shell dumpsys package "$p" | grep -E 'firstInstallTime=|installerPackageName=|installReason='
+done</code></pre>
+
+<h3 id="s4-3">4.3 一键回滚命令</h3>
+<p>本文执行的 ADB 停用和设置改写全部可逆。如果系统大版本 OTA 升级前需要恢复默认状态，或个别系统功能受影响，连接电脑执行下面的回滚命令即可还原：</p>
+<pre lang="en"><code>for pkg in \
+  com.oplus.appdetail \
+  com.oplus.statistics.rom \
+  com.oppo.instant.local.service \
+  com.oplus.games \
+  com.oppo.store \
+  com.heytap.book \
+  com.oplus.tips
+do
+  adb shell pm enable "$pkg"
+done
+
+adb shell '
+settings put system oplus_intelligent_recommend_show 1
+settings put system keyguard_apk_show_pictorial 1
+settings put system oplus_customize_cta_update_pictorial 1
+settings put system oplus_disable_pictorial_alive 0
+settings put system is_mcs_upload 1
+settings put secure operation_manual_recommended_settings 1
+settings put secure com.heytap.market.settings.pref.show.new_user_notification true
+settings put global oplus_customize_apk_prescan_switch 1
+settings put global upload_apk_enable 1
+settings put global mini_game_coop_enable 1
+'</code></pre>
+
+<h2 id="s5">五、方法与来源</h2>
+<p>本文数据与操作步骤均于 2027-01-01 在国行 OPPO Find X10 Pro Max（型号 <code>PMX110</code>，系统版本 <code>PMX110_17.0.2.301(CN01)</code>，Android 17 / ColorOS V17.0.0）上实测采集。采样方式包括 <code>adb shell dumpsys package</code>、<code>dumpsys usagestats</code>、<code>settings list</code>、对 <code>OppoPackageInstaller.apk</code>、<code>com.oplus.appdetail</code> 与 <code>com.heytap.market</code> 安装包做字段核对，以及通过 <code>uiautomator</code> 逐屏核对应用商店内的开关状态。</p>
+<p>未覆盖项：系统隐私中的 OAID 开关、全局搜索卡片与桌面文件夹推荐需在手机界面操作；停用 <code>com.oplus.appdetail</code> 后从文件管理直接点开 APK 的体验需在机内点一次实测确认；私人 DNS 仅提供方案，本次未改动手机网络配置。</p>
+<ol class="sources">
+  <li id="src-1">实机包结构与系统设置采样，OPPO Find X10 Pro Max（<code>PMX110_17.0.2.301(CN01)</code>），<code>OppoPackageInstaller.apk</code>（v17.0.1）、<code>com.oplus.appdetail</code>（v5.29.0）与 <code>com.heytap.market</code>（v26.13.23_CN_24cfcc0），采样日 2027-01-01。</li>
+  <li id="src-2">Google Play，《Software Update》（开发者 Metro Map），包名 <code>com.software.updatenew.quickupdate</code>，访问日 2027-01-01，<a href="https://play.google.com/store/apps/details?id=com.software.updatenew.quickupdate" target="_blank" rel="noopener">play.google.com/store/apps/details?id=com.software.updatenew.quickupdate</a>。</li>
+</ol>
+</main>
+</div>
+<footer class="site-footer" id="site-footer">
+<span>Powered by <a href="https://gohugo.io">Hugo</a></span>
+<span>:: <a href="https://github.com/panr/hugo-theme-terminal">Theme</a> made by <a href="https://github.com/panr">panr</a></span>
+<span>:: <a href="/index.xml">RSS</a></span>
+<span>:: <button class="theme-toggle" id="theme-toggle" type="button">[dark/light]</button></span>
+</footer>
+<script id="reading-script">
+// The complete document remains visible without JavaScript.
+(function () {
+  const root = document.documentElement;
+  // Same theme switch as the Hugo pages: one saved choice in localStorage "theme".
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme');
+      const dark = current === 'dark' || (!current && !window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+  const outline = document.querySelector('.outline details');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function resize() {
+    if (outline) outline.open = !mobile.matches;
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  const links = Array.from(document.querySelectorAll('.outline a[href^="#"]'));
+  const targets = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) {
+          const active = decodeURIComponent(link.hash.slice(1)) === entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+})();
+</script>
+</body>
+</html>

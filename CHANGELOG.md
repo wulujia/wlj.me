@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01
+
+- 新增资料页《OPPO ColorOS 17 系统广告与推荐关闭指南》，`static/research/oppo-coloros-disable-ads-2027-01/index.html`。在国行 OPPO Find X10 Pro Max（ColorOS 17）上通过 ADB 与机内设置关闭系统广告、APK 安装推荐和应用商店推送的完整操作记录与回滚命令。
+
 ## 2026-12-31
 
 - 新增资料页《Mobbin 2025 到 2026 年发展调研》，`static/research/mobbin-2025-2026/index.html`。梳理设计参考库 Mobbin 面对 AI 的八项调整和看得到的效果，核对用户、流量、推荐渠道与收费数据，并推演一年后的影响。

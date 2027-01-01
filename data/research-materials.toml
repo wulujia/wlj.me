@@ -1606,3 +1606,16 @@ year = "2026"
 description = "梳理设计参考库 Mobbin 面对 AI 的八项调整和看得到的效果，核对用户、流量、推荐渠道与收费数据，并推演一年后的影响。"
 original_url = ""
 research_url = "/research/mobbin-2025-2026/"
+
+[[materials]]
+slug = "oppo-coloros-disable-ads-2027-01"
+title = "OPPO ColorOS 17 系统广告与推荐关闭指南"
+subtitle = ""
+author = "实测记录"
+category = "misc"
+tags = ["Tech", "Tools", "Security"]
+date = "2027-01-01T12:55:05+08:00"
+year = "2027"
+description = "在国行 OPPO Find X10 Pro Max（ColorOS 17）上通过 ADB 与机内设置关闭系统广告、APK 安装推荐和应用商店推送的完整操作记录与回滚命令。"
+original_url = ""
+research_url = "/research/oppo-coloros-disable-ads-2027-01/"
